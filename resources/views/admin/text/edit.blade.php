@@ -1,0 +1,41 @@
+{!! Form::open(['route' => ['admin.text.update', $text->id], 'method' => 'put', 'class' => 'text-update ajax-form', 'data-load' => '.text-list']) !!}
+
+    <div class="modal-header">
+        <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+
+        <div class="form-group">
+
+            {!! Form::textarea('content', $text->content, ['placeholder' => 'Content', 'class' => 'form-control']) !!}
+
+        </div>
+
+        <div class="form-group">
+            <label>
+                {!! Form::hidden('active', 0) !!}
+                {!! Form::checkbox('active', 1, $text->active, ['title' => 'Active']) !!}
+                Active
+            </label>
+        </div>
+
+        <div class="form-text text-muted text-right">
+            Last updated on {{ $text->updated_at->format('d/m/Y') }}
+        </div>
+    </div>
+    <div class="modal-footer">
+
+        <div class="text-right">
+
+            <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
+
+            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+
+        </div>
+
+    </div>
+
+{!! Form::close() !!}

@@ -1,0 +1,47 @@
+{!! Form::open(['route' => ['admin.faq.update', $faq->id], 'method' => 'put', 'class' => 'faq-update ajax-form', 'data-load' => '.faq-list']) !!}
+
+    <div class="modal-header">
+        <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+
+        <div class="form-group">
+
+            {!! Form::text('name', $faq->name, ['placeholder' => 'Name', 'class' => 'form-control']) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            {!! Form::textarea('content', $faq->content, ['placeholder' => 'Content', 'class' => 'form-control']) !!}
+
+        </div>
+
+        <div class="form-group">
+            <label>
+                {!! Form::hidden('active', 0) !!}
+                {!! Form::checkbox('active', 1, $faq->active, ['title' => 'Active']) !!}
+                Active
+            </label>
+        </div>
+
+        <div class="form-text text-muted text-right">
+            Last updated on {{ $faq->updated_at->format('d/m/Y') }}
+        </div>
+    </div>
+    <div class="modal-footer">
+
+        <div class="text-right">
+
+            <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
+
+            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+
+        </div>
+
+    </div>
+
+{!! Form::close() !!}

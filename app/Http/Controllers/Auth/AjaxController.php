@@ -1,0 +1,55 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\User;
+use Illuminate\Http\Request;
+
+class AjaxController extends \Controller
+{
+    use \App\Trt\Controller\JSON;
+
+    /**
+     * Handle a login request to the application.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function login(Request $request)
+    {
+        $validator = \Validator::make($request->all(), [
+            'email' => 'required',
+            'password' => 'required',
+            'user_id' => 'required'
+        ]);
+
+        $user = User::find($request->user_id);
+
+        if ($validator->fails()) {
+            \App\logAccess::logFailure($user ?: $request->email, 'restore', 'Missing email / password');
+            return $this->sendFailure('Invalid email / password');
+        }
+
+        if(!$user) {
+            \App\logAccess::logFailure($request->email, 'restore', 'Unknown user ID');
+            return $this->sendFailure('Invalid request');
+        }
+
+        if($user->email != trim($request->email)) {
+            \App\logAccess::logFailure($user, 'restore', 'Different account');
+
+            return $this->sendFailure('That is not the same account with which you originally logged in');
+        }
+
+        $credentials = ['email' => trim($request->email), 'password' => $request->password, 'active' => true];
+
+        if (\Auth::attempt($credentials, $request->filled('remember'))) {
+            \App\logAccess::logSuccess($user, 'restore');
+
+            return $this->sendSuccess('Your session has been restored');
+        }
+
+        \App\logAccess::logFailure($user ?: $request->email, 'restore', 'Bad password');
+        return $this->sendFailure('Unknown username / password');
+    }
+}

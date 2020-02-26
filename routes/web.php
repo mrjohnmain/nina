@@ -1,0 +1,98 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::group(['middleware' => ['web']], function() {
+
+    Route::get('/', 'HomeController@index')->name('home');
+
+    Route::group(['prefix' => 'password', 'as' => 'password.'], function() {
+        Route::get('{id}/set', 'Auth\PasswordController@set')->name('set');
+        Route::post('{id}/do-set', 'Auth\PasswordController@doSet')->name('do-set');
+    });
+
+    Route::group(['prefix' => 'ajax', 'as' => 'ajax.'], function() {
+        Route::post('login', ['as' => 'login', 'uses' => '\App\Http\Controllers\Auth\AjaxController@login']);
+    });
+
+    Route::group(['middleware' => ['auth']], function() {
+
+        Route::group(['prefix' => 'ajax', 'as' => 'ajax.'], function() {
+
+            Route::get('ping', ['as' => 'ping', function(\Request $request) {
+                session()->reflash();
+                return response()->json('OK');
+            }]);
+        });
+
+        Route::resource('user', UserController::class)->only(['show', 'edit', 'update']);
+
+        Route::get('help/{id}/close', 'HelpController@close')->name('help.close');
+        Route::get('help/{id}/reopen', 'HelpController@reopen')->name('help.reopen');
+        Route::get('help/{id}/download', 'HelpController@download')->name('help.download');
+        Route::resource('help', HelpController::class)->only(['index', 'show', 'create', 'store', 'destroy']);
+        Route::get('help/{help_id}/comment/{comment_id}/download', 'Help\CommentController@download')->name('help.comment.download');
+        Route::resource('help.comment', Help\CommentController::class)->only(['create', 'store', 'destroy']);
+
+        Route::resource('faq', FaqController::class)->only(['index']);
+
+        Route::resource('basket', BasketController::class);
+        Route::resource('basket.item', Basket\ItemController::class);
+        Route::resource('category', CategoryController::class)->only(['index', 'show']);
+        Route::resource('category.product', Category\ProductController::class)->only(['index', 'show']);
+        Route::resource('checkout', CheckoutController::class);
+
+        Route::group(['middleware' => ['admin'], 'prefix' => 'admin', 'as' => 'admin.'], function() {
+
+            Route::get('/', 'AdminController@index')->name('index');
+
+            Route::get('user/list', 'Admin\UserController@list')->name('user.list');
+            Route::resource('user', Admin\UserController::class);
+
+            Route::get('registration-token/list', 'Admin\RegistrationTokenController@list')->name('registration-token.list');
+            Route::resource('registration-token', Admin\RegistrationTokenController::class)->only(['index', 'create', 'store', 'destroy']);
+
+            Route::resource('category', Admin\CategoryController::class);
+            Route::resource('product', Admin\ProductController::class);
+            Route::resource('product.attribute', Admin\Product\AttributeController::class);
+            Route::resource('product.option', Admin\Product\OptionController::class);
+            Route::resource('vat', Admin\VatController::class);
+            Route::resource('currency', Admin\CurrencyController::class);
+
+            Route::get('faq/list', 'Admin\FaqController@list')->name('faq.list');
+            Route::post('faq/sort', 'Admin\FaqController@doSort')->name('faq.sort');
+            Route::resource('faq', Admin\FaqController::class);
+
+            Route::get('text/list', 'Admin\TextController@list')->name('text.list');
+            Route::resource('text', Admin\TextController::class);
+
+            Route::get('help/{id}/close', 'Admin\HelpController@close')->name('help.close');
+            Route::get('help/{id}/reopen', 'Admin\HelpController@reopen')->name('help.reopen');
+            Route::get('help/{id}/download', 'Admin\HelpController@download')->name('help.download');
+            Route::resource('help', Admin\HelpController::class)->only(['index', 'show', 'destroy']);
+            Route::get('help/{help_id}/comment/{comment_id}/download', 'Admin\Help\CommentController@download')->name('help.comment.download');
+            Route::resource('help.comment', Admin\Help\CommentController::class);
+
+            Route::group(['prefix' => 'log', 'as' => 'log.'], function() {
+                Route::get('index', 'Admin\LogController@index')->name('index');
+                Route::get('access', 'Admin\LogController@access')->name('access');
+                Route::get('import', 'Admin\LogController@import')->name('import');
+                Route::get('export', 'Admin\LogController@export')->name('export');
+            });
+
+        });
+    });
+});
+
+
+Auth::routes();
+

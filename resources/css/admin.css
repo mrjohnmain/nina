@@ -1,0 +1,70 @@
+.edit-navigation {
+  font-size: 0.8em;
+}
+
+.huge {
+    font-size: 40px;
+}
+
+.card-footer {
+    padding: 10px 15px;
+    background-color: #f5f5f5;
+    border-top: 1px solid #ddd;
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+}
+
+.card .card-header.bg-primary {
+    color: #fff !important;
+    border-color: #3490dc;
+}
+
+.card .card-header.bg-primary a {
+    color: #fff !important;
+}
+
+.card .card-header.bg-green {
+    border-color: #5cb85c;
+    color: #fff;
+    background-color: #5cb85c;
+}
+
+.card .card-header.bg-green a {
+    color: #fff;
+}
+
+.card .card-header.bg-yellow {
+    border-color: #f0ad4e;
+    color: #fff;
+    background-color: #f0ad4e;
+}
+
+.card .card-header.bg-yellow a {
+    color: #fff;
+}
+
+.card .card-header.bg-red {
+    border-color: #d9534f;
+    color: #fff;
+    background-color: #d9534f;
+}
+
+.card .card-header.bg-red a {
+    color: #fff;
+}
+
+.text-primary, .text-primary a {
+    color: #3490dc !important;
+}
+
+.text-green, .text-green a {
+    color: #5cb85c !important;
+}
+
+.text-red, .text-red a {
+    color: #d9534f !important;
+}
+
+.text-yellow, .text-yellow a {
+    color: #f0ad4e !important;
+}

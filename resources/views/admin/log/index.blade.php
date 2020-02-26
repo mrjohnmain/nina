@@ -1,0 +1,33 @@
+@extends('layouts.admin')
+
+@section('content')
+
+    <div class="card">
+
+        <div class="card-header">{{ $title }}</div>
+
+        <div class="card-body">
+
+            <div>
+
+                @include('admin.log.small.access')
+
+            </div>
+
+            <div class="margin-top">
+
+                @include('admin.log.small.import')
+
+            </div>
+
+            <div class="margin-top">
+
+                @include('admin.log.small.export')
+
+            </div>
+
+        </div>
+
+    </div>
+
+@endsection

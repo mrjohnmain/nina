@@ -1,0 +1,613 @@
+/**
+ * First we will load all of this project's JavaScript dependencies which
+ * includes Vue and other libraries. It is a great starting point when
+ * building robust, powerful web applications using Vue and Laravel.
+ */
+
+require('./bootstrap');
+require("select2/dist/js/select2.full.min.js");
+require('datatables/media/js/jquery.dataTables.min.js');
+require('bootstrap4-toggle/js/bootstrap4-toggle.min.js');
+
+import autosize from 'autosize';
+global.autosize = autosize;
+
+import PNotify from 'pnotify/dist/es/PNotify';
+import PNotifyButtons from 'pnotify/dist/es/PNotifyButtons';
+import PNotifyCallbacks from 'pnotify/dist/es/PNotifyCallbacks';
+import PNotifyConfirm from 'pnotify/dist/es/PNotifyConfirm';
+
+PNotify.defaults.width = '360px;';
+PNotify.defaults.styling = 'bootstrap4';
+
+var stack_center = {
+        "dir1": "down",
+        "dir2": "right",
+        "firstpos1": ($(window).height() / 2) - 100,
+        "firstpos2": ($(window).width() / 2) - 180
+};
+
+var stack_bar_top = { "dir1": "down", "dir2": "right", "push": "top", "spacing1": 0, "spacing2": 0 };
+
+window.PNotify = PNotify;
+window.stack_center = stack_center;
+window.stack_bar_top = stack_bar_top;
+
+// Function to detect touch devices
+function is_touch_device() {
+    return 'ontouchstart' in window // works on most browsers
+        || 'onmsgesturechange' in window; // works on ie10
+};
+
+window.addEventListener("dragover", function(e){
+  e = e || event;
+  e.preventDefault();
+},false);
+
+window.addEventListener("drop", function(e){
+  e = e || event;
+  e.preventDefault();
+},false);
+
+$.fn.dataTable.ext.errMode = function (e, settings, techNote, message ) {
+    //errorNoticePopup('Your session has timed-out. Please login again.');
+};
+
+$.fn.redraw = function() {
+    return this.hide(0, function() {
+        $(this).show();
+    });
+};
+
+$().ready(function() {
+
+    $.postJSON = function(url, data, func, fail) { $.post(url, data, func, 'json').fail(fail); }
+    $.putJSON = function(url, data, func, fail) {
+        $.ajax({
+           type: 'PUT',
+           url: url,
+           data: data,
+           success: func,
+           fail: fail
+       });
+    }
+
+    $('.btn').on('click', function (e) {         
+        if ($(this).prop('disabled')) {
+            e.stopPropagation();
+            return false;
+        }
+
+        return true;
+    });
+
+    $(window).on('focus', function() {
+        $.getJSON('/ajax/ping', function() {});
+    });
+
+    $(document).ajaxError(function(event, jqxhr, settings, exception) {
+        if(jqxhr.status == 401) {
+            $('#ajax-login').modal('show');
+        }
+        else if(jqxhr.status == 403) {
+            errorNoticePopup('You do not have the necessary permissions to perform that action');
+        }
+        else if(jqxhr.status >= 500) {
+            errorNoticePopup('An error occurred');
+        }
+    });
+
+    // Send CSRF token with AJAX requests
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    $(document).on('keydown', 'form', function(event) {
+        return event.keyCode != 13 || event.target.localName == 'textarea';
+    });
+
+    $('.sortable').sortable({
+        update: function (event, ui) {
+
+            var data = $(this).sortable('serialize');
+            $.ajax({
+                data: data,
+                type: 'POST',
+                url: $(this).data('url')
+            });
+        }
+    });
+
+    /*
+     * Handles ajax form submission
+     */
+    $('body').on('submit', '.ajax-form', function() {
+        var form = $(this);
+
+        $.ajax({
+            type: $(this).attr('method'),
+            url: $(this).attr('action'),
+            data: $(this).serialize(),
+            success: function(response, text_response, xhr) {
+                if(xhr.status == 200 || response.success) {
+                    successNoticePopup(response.message);
+                    form.parents('.modal').modal('hide');
+
+                    if(form.data('load')) {
+                        $.each(form.data('load').split(' '), function(index, selector) {
+                            loadAjax($(selector));
+                        });
+                    }
+                }
+                else {
+                    errorResponse(response);
+                }
+            },
+            error: function(response, text_response, xhr) {
+                if(response.message) {
+                    errorNoticePopup(response.message);
+                }
+                else if(response.responseJSON) {
+                    if(response.responseJSON.errors) {
+                        var errors = [];
+
+                        $.each(response.responseJSON.errors, function(index, error_data) {
+                            errors = errors.concat(error_data);
+                        });
+
+                        errorNoticePopup(errors);
+                    }
+                    else if(response.responseJSON.message) {
+                        errorNoticePopup(response.responseJSON.message);
+                    }
+                }
+                else if(response.responseText){
+                    var response_object = JSON.parse(response.responseText)
+                    if (response_object instanceof Array) {
+                        errorNoticePopup(response_object.join());
+                    }
+                    else if(response_object instanceof Object) {
+                        errorNoticePopup($.map(response_object, function(v) { return v; }));
+                    }
+                    else {
+                        errorNoticePopup(response_object);
+                    }
+                }
+                else
+                    errorNoticePopup('An error occurred');
+            }
+        });
+
+        return false;
+    });
+
+    /*
+     * Handles cancels
+     */
+    $('body').on('click', '.cancel', function() {
+        var trigger = $(this);
+        confirmCallback('Are you sure you wish to cancel this action?', function() {
+            window.location = trigger.attr('href');
+        });
+
+        return false;
+    });
+
+    /*
+     * Handles deletes
+     */
+    $('body').on('click', '.delete', function() {
+        var trigger = $(this);
+        var url = trigger.attr('href');
+        var type = trigger.data('type') ? trigger.data('type') : 'record';
+        deleteConfirmation(url, 'Are you sure you wish to delete this ' + type + '?', function() {
+            if(trigger.data('redirect')) {
+                window.location = trigger.data('redirect');
+            }
+            else {
+                trigger.parents('.record-container').remove();
+            }
+        });
+
+        return false;
+    });
+
+    $('.remote-modal').on('show.bs.modal', function (e) {
+        var trigger = $(e.relatedTarget);
+        $(this).find('.modal-content').load(trigger.attr('href'));
+    });
+
+    $('.remote-modal').on('hidden.bs.modal', function () {
+        if($(this).hasClass('remote-modal') && !$(this).hasClass('no-clear')) {
+            $(this).removeData('bs.modal');
+            $(this).find('.modal-content').empty();
+        }
+
+        if($('.modal:visible').length > 0) {
+            $('body').addClass('modal-open');
+        }
+    });
+});
+
+
+window.confirmCallback = function (message, cb, href) {
+    var notice = PNotify.alert({
+        stack: stack_center,
+        title: 'Confirmation Needed',
+        text: message,
+        icon: 'glyphicon glyphicon-question-sign',
+        hide: false,
+        modules: {
+            Confirm: {
+                confirm: true
+            },
+            Buttons: {
+                closer: false,
+                sticker: false
+            },
+            History: {
+                history: false
+            }
+        }
+    });
+
+    notice.on('pnotify.confirm', function() {
+        if(typeof href !== 'undefined') {
+            $.getJSON(href, function(response) {
+                if(response.success) {
+                    successNoticePopup(response.message);
+                    if(typeof cb === 'function') {
+                        cb(response);
+                    }
+                }
+                else {
+                    errorNoticePopup('An error occurred');
+                }
+            }).fail(function(response) {
+                errorResponse(response);
+            });
+        }
+        else {
+            cb();
+        }
+    });
+
+    notice.on('pnotify.cancel', function() {
+    });
+}
+
+window.confirmRedirect = function(message, href) {
+
+    var notice = PNotify.alert({
+        stack: stack_center,
+        title: 'Confirmation Needed',
+        text: message,
+        icon: 'fas fa-question-circle',
+        animation: 'none',
+        hide: false,
+        modules: {
+            Confirm: {
+                confirm: true
+            },
+            Buttons: {
+                closer: false,
+                sticker: false
+            },
+            History: {
+                history: false
+            }
+        }
+    });
+
+    notice.on('pnotify.confirm', function() {
+        window.location = href;
+    });
+
+    notice.on('pnotify.cancel', function() {
+    });
+
+    return false;
+}
+
+window.deleteConfirmation = function deleteConfirmation(url, message, cb) {
+
+    var notice = PNotify.alert({
+        stack: stack_center,
+        title: 'Confirmation Needed',
+        text: message,
+        icon: 'fas fa-question-circle',
+        animation: 'none',
+        hide: false,
+        modules: {
+            Confirm: {
+                confirm: true
+            },
+            Buttons: {
+                closer: false,
+                sticker: false
+            },
+            History: {
+                history: false
+            }
+        }
+    });
+
+    notice.on('pnotify.confirm', function() {
+
+        $.ajax({
+            type: 'DELETE',
+            url: url,
+            success: function(response, text_response, xhr) {
+                if(xhr.status == 200 || response.success) {
+                    successNoticePopup(response.message);
+
+                    if(cb) {
+                        cb(response);
+                    }
+
+                    try {
+                        $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
+                    }
+                    catch(e) {}
+                }
+                else {
+                    errorNoticePopup(response.message);
+                }
+            },
+            error: function(response, text_response, xhr) {
+                if(response.message)
+                    errorNoticePopup(response.message);
+                if(response.responseJSON && response.responseJSON.message)
+                    errorNoticePopup(response.responseJSON.message);
+                else
+                    errorNoticePopup('An error occurred');
+            }
+        });
+    });
+
+    notice.on('pnotify.cancel', function() {
+    });
+
+    return false;
+}
+
+window.deleteConfirmationRedirect = function deleteConfirmationRedirect(url, message) {
+    //Make sure we don't open multiple
+    if($('.ui-pnotify:visible').length == 0) {
+        (new PNotify({
+            stack: stack_center,
+            title: 'Confirmation Needed',
+            text: message,
+            icon: 'fas fa-question-circle',
+            animation: 'none',
+            hide: false,
+            confirm: {
+                confirm: true
+            },
+            buttons: {
+                closer: false,
+                sticker: false
+            },
+            history: {
+                history: false
+            }
+        })).get().on('pnotify.confirm', function() {
+            $('body').append($('<form />').attr('method', 'POST').attr('action', url).addClass('delete-trigger').append($('<input />').attr('type', 'hidden').attr('name', '_method').val('DELETE')));
+
+            $('.delete-trigger').submit();
+        }).on('pnotify.cancel', function() {
+        });
+    }
+
+    return false;
+}
+
+window.errorResponse = function errorResponse(response) {
+    if(response.message)
+        errorNoticePopup(response.message);
+    else if(response.responseJSON && response.responseJSON.message)
+        errorNoticePopup(response.responseJSON.message);
+    else if(response.responseText) {
+        var response_object = JSON.parse(response.responseText)
+        if (response_object instanceof Array) {
+            errorNoticePopup(response_object.join());
+        }
+        else if(response_object instanceof Object) {
+            errorNoticePopup($.map(response_object, function(v) { return v; }));
+        }
+        else {
+            errorNoticePopup(response_object);
+        }
+    }
+    else
+        errorNoticePopup('An error occurred');
+}
+
+window.waitingNoticePopup = function (message, persist) {
+    PNotify.removeAll();
+
+    message = $.isArray(message) ? '<ul><li>' + message.join("</li><li>") + '</li></ul>' : message;
+
+    PNotify.success({
+        stack: stack_center,
+        delay: 4000,
+        hide: false,
+        mouse_reset: false,
+        title: 'Please Wait',
+        text: message,
+        textTrusted: true,
+        animation: 'none',
+        icon: 'fas fa-spinner fa-pulse',
+        buttons: {
+            closer_hover: false,
+            sticker: false
+        }
+    });
+}
+
+window.alertNoticePopup = function (message, persist) {
+    PNotify.removeAll();
+
+    message = $.isArray(message) ? '<ul><li>' + message.join("</li><li>") + '</li></ul>' : message;
+
+    var hide = persist ? false : true;
+
+    PNotify.alert({
+        stack: stack_center,
+        delay: 4000,
+        hide: hide,
+        mouse_reset: false,
+        title: 'Alert',
+        text: message,
+        textTrusted: true,
+        animation: 'none',
+        buttons: {
+            closer_hover: false,
+            sticker: false
+        }
+    });
+}
+
+window.successNoticePopup = function (message, persist) {
+    PNotify.removeAll();
+
+    message = $.isArray(message) ? '<ul><li>' + message.join("</li><li>") + '</li></ul>' : message;
+
+    var hide = persist ? false : true;
+
+    PNotify.success({
+        stack: stack_center,
+        delay: 4000,
+        hide: hide,
+        mouse_reset: false,
+        title: 'Thank You',
+        text: message,
+        textTrusted: true,
+        animation: 'none',
+        buttons: {
+            closer_hover: false,
+            sticker: false
+        }
+    });
+}
+
+window.errorNoticePopup = function (message, persist) {
+    PNotify.removeAll();
+
+    message = $.isArray(message) ? '<ul><li>' + message.join("</li><li>") + '</li></ul>' : message;
+
+    var hide = persist ? false : true;
+
+    PNotify.error({
+        stack: stack_center,
+        delay: 4000,
+        hide: hide,
+        mouse_reset: false,
+        title: 'Error',
+        text: message,
+        textTrusted: true,
+        animation: 'none',
+        buttons: {
+            closer_hover: false,
+            sticker: false
+        }
+    });
+}
+
+window.successNoticePopup = function (message, persist) {
+    PNotify.removeAll();
+
+    message = $.isArray(message) ? '<ul><li>' + message.join("</li><li>") + '</li></ul>' : message;
+
+    var hide = persist ? false : true;
+
+    PNotify.success({
+        stack: stack_center,
+        delay: 4000,
+        hide: hide,
+        mouse_reset: false,
+        title: 'Thank You',
+        text: message,
+        textTrusted: true,
+        animation: 'none',
+        buttons: {
+            closer_hover: false,
+            sticker: false
+        }
+    });
+}
+
+window.loadAjax = function (selector, cb) {
+    $.each(selector, function() {
+        var container = $(this);
+
+        if(container.data('url')) {
+            var url = container.data('url');
+
+            if(container.data('qs')) {
+                var joiner = url.indexOf('?') >= 0 ? '&' : '?';
+                url = url + joiner + container.data('qs');
+            }
+
+            if(container.data('anchor')) {
+                url = url + '#' + container.data('anchor');
+            }
+
+            container.load(url, function(response, text_response, xhr) {
+                if(xhr.status == 200) {
+                    if(typeof cb === 'function') {
+                        cb();
+                    }
+                }
+                else {
+                    var json_response = $.parseJSON(response);
+
+                    if(json_response && json_response.message)
+                        errorNoticePopup(json_response.message);
+                    else if(json_response && json_response.responseJSON && json_response.responseJSON.message)
+                        errorNoticePopup(json_response.responseJSON.message);
+                    else
+                        errorNoticePopup('An error occurred');
+                }
+            });
+        }
+    });
+}
+
+function uploadPopup() {
+    PNotify.removeAll();
+
+    PNotify.success({
+        stack: stack_center,
+        mouse_reset: false,
+        title: 'Uploading...',
+        text: 'Upload in progress',
+        animation: 'none',
+        hide: false,
+        icon: 'glyphicon glyphicon-repeat gly-spin',
+        buttons: {
+            closer_hover: false,
+            sticker: false
+        }
+    });
+}
+
+function uploadCompletePopup(name) {
+    PNotify.removeAll();
+
+    PNotify.success({
+        stack: stack_center,
+        mouse_reset: false,
+        title: 'Upload Complete',
+        text: name + ' uploaded successfully. File will be attached once the record is saved.',
+        animation: 'none',
+        delay: 4000 ,
+        icon: 'glyphicon glyphicon-ok',
+        buttons: {
+            closer_hover: false,
+            sticker: false
+        }
+    });
+}

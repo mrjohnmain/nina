@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\User;
+use App\Http\Requests\Profile as ProfileRequest;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
+class UserController extends \App\Http\Controllers\Controller
+{
+    /**
+     * Show the record
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function show(Request $request, $user_id)
+    {
+        return redirect()->route('user.edit', $user_id);
+    }
+
+    /**
+     * Edit the record
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function edit(Request $request, $user_id)
+    {
+        if($user = User::find($user_id)) {
+            return view('user.edit')
+                        ->with('title', 'Profile');
+        }
+
+        abort(404);
+    }
+
+    /**
+     * Update the record
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function update(ProfileRequest $request, $user_id)
+    {
+        if($user = User::find($user_id)) {
+
+            $input = [
+                'name' => $request->name,
+                'email' => $request->email,
+            ];
+
+            if($request->password)
+                $input['password'] = \Hash::make($request->password);
+
+            if($user->update($input))
+                return $this->sendSuccess('The User has been updated');
+
+            return $this->sendFailure();
+        }
+
+        abort(404);
+    }
+}

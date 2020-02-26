@@ -1,0 +1,157 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateProductTables extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('baskets', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->integer('user_id')->nullable()->unsigned()->index();
+            $table->integer('order_id')->nullable()->unsigned()->index();
+            $table->timestamp('ordered_at')->nullable();
+            $table->timestamps();
+        });
+
+        Schema::create('basket_items', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->integer('product_id')->nullable()->unsigned()->index();
+            $table->integer('product_option_id')->nullable()->unsigned()->index();
+            $table->integer('quantity')->default(1);
+            $table->timestamps();
+        });
+
+        Schema::create('categories', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->integer('parent_id')->nullable()->unsigned()->index();
+            $table->string('name');
+            $table->text('content');
+            $table->boolean('active')->default(false);
+            $table->timestamps();
+        });
+
+        Schema::create('currencies', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->string('name');
+            $table->string('symbol');
+            $table->decimal('exchange_rate', 10, 2)->default(1);
+            $table->timestamps();
+        });
+
+        Schema::create('orders', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->integer('user_id')->nullable()->unsigned()->index();
+            $table->integer('currency_id')->nullable()->unsigned()->index();
+            $table->string('reference');
+            $table->integer('cost')->default(0);
+            $table->decimal('exchange_rate', 10, 2)->default(1);
+            $table->timestamp('ordered_at')->nullable();
+            $table->timestamps();
+        });
+
+        Schema::create('order_items', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->integer('product_id')->nullable()->unsigned()->index();
+            $table->integer('product_option_id')->nullable()->unsigned()->index();
+            $table->integer('currency_id')->nullable()->unsigned()->index();
+            $table->string('name');
+            $table->integer('quantity')->default(1);
+            $table->integer('cost')->default(0);
+            $table->decimal('exchange_rate', 10, 2)->default(1);
+            $table->timestamps();
+        });
+
+        Schema::create('payments', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->integer('user_id')->nullable()->unsigned()->index();
+            $table->integer('order_id')->nullable()->unsigned()->index();
+            $table->integer('currency_id')->nullable()->unsigned()->index();
+            $table->string('reference');
+            $table->integer('cost')->default(0);
+            $table->decimal('exchange_rate', 10, 2)->default(1);
+            $table->timestamps();
+        });
+
+        Schema::create('products', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->integer('vat_id')->nullable()->unsigned()->index();
+            $table->string('name');
+            $table->text('content');
+            $table->integer('cost')->default(0);
+            $table->boolean('active')->default(false);
+            $table->timestamps();
+        });
+
+        Schema::create('product_attributes', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->integer('product_id')->nullable()->unsigned()->index();
+            $table->string('name');
+            $table->text('content');
+            $table->integer('cost')->default(0);
+            $table->boolean('active')->default(false);
+            $table->timestamps();
+        });
+
+        Schema::create('product_categories', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->integer('product_id')->unsigned()->index();
+            $table->integer('category_id')->unsigned()->index();
+        });
+
+        Schema::create('product_images', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->morphs('imageable');
+            $table->string('name');
+            $table->string('filename');
+            $table->boolean('active')->default(false);
+            $table->timestamps();
+        });
+
+        Schema::create('product_options', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->integer('product_id')->nullable()->unsigned()->index();
+            $table->string('name');
+            $table->text('content');
+            $table->integer('cost')->default(0);
+            $table->boolean('active')->default(false);
+            $table->timestamps();
+        });
+
+        Schema::create('vat', function (Blueprint $table) {
+            $table->uuid('id')->primary();
+            $table->string('name');
+            $table->decimal('value', 10, 2)->default(0);
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('baskets');
+        Schema::dropIfExists('basket_items');
+        Schema::dropIfExists('categories');
+        Schema::dropIfExists('currencies');
+        Schema::dropIfExists('orders');
+        Schema::dropIfExists('order_items');
+        Schema::dropIfExists('payments');
+        Schema::dropIfExists('products');
+        Schema::dropIfExists('product_attributes');
+        Schema::dropIfExists('product_categories');
+        Schema::dropIfExists('product_images');
+        Schema::dropIfExists('product_options');
+        Schema::dropIfExists('vat');
+    }
+}

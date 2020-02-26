@@ -1,0 +1,32 @@
+@extends('layouts.app')
+
+@section('content')
+
+@section('sidebar-content')
+
+    <p>{!! \App\Helper\Text::embed('basket-index') !!}</p>
+
+@endsection
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">{{ $title }}</div>
+
+                <div class="card-body">
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+
+            @include('common.sidebar')
+
+        </div>
+    </div>
+</div>
+
+@endsection
