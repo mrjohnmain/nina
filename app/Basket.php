@@ -8,6 +8,13 @@ class Basket extends Base
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
+     * User relationsip
+     */
+    public function user() {
+        return $this->belongsTo(User::class);
+    }
+
+    /*
      * Item relationsip
      */
     public function items() {

@@ -37,10 +37,24 @@ class User extends Authenticatable
     ];
 
     /*
-     * Design relationsip
+     * Basket relationsip
      */
-    public function designs() {
-        return $this->hasMany(Design::class);
+    public function basket() {
+        return $this->hasOne(Basket::class);
+    }
+
+    /*
+     * Order relationsip
+     */
+    public function orders() {
+        return $this->hasMany(Order::class);
+    }
+
+    /*
+     * Payment relationsip
+     */
+    public function payments() {
+        return $this->hasMany(Payment::class);
     }
 
     /*
