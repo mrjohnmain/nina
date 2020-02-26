@@ -19,6 +19,7 @@ class CreateProductTables extends Migration
             $table->integer('order_id')->nullable()->unsigned()->index();
             $table->timestamp('ordered_at')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('basket_items', function (Blueprint $table) {
@@ -27,6 +28,7 @@ class CreateProductTables extends Migration
             $table->integer('product_option_id')->nullable()->unsigned()->index();
             $table->integer('quantity')->default(1);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('categories', function (Blueprint $table) {
@@ -35,7 +37,9 @@ class CreateProductTables extends Migration
             $table->string('name');
             $table->text('content');
             $table->boolean('active')->default(false);
+            $table->integer('sequence')->default(0);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('currencies', function (Blueprint $table) {
@@ -44,6 +48,7 @@ class CreateProductTables extends Migration
             $table->string('symbol');
             $table->decimal('exchange_rate', 10, 2)->default(1);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('orders', function (Blueprint $table) {
@@ -54,7 +59,11 @@ class CreateProductTables extends Migration
             $table->integer('cost')->default(0);
             $table->decimal('exchange_rate', 10, 2)->default(1);
             $table->timestamp('ordered_at')->nullable();
+            $table->timestamp('shipped_at')->nullable();
+            $table->timestamp('charged_at')->nullable();
+            $table->timestamp('cancelled_at')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('order_items', function (Blueprint $table) {
@@ -67,6 +76,7 @@ class CreateProductTables extends Migration
             $table->integer('cost')->default(0);
             $table->decimal('exchange_rate', 10, 2)->default(1);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('payments', function (Blueprint $table) {
@@ -78,6 +88,7 @@ class CreateProductTables extends Migration
             $table->integer('cost')->default(0);
             $table->decimal('exchange_rate', 10, 2)->default(1);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('products', function (Blueprint $table) {
@@ -88,6 +99,7 @@ class CreateProductTables extends Migration
             $table->integer('cost')->default(0);
             $table->boolean('active')->default(false);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('product_attributes', function (Blueprint $table) {
@@ -113,6 +125,7 @@ class CreateProductTables extends Migration
             $table->string('filename');
             $table->boolean('active')->default(false);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('product_options', function (Blueprint $table) {
@@ -123,6 +136,7 @@ class CreateProductTables extends Migration
             $table->integer('cost')->default(0);
             $table->boolean('active')->default(false);
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('vat', function (Blueprint $table) {
@@ -130,6 +144,7 @@ class CreateProductTables extends Migration
             $table->string('name');
             $table->decimal('value', 10, 2)->default(0);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

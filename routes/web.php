@@ -68,6 +68,13 @@ Route::group(['middleware' => ['web']], function() {
             Route::resource('vat', Admin\VatController::class);
             Route::resource('currency', Admin\CurrencyController::class);
 
+            Route::get('order/{id}/ship', 'Admin\OrderController@ship')->name('order.ship');
+            Route::get('order/{id}/charge', 'Admin\OrderController@charge')->name('order.charge');
+            Route::get('order/{id}/cancel', 'Admin\OrderController@cancel')->name('order.cancel');
+            Route::get('order/{id}/payment/{payment_id}/refund', 'Admin\OrderController@cancel')->name('order.payment.refund');
+            Route::resource('order', Admin\OrderController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
+            Route::resource('order.payment', Admin\OrderController::class)->only(['index', 'show']);
+
             Route::get('faq/list', 'Admin\FaqController@list')->name('faq.list');
             Route::post('faq/sort', 'Admin\FaqController@doSort')->name('faq.sort');
             Route::resource('faq', Admin\FaqController::class);
