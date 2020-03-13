@@ -8,6 +8,8 @@ require('./bootstrap');
 require("select2/dist/js/select2.full.min.js");
 require('datatables/media/js/jquery.dataTables.min.js');
 require('bootstrap4-toggle/js/bootstrap4-toggle.min.js');
+require('dropzone/dist/min/dropzone.min.js');
+
 
 import autosize from 'autosize';
 global.autosize = autosize;
@@ -16,6 +18,8 @@ import PNotify from 'pnotify/dist/es/PNotify';
 import PNotifyButtons from 'pnotify/dist/es/PNotifyButtons';
 import PNotifyCallbacks from 'pnotify/dist/es/PNotifyCallbacks';
 import PNotifyConfirm from 'pnotify/dist/es/PNotifyConfirm';
+
+window.Vue = require('vue');
 
 PNotify.defaults.width = '360px;';
 PNotify.defaults.styling = 'bootstrap4';

@@ -1,0 +1,142 @@
+<?php namespace App;
+
+class ProductImage extends Base {
+
+    use \Illuminate\Database\Eloquent\SoftDeletes;
+
+    /**
+     * New filename (pre-saving)
+     *
+     * @var string
+     */
+    public $new_filename;
+
+    /**
+     * Product relationship
+     */
+    public function product() {
+        return $this->belongsTo(\App\Product::class)->withTrashed();
+    }
+
+    /**
+     * Get the PK or temp ID
+     * @return integer|string
+     */
+    public function getIdAttribute($value) {
+        if($value)
+            return $value;
+
+        if(!$this->temp_id)
+            $this->temp_id = 'file-' . \Carbon::now()->format('YmdHis') . '-' . rand(0, 999);
+
+        return $this->temp_id;
+    }
+
+    /**
+     * Get reference
+     * @return string
+     */
+    public function getReferenceAttribute($value) {
+        return $this->product->id . '_' . $this->id;
+    }
+
+    /**
+     * Get the clean filename
+     * @return string
+     */
+    public function getCleanFilenameAttribute($value) {
+        return preg_replace('/^([0-9]+\_)+/', '', $this->filename);
+    }
+
+    /**
+     * Path to new file
+     * @return string
+     */
+    public function getNewPathAttribute() {
+        return config('app.path.image.upload') . DIRECTORY_SEPARATOR . $this->new_filename;
+    }
+
+    /**
+     * Set the new filename
+     * @param string $new_filename The new filename
+     */
+    public function setNewFilename($new_filename) {
+        //Make sure that we only have the file part
+        $this->new_filename = basename(str_replace( "\\", '/', $new_filename));
+    }
+
+    /**
+     * Check if file exists
+     * @param boolean [$archive = false] Check in archive
+     * @return boolean
+     */
+    public function hasFile($archive = false) {
+        return $this->filename && file_exists($this->path($archive));
+    }
+
+    /**
+     * Path to file
+     * @param boolean [$archive = false] Check in archive
+     * @return string
+     */
+    public function path($archive = false) {
+        if($archive)
+            return config('app.path.image.archive') . DIRECTORY_SEPARATOR . $this->filename;
+
+        return config('app.path.image.full') . DIRECTORY_SEPARATOR . $this->filename;
+    }
+
+    /**
+     * Check if new file exists
+     * @return boolean
+     */
+    public function hasNewFile() {
+        return $this->new_filename && file_exists($this->new_path);
+    }
+
+    /**
+     * Delete old file
+     * @return boolean
+     */
+    public function deleteFile() {
+        if($this->hasFile()) {
+            return rename($this->path(), config('app.path.image.archive') . DIRECTORY_SEPARATOR . $this->filename);
+        }
+
+        return false;
+    }
+
+    /*
+     * Thumbnail image
+     * @return \Image|false
+     */
+    public function thumbnail() {
+        if($this->hasFile())
+            return \App\Library\Image::thumbnail($this->path());
+
+        return false;
+    }
+
+    /*
+     * Preview image
+     * @return \Image|false
+     */
+    public function preview() {
+        if($this->hasFile())
+            return \App\Library\Image::preview($this->path());
+
+        
+        return false;
+    }
+
+    /*
+     * Large image
+     * @return \Image|false
+     */
+    public function large() {
+        if($this->hasFile())
+            return \App\Library\Image::large($this->path());
+
+        return false;
+    }
+}

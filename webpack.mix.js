@@ -11,20 +11,19 @@ const mix = require('laravel-mix');
  |
  */
 
-mix.js('resources/js/app.js', 'public/js')
-   .sass('resources/sass/app.scss', 'public/css');
+mix.sass('resources/sass/app.scss', 'public/css');
 
 mix.js([
     'resources/js/admin.js'
 ], 'public/js/admin.js');
 
 mix.js([
-    'resources/js/frontend.js'
-], 'public/js/frontend.js');
-
-mix.js([
+    'resources/js/app.js',
+    'resources/js/frontend.js',
+    'resources/js/bootstrap.js',
+    'resources/js/router.js',
     'resources/js/checkout.js'
-], 'public/js/checkout.js');
+], 'public/js/app.js');
 
 mix.styles([
     'resources/css/app.css'

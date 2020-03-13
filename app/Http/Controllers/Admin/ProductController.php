@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Validator;
 class ProductController extends \App\Http\Controllers\Controller
 {
     /**
-     * Show the FAQ dashboard.
+     * Show the product dashboard.
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
@@ -18,7 +18,17 @@ class ProductController extends \App\Http\Controllers\Controller
     {
         return view('admin.product.index')
                     ->with('title', 'Products')
-                    ->with('categories', Product::active()->orderBy('sequence', 'asc')->get());
+                    ->with('products', Product::active()->orderBy('name', 'asc')->get());
+    }
+    /**
+     * Show the product list.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function list()
+    {
+        return view('admin.product.list')
+                    ->with('products', Product::active()->orderBy('name', 'asc')->get());
     }
 
     /**
@@ -29,7 +39,8 @@ class ProductController extends \App\Http\Controllers\Controller
     public function create(Request $request)
     {
         return view('admin.product.create')
-                    ->with('title', 'Create New Product');
+                    ->with('title', 'Create New Product')
+                    ->with('product', new \App\Product);
     }
 
     /**

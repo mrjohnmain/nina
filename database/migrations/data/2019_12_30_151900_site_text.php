@@ -19,26 +19,6 @@ class SiteText extends Migration
             'active' => true
         ]);
         App\Text::create([
-            'reference' => 'design-index',
-            'content' => '',
-            'active' => true
-        ]);
-        App\Text::create([
-            'reference' => 'design-show',
-            'content' => '',
-            'active' => true
-        ]);
-        App\Text::create([
-            'reference' => 'design-import',
-            'content' => '',
-            'active' => true
-        ]);
-        App\Text::create([
-            'reference' => 'design-limit',
-            'content' => '',
-            'active' => true
-        ]);
-        App\Text::create([
             'reference' => 'faq-index',
             'content' => '',
             'active' => true

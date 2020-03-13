@@ -64,9 +64,12 @@ return [
     'path' => [
         'help' => base_path('files/help'),
         'help_comment' => base_path('files/help/comment'),
-        'full' => base_path('files/image'),
-        'preview' => base_path('files/image/preview'),
-        'thumbnail' => base_path('files/preview/thumbnail'),
+        'image' => [
+            'full' => base_path('files/image'),
+            'upload' => base_path('files/image/upload'),
+            'archive' => base_path('files/image/archive'),
+            'convert' => base_path('files/image/convert'),
+        ]
     ],
 
     /*
@@ -75,7 +78,7 @@ return [
     |--------------------------------------------------------------------------
     */
     'dimensions' => [
-        'full' => [
+        'large' => [
                         'x' => 1000,
                         'y' => 1000
                     ],
@@ -272,6 +275,7 @@ return [
         /*
          * Package Service Providers...
          */
+        Intervention\Image\ImageServiceProvider::class,
 
         /*
          * Application Service Providers...
@@ -283,7 +287,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         App\Providers\BladeServiceProvider::class,
         App\Providers\DataMigrationServiceProvider::class,
-        App\Providers\HtmlServiceProvider::class
+        App\Providers\HtmlServiceProvider::class,
 
     ],
 
@@ -318,6 +322,7 @@ return [
         'File' => Illuminate\Support\Facades\File::class,
         'Gate' => Illuminate\Support\Facades\Gate::class,
         'Hash' => Illuminate\Support\Facades\Hash::class,
+        'Image' => Intervention\Image\Facades\Image::class,
         'Lang' => Illuminate\Support\Facades\Lang::class,
         'Log' => Illuminate\Support\Facades\Log::class,
         'Mail' => Illuminate\Support\Facades\Mail::class,

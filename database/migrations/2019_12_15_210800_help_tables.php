@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class RegistrationTokens extends Migration
+class HelpTables extends Migration
 {
     /**
      * Run the migrations.
@@ -13,17 +13,6 @@ class RegistrationTokens extends Migration
      */
     public function up()
     {
-        Schema::create('registration_tokens', function (Blueprint $table) {
-            $table->increments('id');
-            $table->integer('user_id')->unsigned()->index();
-            $table->string('email');
-            $table->string('code');
-            $table->timestamp('used_at')->nullable();
-            $table->timestamps();
-
-            $table->index(['email', 'code']);
-        });
-
         Schema::create('help', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('user_id')->unsigned()->index();
@@ -54,7 +43,6 @@ class RegistrationTokens extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('registration_tokens');
         Schema::dropIfExists('help');
         Schema::dropIfExists('help_comments');
     }

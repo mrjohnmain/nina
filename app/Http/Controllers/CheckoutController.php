@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
-class GalleryController extends Controller
+class CheckoutController extends Controller
 {
     /**
      * Show the FAW page.

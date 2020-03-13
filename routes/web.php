@@ -49,6 +49,11 @@ Route::group(['middleware' => ['web']], function() {
         Route::resource('basket.item', Basket\ItemController::class);
         Route::resource('category', CategoryController::class)->only(['index', 'show']);
         Route::resource('category.product', Category\ProductController::class)->only(['index', 'show']);
+
+        Route::get('product/{id}/image/large', 'Product\ImageController@large')->name('product.image.large');
+        Route::get('product/{id}/image/preview', 'Product\ImageController@preview')->name('product.image.preview');
+        Route::get('product/{id}/image/thumbnail', 'Product\ImageController@thumbnail')->name('product.image.thumbnail');
+
         Route::resource('checkout', CheckoutController::class);
 
         Route::group(['middleware' => ['admin'], 'prefix' => 'admin', 'as' => 'admin.'], function() {
@@ -58,13 +63,14 @@ Route::group(['middleware' => ['web']], function() {
             Route::get('user/list', 'Admin\UserController@list')->name('user.list');
             Route::resource('user', Admin\UserController::class);
 
-            Route::get('registration-token/list', 'Admin\RegistrationTokenController@list')->name('registration-token.list');
-            Route::resource('registration-token', Admin\RegistrationTokenController::class)->only(['index', 'create', 'store', 'destroy']);
-
             Route::resource('category', Admin\CategoryController::class);
+
+            Route::get('product/list', 'Admin\ProductController@list')->name('product.list');
+
             Route::resource('product', Admin\ProductController::class);
             Route::resource('product.attribute', Admin\Product\AttributeController::class);
             Route::resource('product.option', Admin\Product\OptionController::class);
+            Route::resource('product.image', Admin\Product\ImageController::class, ['only' => ['index', 'show', 'store']]);
             Route::resource('vat', Admin\VatController::class);
             Route::resource('currency', Admin\CurrencyController::class);
 

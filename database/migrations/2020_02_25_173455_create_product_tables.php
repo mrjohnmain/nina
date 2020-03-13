@@ -14,7 +14,7 @@ class CreateProductTables extends Migration
     public function up()
     {
         Schema::create('baskets', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->increments('id');
             $table->integer('user_id')->nullable()->unsigned()->index();
             $table->integer('order_id')->nullable()->unsigned()->index();
             $table->timestamp('ordered_at')->nullable();
@@ -23,16 +23,17 @@ class CreateProductTables extends Migration
         });
 
         Schema::create('basket_items', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->increments('id');
             $table->integer('product_id')->nullable()->unsigned()->index();
             $table->integer('product_option_id')->nullable()->unsigned()->index();
+            $table->integer('vat_rate_id')->nullable()->unsigned()->index();
             $table->integer('quantity')->default(1);
             $table->timestamps();
             $table->softDeletes();
         });
 
         Schema::create('categories', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->increments('id');
             $table->integer('parent_id')->nullable()->unsigned()->index();
             $table->string('name');
             $table->text('content');
@@ -43,7 +44,7 @@ class CreateProductTables extends Migration
         });
 
         Schema::create('currencies', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->increments('id');
             $table->string('name');
             $table->string('symbol');
             $table->decimal('exchange_rate', 10, 2)->default(1);
@@ -52,7 +53,7 @@ class CreateProductTables extends Migration
         });
 
         Schema::create('orders', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->increments('id');
             $table->integer('user_id')->nullable()->unsigned()->index();
             $table->integer('currency_id')->nullable()->unsigned()->index();
             $table->string('reference');
@@ -67,10 +68,11 @@ class CreateProductTables extends Migration
         });
 
         Schema::create('order_items', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->increments('id');
             $table->integer('product_id')->nullable()->unsigned()->index();
             $table->integer('product_option_id')->nullable()->unsigned()->index();
             $table->integer('currency_id')->nullable()->unsigned()->index();
+            $table->integer('vat_rate_id')->nullable()->unsigned()->index();
             $table->string('name');
             $table->integer('quantity')->default(1);
             $table->integer('cost')->default(0);
@@ -80,7 +82,7 @@ class CreateProductTables extends Migration
         });
 
         Schema::create('payments', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->increments('id');
             $table->integer('user_id')->nullable()->unsigned()->index();
             $table->integer('order_id')->nullable()->unsigned()->index();
             $table->integer('currency_id')->nullable()->unsigned()->index();
@@ -92,8 +94,8 @@ class CreateProductTables extends Migration
         });
 
         Schema::create('products', function (Blueprint $table) {
-            $table->uuid('id')->primary();
-            $table->integer('vat_id')->nullable()->unsigned()->index();
+            $table->increments('id');
+            $table->integer('vat_rate_id')->nullable()->unsigned()->index();
             $table->string('name');
             $table->text('content');
             $table->integer('cost')->default(0);
@@ -103,7 +105,7 @@ class CreateProductTables extends Migration
         });
 
         Schema::create('product_attributes', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->increments('id');
             $table->integer('product_id')->nullable()->unsigned()->index();
             $table->string('name');
             $table->text('content');
@@ -113,13 +115,13 @@ class CreateProductTables extends Migration
         });
 
         Schema::create('product_categories', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->increments('id');
             $table->integer('product_id')->unsigned()->index();
             $table->integer('category_id')->unsigned()->index();
         });
 
         Schema::create('product_images', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->increments('id');
             $table->morphs('imageable');
             $table->string('name');
             $table->string('filename');
@@ -129,7 +131,7 @@ class CreateProductTables extends Migration
         });
 
         Schema::create('product_options', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->increments('id');
             $table->integer('product_id')->nullable()->unsigned()->index();
             $table->string('name');
             $table->text('content');
@@ -139,8 +141,8 @@ class CreateProductTables extends Migration
             $table->softDeletes();
         });
 
-        Schema::create('vat', function (Blueprint $table) {
-            $table->uuid('id')->primary();
+        Schema::create('vat_rates', function (Blueprint $table) {
+            $table->increments('id');
             $table->string('name');
             $table->decimal('value', 10, 2)->default(0);
             $table->timestamps();
