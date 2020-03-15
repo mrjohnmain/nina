@@ -29,6 +29,13 @@ class Order extends Base
     }
 
     /*
+     * Voucher relationsip
+     */
+    public function voucher() {
+        return $this->belongsTo(Voucher::class);
+    }
+
+    /*
      * Ship
      * @return boolean
      */

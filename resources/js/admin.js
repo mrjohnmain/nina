@@ -3,7 +3,8 @@ $.fn.dataTable.ext.errMode = function (e, settings, techNote, message ) {
 };
 
 require('select2/dist/js/select2.full.min.js');
-require('dropzone/dist/min/dropzone.min.js');
+
+Dropzone.autoDiscover = false;
 
 import Admin from './components/Admin'
 
@@ -22,89 +23,130 @@ $().ready(function() {
      */
     $('.modal').on('shown.bs.modal', function () {
         prepareDropzone();
+        autosize($('textarea'));
+        $('select').select2();
 
         $('.tab-auto a:first').tab('show');
     });
 
-    new Vue({
-      el: '#dashboard',
-      data: {
-        title: 'This is the Admin Dashboard',
-        totals: [
-          { name: 'Products', count: 2 },
-          { name: 'Categories', count: 5 },
-          { name: 'Users', count: 3  }
-        ]
-      },
-      template: '<Admin />',
-      components: {
-        Admin
-      }
+    if($('#dashboard').length) {
+
+        new Vue({
+          el: '#dashboard',
+          data: {
+            title: 'This is the Admin Dashboard',
+            totals: [
+              { name: 'Products', count: 2 },
+              { name: 'Categories', count: 5 },
+              { name: 'Users', count: 3  }
+            ]
+          },
+          template: '<Admin />',
+          components: {
+            Admin
+          }
+        });
+    }
+
+    /*
+     * Add product option
+     */
+    $('.modal').on('click', '.product-attribute-add', function () {
+        var index = $('.product-attribute-list .product-attribute').length;
+        $.get($(this).data('url') + '?index=' + index, function(response) {
+            $('.product-attribute-list').append(response);
+            autosize($('textarea'));
+            $('select').select2();
+        });
+
+        return false;
+    });
+
+    /*
+     * Add product option
+     */
+    $('.modal').on('click', '.product-option-add', function () {
+        var index = $('.product-option-list .product-option').length;
+        $.get($(this).data('url') + '?index=' + index, function(response) {
+            $('.product-option-list').append(response);
+            autosize($('textarea'));
+            $('select').select2();
+        });
+
+        return false;
     });
 
     prepareDropzone();
 });
 
 
-function prepareDropzone() {
-    $('.file-input:visible').each(function() {
-        if(!$(this).hasClass('dz-clickable')) {
-            var preview_container = '#file-preview-' + $(this).data('id');
-            var parent = $(this).parents('form');
-            var reference = $(this).data('id') + '-file';
-            var max_files = $(this).attr('data-max-files') || 100;
-            var index = 1;
-            var accepted_files = '.png, .gif, .jpg, .jpeg, .tif, .tiff, .ico';
+window.prepareDropzone = function () {
+    $('.file-input').not('dz-clickable').each(function() {
+        var parent = $(this).parents('form');
+        var reference = $(this).data('id') + '-file';
+        var max_files = $(this).attr('data-max-files') || 100;
+        var index = 1;
+        var accepted_files = '.png, .gif, .jpg, .jpeg, .tif, .tiff, .ico';
+        var existing_url = $(this).data('existing');
 
-            $(this).dropzone({
-                url: $(this).attr('href'),
-                createImageThumbnails: false,
-                maxFiles: max_files,
-                acceptedFiles: accepted_files,
-                dictDefaultMessage: "Drop files here to upload",
-                dictFallbackMessage: "Your browser does not support drag and drop file uploads",
-                dictFallbackText: "Please use the simple file uploader below to upload your files",
-                dictFileTooBig: "File is too big ({{filesize}}MB). Max filesize: {{maxFilesize}}MB",
-                dictInvalidFileType: "You cannot upload files of this type.",
-                dictRemoveFileConfirmation: 'Are you sure you wish to clear this file?',
-                previewTemplate: "<table class=\"dz-preview dz-file-preview\">\n  <tr class=\"dz-details\">\n    <td class=\"dz-filename\"><span data-dz-name></span></td>\n    <td class=\"dz-size\"><span data-dz-size></span></td>\n<td><a href=\"#\" class=\"dz-remove\" data-dz-remove=\"\">clear</a></td>  </tr>\n <tr><td colspan=\"3\" class=\"dz-progress\"><span class=\"dz-upload\" data-dz-uploadprogress></span></td></tr>\n  <tr><td colspan=\"3\" class=\"dz-error-message\"><span data-dz-errormessage></span></td></tr>\n</table>",
-                init: function() {
-                    this.on('sending', function(e) {
-                        uploadPopup();
-                        $('button[type=submit]').prop('disabled', true);
-                    });
-                    this.on('complete', function(e) {
-                        $('button[type=submit]').prop('disabled', false);
-                    });
-                    this.on('success', function(file, response) {
-                        uploadCompletePopup(file.name);
-                        id = reference + '-' + index++;
+        $(this).dropzone({
+            url: $(this).data('url'),
+            createImageThumbnails: true,
+            addRemoveLinks: true,
+            maxFiles: max_files,
+            acceptedFiles: accepted_files,
+            dictDefaultMessage: "Drop files here to upload",
+            dictFallbackMessage: "Your browser does not support drag and drop file uploads",
+            dictFallbackText: "Please use the simple file uploader below to upload your files",
+            dictFileTooBig: "File is too big ({{filesize}}MB). Max filesize: {{maxFilesize}}MB",
+            dictInvalidFileType: "You cannot upload files of this type.",
+            dictRemoveFileConfirmation: 'Are you sure you wish to remove this file?',
+            init: function() {
 
-                        $(file.previewElement).attr('rel', id);
-                        parent.append($('<input />').attr('type', 'hidden').attr('name', 'file_upload[]').addClass('file-upload-' + id).val(file.name));
-                    });
-                    this.on('removedfile', function(file) {
-                        id = $(file.previewElement).attr('rel');
-
-                        parent.find('.file-upload-' + id).remove();
-                        parent.append($('<input />').attr('type', 'hidden').attr('name', 'file_clear[]').addClass('file-clear-' + id).val(file.name));
-                    });
-                    this.on('error', function(file, response) {
-                        if(response.message)
-                            errorNoticePopup(response.message);
-                        else
-                            errorNoticePopup(response);
-
-                        this.removeFile(file);
-                    });
-                    this.on("maxfilesexceeded", function(file) {
-                        if(max_files == 1)
-                            errorNoticePopup('You may only attach one file');
-                        else
-                            errorNoticePopup('You have reached the attachment limit. You may attach up to ' + max_files + ' files');
+                if(Number.isInteger(reference)) {
+                    $.getJSON(existing_url, function (response) {
+                        $.each(response.data.images, function(image) {
+                            var file = { name: image.name, size: image.size }
+                            this.displayExistingFile(file, image.url, null, null, false);
+                        });
                     });
                 }
-            });
-        }
+
+                this.on('sending', function(e) {
+                    uploadPopup();
+                    $('input[type=submit]').prop('disabled', true);
+                });
+                this.on('complete', function(e) {
+                    $('input[type=submit]').prop('disabled', false);
+                });
+                this.on('success', function(file, response) {
+                    uploadCompletePopup(file.name);
+                    var id = reference + '-' + index++;
+
+                    $(file.previewElement).attr('rel', id);
+                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'file_upload[]').addClass('file-upload-' + id).val(file.name));
+                });
+                this.on('removedfile', function(file) {
+                    var id = $(file.previewElement).attr('rel');
+
+                    parent.find('.file-upload-' + id).remove();
+                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'file_clear[]').addClass('file-clear-' + id).val(file.name));
+                });
+                this.on('error', function(file, response) {
+                    if(response.message)
+                        errorNoticePopup(response.message);
+                    else
+                        errorNoticePopup(response);
+
+                    this.removeFile(file);
+                });
+                this.on('maxfilesexceeded', function(file) {
+                    if(max_files == 1)
+                        errorNoticePopup('You may only attach one file');
+                    else
+                        errorNoticePopup('You have reached the attachment limit. You may attach up to ' + max_files + ' files');
+                });
+            }
+        });
     });
 }

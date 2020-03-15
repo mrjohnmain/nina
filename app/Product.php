@@ -30,6 +30,17 @@ class Product extends Base
         return $query->where('active', false);
     }
 
+    /**
+     * Scope a query to sorty by name
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('name', 'asc');
+    }
+
     /*
      * Attribute relationsip
      */

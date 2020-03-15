@@ -8,14 +8,53 @@ use Illuminate\Support\Facades\Validator;
 class OptionController extends \App\Http\Controllers\Controller
 {
     /**
-     * Show the FAW page.
+     * Show the product option listing.
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(Request $request, $id)
     {
-        return view('gallery.index')
-                    ->with('title', 'Gallery')
-                    ->with('designs', \App\Design::shared()->simplePaginate(15));
+        if($product = \App\Product::find($id)) {
+            return view('admin.product.option.index')
+                        ->with('title', 'Product Options')
+                        ->with('product', $product);
+        }
+
+        abort(404);
+    }
+
+    /**
+     * Create new product option
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function create(Request $request, $id)
+    {
+        $product = is_numeric($id) ? \App\Product::find($id) : null;
+
+        return view('admin.product.option.create')
+                    ->with('product', $product)
+                    ->with('index', $request->index ?: 0);
+    }
+
+    /**
+     * Edit product option
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function edit(Request $request, $product_id, $product_option_id)
+    {
+        if($product = \App\Product::find($id)) {
+
+            if($product_option = $product->options()->where('product_options.id', $product_option_id)->first()) {
+
+                return view('admin.product.option.edit')
+                            ->with('product', $product)
+                            ->with('product_option', $product_option)
+                            ->with('index', $request->index ?: 0);
+            }
+        }
+
+        abort(404);
     }
 }

@@ -8,6 +8,18 @@ use Illuminate\Support\Facades\Validator;
 class ImageController extends \App\Http\Controllers\Controller
 {
     public function index(Request $request, $id) {
+        if(!is_numeric($id))
+            return $this->sendResponse([]);
+
+        if($product = \App\Product::find($id)) {
+            $images = $product->images->map(function($image) use ($product) {
+                return ['name' => $image->name, 'size' => $image->size, 'url' => route('product.image.thumbnail', $product->id)];
+            });
+
+            return $this->sendResponse($images);
+        }
+
+        abort(404);
     }
 
     public function show(Request $request, $id) {
@@ -46,7 +58,7 @@ class ImageController extends \App\Http\Controllers\Controller
     protected function importFiles(Request $request, $upload_reference, &$error) {
         if($files = $request->file($upload_reference)) {
 
-            if(is_writeable(config('app.path.image.upload'))) {
+            if(\App\Library\File::pathWritable(config('app.path.image.upload'))) {
 
                 //So we can handle singles and multiples the same way
                 if(!is_array($files))

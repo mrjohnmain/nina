@@ -580,7 +580,7 @@ window.loadAjax = function (selector, cb) {
     });
 }
 
-function uploadPopup() {
+window.uploadPopup = function () {
     PNotify.removeAll();
 
     PNotify.success({
@@ -598,7 +598,7 @@ function uploadPopup() {
     });
 }
 
-function uploadCompletePopup(name) {
+window.uploadCompletePopup = function (name) {
     PNotify.removeAll();
 
     PNotify.success({

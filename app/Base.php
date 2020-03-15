@@ -38,6 +38,14 @@ abstract class Base extends \Eloquent {
         });
     }
 
+    /**
+     * Image relationship
+     */
+    public function images()
+    {
+        return $this->morphMany(\App\Image::class, 'imageable');
+    }
+
     /*
      * Check if owned by me
      * @return boolean

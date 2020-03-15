@@ -52,6 +52,16 @@ class CreateProductTables extends Migration
             $table->softDeletes();
         });
 
+        Schema::create('images', function (Blueprint $table) {
+            $table->increments('id');
+            $table->morphs('imageable');
+            $table->string('name');
+            $table->string('filename');
+            $table->boolean('active')->default(false);
+            $table->timestamps();
+            $table->softDeletes();
+        });
+
         Schema::create('orders', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('user_id')->nullable()->unsigned()->index();
@@ -97,7 +107,9 @@ class CreateProductTables extends Migration
             $table->increments('id');
             $table->integer('vat_rate_id')->nullable()->unsigned()->index();
             $table->string('name');
+            $table->string('reference');
             $table->text('content');
+            $table->integer('quantity')->default(0);
             $table->integer('cost')->default(0);
             $table->boolean('active')->default(false);
             $table->timestamps();
@@ -108,10 +120,20 @@ class CreateProductTables extends Migration
             $table->increments('id');
             $table->integer('product_id')->nullable()->unsigned()->index();
             $table->string('name');
-            $table->text('content');
+            $table->text('content')->nullable();
             $table->integer('cost')->default(0);
             $table->boolean('active')->default(false);
             $table->timestamps();
+        });
+
+        Schema::create('product_attribute_types', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('name');
+            $table->string('reference');
+            $table->text('content')->nullable();
+            $table->boolean('active')->default(false);
+            $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('product_categories', function (Blueprint $table) {
@@ -120,11 +142,22 @@ class CreateProductTables extends Migration
             $table->integer('category_id')->unsigned()->index();
         });
 
-        Schema::create('product_images', function (Blueprint $table) {
+        Schema::create('product_option_types', function (Blueprint $table) {
             $table->increments('id');
-            $table->morphs('imageable');
             $table->string('name');
-            $table->string('filename');
+            $table->string('reference');
+            $table->text('content')->nullable();
+            $table->boolean('active')->default(false);
+            $table->timestamps();
+            $table->softDeletes();
+        });
+
+        Schema::create('product_option_type_values', function (Blueprint $table) {
+            $table->increments('id');
+            $table->integer('product_option_type_id')->unsigned()->index();
+            $table->string('name');
+            $table->string('reference');
+            $table->text('content')->nullable();
             $table->boolean('active')->default(false);
             $table->timestamps();
             $table->softDeletes();
@@ -132,9 +165,11 @@ class CreateProductTables extends Migration
 
         Schema::create('product_options', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('product_id')->nullable()->unsigned()->index();
-            $table->string('name');
-            $table->text('content');
+            $table->integer('product_id')->unsigned()->index();
+            $table->integer('product_option_type_id')->unsigned()->index();
+            $table->integer('product_option_type_value_id')->unsigned()->index();
+            $table->text('content')->nullable();
+            $table->integer('quantity')->default(0);
             $table->integer('cost')->default(0);
             $table->boolean('active')->default(false);
             $table->timestamps();

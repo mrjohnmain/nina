@@ -1,6 +1,6 @@
 <?php namespace App;
 
-class ProductImage extends Base {
+class Image extends Base {
 
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -12,10 +12,11 @@ class ProductImage extends Base {
     public $new_filename;
 
     /**
-     * Product relationship
+     * Imageable parent relationship
      */
-    public function product() {
-        return $this->belongsTo(\App\Product::class)->withTrashed();
+    public function imageable()
+    {
+        return $this->morphTo();
     }
 
     /**
@@ -136,6 +137,17 @@ class ProductImage extends Base {
     public function large() {
         if($this->hasFile())
             return \App\Library\Image::large($this->path());
+
+        return false;
+    }
+
+    /*
+     * Get size
+     * @return string|false
+     */
+    public function getSizeAttribute() {
+        if($this->hasFile())
+            return filesize($this->path());
 
         return false;
     }
