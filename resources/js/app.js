@@ -10,10 +10,6 @@ require('datatables/media/js/jquery.dataTables.min.js');
 require('bootstrap4-toggle/js/bootstrap4-toggle.min.js');
 require('dropzone/dist/min/dropzone.min.js');
 
-
-import autosize from 'autosize';
-global.autosize = autosize;
-
 import PNotify from 'pnotify/dist/es/PNotify';
 import PNotifyButtons from 'pnotify/dist/es/PNotifyButtons';
 import PNotifyCallbacks from 'pnotify/dist/es/PNotifyCallbacks';
@@ -36,6 +32,9 @@ var stack_bar_top = { "dir1": "down", "dir2": "right", "push": "top", "spacing1"
 window.PNotify = PNotify;
 window.stack_center = stack_center;
 window.stack_bar_top = stack_bar_top;
+
+var dirty = false;
+var is_clicked = false;
 
 // Function to detect touch devices
 function is_touch_device() {
@@ -110,6 +109,48 @@ $().ready(function() {
 
     $(document).on('keydown', 'form', function(event) {
         return event.keyCode != 13 || event.target.localName == 'textarea';
+    });
+
+    /*
+     * Basically this is so that the change listener isn't active until at least one element has been clicked on as a modal launch triggers the change event
+     */
+    $(document).on('click', '.modal input, .modal select, .modal textarea', function(e) {
+        if(!$(e.target).is('.file_import')) {
+            is_clicked = true;
+        }
+    });
+
+    /*
+     * Catch navigation away
+     */
+    $(document).on('change', '.modal input, .modal select, .modal textarea', function(e) {
+        if(is_clicked && !$(e.target).is('.file_import')) {
+            dirty = true;
+        }
+    });
+
+
+    $('.modal').not('.login-modal').on('hide.bs.modal', function(e) {
+        //Prevent data picker submits from trying to close parent modals
+        if($(e.target).hasClass('date-box'))
+            return false;
+
+        if($(this).find('form').length > 0) {
+            if(dirty) {
+                dirtyConfirmation($(this), 'You have unsaved changes. Are you sure you wish to close this dialog?');
+                return false;
+            }
+        }
+
+        return true;
+    });
+
+    /*
+     * Resets dirty flag
+     */
+    $('.modal').on('shown.bs.modal', function () {
+        is_clicked = false;
+        dirty = false;
     });
 
     $('.sortable').sortable({
@@ -235,7 +276,6 @@ $().ready(function() {
     });
 });
 
-
 window.confirmCallback = function (message, cb, href) {
     var notice = PNotify.alert({
         stack: stack_center,
@@ -280,7 +320,7 @@ window.confirmCallback = function (message, cb, href) {
 
     notice.on('pnotify.cancel', function() {
     });
-}
+};
 
 window.confirmRedirect = function(message, href) {
 
@@ -313,9 +353,48 @@ window.confirmRedirect = function(message, href) {
     });
 
     return false;
+};
+
+
+window.dirtyConfirmation = function(modal, message) {
+    //Make sure we don't open multiple
+    if($('.ui-pnotify:visible').length == 0) {
+
+        var notice = PNotify.alert({
+            stack: stack_center,
+            title: 'Confirmation Needed',
+            text: message,
+            icon: 'fas fa-question-circle',
+            animation: 'none',
+            hide: false,
+            modules: {
+                Confirm: {
+                    confirm: true
+                },
+                Buttons: {
+                    closer: false,
+                    sticker: false
+                },
+                History: {
+                    history: false
+                }
+            }
+        });
+
+        notice.on('pnotify.confirm', function() {
+            dirty = false;
+            is_clicked = false;
+            modal.modal('hide');
+        });
+
+        notice.on('pnotify.cancel', function() {
+        });
+    }
+
+    return false;
 }
 
-window.deleteConfirmation = function deleteConfirmation(url, message, cb) {
+window.deleteConfirmation = function (url, message, cb) {
 
     var notice = PNotify.alert({
         stack: stack_center,
@@ -375,9 +454,9 @@ window.deleteConfirmation = function deleteConfirmation(url, message, cb) {
     });
 
     return false;
-}
+};
 
-window.deleteConfirmationRedirect = function deleteConfirmationRedirect(url, message) {
+window.deleteConfirmationRedirect = function (url, message) {
     //Make sure we don't open multiple
     if($('.ui-pnotify:visible').length == 0) {
         (new PNotify({
@@ -406,9 +485,9 @@ window.deleteConfirmationRedirect = function deleteConfirmationRedirect(url, mes
     }
 
     return false;
-}
+};
 
-window.errorResponse = function errorResponse(response) {
+window.errorResponse = function (response) {
     if(response.message)
         errorNoticePopup(response.message);
     else if(response.responseJSON && response.responseJSON.message)
@@ -427,7 +506,7 @@ window.errorResponse = function errorResponse(response) {
     }
     else
         errorNoticePopup('An error occurred');
-}
+};
 
 window.waitingNoticePopup = function (message, persist) {
     PNotify.removeAll();
@@ -449,7 +528,7 @@ window.waitingNoticePopup = function (message, persist) {
             sticker: false
         }
     });
-}
+};
 
 window.alertNoticePopup = function (message, persist) {
     PNotify.removeAll();
@@ -472,7 +551,7 @@ window.alertNoticePopup = function (message, persist) {
             sticker: false
         }
     });
-}
+};
 
 window.successNoticePopup = function (message, persist) {
     PNotify.removeAll();
@@ -495,7 +574,7 @@ window.successNoticePopup = function (message, persist) {
             sticker: false
         }
     });
-}
+};
 
 window.errorNoticePopup = function (message, persist) {
     PNotify.removeAll();
@@ -518,7 +597,7 @@ window.errorNoticePopup = function (message, persist) {
             sticker: false
         }
     });
-}
+};
 
 window.successNoticePopup = function (message, persist) {
     PNotify.removeAll();
@@ -541,7 +620,7 @@ window.successNoticePopup = function (message, persist) {
             sticker: false
         }
     });
-}
+};
 
 window.loadAjax = function (selector, cb) {
     $.each(selector, function() {
@@ -578,7 +657,7 @@ window.loadAjax = function (selector, cb) {
             });
         }
     });
-}
+};
 
 window.uploadPopup = function () {
     PNotify.removeAll();
@@ -596,7 +675,7 @@ window.uploadPopup = function () {
             sticker: false
         }
     });
-}
+};
 
 window.uploadCompletePopup = function (name) {
     PNotify.removeAll();
@@ -614,4 +693,10 @@ window.uploadCompletePopup = function (name) {
             sticker: false
         }
     });
-}
+};
+
+window.onbeforeunload = function() {
+    if (dirty) {
+        return 'You have unsaved changes. Are you sure you wish to continue.';
+    }
+};

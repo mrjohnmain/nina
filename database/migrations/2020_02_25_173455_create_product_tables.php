@@ -36,7 +36,7 @@ class CreateProductTables extends Migration
             $table->increments('id');
             $table->integer('parent_id')->nullable()->unsigned()->index();
             $table->string('name');
-            $table->text('content');
+            $table->text('content')->nullable();
             $table->boolean('active')->default(false);
             $table->integer('sequence')->default(0);
             $table->timestamps();

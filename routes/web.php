@@ -1,5 +1,7 @@
 <?php
 
+\DB::enableQueryLog();
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -63,13 +65,15 @@ Route::group(['middleware' => ['web']], function() {
             Route::get('user/list', 'Admin\UserController@list')->name('user.list');
             Route::resource('user', Admin\UserController::class);
 
+            Route::get('category/select', 'Admin\CategoryController@select')->name('category.select');
             Route::resource('category', Admin\CategoryController::class);
 
             Route::get('product/list', 'Admin\ProductController@list')->name('product.list');
 
             Route::resource('product', Admin\ProductController::class);
-            Route::resource('product.attribute', Admin\Product\AttributeController::class);
-            Route::resource('product.option', Admin\Product\OptionController::class);
+            Route::resource('product.attribute', Admin\Product\AttributeController::class, ['only' => ['index', 'create', 'edit']]);
+            Route::resource('product.option', Admin\Product\OptionController::class, ['only' => ['index', 'create', 'edit']]);
+            Route::resource('product.option.image', Admin\Product\Option\ImageController::class, ['only' => ['index', 'show', 'store']]);
             Route::resource('product.image', Admin\Product\ImageController::class, ['only' => ['index', 'show', 'store']]);
             Route::resource('vat', Admin\VatController::class);
             Route::resource('currency', Admin\CurrencyController::class);

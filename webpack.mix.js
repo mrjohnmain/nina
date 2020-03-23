@@ -20,7 +20,6 @@ mix.js([
 mix.js([
     'resources/js/app.js',
     'resources/js/frontend.js',
-    'resources/js/bootstrap.js',
     'resources/js/router.js',
     'resources/js/checkout.js'
 ], 'public/js/app.js');
@@ -41,11 +40,14 @@ mix.styles([
     "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
     "node_modules/select2/dist/css/select2.min.css",
     'node_modules/pnotify/dist/PNotifyBrightTheme.css',
-    'resources/assets/css/vendor/vtip.css',
+    'node_modules/dropzone/dist/min/dropzone.min.css',
+    'resources/assets/css/vendor/vtip.css'
 ], 'public/css/vendor.css');
 
 mix.scripts([
     'node_modules/jquery-ui-sortable-npm/jquery-ui-sortable.min.js',
+    'node_modules/dropzone/dist/min/dropzone.min.js',
+    'node_modules/autosize/dist/autosize.min.js'
 ], 'public/js/vendor.js');
 
 mix.copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/webfonts');

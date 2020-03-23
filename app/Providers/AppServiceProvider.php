@@ -29,6 +29,7 @@ class AppServiceProvider extends ServiceProvider
         \App\Order::observe(\App\Observers\OrderObserver::class);
         \App\Help::observe(\App\Observers\HelpObserver::class);
         \App\HelpComment::observe(\App\Observers\HelpCommentObserver::class);
+        \App\Image::observe(\App\Observers\ImageObserver::class);
         \App\LogAccess::observe(\App\Observers\IpObserver::class);
     }
 }

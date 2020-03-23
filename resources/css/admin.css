@@ -102,7 +102,7 @@
     background-color: #ffffff;
 }
 
-.container:after {
+.option-container:after, .attribute-container:after {
     content: ".";
     display: block;
     height: 0;
@@ -117,13 +117,13 @@
 .currency .symbol {
     position: absolute;
     left: 22px;
-    top: 5px;
-    font-size: 1.2em;
-    color: #222;
+    top: 34px;
+    color: #333333;
 }
 
-.currency input[type=text] {
+.currency input[type=number] {
     padding-left: 20px;
+    height: 28px;
 }
 
 .file-input {
@@ -151,4 +151,8 @@
 .product-option, .product-attribute {
     margin-bottom: 12px;
     border-bottom: 1px solid #333333;
+}
+
+.select2-container {
+    min-width: 100%;
 }

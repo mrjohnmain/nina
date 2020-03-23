@@ -34,6 +34,7 @@ class AttributeController extends \App\Http\Controllers\Controller
 
         return view('admin.product.attribute.create')
                     ->with('product', $product)
+                    ->with('product_attribute', new \App\ProductAttribute())
                     ->with('index', $request->index ?: 0);
     }
 

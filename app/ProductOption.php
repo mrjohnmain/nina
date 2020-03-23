@@ -6,6 +6,8 @@ class ProductOption extends Base
 {
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
+    protected $temp_id;
+
     /*
      * Product relationsip
      */
@@ -47,5 +49,19 @@ class ProductOption extends Base
     public function scopeInactive($query)
     {
         return $query->where('active', false);
+    }
+
+    /**
+     * Get the PK or temp ID
+     * @return integer|string
+     */
+    public function getIdAttribute($value) {
+        if($value)
+            return $value;
+
+        if(!$this->temp_id)
+            $this->temp_id = 'option-' . now()->format('YmdHis') . '-' . rand(0, 999);
+
+        return $this->temp_id;
     }
 }

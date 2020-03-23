@@ -65,8 +65,126 @@ class Product extends Base
     /*
      * Category relationsip
      */
-    public function category() {
-        return $this->belongsTo(Category::class);
+    public function categories() {
+        return $this->belongsToMany(Category::class);
+    }
+
+    /*
+     * Save attributes
+     * @param \Request $request Request
+     */
+    public function saveAttributes($request) {
+        if(is_array($request->product_attribute_delete)) {
+            collect($request->product_attribute_delete)->each(function($id) {
+                if(!is_numeric($id))
+                    return;
+
+                if($attribute = $this->attributes()->where('id', $id)->first())
+                    $attribute->delete();
+            });
+        }
+
+        if(is_array($request->product_attribute_id)) {
+
+            foreach($request->product_attribute_id as $id) {
+                $attribute = false;
+
+                if(is_numeric($id))
+                    $attribute = ProductAttribute::find($id);
+
+                if(!$attribute)
+                    $attribute = new ProductAttribute();
+
+                $attribute->product_attribute_type_id = $request->input('product_attribute_type_id.' . $id);
+                $attribute->content = $request->input('product_attribute_content.' . $id);
+                $attribute->active = $request->input('product_attribute_active.' . $id);
+
+                $this->attributes()->save($attribute);
+            }
+        }
+    }
+
+    /*
+     * Save options
+     * @param \Request $request Request
+     */
+    public function saveOptions($request) {
+        if(is_array($request->product_option_delete)) {
+            collect($request->product_option_delete)->each(function($id) {
+                if(!is_numeric($id))
+                    return;
+
+                if($option = $this->options()->where('id', $id)->first())
+                    $option->delete();
+            });
+        }
+
+        if(is_array($request->product_option_id)) {
+
+            foreach($request->product_option_id as $id) {
+                $option = false;
+
+                if(is_numeric($id))
+                    $option = ProductOption::find($id);
+
+                if(!$option)
+                    $option = new ProductOption();
+
+                $option->product_option_type_id = $request->input('product_option_type_id.' . $id);
+                $option->content = $request->input('product_option_content.' . $id);
+                $option->quantity = $request->input('product_option_quantity.' . $id);
+                $option->cost = $request->input('product_option_cost.' . $id);
+                $option->active = $request->input('product_option_active.' . $id);
+
+                $option = $this->options()->save($option);
+            }
+
+            if(is_array($request->input('image_delete.' . $id))) {
+                collect($request->image_delete)->each(function($id) {
+                    if(!is_numeric($id))
+                        return;
+
+                    if($image = $option->images()->where('id', $id)->first())
+                        $image->delete();
+                });
+            }
+
+            if(is_array($request->input('image.' . $this->id))) {
+                collect($request->input('image.' . $this->id))->each(function($filename) {
+                    $image = new Image();
+                    $image->new_filename = $filename;
+
+                    if($image->hasNewFile())
+                        $option->images()->save($image);
+                });
+            }
+        }
+    }
+
+    /*
+     * Save images
+     * @param \Request $request Request
+     */
+    public function saveImages($request) {
+        if(is_array($request->input('image_delete.' . $this->id))) {
+            collect($request->image_delete)->each(function($id) {
+                if(!is_numeric($id))
+                    return;
+
+                if($image = $this->images()->where('id', $id)->first())
+                    $image->delete();
+            });
+        }
+
+        if(is_array($request->input('image.' . $this->id))) {
+            collect($request->input('image.' . $this->id))->each(function($filename) {
+                $image = new Image();
+                $image->new_filename = $filename;
+
+                if($image->hasNewFile())
+                    $this->images()->save($image);
+            });
+        }
     }
 
     /*
@@ -111,7 +229,7 @@ class Product extends Base
             return $value;
 
         if(!$this->temp_id)
-            $this->temp_id = 'new-' . now()->format('YmdHis') . '-' . rand(0, 999);
+            $this->temp_id = 'product-' . now()->format('YmdHis') . '-' . rand(0, 999);
 
         return $this->temp_id;
     }

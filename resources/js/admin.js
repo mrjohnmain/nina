@@ -23,8 +23,7 @@ $().ready(function() {
      */
     $('.modal').on('shown.bs.modal', function () {
         prepareDropzone();
-        autosize($('textarea'));
-        $('select').select2();
+        observeAdmin();
 
         $('.tab-auto a:first').tab('show');
     });
@@ -55,8 +54,8 @@ $().ready(function() {
         var index = $('.product-attribute-list .product-attribute').length;
         $.get($(this).data('url') + '?index=' + index, function(response) {
             $('.product-attribute-list').append(response);
-            autosize($('textarea'));
-            $('select').select2();
+            observeAdmin();
+            dirty = true;
         });
 
         return false;
@@ -69,20 +68,87 @@ $().ready(function() {
         var index = $('.product-option-list .product-option').length;
         $.get($(this).data('url') + '?index=' + index, function(response) {
             $('.product-option-list').append(response);
-            autosize($('textarea'));
-            $('select').select2();
+            prepareDropzone();
+            observeAdmin();
+            dirty = true;
         });
 
         return false;
     });
 
-    prepareDropzone();
+    /*
+     * Add product category
+     */
+    $('.modal').on('click', '.product-category-add', function () {
+        $.get($(this).data('url'), function(response) {
+            $('.category-list').append(response);
+            observeAdmin();
+            dirty = true;
+        });
+
+        return false;
+    });
+
+    /*
+     * Remove product attribute
+     */
+    $('.modal').on('click', '.product-attribute-remove', function () {
+        var parent = $(this).parents('form');
+        var container = $(this).parents('.product-attribute');
+        var id = $(this).data('id');
+
+        confirmCallback('Are you sure you wish to remove this attribute?', function() {
+            container.remove();
+            parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_attribute_delete[]').addClass('product-attribute-delete-' + id).val(id));
+            dirty = true;
+        });
+
+        return false;
+    });
+
+    /*
+     * Remove product option
+     */
+    $('.modal').on('click', '.product-option-remove', function () {
+        var parent = $(this).parents('form');
+        var container = $(this).parents('.product-option');
+        var id = $(this).data('id');
+
+        confirmCallback('Are you sure you wish to remove this option?', function() {
+            container.remove();
+            parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_option_delete[]').addClass('product-option-delete-' + id).val(id));
+
+            dirty = true;
+        });
+
+        return false;
+    });
+
+    /*
+     * Remove product category
+     */
+    $('.modal').on('click', '.product-category-remove', function () {
+        var container = $(this).parents('.product-category');
+
+        confirmCallback('Are you sure you wish to remove this category?', function() {
+            container.remove();
+            dirty = true;
+        });
+
+        return false;
+    });
 });
 
+function observeAdmin() {
+    autosize($('textarea'));
+    $('select').select2();
+    $('.toggle-switch').bootstrapToggle();
+}
 
 window.prepareDropzone = function () {
-    $('.file-input').not('dz-clickable').each(function() {
+    $('.file-input').not('.dz-clickable').each(function() {
         var parent = $(this).parents('form');
+        var core_id = $(this).data('id');
         var reference = $(this).data('id') + '-file';
         var max_files = $(this).attr('data-max-files') || 100;
         var index = 1;
@@ -101,6 +167,9 @@ window.prepareDropzone = function () {
             dictFileTooBig: "File is too big ({{filesize}}MB). Max filesize: {{maxFilesize}}MB",
             dictInvalidFileType: "You cannot upload files of this type.",
             dictRemoveFileConfirmation: 'Are you sure you wish to remove this file?',
+            renameFile: function (file) {
+                return core_id + '-' + file.name;
+            },
             init: function() {
 
                 if(Number.isInteger(reference)) {
@@ -122,15 +191,19 @@ window.prepareDropzone = function () {
                 this.on('success', function(file, response) {
                     uploadCompletePopup(file.name);
                     var id = reference + '-' + index++;
+                    var filename = core_id + '-' + file.name;
 
                     $(file.previewElement).attr('rel', id);
-                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'file_upload[]').addClass('file-upload-' + id).val(file.name));
+                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'image[' + core_id + ']').addClass('image-' + id).val(filename));
+                    dirty = true;
                 });
                 this.on('removedfile', function(file) {
                     var id = $(file.previewElement).attr('rel');
+                    var filename = core_id + '-' + file.name;
 
                     parent.find('.file-upload-' + id).remove();
-                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'file_clear[]').addClass('file-clear-' + id).val(file.name));
+                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'image_delete[' + core_id + ']').addClass('image-delete-' + id).val(filename));
+                    dirty = true;
                 });
                 this.on('error', function(file, response) {
                     if(response.message)

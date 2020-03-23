@@ -29,30 +29,76 @@
 
                 <div class="tab-pane fade show active" id="product-details" role="tabpanel" aria-labelledby="product-detail-tab">
 
-                    <div class="form-group">
+                    <div class="row">
 
-                        {!! Form::text('name', $product->name, ['placeholder' => 'Name', 'class' => 'form-control']) !!}
+                        <div class="col-sm-12 form-group">
 
-                    </div>
+                            {!! Form::text('name', $product->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
-                    <div class="form-group">
-
-                        {!! Form::textarea('content', $product->content, ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control']) !!}
+                        </div>
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="row">
 
-                        {!! Form::select('vat_rate_id', \App\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), $product->vat_rate_id, ['placeholder' => 'VAT Rate', 'class' => 'form-control']) !!}
+                        <div class="col-sm-12 form-group">
+
+                            {!! Form::textarea('content', $product->content, ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control']) !!}
+
+                        </div>
 
                     </div>
 
-                    <div class="form-group">
-                        <label>
+                    <div class="row">
+
+                        <div class="col-sm-12 form-group category-container">
+
+                            <div class="category-list">
+
+                                @include('admin.category.select')
+
+                            </div>
+
+                            <div class="float-right margin-bottom">
+
+                                <button class="btn btn-secondary btn-sm product-category-add" data-url="{{ route('admin.category.select') }}">Add New Category</button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-sm-3 form-group">
+                            <label>Quantity</label>
+                            {!! Form::selectRange('quantity', 0, 100, $product->quantity, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
+
+                        </div>
+
+                        <div class="col-sm-3 form-group currency">
+                            <label>Cost</label>
+                            <div>
+                                {!! Form::number('cost' , $product->cost, ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
+                                <div class="symbol">£</div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3 form-group">
+                            <label>VAT Rate</label>
+                            <div>
+                                {!! Form::select('vat_rate_id', $product->vat_rate_id, \App\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), '', ['class' => 'form-control', 'required' => 'required']) !!}
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3 form-group right bottom-align-container">
                             {!! Form::hidden('active', 0) !!}
-                            {!! Form::checkbox('active', 1, $product->active, ['title' => 'Active']) !!}
-                            Active
-                        </label>
+
+                            {!! Form::checkbox('active', 1, $product->active, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+
+                        </div>
+
                     </div>
 
                 </div>

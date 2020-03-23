@@ -7,56 +7,56 @@ use App\Category;
 class CategoryObserver
 {
     /**
-     * Handle the basket "created" event.
+     * Handle the category "created" event.
      *
-     * @param  \App\Basket  $basket
+     * @param  \App\Category  $category
      * @return void
      */
-    public function created(Basket $basket)
+    public function created(Category $category)
     {
         //
     }
 
     /**
-     * Handle the basket "updated" event.
+     * Handle the category "updated" event.
      *
-     * @param  \App\Basket  $basket
+     * @param  \App\Category  $category
      * @return void
      */
-    public function updated(Basket $basket)
+    public function updated(Category $category)
     {
         
     }
 
     /**
-     * Handle the basket "deleted" event.
+     * Handle the category "deleted" event.
      *
-     * @param  \App\Basket  $basket
+     * @param  \App\Category  $category
      * @return void
      */
-    public function deleted(Basket $basket)
+    public function deleted(Category $category)
     {
         //
     }
 
     /**
-     * Handle the basket "restored" event.
+     * Handle the category "restored" event.
      *
-     * @param  \App\Basket  $basket
+     * @param  \App\Category  $category
      * @return void
      */
-    public function restored(Basket $basket)
+    public function restored(Category $category)
     {
         //
     }
 
     /**
-     * Handle the basket "force deleted" event.
+     * Handle the category "force deleted" event.
      *
-     * @param  \App\Basket  $basket
+     * @param  \App\Category  $category
      * @return void
      */
-    public function forceDeleted(Basket $basket)
+    public function forceDeleted(Category $category)
     {
         //
     }

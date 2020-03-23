@@ -1,5 +1,3 @@
-@import '~dropzone/dist/min/dropzone.min.css'
-
 .edit-navigation {
   font-size: 0.8em;
 }
@@ -69,4 +67,92 @@
 
 .text-yellow, .text-yellow a {
     color: #f0ad4e !important;
+}
+
+.tab-classic > .nav-tabs .nav-item {
+    margin-bottom: 0;
+}
+
+.tab-classic > .nav-tabs > li {
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+.tab-classic > .nav-tabs > li > a {
+  background-color: #575757;
+  color: #b7b7b7;
+}
+
+.tab-classic > .nav-tabs > li > a.text-success {
+  color: #7cb67d;
+}
+
+.tab-classic > .nav-tabs > li > a.text-danger {
+  color: #e95452;
+}
+
+.tab-classic > .nav-tabs > li.active > a {
+  background-color: #ffffff;
+  color: #555;
+}
+
+.tab-classic .tab-content {
+    border: 1px solid #ddd;
+    padding: 10px;
+    background-color: #ffffff;
+}
+
+.option-container:after, .attribute-container:after {
+    content: ".";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden;
+}
+
+.form-group.centered {
+    margin-top: 6px;
+}
+
+.currency .symbol {
+    position: absolute;
+    left: 22px;
+    top: 34px;
+    color: #333333;
+}
+
+.currency input[type=number] {
+    padding-left: 20px;
+    height: 28px;
+}
+
+.file-input {
+    width: 100%;
+    text-align: center;
+    border: 1px #676767 dashed;
+    padding: 10px;
+    background-color: #ffffff;
+}
+
+.file-input:empty:before {
+   content: 'Drop files here or click to browse';
+}
+
+.dropzone {
+    min-height: 20px;
+    padding: 10px;
+}
+
+.dropzone .dz-preview .dz-image {
+    width: 100px;
+    height: 100px;
+}
+
+.product-option, .product-attribute {
+    margin-bottom: 12px;
+    border-bottom: 1px solid #333333;
+}
+
+.select2-container {
+    min-width: 100%;
 }

@@ -12,9 +12,8 @@ class ProductObserver
      * @param  \App\Product  $product
      * @return void
      */
-    public function created(Product $product)
+    public function saved(Product $product)
     {
-        //
     }
 
     /**

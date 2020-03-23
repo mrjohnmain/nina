@@ -132,3 +132,37 @@ label.btn.toggle-off {
 .remote-modal-wide .modal-dialog {
     max-width: 650px !important;
 }
+
+.left {
+    text-align: left;
+}
+
+.right {
+    text-align: right;
+}
+
+.center {
+    text-align: center;
+}
+
+.top {
+    vertical-align: top;
+}
+
+.bottom {
+    vertical-align: bottom;
+}
+
+.middle {
+    vertical-align: middle;
+}
+
+.bottom-align-container {
+    position: relative;
+}
+
+.bottom-align-container > div {
+    position: absolute;
+    bottom: 0px;
+    right: 12px;
+}

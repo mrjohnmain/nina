@@ -24,6 +24,7 @@ class Product extends FormRequest
     public function rules()
     {
         return [
+            'name' => 'required'
         ];
     }
 }

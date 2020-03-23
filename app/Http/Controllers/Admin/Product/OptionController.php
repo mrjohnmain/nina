@@ -30,10 +30,16 @@ class OptionController extends \App\Http\Controllers\Controller
      */
     public function create(Request $request, $id)
     {
-        $product = is_numeric($id) ? \App\Product::find($id) : null;
+        if(is_numeric($id))
+            $product = \App\Product::find($id);
+        else {
+            $product = new \App\Product();
+            $product->id = $id;
+        }
 
         return view('admin.product.option.create')
                     ->with('product', $product)
+                    ->with('product_option', new \App\ProductOption())
                     ->with('index', $request->index ?: 0);
     }
 

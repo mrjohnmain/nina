@@ -29,41 +29,85 @@
 
                 <div class="tab-pane fade show active" id="product-details" role="tabpanel" aria-labelledby="product-detail-tab">
 
-                    <div class="form-group">
+                    <div class="row">
 
-                        {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control']) !!}
+                        <div class="col-sm-12 form-group">
 
-                    </div>
+                            {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
-                    <div class="form-group">
-
-                        {!! Form::textarea('content', '', ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control']) !!}
+                        </div>
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="row">
 
-                        {!! Form::select('vat_rate_id', \App\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), '', ['placeholder' => 'VAT Rate', 'class' => 'form-control']) !!}
+                        <div class="col-sm-12 form-group">
+
+                            {!! Form::textarea('content', '', ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control']) !!}
+
+                        </div>
 
                     </div>
 
-                    <div class="form-group">
-                        <label>
+                    <div class="row">
+
+                        <div class="col-sm-12 form-group category-container">
+
+                            <div class="category-list">
+
+                                @include('admin.category.select')
+
+                            </div>
+
+                            <div class="float-right margin-bottom">
+
+                                <button class="btn btn-secondary btn-sm product-category-add" data-url="{{ route('admin.category.select') }}">Add New Category</button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-sm-3 form-group">
+                            <label>Quantity</label>
+                            {!! Form::selectRange('quantity', 0, 100, 1, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
+
+                        </div>
+
+                        <div class="col-sm-3 form-group currency">
+                            <label>Cost</label>
+                            <div>
+                                {!! Form::number('cost' , '', ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
+                                <div class="symbol">£</div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3 form-group">
+                            <label>VAT Rate</label>
+                            <div>
+                                {!! Form::select('vat_rate_id', \App\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), '', ['class' => 'form-control', 'required' => 'required']) !!}
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3 form-group right bottom-align-container">
                             {!! Form::hidden('active', 0) !!}
-                            {!! Form::checkbox('active', 1, false, ['title' => 'Active']) !!}
-                            Active
-                        </label>
+
+                            {!! Form::checkbox('active', 1, false, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+
+                        </div>
+
                     </div>
 
                 </div>
 
                 <div class="tab-pane fade" id="product-attributes" role="tabpanel" aria-labelledby="product-attribute-tab">
 
-                    <div class="container">
+                    <div class="attribute-container">
 
                         <div class="product-attribute-list">
-
-                            @include('admin.product.attribute.create', ['index' => 0])
 
                         </div>
 
@@ -79,11 +123,9 @@
 
                 <div class="tab-pane fade" id="product-options" role="tabpanel" aria-labelledby="product-option-tab">
 
-                    <div class="container">
+                    <div class="option-container">
 
                         <div class="product-option-list">
-
-                            @include('admin.product.option.create', ['index' => 0])
 
                         </div>
 

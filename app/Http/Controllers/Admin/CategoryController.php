@@ -22,6 +22,16 @@ class CategoryController extends \App\Http\Controllers\Controller
     }
 
     /**
+     * Display selector
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function select(Request $request)
+    {
+        return view('admin.category.select');
+    }
+
+    /**
      * Create a record
      *
      * @return \Illuminate\Contracts\Support\Renderable
