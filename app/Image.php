@@ -38,6 +38,14 @@ class Image extends Base {
     }
 
     /**
+     * Get name
+     * @return string
+     */
+    public function getNameAttribute($value) {
+        return $value ?: $this->filename;
+    }
+
+    /**
      * Get reference
      * @return string
      */
@@ -112,7 +120,7 @@ class Image extends Base {
      * @return boolean
      */
     public function deleteFile() {
-        if($this->hasFile()) {
+        if($this->hasFile() && \App\Library\File::pathWritable(config('app.path.image.archive.' . $this->type) )) {
             return rename($this->path(), config('app.path.image.archive.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename);
         }
 

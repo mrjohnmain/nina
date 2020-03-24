@@ -167,28 +167,6 @@
 
                 <div class="tab-pane fade" id="product-images" role="tabpanel" aria-labelledby="product-image-tab">
 
-                    <div class="image-list">
-
-                        @foreach($product->images->chunk(4) as $chunk)
-
-                            <div class="row">
-
-                                @foreach($chunk as $image)
-
-                                    <div class="col-sm-3">
-
-                                        {!! Html::image(route('product.image.thumbnail', [$product->id, $image->id]), 'Thumbnail', ['class' => 'product-thumbnail']) !!}
-
-                                    </div>
-
-                                @endforeach
-
-                            </div>
-
-                        @endforeach
-
-                    </div>
-
                     <div class="dropzone">
                         <div class="file-input" data-url="{{ route('admin.product.image.store', $product->id) }}" data-type="product" data-id="{{ $product->id }}" data-existing="{{ route('admin.product.image.index', $product->id) }}"></div>
                     </div>

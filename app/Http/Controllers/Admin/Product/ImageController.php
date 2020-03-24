@@ -13,7 +13,7 @@ class ImageController extends \App\Http\Controllers\Controller
 
         if($product = \App\Product::find($id)) {
             $images = $product->images->map(function($image) use ($product) {
-                return ['name' => $image->name, 'size' => $image->size, 'url' => route('product.image.thumbnail', $product->id)];
+                return ['id' => $image->id, 'name' => $image->name, 'size' => $image->size, 'dataURL' => route('product.image.thumbnail', [$product->id, $image->id])];
             });
 
             return $this->sendResponse($images);

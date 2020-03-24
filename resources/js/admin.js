@@ -148,9 +148,8 @@ function observeAdmin() {
 window.prepareDropzone = function () {
     $('.file-input').not('.dz-clickable').each(function() {
         var parent = $(this).parents('form');
-        var core_id = $(this).data('id');
+        var id = $(this).data('id');
         var type = $(this).data('type');
-        var reference = $(this).data('id') + '-file';
         var max_files = $(this).attr('data-max-files') || 100;
         var index = 1;
         var accepted_files = '.png, .gif, .jpg, .jpeg, .tif, .tiff, .ico';
@@ -169,15 +168,30 @@ window.prepareDropzone = function () {
             dictInvalidFileType: "You cannot upload files of this type.",
             dictRemoveFileConfirmation: 'Are you sure you wish to remove this file?',
             renameFile: function (file) {
-                return core_id + '-' + file.name;
+                return id + '-' + file.name;
             },
             init: function() {
+                var dz = this;
 
-                if(Number.isInteger(reference)) {
+                if(Number.isInteger(id)) {
                     $.getJSON(existing_url, function (response) {
-                        $.each(response.data.images, function(image) {
-                            var file = { name: image.name, size: image.size }
-                            this.displayExistingFile(file, image.url, null, null, false);
+                        $.each(response.data, function(index, image) {
+                            image.accepted = true;
+                            image.preloaded = true;
+
+                            dz.files.push(image);
+                            dz.emit('addedfile', image);
+
+                            dz.createThumbnailFromUrl(
+                                image,
+                                dz.options.thumbnailWidth, 
+                                dz.options.thumbnailHeight,
+                                dz.options.thumbnailMethod, true, function (thumbnail) {
+                                    dz.emit('thumbnail', image, thumbnail);
+                                }
+                            );
+
+                            dz.emit('complete', image);
                         });
                     });
                 }
@@ -189,21 +203,31 @@ window.prepareDropzone = function () {
                 this.on('complete', function(e) {
                     $('input[type=submit]').prop('disabled', false);
                 });
+                this.on('addedfile', function(file) {
+                    if(file.preloaded) {
+                        $(file.previewElement).data('id', file.id);
+                    }
+                    else {
+                        $(file.previewElement).data('id', id + '-' + file.name);
+                    }
+
+                    $(file.previewElement).data('index', index++);
+                });
                 this.on('success', function(file, response) {
                     uploadCompletePopup(file.name);
-                    var id = reference + '-' + index++;
-                    var filename = core_id + '-' + file.name;
+                    var filename = id + '-' + file.name;
+                    var reference = $(file.previewElement).data('id');
+                    var image_index = $(file.previewElement).data('index');
 
-                    $(file.previewElement).attr('rel', id);
-                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '[' + core_id + '][]').addClass('image-' + id).val(filename));
+                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '[' + id + '][]').addClass('image-' + image_index).val(filename));
                     dirty = true;
                 });
                 this.on('removedfile', function(file) {
-                    var id = $(file.previewElement).attr('rel');
-                    var filename = core_id + '-' + file.name;
+                    var reference = $(file.previewElement).data('id');
+                    var image_index = $(file.previewElement).data('index');
 
-                    parent.find('.file-upload-' + id).remove();
-                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '-delete[' + core_id + '][]').addClass('image-delete-' + id).val(filename));
+                    parent.find('.image-' + image_index).remove();
+                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '-delete[' + id + '][]').val(reference));
                     dirty = true;
                 });
                 this.on('error', function(file, response) {

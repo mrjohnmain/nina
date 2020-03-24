@@ -145,12 +145,17 @@ class Product extends Base
                         $option = $this->options()->save($option);
 
                         if(is_array($request->input('image-product-option-delete.' . $id))) {
-                            collect($request->image_delete)->each(function($id) {
-                                if(!is_numeric($id))
-                                    return;
+                            collect($request->input('image-product-option-delete.' . $id))->each(function($id) use ($option) {
+                                if(is_numeric($id)) {
+                                    if($image = $option->images()->where('id', $id)->first())
+                                        $image->delete();
+                                }
+                                else {
+                                    $path = config('app.path.image.upload.product-option') . DIRECTORY_SEPARATOR . $id;
 
-                                if($image = $option->images()->where('id', $id)->first())
-                                    $image->delete();
+                                    if(file_exists($path))
+                                        unlink($path);
+                                }
                             });
                         }
 
@@ -177,11 +182,16 @@ class Product extends Base
     public function saveImages($request) {
         if(is_array($request->input('image-product-delete.' . $this->id))) {
             collect($request->image_delete)->each(function($id) {
-                if(!is_numeric($id))
-                    return;
+                if(is_numeric($id)) {
+                    if($image = $this->images()->where('id', $id)->first())
+                        $image->delete();
+                }
+                else {
+                    $path = config('app.path.image.upload.product') . DIRECTORY_SEPARATOR . $id;
 
-                if($image = $this->images()->where('id', $id)->first())
-                    $image->delete();
+                    if(file_exists($path))
+                        unlink($path);
+                }
             });
         }
 

@@ -33,12 +33,12 @@ class ImageObserver
     }
 
     /**
-     * Handle the "force deleted" event.
+     * Handle the "deleted" event.
      *
      * @param \App\Model\Image  $image
      * @return void
      */
-    public function forceDeleted(Image $image)
+    public function deleted(Image $image)
     {
         $image->deleteFile();
     }

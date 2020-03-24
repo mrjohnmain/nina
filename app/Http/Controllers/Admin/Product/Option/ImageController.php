@@ -16,7 +16,7 @@ class ImageController extends \App\Http\Controllers\Controller
             if($product_option = $product->options()->where('product_options.id', $product_option_id)->first())
 
             $images = $product_option->images->map(function($image) use ($product, $product_option) {
-                return ['name' => $image->name, 'size' => $image->size, 'url' => route('product.image.thumbnail', $product->id, $product->id, $product->id)];
+                return ['id' => $image->id, 'name' => $image->name, 'size' => $image->size, 'dataURL' => route('product.option.image.thumbnail', [$product->id, $product_option->id, $image->id])];
             });
 
             return $this->sendResponse($images);
