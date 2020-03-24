@@ -43,6 +43,16 @@
 
                         <div class="col-sm-12 form-group">
 
+                            {!! Form::text('reference', '', ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-sm-12 form-group">
+
                             {!! Form::textarea('content', '', ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control']) !!}
 
                         </div>
@@ -55,7 +65,7 @@
 
                             <div class="category-list">
 
-                                @include('admin.category.select')
+                                @include('admin.category.select', ['category' => null)
 
                             </div>
 
@@ -146,7 +156,7 @@
                     </div>
 
                     <div class="dropzone">
-                        <div class="file-input" data-url="{{ route('admin.product.image.store', $product->id) }}" data-id="{{ $product->id }}" data-existing="{{ route('admin.product.image.index', $product->id) }}"></div>
+                        <div class="file-input" data-url="{{ route('admin.product.image.store', $product->id) }}" data-type="product" data-id="{{ $product->id }}" data-existing="{{ route('admin.product.image.index', $product->id) }}"></div>
                     </div>
 
                 </div>

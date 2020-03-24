@@ -43,6 +43,16 @@
 
                         <div class="col-sm-12 form-group">
 
+                            {!! Form::text('reference', $product->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-sm-12 form-group">
+
                             {!! Form::textarea('content', $product->content, ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control']) !!}
 
                         </div>
@@ -55,7 +65,11 @@
 
                             <div class="category-list">
 
-                                @include('admin.category.select')
+                                @foreach($product->categories as $category)
+
+                                    @include('admin.category.select', ['category' => $category])
+
+                                @endforeach
 
                             </div>
 
@@ -80,7 +94,7 @@
                         <div class="col-sm-3 form-group currency">
                             <label>Cost</label>
                             <div>
-                                {!! Form::number('cost' , $product->cost, ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
+                                {!! Form::number('cost', $product->cost, ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
                                 <div class="symbol">£</div>
                             </div>
                         </div>
@@ -88,7 +102,7 @@
                         <div class="col-sm-3 form-group">
                             <label>VAT Rate</label>
                             <div>
-                                {!! Form::select('vat_rate_id', $product->vat_rate_id, \App\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), '', ['class' => 'form-control', 'required' => 'required']) !!}
+                                {!! Form::select('vat_rate_id', \App\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), $product->vat_rate_id, ['class' => 'form-control', 'required' => 'required']) !!}
                             </div>
                         </div>
 
@@ -105,13 +119,13 @@
 
                 <div class="tab-pane fade" id="product-attributes" role="tabpanel" aria-labelledby="product-attribute-tab">
 
-                    <div class="container">
+                    <div class="attribute-container">
 
                         <div class="product-attribute-list">
 
-                            @foreach($product->attributes as $index => $attribute)
+                            @foreach($product->attributes as $product_attribute)
 
-                                @include('admin.product.attribute.edit', ['attribute' => $attribute, 'index' => $index])
+                                @include('admin.product.attribute.edit', ['product_attribute' => $product_attribute])
 
                             @endforeach
 
@@ -129,13 +143,13 @@
 
                 <div class="tab-pane fade" id="product-options" role="tabpanel" aria-labelledby="product-option-tab">
 
-                    <div class="container">
+                    <div class="option-container">
 
                         <div class="product-option-list">
 
-                            @foreach($product->options as $index => $option)
+                            @foreach($product->options as $product_option)
 
-                                @include('admin.product.option.edit', ['option' => $option, 'index' => $index])
+                                @include('admin.product.option.edit', ['product_option' => $product_option])
 
                             @endforeach
 
@@ -163,7 +177,7 @@
 
                                     <div class="col-sm-3">
 
-                                        {!! Html::image(route('product.image.thumbnail', $product->id), 'Thumbnail', ['class' => 'product-thumbnail']) !!}
+                                        {!! Html::image(route('product.image.thumbnail', [$product->id, $image->id]), 'Thumbnail', ['class' => 'product-thumbnail']) !!}
 
                                     </div>
 
@@ -176,8 +190,7 @@
                     </div>
 
                     <div class="dropzone">
-                        <label>Upload</label>
-                        <div class="file-input" href="{{ route('admin.product.image.store', $product->id) }}" data-id="{{ $product->id }}">Drop files here or click to browse</div>
+                        <div class="file-input" data-url="{{ route('admin.product.image.store', $product->id) }}" data-type="product" data-id="{{ $product->id }}" data-existing="{{ route('admin.product.image.index', $product->id) }}"></div>
                     </div>
 
                 </div>
@@ -194,7 +207,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Create', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit('Save', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

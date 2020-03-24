@@ -4,42 +4,38 @@ namespace App\Library;
 
 class Image
 {
-    protected $path;
-    protected $file_name;
+    protected $image;
 
     /*
      * Transform and render
-     * @param string $path Source path
+     * @param \App\Image $image Source image
      * @return resource
      */
-    public function __construct($path) {
-        $this->path = $path;
-        $this->file_name = pathinfo($path, PATHINFO_FILENAME);
+    public function __construct($image) {
+        $this->image = $image;
 
         try {
-            if(!\App\Library\File::pathWritable(public_path(config('path.image.convert'))))
-                abort(500, 'Image path is not writable - ' . public_path(config('path.image.convert')));
+            if(!\App\Library\File::pathWritable(config('app.path.image.convert.' . $image->type)))
+                abort(500, 'Image path is not writable - ' . config('app.path.image.convert.' . $image->type));
         }
         catch(\Exception $e) {
-            abort(500, 'Image path is not writable - ' . public_path(config('path.image.convert')));
+            abort(500, 'Image path is not writable - ' . config('app.path.image.convert.' . $image->type));
         }
     }
 
     /*
      * Transform and render
-     * @param string $path Source path
+     * @param \App\Image $image Source image
      * @param string $operation Operation
      * @param array [$arguments = []] Arguments
      * @return resource
      */
-    public static function render($path, $operation, $arguments = []) {
-        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    public static function render($image, $operation, $arguments = []) {
+        if($image->hasFile()) {
+            $image_renderer = new self($image);
 
-        if(is_file($path) && str_contains(finfo_file($finfo, $path), 'image')) {
-            $image = new self($path);
-
-            if(method_exists($image, $operation))
-                return $image->$operation($arguments, false);
+            if(method_exists($image_renderer, $operation))
+                return $image_renderer->$operation($arguments, false);
             else
                 abort(500, 'Invalid image operation - ' . $operation);
         }
@@ -49,51 +45,77 @@ class Image
 
     /*
      * Render thumbnail
-     * @param string $path Source path
+     * @param \App\Image $image Source image
      * @return resource
      */
-    public static function thumbnail($path) {
-        return self::render($path, 'scale', ['width' => config('app.dimensions.thumbnail.x'), 'height' => config('app.dimensions.thumbnail.y')]);
+    public static function thumbnail($image) {
+        return self::render($image, 'scale', ['width' => config('app.dimensions.thumbnail.x'), 'height' => config('app.dimensions.thumbnail.y')]);
     }
 
     /*
      * Render preview
-     * @param string $path Source path
+     * @param \App\Image $image Source image
      * @return resource
      */
-    public static function preview($path) {
-        return self::render($path, 'scale', ['width' => config('app.dimensions.preview.x'), 'height' => config('app.dimensions.preview.y')]);
+    public static function preview($image) {
+        return self::render($image, 'scale', ['width' => config('app.dimensions.preview.x'), 'height' => config('app.dimensions.preview.y')]);
     }
 
     /*
      * Render large
-     * @param string $path Source path
+     * @param \App\Image $image Source image
      * @return resource
      */
-    public static function large($path) {
-        return self::render($path, 'scale', ['width' => config('app.dimensions.large.x'), 'height' => config('app.dimensions.large.y')]);
+    public static function large($image) {
+        return self::render($image, 'scale', ['width' => config('app.dimensions.large.x'), 'height' => config('app.dimensions.large.y')]);
+    }
+
+    /*
+     * Render full
+     * @param \App\Image $image Source image
+     * @return resource
+     */
+    public static function full($image) {
+        return self::render($image, 'passthrough');
     }
 
     /*
      * Transform and save
-     * @param string $path Source path
+     * @param \App\Image $image Source image
      * @param string $operation Operation
      * @param array [$arguments = []] Arguments
      * @return string|false
      */
-    public static function save($path, $operation, $arguments = []) {
-        $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    public static function save($image, $operation, $arguments = []) {
+        if($image->hasFile()) {
+            $image_renderer = new self($image);
 
-        if(is_file($path) && str_contains(finfo_file($finfo, $path), 'image')) {
-            $image = new self($path);
+            if(method_exists($image_renderer, $operation))
+                return $image_renderer->$operation($arguments, true);
 
-            if(method_exists($image, $operation))
-                return $image->$operation($arguments, true);
-            else
-                return false;
+            return false;
         }
 
         return false;
+    }
+
+    /*
+     * Passthrough (null operation)
+     * @param array $arguments Arguments
+     * @param boolean [$save=false] Save rather than render
+     * @param integer [$quality = 85] JPEG quality
+     * @return resource|string
+     */
+    public function passthrough($arguments, $save = false, $quality = 85)
+    {
+        if ($save) {
+            $local_path = config('app.path.image.convert') . $this->image->filename . '_pass' . '.jpg';
+
+            \Image::make($this->image->path)->save(public_path($local_path), $quality);
+            return url($local_path);
+        }
+
+        return \Image::make($this->image->path)->response('jpg', $quality);
     }
 
     /*
@@ -109,19 +131,19 @@ class Image
         $height = $arguments['height'] ?: 100;
 
         if ($save) {
-            $local_path = config('path.image.convert') . $this->file_name . '_pad_' . $width . '_' . $height . '.jpg';
+            $local_path = config('app.path.image.convert') . $this->image->filename . '_pad_' . $width . '_' . $height . '.jpg';
 
-            \Image::make($this->path)->resize($width, $height, function($const) {
+            \Image::make($this->image->path)->resize($width, $height, function($const) {
                 $const->aspectRatio();
             })->resizeCanvas($width, $height)->save(public_path($local_path), $quality);
             return url($local_path);
         }
 
-        return \Image::cache(function ($image) use ($width, $height, $quality) {
-            $image->make($this->path)->resize($width, $height, function($const) {
+        return \Image::cache(function ($image) use ($width, $height) {
+            $image->make($this->image->path)->resize($width, $height, function($const) {
                 $const->aspectRatio();
-            })->resizeCanvas($width, $height)->encode('jpg', $quality);
-        }, 350);
+            })->resizeCanvas($width, $height);
+        }, 350, true)->response('jpg', $quality);
     }
 
     /*
@@ -137,15 +159,15 @@ class Image
         $height = $arguments['height'] ?: 100;
 
         if ($save) {
-            $local_path = config('path.image.convert') . $this->file_name . '_crop_' . $width . '_' . $height . '.jpg';
+            $local_path = config('app.path.image.convert') . $this->image->filename . '_crop_' . $width . '_' . $height . '.jpg';
 
-            \Image::make($this->path)->fit($width, $height)->save(public_path($local_path), $quality);
+            \Image::make($this->image->path)->fit($width, $height)->save(public_path($local_path), $quality);
             return url($local_path);
         }
 
-        return \Image::cache(function ($image) use ($width, $height, $quality) {
-            $image->make($this->path)->fit($width, $height)->encode('jpg', $quality);
-        }, 350);
+        return \Image::cache(function ($image) use ($width, $height) {
+            $image->make($this->image->path)->fit($width, $height);
+        }, 350, true)->response('jpg', $quality);
     }
 
     /*
@@ -161,15 +183,15 @@ class Image
         $height = $arguments['height'] ?: 100;
 
         if ($save) {
-            $local_path = config('path.image.convert') . $this->file_name . '_scale_' . $width . '_' . $height . '.jpg';
+            $local_path = config('app.path.image.convert') . $this->image->filename . '_scale_' . $width . '_' . $height . '.jpg';
 
-            \Image::make($this->path)->resize($width, $height)->save(public_path($local_path), $quality);
+            \Image::make($this->image->path)->resize($width, $height)->save(public_path($local_path), $quality);
             return url($local_path);
         }
 
-        return \Image::cache(function ($image) use ($width, $height, $quality) {
-            $image->make($this->path)->resize($width, $height)->response('jpg', $quality);
-        }, 350);
+        return \Image::cache(function ($image) use ($width, $height) {
+            $image->make($this->image->path)->resize($width, $height);
+        }, 350, true)->response('jpg', $quality);
     }
 
     /*
@@ -184,19 +206,19 @@ class Image
         $width = $arguments['width'] ?: 100;
 
         if ($save) {
-            $local_path = config('path.image.convert') . $this->file_name . '_width_' . $width . '.jpg';
+            $local_path = config('app.path.image.convert') . $this->image->filename . '_width_' . $width . '.jpg';
 
-            \Image::make($this->path)->resize($width, null, function($const) {
+            \Image::make($this->image->path)->resize($width, null, function($const) {
                 $const->aspectRatio();
             })->save(public_path($local_path), $quality);
             return url($local_path);
         }
 
-        return \Image::cache(function ($image) use ($width, $quality) {
-            $image->make($this->path)->resize($width, null, function($const) {
+        return \Image::cache(function ($image) use ($width) {
+            $image->make($this->image->path)->resize($width, null, function($const) {
                 $const->aspectRatio();
-            })->resizeCanvas($width, null)->response('jpg', $quality);
-        }, 350);
+            })->resizeCanvas($width, null);
+        }, 350, true)->response('jpg', $quality);
     }
 
     /*
@@ -211,19 +233,19 @@ class Image
         $height = $arguments['height'] ?: 100;
 
         if ($save) {
-            $local_path = config('path.image.convert') . $this->file_name . '_height_' . $height . '.jpg';
+            $local_path = config('app.path.image.convert') . $this->image->filename . '_height_' . $height . '.jpg';
 
-            \Image::make($this->path)->resize(null, $height, function($const) {
+            \Image::make($this->image->path)->resize(null, $height, function($const) {
                 $const->aspectRatio();
             })->save(public_path($local_path), $quality);
             return url($local_path);
         }
 
-        return \Image::cache(function ($image) use ($height, $quality) {
-            $image->make($this->path)->resize(null, $height, function($const) {
+        return \Image::cache(function ($image) use ($height) {
+            $image->make($this->image->path)->resize(null, $height, function($const) {
                 $const->aspectRatio();
-            })->resizeCanvas(null, $height)->response('jpg', $quality);
-        }, 350);
+            })->resizeCanvas(null, $height);
+        }, 350, true)->response('jpg', $quality);
     }
 
     /*
@@ -239,21 +261,21 @@ class Image
         $height = $arguments['height'] ?: 100;
 
         if ($save) {
-            $local_path = config('path.image.convert') . $this->file_name . '_max_' . $width . '_' . $height . '.jpg';
+            $local_path = config('app.path.image.convert') . $this->image->filename . '_max_' . $width . '_' . $height . '.jpg';
 
-            \Image::make($this->path)->resize($width, $height, function($const) {
+            \Image::make($this->image->path)->resize($width, $height, function($const) {
                 $const->aspectRatio();
                 $const->upsize();
             })->save(public_path($local_path), $quality);
             return url($local_path);
         }
 
-        return \Image::cache(function ($image) use ($height, $quality) {
-            $image->make($this->path)->resize($width, $height, function($const) {
+        return \Image::cache(function ($image) use ($height) {
+            $image->make($this->image->path)->resize($width, $height, function($const) {
                 $const->aspectRatio();
                 $const->upsize();
-            })->response('jpg', $quality);
-        }, 350);
+            });
+        }, 350, true)->response('jpg', $quality);
     }
 
     /*
@@ -268,9 +290,9 @@ class Image
         $text = $arguments['text'] ?: 'watermark';
 
         if ($save) {
-            $local_path = config('path.image.convert') . $this->file_name . '_watermark.jpg';
+            $local_path = config('app.path.image.convert') . $this->image->filename . '_watermark.jpg';
 
-            \Image::make($this->path)->text($text, 0, 0, function($font) {
+            \Image::make($this->image->path)->text($text, 0, 0, function($font) {
                 $font->size(12);
                 $font->color('#eeeeee');
                 $font->align('center');
@@ -280,12 +302,12 @@ class Image
         }
 
         return \Image::cache(function ($image) use ($watermark_text) {
-            $image->make($this->path)->text($watermark_text, 0, 0, function($font) {
+            $image->make($this->image->path)->text($watermark_text, 0, 0, function($font) {
                 $font->size(12);
                 $font->color('#eeeeee');
                 $font->align('center');
                 $font->valign('bottom');
-            })->response('jpg', $quality);
-        }, 350);
+            });
+        }, 350, true)->response('jpg', $quality);
     }
 }

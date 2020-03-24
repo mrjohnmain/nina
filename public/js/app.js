@@ -52885,8 +52885,8 @@ var stack_bar_top = {
 window.PNotify = pnotify_dist_es_PNotify__WEBPACK_IMPORTED_MODULE_0__["default"];
 window.stack_center = stack_center;
 window.stack_bar_top = stack_bar_top;
-var dirty = false;
-var is_clicked = false; // Function to detect touch devices
+window.dirty = false;
+window.is_clicked = false; // Function to detect touch devices
 
 function is_touch_device() {
   return 'ontouchstart' in window // works on most browsers
@@ -53018,6 +53018,8 @@ $().ready(function () {
       success: function success(response, text_response, xhr) {
         if (xhr.status == 200 || response.success) {
           successNoticePopup(response.message);
+          dirty = false;
+          is_clicked = false;
           form.parents('.modal').modal('hide');
 
           if (form.data('load')) {

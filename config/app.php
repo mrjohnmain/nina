@@ -65,10 +65,26 @@ return [
         'help' => base_path('files/help'),
         'help_comment' => base_path('files/help/comment'),
         'image' => [
-            'full' => base_path('files/image'),
-            'upload' => base_path('files/image/upload'),
-            'archive' => base_path('files/image/archive'),
-            'convert' => base_path('files/image/convert'),
+            'upload' => [
+                'product' => base_path('files/image/upload/product'),
+                'product-option' => base_path('files/image/upload/product-option'),
+                'category' => base_path('files/image/upload/category'),
+            ],
+            'full' => [
+                'product' => base_path('files/image/product'),
+                'product-option' => base_path('files/image/product-option'),
+                'category' => base_path('files/image/category'),
+            ],
+            'archive' => [
+                'product' => base_path('files/image/product/archive'),
+                'product-option' => base_path('files/image/archive/product-option'),
+                'category' => base_path('files/image/archive/category'),
+            ],
+            'convert' => [
+                'product' => base_path('files/image/convert/product'),
+                'product-option' => base_path('files/image/convert/product-option'),
+                'category' => base_path('files/image/convert/category'),
+            ],
         ]
     ],
 

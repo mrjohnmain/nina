@@ -28,7 +28,8 @@ class CategoryController extends \App\Http\Controllers\Controller
      */
     public function select(Request $request)
     {
-        return view('admin.category.select');
+        return view('admin.category.select')
+                    ->with('category', null);
     }
 
     /**

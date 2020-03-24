@@ -52,9 +52,17 @@ Route::group(['middleware' => ['web']], function() {
         Route::resource('category', CategoryController::class)->only(['index', 'show']);
         Route::resource('category.product', Category\ProductController::class)->only(['index', 'show']);
 
-        Route::get('product/{id}/image/large', 'Product\ImageController@large')->name('product.image.large');
-        Route::get('product/{id}/image/preview', 'Product\ImageController@preview')->name('product.image.preview');
-        Route::get('product/{id}/image/thumbnail', 'Product\ImageController@thumbnail')->name('product.image.thumbnail');
+        Route::get('product/{id}/thumbnail', 'ProductController@thumbnail')->name('product.thumbnail');
+
+        Route::get('product/{product_id}/image/{image_id}/full', 'Product\ImageController@full')->name('product.image.full');
+        Route::get('product/{product_id}/image/{image_id}/large', 'Product\ImageController@large')->name('product.image.large');
+        Route::get('product/{product_id}/image/{image_id}/preview', 'Product\ImageController@preview')->name('product.image.preview');
+        Route::get('product/{product_id}/image/{image_id}/thumbnail', 'Product\ImageController@thumbnail')->name('product.image.thumbnail');
+
+        Route::get('product/{product_id}/option/{product_option_id}/image/{image_id}/full', 'Product\Option\ImageController@full')->name('product.option.image.full');
+        Route::get('product/{product_id}/option/{product_option_id}/image/{image_id}/large', 'Product\Option\ImageController@large')->name('product.option.image.large');
+        Route::get('product/{product_id}/option/{product_option_id}/image/{image_id}/preview', 'Product\Option\ImageController@preview')->name('product.option.image.preview');
+        Route::get('product/{product_id}/option/{product_option_id}/image/{image_id}/thumbnail', 'Product\Option\ImageController@thumbnail')->name('product.option.image.thumbnail');
 
         Route::resource('checkout', CheckoutController::class);
 

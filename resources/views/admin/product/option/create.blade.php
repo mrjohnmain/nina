@@ -13,7 +13,7 @@
             </div>
 
             <label>Type</label>
-            {!! Form::select('product_option_type_id[' . $product_option->id . ']', \App\Helper\Product::optionTypeValues(), '', ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
+            {!! Form::select('product_option_type_value_id[' . $product_option->id . ']', \App\Helper\Product::optionTypeValues(), '', ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
@@ -23,7 +23,7 @@
 
         <div class="col-sm-4 form-group">
             <label>Quantity</label>
-            {!! Form::selectRange('product_option_quantity[' . $product_option->id . ']', 0, 100, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
+            {!! Form::selectRange('product_option_quantity[' . $product_option->id . ']', 0, 100, '', ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
@@ -59,7 +59,7 @@
         <div class="col-sm-12 form-group">
 
             <div class="dropzone">
-                <div class="file-input" data-url="{{ route('admin.product.option.image.store', [$product->id, $product_option->id]) }}" data-id="{{ $product_option->id }}" data-existing="{{ route('admin.product.option.image.index', [$product->id, $product_option->id]) }}"></div>
+                <div class="file-input" data-url="{{ route('admin.product.option.image.store', [$product->id, $product_option->id]) }}" data-type="product-option" data-id="{{ $product_option->id }}" data-existing="{{ route('admin.product.option.image.index', [$product->id, $product_option->id]) }}"></div>
             </div>
 
         </div>

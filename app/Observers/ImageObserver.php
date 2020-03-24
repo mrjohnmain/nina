@@ -4,7 +4,7 @@ namespace App\Observers;
 
 use App\Image;
 
-abstract class ImageObserver
+class ImageObserver
 {
     /**
      * Handle the "saved" event.
@@ -14,18 +14,20 @@ abstract class ImageObserver
      */
     public function saved(Image $image)
     {
-        if($image->hasNewFile()
-            && ($folder = $this->getFolder($image))) {
+        if($image->hasNewFile()) {
 
             $image->deleteFile();
 
             //Ensure uniqueness by prepending the record ID to the filename
-            $new_filename = $image->id . '_' . $image->new_filename;
+            $filename = $image->id . '-' . $image->new_filename;
 
-            if(rename($image->newPath(), $folder . DIRECTORY_SEPARATOR . $new_filename)) {
-                $image->filename = $new_filename;
-                $image->new_filename = null;
-                $image->save();
+            if(\App\Library\File::pathWritable(config('app.path.image.full.' . $image->type))) {
+
+                if(rename($image->new_path, config('app.path.image.full.' . $image->type) . DIRECTORY_SEPARATOR . $filename)) {
+                    $image->filename = $filename;
+                    $image->new_filename = null;
+                    $image->save();
+                }
             }
         }
     }

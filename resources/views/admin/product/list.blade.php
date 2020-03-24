@@ -19,7 +19,7 @@
                         <div class="row">
                             <div class="col-sm-6">
 
-                                {!! Html::image(route('product.image.thumbnail', $product->id), $product->name . ' Thumbnail', ['class' => 'product-thumbnail']) !!}
+                                {!! Html::image(route('product.thumbnail', $product->id), $product->name . ' Thumbnail', ['class' => 'product-thumbnail']) !!}
 
                             </div>
 
@@ -27,7 +27,7 @@
 
                                 <ul class="list-unstyled">
 
-                                    <li>{!! link_to_route('admin.product.edit', 'Edit', [$product->id], ['title' => 'Click to edit product']) !!}</li>
+                                    <li>{!! link_to_route('admin.product.edit', 'Edit', [$product->id], ['title' => 'Click to edit product', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
 
                                     <li>{!! link_to_route('admin.product.destroy', 'Delete', [$product->id], ['class' => 'delete', 'title' => 'Delete product', 'data-type' => 'product']) !!}</li>
 

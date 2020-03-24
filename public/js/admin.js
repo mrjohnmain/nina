@@ -11072,6 +11072,7 @@ window.prepareDropzone = function () {
   $('.file-input').not('.dz-clickable').each(function () {
     var parent = $(this).parents('form');
     var core_id = $(this).data('id');
+    var type = $(this).data('type');
     var reference = $(this).data('id') + '-file';
     var max_files = $(this).attr('data-max-files') || 100;
     var index = 1;
@@ -11117,14 +11118,14 @@ window.prepareDropzone = function () {
           var id = reference + '-' + index++;
           var filename = core_id + '-' + file.name;
           $(file.previewElement).attr('rel', id);
-          parent.append($('<input />').attr('type', 'hidden').attr('name', 'image[' + core_id + ']').addClass('image-' + id).val(filename));
+          parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '[' + core_id + '][]').addClass('image-' + id).val(filename));
           dirty = true;
         });
         this.on('removedfile', function (file) {
           var id = $(file.previewElement).attr('rel');
           var filename = core_id + '-' + file.name;
           parent.find('.file-upload-' + id).remove();
-          parent.append($('<input />').attr('type', 'hidden').attr('name', 'image_delete[' + core_id + ']').addClass('image-delete-' + id).val(filename));
+          parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '-delete[' + core_id + '][]').addClass('image-delete-' + id).val(filename));
           dirty = true;
         });
         this.on('error', function (file, response) {

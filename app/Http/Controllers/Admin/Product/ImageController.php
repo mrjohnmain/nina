@@ -58,7 +58,7 @@ class ImageController extends \App\Http\Controllers\Controller
     protected function importFiles(Request $request, $upload_reference, &$error) {
         if($files = $request->file($upload_reference)) {
 
-            if(\App\Library\File::pathWritable(config('app.path.image.upload'))) {
+            if(\App\Library\File::pathWritable(config('app.path.image.upload.product'))) {
 
                 //So we can handle singles and multiples the same way
                 if(!is_array($files))
@@ -67,7 +67,7 @@ class ImageController extends \App\Http\Controllers\Controller
                 foreach($files as $file_upload) {
                     $file = \App\Library\File::load($file_upload);
 
-                    if(!$file->save(config('app.path.image.upload'))) {
+                    if(!$file->save(config('app.path.image.upload.product'))) {
                         $error = $file->error();
                         return false;
                     }

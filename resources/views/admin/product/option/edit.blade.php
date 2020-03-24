@@ -13,7 +13,7 @@
             </div>
 
             <label>Type</label>
-            {!! Form::select('product_option_type_id[' . $product_option->id . ']', \App\Helper\Product::optionTypeValues(), $product_option->product_option_type_id, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
+            {!! Form::select('product_option_type_value_id[' . $product_option->id . ']', \App\Helper\Product::optionTypeValues(), $product_option->product_option_type_value_id, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
@@ -23,7 +23,7 @@
 
         <div class="col-sm-4 form-group">
             <label>Quantity</label>
-            {!! Form::selectRange('product_option_quantity[' . $product_option->id . ']', 0, 100, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
+            {!! Form::selectRange('product_option_quantity[' . $product_option->id . ']', 0, 100, $product_option->quantity, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
@@ -49,7 +49,7 @@
 
         <div class="col-sm-12 form-group">
 
-            {!! Form::textarea('product_option_content_' . $index, $product_option->content, ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control']) !!}
+            {!! Form::textarea('product_option_content[' . $product_option->id . ']', $product_option->content, ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control']) !!}
 
         </div>
 
@@ -59,8 +59,30 @@
 
         <div class="col-sm-12 form-group">
 
+            <div class="image-list">
+
+                @foreach($product_option->images->chunk(4) as $chunk)
+
+                    <div class="row">
+
+                        @foreach($chunk as $image)
+
+                            <div class="col-sm-3">
+
+                                {!! Html::image(route('product.option.image.thumbnail', [$product->id, $product_option->id, $image->id]), 'Thumbnail', ['class' => 'product-thumbnail']) !!}
+
+                            </div>
+
+                        @endforeach
+
+                    </div>
+
+                @endforeach
+
+            </div>
+
             <div class="dropzone">
-                <div class="file-input" data-url="{{ route('admin.product.option.image.store', [$product->id, $product_option->id]) }}" data-id="{{ $product_option->id }}" data-existing="{{ route('admin.product.option.image.index', [$product->id, $product_option->id]) }}"></div>
+                <div class="file-input" data-url="{{ route('admin.product.option.image.store', [$product->id, $product_option->id]) }}" data-type="product-option" data-id="{{ $product_option->id }}" data-existing="{{ route('admin.product.option.image.index', [$product->id, $product_option->id]) }}"></div>
             </div>
 
         </div>

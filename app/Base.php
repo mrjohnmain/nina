@@ -14,6 +14,16 @@ abstract class Base extends \Eloquent {
     protected $guarded = ['id'];
 
     /**
+     * Constructor sets fillable to all columns
+     * @param array [$attributes=[]] Attributes
+     */
+    public function __construct(array $attributes = []) {
+        $this->fillable = \App\Library\Table::columns($this);
+        unset($this->fillable[0]); //ID will never be fillable
+        parent::__construct($attributes);
+    }
+
+    /**
      * Override boot method to add default logic
      */
     public static function boot()

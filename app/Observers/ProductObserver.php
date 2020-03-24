@@ -7,6 +7,19 @@ use App\Product;
 class ProductObserver
 {
     /**
+     * Handle the "saving" event.
+     *
+     * @param  \App\Product  $product
+     * @return void
+     */
+    public function saving(Product $product)
+    {
+        while(!$product->reference || Product::getByReference($product->reference)) {
+            $product->reference = substr(md5(mt_rand()), 0, 8);
+        }
+    }
+
+    /**
      * Handle the product "created" event.
      *
      * @param  \App\Product  $product

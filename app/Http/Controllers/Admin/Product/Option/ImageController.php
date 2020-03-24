@@ -16,7 +16,7 @@ class ImageController extends \App\Http\Controllers\Controller
             if($product_option = $product->options()->where('product_options.id', $product_option_id)->first())
 
             $images = $product_option->images->map(function($image) use ($product, $product_option) {
-                return ['name' => $image->name, 'size' => $image->size, 'url' => route('product.image.thumbnail', $product->id)];
+                return ['name' => $image->name, 'size' => $image->size, 'url' => route('product.image.thumbnail', $product->id, $product->id, $product->id)];
             });
 
             return $this->sendResponse($images);
@@ -25,7 +25,7 @@ class ImageController extends \App\Http\Controllers\Controller
         abort(404);
     }
 
-    public function show(Request $request, $id) {
+    public function show(Request $request, $product_id, $product_option_id) {
         if(is_numeric($id))
             $image = \App\Model\Image::withTrashed()->find($id);
         else
@@ -61,7 +61,7 @@ class ImageController extends \App\Http\Controllers\Controller
     protected function importFiles(Request $request, $upload_reference, &$error) {
         if($files = $request->file($upload_reference)) {
 
-            if(\App\Library\File::pathWritable(config('app.path.image.upload'))) {
+            if(\App\Library\File::pathWritable(config('app.path.image.upload.product-option'))) {
 
                 //So we can handle singles and multiples the same way
                 if(!is_array($files))
@@ -70,7 +70,7 @@ class ImageController extends \App\Http\Controllers\Controller
                 foreach($files as $file_upload) {
                     $file = \App\Library\File::load($file_upload);
 
-                    if(!$file->save(config('app.path.image.upload'))) {
+                    if(!$file->save(config('app.path.image.upload.product-option'))) {
                         $error = $file->error();
                         return false;
                     }

@@ -4,6 +4,10 @@ class Image extends Base {
 
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
+    protected $attributes = [
+        'active' => true
+    ];
+
     /**
      * New filename (pre-saving)
      *
@@ -53,8 +57,16 @@ class Image extends Base {
      * Path to new file
      * @return string
      */
+    public function getPathAttribute() {
+        return $this->path();
+    }
+
+    /**
+     * Path to new file
+     * @return string
+     */
     public function getNewPathAttribute() {
-        return config('app.path.image.upload') . DIRECTORY_SEPARATOR . $this->new_filename;
+        return config('app.path.image.upload.' . $this->type) . DIRECTORY_SEPARATOR . $this->new_filename;
     }
 
     /**
@@ -82,9 +94,9 @@ class Image extends Base {
      */
     public function path($archive = false) {
         if($archive)
-            return config('app.path.image.archive') . DIRECTORY_SEPARATOR . $this->filename;
+            return config('app.path.image.archive.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename;
 
-        return config('app.path.image.full') . DIRECTORY_SEPARATOR . $this->filename;
+        return config('app.path.image.full.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename;
     }
 
     /**
@@ -101,7 +113,7 @@ class Image extends Base {
      */
     public function deleteFile() {
         if($this->hasFile()) {
-            return rename($this->path(), config('app.path.image.archive') . DIRECTORY_SEPARATOR . $this->filename);
+            return rename($this->path(), config('app.path.image.archive.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename);
         }
 
         return false;
@@ -113,7 +125,7 @@ class Image extends Base {
      */
     public function thumbnail() {
         if($this->hasFile())
-            return \App\Library\Image::thumbnail($this->path());
+            return \App\Library\Image::thumbnail($this);
 
         return false;
     }
@@ -124,7 +136,7 @@ class Image extends Base {
      */
     public function preview() {
         if($this->hasFile())
-            return \App\Library\Image::preview($this->path());
+            return \App\Library\Image::preview($this);
 
         
         return false;
@@ -136,7 +148,19 @@ class Image extends Base {
      */
     public function large() {
         if($this->hasFile())
-            return \App\Library\Image::large($this->path());
+            return \App\Library\Image::large($this);
+
+        
+        return false;
+    }
+
+    /*
+     * Full image
+     * @return \Image|false
+     */
+    public function full() {
+        if($this->hasFile())
+            return \App\Library\Image::full($this);
 
         return false;
     }

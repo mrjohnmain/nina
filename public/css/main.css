@@ -164,5 +164,9 @@ label.btn.toggle-off {
 .bottom-align-container > div {
     position: absolute;
     bottom: 0px;
-    right: 12px;
+    right: 14px;
+}
+
+.image-list {
+  margin-bottom: 10px;
 }

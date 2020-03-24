@@ -56,17 +56,18 @@ class Product extends Base
     }
 
     /*
-     * Image relationsip
-     */
-    public function images() {
-        return $this->hasMany(ProductImage::class);
-    }
-
-    /*
      * Category relationsip
      */
     public function categories() {
-        return $this->belongsToMany(Category::class);
+        return $this->belongsToMany(Category::class, 'product_categories');
+    }
+
+    /*
+     * Check if authorised
+     * @return boolean
+     */
+    public function isAuthorised() {
+        return $this->active || (\Auth::check() && \Auth::user()->admin);
     }
 
     /*
@@ -97,7 +98,7 @@ class Product extends Base
 
                 $attribute->product_attribute_type_id = $request->input('product_attribute_type_id.' . $id);
                 $attribute->content = $request->input('product_attribute_content.' . $id);
-                $attribute->active = $request->input('product_attribute_active.' . $id);
+                $attribute->active = $request->input('product_attribute_active.' . $id) ?: false;
 
                 $this->attributes()->save($attribute);
             }
@@ -122,41 +123,49 @@ class Product extends Base
         if(is_array($request->product_option_id)) {
 
             foreach($request->product_option_id as $id) {
-                $option = false;
 
-                if(is_numeric($id))
-                    $option = ProductOption::find($id);
+                if($request->input('product_option_type_value_id.' . $id)) {
+                    if($product_option_type_value = ProductOptionTypeValue::find($request->input('product_option_type_value_id.' . $id))) {
 
-                if(!$option)
-                    $option = new ProductOption();
+                        $option = false;
 
-                $option->product_option_type_id = $request->input('product_option_type_id.' . $id);
-                $option->content = $request->input('product_option_content.' . $id);
-                $option->quantity = $request->input('product_option_quantity.' . $id);
-                $option->cost = $request->input('product_option_cost.' . $id);
-                $option->active = $request->input('product_option_active.' . $id);
+                        if(is_numeric($id))
+                            $option = ProductOption::find($id);
 
-                $option = $this->options()->save($option);
-            }
+                        if(!$option)
+                            $option = new ProductOption();
 
-            if(is_array($request->input('image_delete.' . $id))) {
-                collect($request->image_delete)->each(function($id) {
-                    if(!is_numeric($id))
-                        return;
+                        $option->product_option_type_value_id = $product_option_type_value->id;
+                        $option->product_option_type_id = $product_option_type_value->product_option_type_id;
+                        $option->content = $request->input('product_option_content.' . $id);
+                        $option->quantity = $request->input('product_option_quantity.' . $id);
+                        $option->cost = $request->input('product_option_cost.' . $id);
+                        $option->active = $request->input('product_option_active.' . $id) ?: false;
 
-                    if($image = $option->images()->where('id', $id)->first())
-                        $image->delete();
-                });
-            }
+                        $option = $this->options()->save($option);
 
-            if(is_array($request->input('image.' . $this->id))) {
-                collect($request->input('image.' . $this->id))->each(function($filename) {
-                    $image = new Image();
-                    $image->new_filename = $filename;
+                        if(is_array($request->input('image-product-option-delete.' . $id))) {
+                            collect($request->image_delete)->each(function($id) {
+                                if(!is_numeric($id))
+                                    return;
 
-                    if($image->hasNewFile())
-                        $option->images()->save($image);
-                });
+                                if($image = $option->images()->where('id', $id)->first())
+                                    $image->delete();
+                            });
+                        }
+
+                        if(is_array($request->input('image-product-option.' . $id))) {
+                            collect($request->input('image-product-option.' . $id))->each(function($filename) use ($option) {
+                                $image = new Image();
+                                $image->new_filename = $filename;
+                                $image->type = 'product-option';
+
+                                if($image->hasNewFile())
+                                    $option->images()->save($image);
+                            });
+                        }
+                    }
+                }
             }
         }
     }
@@ -166,7 +175,7 @@ class Product extends Base
      * @param \Request $request Request
      */
     public function saveImages($request) {
-        if(is_array($request->input('image_delete.' . $this->id))) {
+        if(is_array($request->input('image-product-delete.' . $this->id))) {
             collect($request->image_delete)->each(function($id) {
                 if(!is_numeric($id))
                     return;
@@ -176,9 +185,10 @@ class Product extends Base
             });
         }
 
-        if(is_array($request->input('image.' . $this->id))) {
-            collect($request->input('image.' . $this->id))->each(function($filename) {
+        if(is_array($request->input('image-product.' . $this->id))) {
+            collect($request->input('image-product.' . $this->id))->each(function($filename) {
                 $image = new Image();
+                $image->type = 'product';
                 $image->new_filename = $filename;
 
                 if($image->hasNewFile())
@@ -232,5 +242,14 @@ class Product extends Base
             $this->temp_id = 'product-' . now()->format('YmdHis') . '-' . rand(0, 999);
 
         return $this->temp_id;
+    }
+
+    /**
+     * Get by reference
+     * @param string $reference Reference
+     * @return \App\Product
+     */
+    public static function getByReference($reference) {
+        return self::where('reference', $reference)->first();
     }
 }
