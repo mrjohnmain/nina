@@ -12,7 +12,7 @@
 
         <div class="form-group">
 
-            {!! Form::textarea('content', '', ['placeholder' => 'Content', 'class' => 'form-control']) !!}
+            {!! Form::textarea('content', '', ['placeholder' => 'Content', 'class' => 'form-control', 'rows' => 1, 'cols' => null]) !!}
 
         </div>
 

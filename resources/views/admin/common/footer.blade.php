@@ -1,0 +1,28 @@
+
+<!-- Footer -->
+<footer class="sticky-footer bg-white">
+<div class="container my-auto">
+  <div class="copyright text-center my-auto">
+    <span>&copy; {{ now()->format('Y') }} John Main</span>
+  </div>
+</div>
+</footer>
+<!-- End of Footer -->
+
+<div class="modal fade remote-modal" id="remote-modal" role="dialog" aria-labelledby="generic-label" aria-hidden="true" data-target-index="2">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            
+        </div>
+    </div>
+</div>
+
+<div class="modal fade remote-modal remote-modal-wide" id="remote-modal-wide" role="dialog" aria-labelledby="generic-label" aria-hidden="true" data-target-index="3">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            
+        </div>
+    </div>
+</div>
+
+@include('common.login')

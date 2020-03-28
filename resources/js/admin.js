@@ -3,8 +3,7 @@ $.fn.dataTable.ext.errMode = function (e, settings, techNote, message ) {
 };
 
 require('select2/dist/js/select2.full.min.js');
-
-Dropzone.autoDiscover = false;
+require('dropzone/dist/min/dropzone.min.js');
 
 import Admin from './components/Admin'
 

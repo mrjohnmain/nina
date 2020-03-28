@@ -31,7 +31,7 @@ class ProductController extends Controller
                 abort(403);
 
             if($image = $product->thumbnailImage()) {
-                return $image->response('jpg', 70);
+                return $image;
             }
 
             $text = 'No Thumbnail';

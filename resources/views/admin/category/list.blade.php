@@ -1,6 +1,6 @@
 @if($categories->count())
 
-    <p>Select an category to edit</p>
+    <p>Select a category to edit</p>
 
     <div class="accordion sortable" id="accordion-category" data-url="{{ route('admin.category.sort') }}">
 
@@ -12,17 +12,17 @@
                     <h4 class="mb-0 clickable hover-collapse">
                         <div class="float-right">
 
-                            @if($category->parent)
-
-                                Parent: {{ $category->parent->name }}
-
-                            @endif
-
                             <i class="far fa-{{ $category->active ? 'check-' : '' }}square" title="{{ $category->active ? 'Active' : 'Inactive' }}"></i>
-                            }
+
                         </div>
                         <a data-toggle="collapse" data-target="#category-{{ $category->id }}" aria-expanded="true" aria-controls="category-{{ $category->id }}">
-                            {{ $category->name }}
+                            {{ $category->name }} 
+
+                            @if($category->parent)
+
+                                <span class="small">{{ $category->parents->pluck('name')->implode(' : ') }}</span>
+
+                            @endif
                         </a>
                         <div class="collapse edit-navigation" id="category-{{ $category->id }}">
 

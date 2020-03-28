@@ -8,7 +8,10 @@ require('./bootstrap');
 require("select2/dist/js/select2.full.min.js");
 require('datatables/media/js/jquery.dataTables.min.js');
 require('bootstrap4-toggle/js/bootstrap4-toggle.min.js');
-require('dropzone/dist/min/dropzone.min.js');
+require('jquery-ui-sortable-npm/jquery-ui-sortable.min.js');
+
+import autosize from 'autosize';
+global.autosize = autosize;
 
 import PNotify from 'pnotify/dist/es/PNotify';
 import PNotifyButtons from 'pnotify/dist/es/PNotifyButtons';
@@ -285,7 +288,7 @@ window.confirmCallback = function (message, cb, href) {
         stack: stack_center,
         title: 'Confirmation Needed',
         text: message,
-        icon: 'glyphicon glyphicon-question-sign',
+        icon: 'fas fa-question-circle',
         hide: false,
         modules: {
             Confirm: {
@@ -673,7 +676,7 @@ window.uploadPopup = function () {
         text: 'Upload in progress',
         animation: 'none',
         hide: false,
-        icon: 'glyphicon glyphicon-repeat gly-spin',
+        icon: 'fas fa-sync fa-spin',
         buttons: {
             closer_hover: false,
             sticker: false
@@ -691,7 +694,7 @@ window.uploadCompletePopup = function (name) {
         text: name + ' uploaded successfully. File will be attached once the record is saved.',
         animation: 'none',
         delay: 4000 ,
-        icon: 'glyphicon glyphicon-ok',
+        icon: 'fas fa-check',
         buttons: {
             closer_hover: false,
             sticker: false

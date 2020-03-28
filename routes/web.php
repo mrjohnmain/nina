@@ -26,6 +26,8 @@ Route::group(['middleware' => ['web']], function() {
         Route::post('login', ['as' => 'login', 'uses' => '\App\Http\Controllers\Auth\AjaxController@login']);
     });
 
+    Route::any('logout', 'Auth\LoginController@logout');
+
     Route::group(['middleware' => ['auth']], function() {
 
         Route::group(['prefix' => 'ajax', 'as' => 'ajax.'], function() {
@@ -73,12 +75,16 @@ Route::group(['middleware' => ['web']], function() {
             Route::get('user/list', 'Admin\UserController@list')->name('user.list');
             Route::resource('user', Admin\UserController::class);
 
+            Route::get('category/list', 'Admin\CategoryController@list')->name('category.list');
+            Route::get('category/sort', 'Admin\CategoryController@sort')->name('category.sort');
             Route::get('category/select', 'Admin\CategoryController@select')->name('category.select');
             Route::resource('category', Admin\CategoryController::class);
 
             Route::get('product/list', 'Admin\ProductController@list')->name('product.list');
 
             Route::resource('product', Admin\ProductController::class);
+            Route::resource('product-option-type', Admin\ProductOptionTypeController::class);
+            Route::resource('product-attribute-type', Admin\ProductAttributeTypeController::class);
             Route::resource('product.attribute', Admin\Product\AttributeController::class, ['only' => ['index', 'create', 'edit']]);
             Route::resource('product.option', Admin\Product\OptionController::class, ['only' => ['index', 'create', 'edit']]);
             Route::resource('product.option.image', Admin\Product\Option\ImageController::class, ['only' => ['index', 'show', 'store']]);
@@ -110,8 +116,6 @@ Route::group(['middleware' => ['web']], function() {
             Route::group(['prefix' => 'log', 'as' => 'log.'], function() {
                 Route::get('index', 'Admin\LogController@index')->name('index');
                 Route::get('access', 'Admin\LogController@access')->name('access');
-                Route::get('import', 'Admin\LogController@import')->name('import');
-                Route::get('export', 'Admin\LogController@export')->name('export');
             });
 
         });
