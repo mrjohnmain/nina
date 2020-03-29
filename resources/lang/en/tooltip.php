@@ -15,8 +15,8 @@ return [
 
     'menu' => [
         'home' => 'Return to Home',
-        'design' => 'View / edit your designs',
-        'gallery' => 'Designs shared by other creators',
+        'product' => 'View Products',
+        'category' => 'Browse Categories',
         'faq' => 'Frequently Asked Questions',
         'help' => 'Ask for help',
         'admin' => 'Administration area',

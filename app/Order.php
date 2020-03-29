@@ -29,6 +29,13 @@ class Order extends Base
     }
 
     /*
+     * Currency relationsip
+     */
+    public function currency() {
+        return $this->belongsTo(Currency::class);
+    }
+
+    /*
      * Voucher relationsip
      */
     public function voucher() {

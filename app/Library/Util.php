@@ -3,6 +3,17 @@ namespace App\Library;
 
 class Util {
 
+
+    /**
+     * Find and parse sidebar text
+     * @param string $reference The reference
+     * @return string
+     */
+    public static function sidebar($reference) {
+        return self::parse(__('sidebar.' . $reference));
+    }
+
+
     /**
      * Parse the indents, formatting and linebreaks within a piece of text
      * @param string $text The text

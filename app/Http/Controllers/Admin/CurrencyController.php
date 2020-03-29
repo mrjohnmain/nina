@@ -16,9 +16,9 @@ class CurrencyController extends \App\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.faq.index')
-                    ->with('title', 'Frequently Asked Questions')
-                    ->with('faqs', Faq::orderBy('sequence', 'asc')->get());
+        return view('admin.currency.index')
+                    ->with('title', 'Currencies')
+                    ->with('currencies', Currency::orderBy('name', 'asc')->get());
     }
 
     /**
@@ -28,20 +28,8 @@ class CurrencyController extends \App\Http\Controllers\Controller
      */
     public function list()
     {
-        return view('admin.faq.list')
-                    ->with('faqs', Faq::orderBy('sequence', 'asc')->get());
-    }
-
-    public function doSort(Request $request) {
-        if($request->faq_id && is_array($request->faq_id)) {
-            foreach($request->faq_id as $index => $faq_id) {
-                Faq::where('id', $faq_id)->update(['sequence' => $index + 1]);
-            }
-
-            return $this->sendSuccess();
-        }
-
-        abort(403);
+        return view('admin.currency.list')
+                    ->with('currencies', Currency::orderBy('name', 'asc')->get());
     }
 
     /**
@@ -51,8 +39,8 @@ class CurrencyController extends \App\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        return view('admin.faq.create')
-                    ->with('title', 'Create New FAQ');
+        return view('admin.currency.create')
+                    ->with('title', 'Create New Currency');
     }
 
     /**
@@ -60,10 +48,10 @@ class CurrencyController extends \App\Http\Controllers\Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function store(FaqRequest $request)
+    public function store(CurrencyRequest $request)
     {
-        if($faq = Faq::create($request->all()))
-            return $this->sendSuccess('The FAQ has been created');
+        if($currency = Currency::create($request->all()))
+            return $this->sendSuccess('The Currency has been created');
 
         abort(404);
     }
@@ -73,12 +61,12 @@ class CurrencyController extends \App\Http\Controllers\Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function show(Request $request, $faq_id)
+    public function show(Request $request, $currency_id)
     {
-        if($faq = Faq::find($faq_id)) {
-            return view('admin.faq.show')
-                        ->with('title', 'Editing ' . $faq->name)
-                        ->with('faq', $faq);
+        if($currency = Currency::find($currency_id)) {
+            return view('admin.currency.show')
+                        ->with('title', 'Editing ' . $currency->name)
+                        ->with('currency', $currency);
         }
 
         abort(404);
@@ -89,12 +77,12 @@ class CurrencyController extends \App\Http\Controllers\Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function edit(Request $request, $faq_id)
+    public function edit(Request $request, $currency_id)
     {
-        if($faq = Faq::find($faq_id)) {
-            return view('admin.faq.edit')
-                        ->with('title', 'Editing ' . $faq->name)
-                        ->with('faq', $faq);
+        if($currency = Currency::find($currency_id)) {
+            return view('admin.currency.edit')
+                        ->with('title', 'Editing Currency')
+                        ->with('currency', $currency);
         }
 
         abort(404);
@@ -105,12 +93,12 @@ class CurrencyController extends \App\Http\Controllers\Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function update(FaqRequest $request, $faq_id)
+    public function update(CurrencyRequest $request, $currency_id)
     {
-        if($faq = Faq::find($faq_id)) {
+        if($currency = Currency::find($currency_id)) {
 
-            if($faq->update($request->all()))
-                return $this->sendSuccess('The FAQ has been updated');
+            if($currency->update($request->all()))
+                return $this->sendSuccess('The Currency has been updated');
 
             return $this->sendFailure();
         }
@@ -123,12 +111,12 @@ class CurrencyController extends \App\Http\Controllers\Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function destroy(Request $request, $faq_id)
+    public function destroy(Request $request, $currency_id)
     {
-        if($faq = Faq::find($faq_id)) {
-            $faq->delete();
+        if($currency = Currency::find($currency_id)) {
+            $currency->delete();
 
-            return $this->sendSuccess('The FAQ has been deleted');
+            return $this->sendSuccess('The Currency has been deleted');
         }
 
         abort(404);

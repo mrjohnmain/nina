@@ -1,5 +1,15 @@
 @extends('layouts.admin')
 
+@section('sidebar-actions')
+
+    <ul class="list-unstyled">
+        
+        <li>{!! link_to_route('admin.faq.create', 'Add New', [], ['title' => 'Click to create new FAQ', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
+
+    </ul>
+
+@endsection
+
 @section('content')
 
     <div class="card">
@@ -22,15 +32,5 @@
         </div>
 
     </div>
-
-@endsection
-
-@section('sidebar-actions')
-
-    <ul class="list-unstyled">
-        
-        {!! link_to_route('admin.faq.create', 'Add New', [], ['title' => 'Click to create new FAQ', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
-
-    </ul>
 
 @endsection

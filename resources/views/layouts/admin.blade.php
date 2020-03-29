@@ -37,7 +37,21 @@
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
 
-                    @yield('content')
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+
+                                @yield('content')
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                @include('common.sidebar')
+
+                            </div>
+                        </div>
+                    </div>
 
                 </div>
                 <!-- /.container-fluid -->

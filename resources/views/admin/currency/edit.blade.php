@@ -1,0 +1,49 @@
+{!! Form::open(['route' => ['admin.currency.update', $currency->id], 'method' => 'put', 'class' => 'currency-update ajax-form', 'data-load' => '.currency-list']) !!}
+
+    <div class="modal-header">
+        <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+
+        <div class="form-group">
+
+            {!! Form::text('name', $currency->name, ['placeholder' => 'Name', 'class' => 'form-control required']) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            {!! Form::text('symbol', $currency->symbol, ['placeholder' => 'Symbol', 'class' => 'form-control required']) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            {!! Form::number('exchange_rate', $currency->exchange_rate, ['placeholder' => 'Exchange Rate', 'class' => 'form-control required', 'step' => 'any']) !!}
+
+        </div>
+
+        <div class="form-group">
+            <label>
+                {!! Form::hidden('active', 0) !!}
+                {!! Form::checkbox('active', 1, $currency->active, ['title' => 'Active']) !!}
+                Active
+            </label>
+        </div>
+    </div>
+    <div class="modal-footer">
+
+        <div class="text-right margin-top">
+
+            <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
+
+            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+
+        </div>
+
+    </div>
+
+{!! Form::close() !!}

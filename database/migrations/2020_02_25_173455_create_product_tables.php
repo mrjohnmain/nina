@@ -48,6 +48,7 @@ class CreateProductTables extends Migration
             $table->string('name');
             $table->string('symbol');
             $table->decimal('exchange_rate', 10, 2)->default(1);
+            $table->boolean('active')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });
@@ -182,6 +183,7 @@ class CreateProductTables extends Migration
             $table->increments('id');
             $table->string('name');
             $table->decimal('value', 10, 2)->default(0);
+            $table->boolean('active')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });

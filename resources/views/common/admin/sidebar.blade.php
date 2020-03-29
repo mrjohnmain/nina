@@ -27,7 +27,7 @@
 
             <li>{!! link_to_route('admin.text.index', 'Site Text', [], ['title' => 'Click to manage site text']) !!}</li>
 
-            <li>{!! link_to_route('admin.vat.index', 'VAT Rates', [], ['title' => 'Click to manage VAT Rates']) !!}</li>
+            <li>{!! link_to_route('admin.vat-rate.index', 'VAT Rates', [], ['title' => 'Click to manage VAT Rates']) !!}</li>
 
             <li>{!! link_to_route('admin.currency.index', 'Currencies', [], ['title' => 'Click to manage currencies']) !!}</li>
 

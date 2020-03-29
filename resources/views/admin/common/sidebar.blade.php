@@ -94,7 +94,7 @@
         </a>
         <div id="finance" class="collapse" data-parent="#admin-sidebar">
             <div class="bg-white py-2 collapse-inner rounded">
-                {!! link_to_route('admin.vat.index', 'VAT Rates', [], ['class' => 'collapse-item active']) !!}
+                {!! link_to_route('admin.vat-rate.index', 'VAT Rates', [], ['class' => 'collapse-item active']) !!}
                 <div class="collapse-divider"></div>
                 {!! link_to_route('admin.currency.index', 'Currencies', [], ['class' => 'collapse-item']) !!}
             </div>

@@ -1,0 +1,38 @@
+@extends('layouts.admin')
+
+@section('sidebar-content')
+
+    <p>{!! \App\Library\Util::sidebar('vat-rate') !!}</p>
+
+    <p>{!! \App\Helper\Text::embed('vat-rate-index') !!}</p>
+
+@endsection
+
+@section('sidebar-actions')
+
+    <ul class="list-unstyled">
+        
+        <li>{!! link_to_route('admin.vat-rate.create', 'Add New', [], ['title' => 'Click to create Rate', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
+
+    </ul>
+
+@endsection
+
+@section('content')
+
+    <div class="card">
+        <div class="card-header">{{ $title }}</div>
+
+        <div class="card-body">
+    
+            <div class="vat-rate-list" data-url="{{ route('admin.vat-rate.list') }}">
+
+                @include('admin.vat-rate.list')
+
+            </div>
+
+        </div>
+
+    </div>
+
+@endsection

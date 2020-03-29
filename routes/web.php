@@ -89,7 +89,11 @@ Route::group(['middleware' => ['web']], function() {
             Route::resource('product.option', Admin\Product\OptionController::class, ['only' => ['index', 'create', 'edit']]);
             Route::resource('product.option.image', Admin\Product\Option\ImageController::class, ['only' => ['index', 'show', 'store']]);
             Route::resource('product.image', Admin\Product\ImageController::class, ['only' => ['index', 'show', 'store']]);
-            Route::resource('vat', Admin\VatController::class);
+
+            Route::get('vat-rate/list', 'Admin\VatRateController@list')->name('vat-rate.list');
+            Route::resource('vat-rate', Admin\VatRateController::class);
+
+            Route::get('currency/list', 'Admin\CurrencyController@list')->name('currency.list');
             Route::resource('currency', Admin\CurrencyController::class);
 
             Route::get('order/{id}/ship', 'Admin\OrderController@ship')->name('order.ship');

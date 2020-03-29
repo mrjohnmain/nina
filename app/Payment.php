@@ -19,4 +19,11 @@ class Payment extends Base
     public function order() {
         return $this->belongsTo(Order::class);
     }
+
+    /*
+     * Currency relationsip
+     */
+    public function currency() {
+        return $this->belongsTo(Currency::class);
+    }
 }
