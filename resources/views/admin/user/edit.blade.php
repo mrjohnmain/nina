@@ -21,13 +21,6 @@
 
         </div>
 
-        <div class="form-group">
-            <label>Max Designs ({{ $user->designs()->active()->count() }} Active) </label>
-
-            {!! Form::selectRange('max_designs', 1, 100, $user->max_designs, ['class' => 'form-control max-designs']) !!}
-
-        </div>
-
         <div class="password-container collapse" id="password-{{ $user->id }}">
 
             <div class="form-group">
@@ -45,14 +38,6 @@
                 <i class="fa fa-key"></i>
                 Change Password
             </button>
-        </div>
-
-        <div class="form-group">
-            <label>
-                {!! Form::hidden('full_access', 0) !!}
-                {!! Form::checkbox('full_access', 1, $user->full_access, ['title' => 'Full Access']) !!}
-                Full Access
-            </label>
         </div>
 
         <div class="form-group">

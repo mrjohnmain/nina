@@ -3,7 +3,7 @@
         <tr>
             <th>Name</th>
             <th>Email</th>
-            <th>Designs</th>
+            <th>Orders</th>
             <th>Active</th>
             <th>Full Access</th>
             <th>Admin</th>
@@ -16,7 +16,7 @@
         <tr class="record-container">
             <td>{{ $user->name }}</td>
             <td>{{ $user->email }}</td>
-            <td>{{ $user->designs()->count() }}</td>
+            <td>{{ $user->orders()->count() }}</td>
             <td><i class="far fa-{{ $user->active ? 'check-' : '' }}square" title="{{ $user->active ? 'Active' : 'Inactive' }}"></i></td>
             <td><i class="far fa-{{ $user->full_access ? 'check-' : '' }}square" title="{{ $user->full_access ? 'Active' : 'Inactive' }}"></i></td>
             <td><i class="far fa-{{ $user->admin ? 'check-' : '' }}square" title="{{ $user->admin ? 'Active' : 'Inactive' }}"></i></td>
@@ -37,7 +37,7 @@
         <tr>
             <th>Name</th>
             <th>Email</th>
-            <th>Designs</th>
+            <th>Orders</th>
             <th>Active</th>
             <th>Full Access</th>
             <th>Admin</th>

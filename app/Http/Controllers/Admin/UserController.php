@@ -101,8 +101,6 @@ class UserController extends \App\Http\Controllers\Controller
             $input = [
                 'name' => $request->name,
                 'email' => $request->email,
-                'max_designs' => $request->max_designs,
-                'full_access' => $request->full_access ? true : false,
                 'admin' => $request->admin ? true : false,
                 'active' => $request->active ? true : false,
             ];

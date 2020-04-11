@@ -22,21 +22,6 @@
         </div>
 
         <div class="form-group">
-            <label>Max Designs</label>
-
-            {!! Form::selectRange('max_designs', 1, 100, config('app.default.user.max-designs'), ['class' => 'form-control max-designs']) !!}
-
-        </div>
-
-        <div class="form-group">
-            <label>
-                {!! Form::hidden('full_access', 0) !!}
-                {!! Form::checkbox('full_access', 1, false, ['title' => 'Full Access']) !!}
-                Full Access
-            </label>
-        </div>
-
-        <div class="form-group">
             <label>
                 {!! Form::hidden('admin', 0) !!}
                 {!! Form::checkbox('admin', 1, false, ['title' => 'Admin']) !!}

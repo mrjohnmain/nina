@@ -24,11 +24,6 @@
 
             </div>
 
-            <div class="text-right margin-top">
-
-
-            </div>
-
         </div>
 
     </div>

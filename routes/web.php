@@ -39,6 +39,7 @@ Route::group(['middleware' => ['web']], function() {
         });
 
         Route::resource('user', UserController::class)->only(['show', 'edit', 'update']);
+        Route::resource('user.address', User\AddressController::class);
 
         Route::get('help/{id}/close', 'HelpController@close')->name('help.close');
         Route::get('help/{id}/reopen', 'HelpController@reopen')->name('help.reopen');
@@ -71,6 +72,8 @@ Route::group(['middleware' => ['web']], function() {
         Route::group(['middleware' => ['admin'], 'prefix' => 'admin', 'as' => 'admin.'], function() {
 
             Route::get('/', 'AdminController@index')->name('index');
+
+            Route::get('search', 'AdminController@search')->name('search');
 
             Route::get('user/list', 'Admin\UserController@list')->name('user.list');
             Route::resource('user', Admin\UserController::class);

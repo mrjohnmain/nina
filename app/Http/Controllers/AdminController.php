@@ -17,4 +17,15 @@ class AdminController extends Controller
                     ->with('title', 'Administration')
                     ->with('access_logs', \App\Helper\Log::accessByUser());
     }
+    /**
+     * Search
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function search()
+    {
+        return view('admin.search')
+                    ->with('title', 'Search')
+                    ->with('access_logs', \App\Helper\Log::accessByUser());
+    }
 }

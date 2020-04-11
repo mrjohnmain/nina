@@ -115,12 +115,13 @@ return [
     */
     'site-text' => [
         'home' => 'Home Page',
-        'design-index' => 'Design Listing',
-        'design-show' => 'Design Editor',
-        'design-import' => 'Design Importer',
-        'design-max' => 'Design Limit',
+        'category-index' => 'Category Listing',
+        'product-index' => 'Product Listing',
+        'product-show' => 'Product Display',
         'faq-index' => 'FAQ Listing',
-        'gallery-index' => 'Gallery',
+        'basket-index' => 'Basket',
+        'checkout-index' => 'Checkout',
+        'checkout-complete' => 'Checkout Complete',
         'help-index' => 'Help Listing',
         'help-show' => 'Help Ticket',
         'help-create' => 'Help Create',

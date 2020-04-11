@@ -42,6 +42,28 @@ class Order extends Base
         return $this->belongsTo(Voucher::class);
     }
 
+    /**
+     * Scope a query to only include new records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeNew($query)
+    {
+        return $query->whereNull('shipped_at')->whereNull('charged_at')->whereNull('cancelled_at');
+    }
+
+    /**
+     * Scope a query to order by date
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('id', 'asc');
+    }
+
     /*
      * Ship
      * @return boolean

@@ -61,6 +61,17 @@ class Help extends Base
         return $query->whereNotNull('completed_at');
     }
 
+    /**
+     * Scope a query to order by date
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('id', 'desc');
+    }
+
     /*
      * Check if closed
      * @return boolean
