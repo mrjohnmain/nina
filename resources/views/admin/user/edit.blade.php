@@ -1,5 +1,5 @@
-{!! Form::open(['route' => ['admin.user.update', $user->id], 'method' => 'put', 'class' => 'user-update ajax-form', 'data-load' => '.user-list']) !!}
-    {!! Form::hidden('user_id', $user->id, ['class' => 'user-id']) !!}
+{!! Form::open(['route' => ['admin.user.update', $user_record->id], 'method' => 'put', 'class' => 'user-update ajax-form', 'data-load' => '.user-list']) !!}
+    {!! Form::hidden('user_id', $user_record->id, ['class' => 'user-id']) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
@@ -11,17 +11,17 @@
 
         <div class="form-group">
 
-            {!! Form::text('name', $user->name, ['placeholder' => 'Name', 'class' => 'form-control required']) !!}
+            {!! Form::text('name', $user_record->name, ['placeholder' => 'Name', 'class' => 'form-control required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::text('email', $user->email, ['placeholder' => 'Email', 'class' => 'form-control required email']) !!}
+            {!! Form::text('email', $user_record->email, ['placeholder' => 'Email', 'class' => 'form-control required email']) !!}
 
         </div>
 
-        <div class="password-container collapse" id="password-{{ $user->id }}">
+        <div class="password-container collapse" id="password-{{ $user_record->id }}">
 
             <div class="form-group">
                 {!! Form::password('password1', ['class' => 'form-control password1 ignore password', 'id' => 'password1', 'placeholder' => 'Password']) !!}
@@ -33,27 +33,43 @@
 
         </div>
 
-        <div class="text-right margin-top">
-            <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user->id }}" aria-expanded="true" aria-controls="password-{{ $user->id }}">
+        <div class="text-right margin-top margin-bottom">
+            <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user_record->id }}" aria-expanded="true" aria-controls="password-{{ $user_record->id }}">
                 <i class="fa fa-key"></i>
                 Change Password
             </button>
         </div>
 
         <div class="form-group">
-            <label>
-                {!! Form::hidden('admin', 0) !!}
-                {!! Form::checkbox('admin', 1, $user->admin, ['title' => 'Admin']) !!}
-                Admin
-            </label>
+
+            {!! Form::text('telephone_home[billing]', $user_record->address_billing->telephone_home, ['placeholder' => 'Home Telephone', 'class' => 'form-control required email']) !!}
+
         </div>
 
         <div class="form-group">
-            <label>
-                {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, $user->active, ['title' => 'Active']) !!}
-                Active
-            </label>
+
+            {!! Form::text('telephone_mobile[billing]', $user_record->address_billing->telephone_mobile, ['placeholder' => 'Mobile Telephone', 'class' => 'form-control required email']) !!}
+
+        </div>
+
+        @include('user.address.edit')
+
+        <div class="margin-top">
+
+            <div class="float-right form-group">
+                <label>
+                    {!! Form::hidden('active', 0) !!}
+                    {!! Form::checkbox('active', 1, $user_record->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    {!! Form::hidden('admin', 0) !!}
+                    {!! Form::checkbox('admin', 1, $user_record->admin, ['title' => 'Admin', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Admin', 'data-off' => 'Admin', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
         </div>
 
     </div>

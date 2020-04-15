@@ -11,7 +11,7 @@ class AdminController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
         return view('admin.index')
                     ->with('title', 'Administration')
@@ -22,10 +22,10 @@ class AdminController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function search()
+    public function search(Request $request)
     {
         return view('admin.search')
                     ->with('title', 'Search')
-                    ->with('access_logs', \App\Helper\Log::accessByUser());
+                    ->with('search_term', $request->search_term);
     }
 }

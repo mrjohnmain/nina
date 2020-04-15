@@ -53295,9 +53295,10 @@ $().ready(function () {
    * Resets dirty flag
    */
 
-  $('.modal').on('shown.bs.modal', function () {
+  $('.modal').on('shown.bs.modal', function (e) {
     is_clicked = false;
     dirty = false;
+    $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
   });
   $('.sortable').sortable({
     update: function update(event, ui) {
@@ -54182,6 +54183,28 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/control.js":
+/*!*********************************!*\
+  !*** ./resources/js/control.js ***!
+  \*********************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+$().ready(function () {
+  /*
+   * Toggle delivery address
+   */
+  $(document).on('change', '.use-address-billing', function (e) {
+    if ($(this).is(':checked')) {
+      $('.address-delivery').addClass('hidden');
+    } else {
+      $('.address-delivery').removeClass('hidden');
+    }
+  });
+});
+
+/***/ }),
+
 /***/ "./resources/js/frontend.js":
 /*!**********************************!*\
   !*** ./resources/js/frontend.js ***!
@@ -54261,16 +54284,17 @@ $().ready(function () {
 /***/ }),
 
 /***/ 1:
-/*!******************************************************************************************************************!*\
-  !*** multi ./resources/js/app.js ./resources/js/frontend.js ./resources/js/router.js ./resources/js/checkout.js ***!
-  \******************************************************************************************************************/
+/*!********************************************************************************************************************************************!*\
+  !*** multi ./resources/js/app.js ./resources/js/frontend.js ./resources/js/router.js ./resources/js/checkout.js ./resources/js/control.js ***!
+  \********************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 __webpack_require__(/*! /Users/john/websites/painting/resources/js/app.js */"./resources/js/app.js");
 __webpack_require__(/*! /Users/john/websites/painting/resources/js/frontend.js */"./resources/js/frontend.js");
 __webpack_require__(/*! /Users/john/websites/painting/resources/js/router.js */"./resources/js/router.js");
-module.exports = __webpack_require__(/*! /Users/john/websites/painting/resources/js/checkout.js */"./resources/js/checkout.js");
+__webpack_require__(/*! /Users/john/websites/painting/resources/js/checkout.js */"./resources/js/checkout.js");
+module.exports = __webpack_require__(/*! /Users/john/websites/painting/resources/js/control.js */"./resources/js/control.js");
 
 
 /***/ })

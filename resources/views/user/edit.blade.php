@@ -32,12 +32,26 @@
 
         </div>
 
-        <div class="text-right margin-top">
+        <div class="text-right margin-top margin-bottom">
             <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user->id }}" aria-expanded="true" aria-controls="password-{{ $user->id }}">
                 <i class="fa fa-key"></i>
                 Change Password
             </button>
         </div>
+
+        <div class="form-group">
+
+            {!! Form::text('telephone_home[billing]', $user->address_billing->telephone_home, ['placeholder' => 'Home Telephone', 'class' => 'form-control required email']) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            {!! Form::text('telephone_mobile[billing]', $user->address_billing->telephone_mobile, ['placeholder' => 'Mobile Telephone', 'class' => 'form-control required email']) !!}
+
+        </div>
+
+        @include('user.address.edit', ['user_record' => $user])
 
     </div>
     <div class="modal-footer">

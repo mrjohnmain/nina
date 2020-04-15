@@ -33,7 +33,8 @@ mix.js([
     'resources/js/app.js',
     'resources/js/frontend.js',
     'resources/js/router.js',
-    'resources/js/checkout.js'
+    'resources/js/checkout.js',
+    'resources/js/control.js'
 ], 'public/js/app.js');
 
 mix.styles([

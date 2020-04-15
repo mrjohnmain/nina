@@ -151,9 +151,11 @@ $().ready(function() {
     /*
      * Resets dirty flag
      */
-    $('.modal').on('shown.bs.modal', function () {
+    $('.modal').on('shown.bs.modal', function (e) {
         is_clicked = false;
         dirty = false;
+
+        $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
     });
 
     $('.sortable').sortable({

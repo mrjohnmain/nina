@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class User extends Authenticatable
 {
     use Billable, Notifiable, SoftDeletes;
+    use \App\Trt\Active;
 
     /**
      * The attributes that aren't mass assignable.
@@ -36,6 +37,13 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    /*
+     * Address relationsip
+     */
+    public function addresses() {
+        return $this->hasMany(Address::class);
+    }
 
     /*
      * Basket relationsip
@@ -85,5 +93,74 @@ class User extends Authenticatable
      */
     public function canAddDesign() {
         return $this->designs()->active()->count() < $this->max_designs;
+    }
+
+    /*
+     * Shipping address
+     * @return Address
+     */
+    public function getAddressBillingAttribute() {
+        if($address = $this->addresses()->billing()->first())
+            return $address;
+
+        return new Address;
+    }
+
+    /*
+     * Delivery address
+     * @return Address
+     */
+    public function getAddressDeliveryAttribute() {
+        if($address = $this->addresses()->delivery()->first())
+            return $address;
+
+        return $this->address_billing;
+    }
+
+    /*
+     * Get address of type
+     * @param string [$type=billing] Type
+     * @return Address
+     */
+    public function getAddress($type = 'billing') {
+        if($type == 'billing') {
+
+            if($address = $this->addresses()->billing()->first())
+                return $address;
+
+            return new Address(['user_id' => $this->id, 'billing' => true]);
+        }
+
+        if($address = $this->addresses()->delivery()->first())
+            return $address;
+
+        return new Address(['user_id' => $this->id, 'delivery' => true]);
+    }
+
+    /*
+     * Save address
+     * @param \Request $request Request
+     * @return void
+     */
+    public function saveAddress($request) {
+        $address_types = $request->use_address_billing ? ['billing'] : ['billing', 'delivery'];
+
+        foreach($address_types as $address_type) {
+
+            $address = $this->getAddress($address_type);
+
+            $address->line_1 = $request->input('line_1.' . $address_type);
+            $address->line_2 = $request->input('line_2.' . $address_type);
+            $address->town = $request->input('town.' . $address_type);
+            $address->county = $request->input('county.' . $address_type);
+            $address->postcode = $request->input('postcode.' . $address_type);
+            $address->telephone_home = $request->input('telephone_home.' . $address_type);
+            $address->telephone_mobile = $request->input('telephone_mobile.' . $address_type);
+            $address->save();
+        }
+
+        if($request->use_address_billing) {
+            $this->addresses()->delivery()->delete();
+        }
     }
 }

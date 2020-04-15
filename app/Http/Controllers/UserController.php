@@ -51,8 +51,10 @@ class UserController extends \App\Http\Controllers\Controller
             if($request->password)
                 $input['password'] = \Hash::make($request->password);
 
-            if($user->update($input))
-                return $this->sendSuccess('The User has been updated');
+            if($user->update($input)) {
+                $user->saveAddress($request);
+                return $this->sendSuccess('Your profile has been updated');
+            }
 
             return $this->sendFailure();
         }

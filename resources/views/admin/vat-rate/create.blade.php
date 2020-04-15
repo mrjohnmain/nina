@@ -20,11 +20,10 @@
 
         </div>
 
-        <div class="form-group">
+        <div class="form-group text-right">
             <label>
                 {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, false, ['title' => 'Active']) !!}
-                Active
+                {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
             </label>
         </div>
     </div>

@@ -50,6 +50,8 @@ class UserController extends \App\Http\Controllers\Controller
     public function store(UserRequest $request)
     {
         if($user = User::create($request->all())) {
+            $user->saveAddress($request);
+
             $user->notify(new \App\Notifications\User\Password());
             return $this->sendSuccess('The user has been created');
         }
@@ -67,7 +69,7 @@ class UserController extends \App\Http\Controllers\Controller
         if($user = User::find($user_id)) {
             return view('admin.user.show')
                         ->with('title', 'Editing ' . $user->name)
-                        ->with('user', $user);
+                        ->with('user_record', $user);
         }
 
         abort(404);
@@ -83,7 +85,7 @@ class UserController extends \App\Http\Controllers\Controller
         if($user = User::find($user_id)) {
             return view('admin.user.edit')
                         ->with('title', 'Editing ' . $user->name)
-                        ->with('user', $user);
+                        ->with('user_record', $user);
         }
 
         abort(404);
@@ -108,8 +110,11 @@ class UserController extends \App\Http\Controllers\Controller
             if($request->password)
                 $input['password'] = \Hash::make($request->password);
 
-            if($user->update($input))
+            if($user->update($input)) {
+                $user->saveAddress($request);
+
                 return $this->sendSuccess('The User has been updated');
+            }
 
             return $this->sendFailure();
         }

@@ -21,20 +21,24 @@
 
         </div>
 
-        <div class="form-group">
-            <label>
-                {!! Form::hidden('admin', 0) !!}
-                {!! Form::checkbox('admin', 1, false, ['title' => 'Admin']) !!}
-                Admin
-            </label>
-        </div>
+        @include('user.address.edit', ['user_record' => new \App\User()])
 
-        <div class="form-group">
-            <label>
-                {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, true, ['title' => 'Active']) !!}
-                Active
-            </label>
+        <div class="margin-top">
+
+            <div class="float-right form-group">
+                <label>
+                    {!! Form::hidden('active', 0) !!}
+                    {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    {!! Form::hidden('admin', 0) !!}
+                    {!! Form::checkbox('admin', 1, false, ['title' => 'Admin', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Admin', 'data-off' => 'Admin', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
         </div>
 
     </div>

@@ -1,7 +1,7 @@
 <?php namespace App;
 
 /**
- * @package QuiqCare
+ * @package Ecom
  * @author John Main <john@johnmain.co.uk>
  */
 abstract class Base extends \Eloquent {

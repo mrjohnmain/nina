@@ -64,6 +64,39 @@ class Order extends Base
         return $query->orderBy('id', 'asc');
     }
 
+    /**
+     * Scope a query to only include shipped records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeShipped($query)
+    {
+        return $query->whereNotNull('shipped_at', true);
+    }
+
+    /**
+     * Scope a query to only include charged records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeCharged($query)
+    {
+        return $query->whereNotNull('charged_at', true);
+    }
+
+    /**
+     * Scope a query to only include cancelled records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeCancelled($query)
+    {
+        return $query->whereNotNull('cancelled_at', true);
+    }
+
     /*
      * Ship
      * @return boolean

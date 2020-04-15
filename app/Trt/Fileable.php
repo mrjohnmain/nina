@@ -1,7 +1,7 @@
 <?php namespace App\Trt;
 
 /**
- * @package QuiqCare
+ * @package Ecom
  * @author John Main <john@johnmain.co.uk>
  */
 trait Fileable {

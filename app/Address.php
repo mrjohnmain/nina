@@ -17,4 +17,34 @@ class Address extends Base
     public function orders() {
         return $this->hasMany(Order::class);
     }
+
+    /**
+     * Scope a query to only include billing records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeBilling($query)
+    {
+        return $query->where('billing', true);
+    }
+
+    /**
+     * Scope a query to only include delivery records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeDelivery($query)
+    {
+        return $query->where('delivery', true);
+    }
+
+    /*
+     * Use billing address?
+     * @return boolean
+     */
+    public function getUseBillingAttribute() {
+        return !$this->exists;
+    }
 }
