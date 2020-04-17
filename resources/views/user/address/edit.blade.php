@@ -11,100 +11,92 @@
 
     <div class="tab-content">
 
-        <div class="tab-pane fade show active" id="address-billing" role="tabpanel" aria-labelledby="address-billing-tab">
+        <div class="tab-pane fade card show active" id="address-billing" role="tabpanel" aria-labelledby="address-billing-tab">
 
-            <div class="card">
+            <div class="card-body">
 
-                <div class="card-body">
+                @if($address_billing = $user_record->getAddress('billing'))
 
-                    @if($address_billing = $user_record->getAddress('billing'))
+                    <div class="form-group">
 
-                        <div class="form-group">
+                        {!! Form::text('line_1[billing]', $address_billing->line_1, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
 
-                            {!! Form::text('line_1[billing]', $address_billing->line_1, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
+                    </div>
 
-                        </div>
+                    <div class="form-group">
 
-                        <div class="form-group">
+                        {!! Form::text('line_2[billing]', $address_billing->line_2, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
 
-                            {!! Form::text('line_2[billing]', $address_billing->line_2, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
+                    </div>
 
-                        </div>
+                    <div class="form-group">
 
-                        <div class="form-group">
+                        {!! Form::text('town[billing]', $address_billing->town, ['placeholder' => 'Town', 'class' => 'form-control']) !!}
 
-                            {!! Form::text('town[billing]', $address_billing->town, ['placeholder' => 'Town', 'class' => 'form-control']) !!}
+                    </div>
 
-                        </div>
+                    <div class="form-group">
 
-                        <div class="form-group">
+                        {!! Form::text('county[billing]', $address_billing->county, ['placeholder' => 'County', 'class' => 'form-control']) !!}
 
-                            {!! Form::text('county[billing]', $address_billing->county, ['placeholder' => 'County', 'class' => 'form-control']) !!}
+                    </div>
 
-                        </div>
+                    <div class="form-group">
 
-                        <div class="form-group">
+                        {!! Form::text('postcode[billing]', $address_billing->postcode, ['placeholder' => 'Postcode', 'class' => 'form-control']) !!}
 
-                            {!! Form::text('postcode[billing]', $address_billing->postcode, ['placeholder' => 'Postcode', 'class' => 'form-control']) !!}
+                    </div>
 
-                        </div>
-
-                    @endif
-
-                </div>
+                @endif
 
             </div>
 
         </div>
 
-        <div class="tab-pane fade" id="address-delivery" role="tabpanel" aria-labelledby="address-delivery-tab">
+        <div class="tab-pane fade card" id="address-delivery" role="tabpanel" aria-labelledby="address-delivery-tab">
 
-            <div class="card">
+            <div class="card-body">
 
-                <div class="card-body">
+                @if($address_delivery = $user_record->getAddress('delivery'))
 
-                    @if($address_delivery = $user_record->getAddress('delivery'))
+                    <div class="form-group">
+
+                        <label>
+                            {!! Form::hidden('use_address_billing', 0) !!}
+                            {!! Form::checkbox('use_address_billing', 1, $address_delivery->use_billing, ['title' => 'Use Billing Address', 'class' => 'use-address-billing']) !!}
+                            Use Billing Address
+                        </label>
+                    </div>
+
+                    <div class="address-delivery {{ $address_delivery->use_billing ? 'hidden' : '' }}">
 
                         <div class="form-group">
 
-                            <label>
-                                {!! Form::hidden('use_address_billing', 0) !!}
-                                {!! Form::checkbox('use_address_billing', 1, $address_delivery->use_billing, ['title' => 'Use Billing Address', 'class' => 'use-address-billing']) !!}
-                                Use Billing Address
-                            </label>
+                            {!! Form::text('line_1[delivery]', $address_delivery->line_1, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
+
                         </div>
 
-                        <div class="address-delivery {{ $address_delivery->use_billing ? 'hidden' : '' }}">
+                        <div class="form-group">
 
-                            <div class="form-group">
+                            {!! Form::text('line_2[delivery]', $address_delivery->line_2, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
 
-                                {!! Form::text('line_1[delivery]', $address_delivery->line_1, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
+                        </div>
 
-                            </div>
+                        <div class="form-group">
 
-                            <div class="form-group">
+                            {!! Form::text('town[delivery]', $address_delivery->town, ['placeholder' => 'Town', 'class' => 'form-control']) !!}
 
-                                {!! Form::text('line_2[delivery]', $address_delivery->line_2, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
+                        </div>
 
-                            </div>
+                        <div class="form-group">
 
-                            <div class="form-group">
+                            {!! Form::text('county[delivery]', $address_delivery->county, ['placeholder' => 'County', 'class' => 'form-control']) !!}
 
-                                {!! Form::text('town[delivery]', $address_delivery->town, ['placeholder' => 'Town', 'class' => 'form-control']) !!}
+                        </div>
 
-                            </div>
+                        <div class="form-group">
 
-                            <div class="form-group">
-
-                                {!! Form::text('county[delivery]', $address_delivery->county, ['placeholder' => 'County', 'class' => 'form-control']) !!}
-
-                            </div>
-
-                            <div class="form-group">
-
-                                {!! Form::text('postcode[delivery]', $address_delivery->postcode, ['placeholder' => 'Postcode', 'class' => 'form-control']) !!}
-
-                            </div>
+                            {!! Form::text('postcode[delivery]', $address_delivery->postcode, ['placeholder' => 'Postcode', 'class' => 'form-control']) !!}
 
                         </div>
 

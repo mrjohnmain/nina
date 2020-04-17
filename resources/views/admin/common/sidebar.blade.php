@@ -32,7 +32,7 @@
     <!-- Nav Item - Charts -->
     <li class="nav-item">
         <a class="nav-link" href="{{ route('admin.user.index') }}">
-            <i class="fas fa-fw fa-chart-area"></i>
+            <i class="fas fa-fw fa-users"></i>
             <span>Users</span>
         </a>
     </li>
@@ -40,7 +40,7 @@
     <!-- Nav Item - Charts -->
     <li class="nav-item">
         <a class="nav-link" href="{{ route('admin.user.index') }}">
-            <i class="fas fa-fw fa-chart-area"></i>
+            <i class="fas fa-fw fa-shopping-cart"></i>
             <span>Orders</span>
         </a>
     </li>
@@ -48,7 +48,7 @@
     <!-- Nav Item - Charts -->
     <li class="nav-item">
         <a class="nav-link" href="{{ route('admin.category.index') }}">
-            <i class="fas fa-fw fa-chart-area"></i>
+            <i class="fas fa-fw fa-comments"></i>
             <span>Help</span>
         </a>
     </li>
@@ -64,14 +64,14 @@
     <!-- Nav Item - Pages Collapse Menu -->
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#product" aria-expanded="true" aria-controls="product">
-            <i class="fas fa-fw fa-cog"></i>
+            <i class="fas fa-fw fa-shopping-bag"></i>
             <span>Products</span>
         </a>
         <div id="product" class="collapse" data-parent="#admin-sidebar">
             <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header">Custom Components:</h6>
                 {!! link_to_route('admin.product.index', 'Listing', [], ['class' => 'collapse-item active']) !!}
                 <div class="collapse-divider"></div>
+                <h6 class="collapse-header">Components</h6>
                 {!! link_to_route('admin.product-option-type.index', 'Option Types', [], ['class' => 'collapse-item']) !!}
                 {!! link_to_route('admin.product-attribute-type.index', 'Attribute Types', [], ['class' => 'collapse-item']) !!}
             </div>
@@ -81,7 +81,7 @@
     <!-- Nav Item - Charts -->
     <li class="nav-item">
         <a class="nav-link" href="{{ route('admin.category.index') }}">
-            <i class="fas fa-fw fa-chart-area"></i>
+            <i class="fas fa-fw fa-tags"></i>
             <span>Categories</span>
         </a>
     </li>
@@ -89,7 +89,7 @@
     <!-- Nav Item - Pages Collapse Menu -->
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#finance" aria-expanded="true" aria-controls="finance">
-            <i class="fas fa-fw fa-cog"></i>
+            <i class="fas fa-fw fa-money-bill"></i>
             <span>Finance</span>
         </a>
         <div id="finance" class="collapse" data-parent="#admin-sidebar">
@@ -112,7 +112,7 @@
     <!-- Nav Item - Charts -->
     <li class="nav-item">
         <a class="nav-link" href="{{ route('admin.faq.index') }}">
-            <i class="fas fa-fw fa-chart-area"></i>
+            <i class="fas fa-fw fa-question"></i>
             <span>FAQ</span>
         </a>
     </li>
@@ -120,7 +120,7 @@
     <!-- Nav Item - Charts -->
     <li class="nav-item">
         <a class="nav-link" href="{{ route('admin.text.index') }}">
-            <i class="fas fa-fw fa-chart-area"></i>
+            <i class="fa fa-fw fa-pen"></i>
             <span>Site Text</span>
         </a>
     </li>

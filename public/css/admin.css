@@ -6,6 +6,14 @@
     font-size: 40px;
 }
 
+.admin-menu {
+
+}
+
+.menu-item {
+    margin-bottom: 10px;
+}
+
 .card-footer {
     padding: 10px 15px;
     background-color: #f5f5f5;
@@ -14,13 +22,10 @@
     border-bottom-left-radius: 3px;
 }
 
-.card .card-header.bg-primary {
+.card .card-header.bg-blue {
     color: #fff !important;
     border-color: #3490dc;
-}
-
-.card .card-header.bg-primary a {
-    color: #fff !important;
+    background-color: #3490dc;
 }
 
 .card .card-header.bg-green {
@@ -29,18 +34,10 @@
     background-color: #5cb85c;
 }
 
-.card .card-header.bg-green a {
-    color: #fff;
-}
-
 .card .card-header.bg-yellow {
-    border-color: #f0ad4e;
+    border-color: #f0dd4e;
     color: #fff;
-    background-color: #f0ad4e;
-}
-
-.card .card-header.bg-yellow a {
-    color: #fff;
+    background-color: #f0dd4e;
 }
 
 .card .card-header.bg-red {
@@ -49,8 +46,20 @@
     background-color: #d9534f;
 }
 
-.card .card-header.bg-red a {
+.card .card-header.bg-purple {
+    border-color: #c460dc;
     color: #fff;
+    background-color: #c460dc;
+}
+
+.card .card-header.bg-orange {
+    border-color: #f0ad4e;
+    color: #fff;
+    background-color: #f0ad4e;
+}
+
+.card .card-header a {
+    color: #fff !important;
 }
 
 .text-primary, .text-primary a {
