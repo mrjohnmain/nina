@@ -15,7 +15,7 @@ class CreateRegistrationTokenTables extends Migration
     {
         Schema::create('registration_tokens', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('user_id')->nullable()->unsigned()->index()->nullable();
+            $table->integer('user_id')->nullable()->unsigned()->index();
             $table->string('reference');
             $table->string('email');
             $table->timestamp('expires_at')->nullable();

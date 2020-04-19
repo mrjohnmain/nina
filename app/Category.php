@@ -33,6 +33,13 @@ class Category extends Base
     }
 
     /**
+     * Article relationship
+     */
+    public function articles() {
+        return $this->belongsToMany(\App\Article::class);
+    }
+
+    /**
      * Parent relationship
      */
     public function parent() {

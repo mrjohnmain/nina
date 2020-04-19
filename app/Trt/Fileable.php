@@ -6,60 +6,44 @@
  */
 trait Fileable {
 
-    /*
-     * Save file
-     * @param File $file File
-     * @return boolean
+    /**
+     * File relationship
      */
-    public function saveFile($file) {
-        if(!is_dir($this->base_path))
-            mkdir($this->base_path, 0755, true);
+    public function files()
+    {
+        return $this->morphMany(\App\File::class, 'fileable');
+    }
 
-        $filename = $this->id . '_' . $file->getClientOriginalName();
+    /*
+     * Save files
+     * @param \Request $request Request
+     */
+    public function saveFiles($request) {
 
-        if($file->move($this->base_path, $filename)) {
-            return $this->update(['filename' => $filename]);
+        if(is_array($request->input('file-' . $this->type . '-delete.' . $this->id))) {
+            collect($request->file_delete)->each(function($id) {
+                if(is_numeric($id)) {
+                    if($file = $this->files()->where('id', $id)->first())
+                        $file->delete();
+                }
+                else {
+                    $path = config('nina.path.file.upload.' . $this->type) . DIRECTORY_SEPARATOR . $id;
+
+                    if(file_exists($path))
+                        unlink($path);
+                }
+            });
         }
 
-        return false;
-    }
+        if(is_array($request->input('file-' . $this->type . '.' . $this->id))) {
+            collect($request->input('file-' . $this->type . '.' . $this->id))->each(function($filename) {
+                $file = new File();
+                $file->type = $this->type;
+                $file->new_filename = $filename;
 
-    /*
-     * Has file
-     * @return boolean
-     */
-    public function hasFile() {
-        return ($this->path && is_file($this->path));
-    }
-
-    /*
-     * Path to base folder location
-     * @return string
-     */
-    public function getBasePathAttribute() {
-        $suffix = \Str::snake(class_basename(get_called_class()));
-        return config('nina.path.' . $suffix) ?: storage_path();
-    }
-
-    /*
-     * Path to save location
-     * @return string
-     */
-    public function getPathAttribute() {
-        if(!$this->filename)
-            return false;
-
-        return $this->base_path . DIRECTORY_SEPARATOR . $this->filename;
-    }
-
-    /*
-     * Clean filename
-     * @return string
-     */
-    public function getCleanFilenameAttribute() {
-        if(!$this->filename)
-            return false;
-
-        return preg_replace('/^[0-9+]_/', '', $this->filename);
+                if($file->hasNewFile())
+                    $this->files()->save($file);
+            });
+        }
     }
 }

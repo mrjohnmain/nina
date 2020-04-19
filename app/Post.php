@@ -10,12 +10,12 @@ class Post extends Base
     use \App\Trt\Imageable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
-    protected $dates = ['published_at'];
+    protected $dates = ['published_at', 'created_at', 'updated_at'];
 
     /*
      * Category relationsip
      */
     public function categories() {
-        return $this->belongsToMany(Category::class, 'product_categories');
+        return $this->belongsToMany(Category::class, 'post_categories');
     }
 }

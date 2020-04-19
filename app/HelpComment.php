@@ -4,8 +4,8 @@ namespace App;
 
 class HelpComment extends Base
 {
+    use Trt\File;
     use Trt\Ownable;
-    use Trt\Fileable;
     use Trt\Contentable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
