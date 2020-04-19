@@ -15,14 +15,6 @@ class Text extends Base
     protected $table = 'text';
 
     /*
-     * Get name via config
-     * @return string
-     */
-    public function getNameAttribute() {
-        return config('nina.site-text.' . $this->reference) ?: 'N/A';
-    }
-
-    /*
      * Get from reference
      * @param string $reference Reference
      * @return \App\Text

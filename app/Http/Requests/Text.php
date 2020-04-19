@@ -24,7 +24,8 @@ class Text extends FormRequest
     public function rules()
     {
         return [
-            //
+            'name' => 'required',
+            'reference' => 'required|unique:text,reference,' . $this->id
         ];
     }
 }

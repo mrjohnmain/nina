@@ -155,3 +155,7 @@ label.btn.toggle-off {
 .image-list {
   margin-bottom: 10px;
 }
+
+.modal-toggle {
+    cursor: pointer;
+}

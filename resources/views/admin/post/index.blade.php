@@ -1,0 +1,31 @@
+@extends('layouts.admin')
+
+@section('sidebar-actions')
+
+    <ul class="list-unstyled">
+        
+        {!! link_to_route('admin.post.create', 'Add New', [], ['title' => 'Click to create new post', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
+
+    </ul>
+
+@endsection
+
+@section('content')
+
+    <div class="card">
+
+        <div class="card-header">{{ $title }}</div>
+
+        <div class="card-body">
+
+            <div class="post-list" data-url="{{ route('admin.post.list') }}">
+
+                @include('admin.post.list')
+
+            </div>
+
+        </div>
+
+    </div>
+
+@endsection

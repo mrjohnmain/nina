@@ -1,5 +1,7 @@
 {!! Form::open(['route' => ['admin.vat-rate.update', $vat_rate->id], 'method' => 'put', 'class' => 'vat-rate-update ajax-form', 'data-load' => '.vat-rate-list']) !!}
 
+    {!! Form::hidden('id', $vat_rate->id) !!
+
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">

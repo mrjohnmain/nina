@@ -1,5 +1,6 @@
 {!! Form::open(['route' => ['admin.user.update', $user_record->id], 'method' => 'put', 'class' => 'user-update ajax-form', 'data-load' => '.user-list']) !!}
-    {!! Form::hidden('user_id', $user_record->id, ['class' => 'user-id']) !!}
+
+    {!! Form::hidden('id', $user_record->id, ['class' => 'user-id']) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>

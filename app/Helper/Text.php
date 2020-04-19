@@ -10,6 +10,14 @@ class Text
      * @return string
      */
     public static function embed($reference) {
-        return \App\Library\Util::parse(\App\Text::textFromReference('home'));
+        return \App\Library\Util::parse(\App\Text::textFromReference($reference));
+    }
+
+    /*
+     * Find and format current route for embed
+     * @return string
+     */
+    public static function forRoute() {
+        return self::embed(\Route::currentRouteName());
     }
 }

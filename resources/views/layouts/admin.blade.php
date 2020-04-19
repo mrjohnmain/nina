@@ -24,7 +24,7 @@
     <!-- Page Wrapper -->
     <div id="wrapper">
 
-        @include('admin.common.sidebar')
+        @include('admin.common.menu')
 
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
@@ -46,7 +46,7 @@
 
                         <div class="col-md-4">
 
-                            @include('common.sidebar')
+                            @include('admin.common.sidebar')
 
                         </div>
                     </div>

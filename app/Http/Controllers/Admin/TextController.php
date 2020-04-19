@@ -29,7 +29,7 @@ class TextController extends \App\Http\Controllers\Controller
     public function list()
     {
         return view('admin.text.list')
-                    ->with('faqs', Text::get());
+                    ->with('text', Text::get());
     }
 
     /**
@@ -39,16 +39,8 @@ class TextController extends \App\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        if(!$request->reference)
-            abort(403);
-
-        if($name = config('nina.site-text.' . $request->reference)) {
-            return view('admin.text.create')
-                        ->with('title', 'Create New Site Text for ' . $name)
-                        ->with('reference', $request->reference);
-        }
-
-        abort(403);
+        return view('admin.text.create')
+                    ->with('title', 'Create New Site Text');
     }
 
     /**
@@ -106,7 +98,7 @@ class TextController extends \App\Http\Controllers\Controller
         if($text = Text::find($text_id)) {
 
             if($text->update($request->all()))
-            return $this->sendSuccess('The Site Text has been updated');
+                return $this->sendSuccess('The Site Text has been updated');
 
             return $this->sendFailure();
         }

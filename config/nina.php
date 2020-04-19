@@ -71,31 +71,4 @@ return [
                     ],
     ],
 
-    /*
-    |--------------------------------------------------------------------------
-    | Site text references
-    |--------------------------------------------------------------------------
-    */
-    'site-text' => [
-        'home' => 'Home Page',
-        'category-index' => 'Category Listing',
-        'product-index' => 'Product Listing',
-        'product-show' => 'Product Display',
-        'faq-index' => 'FAQ Listing',
-        'basket-index' => 'Basket',
-        'checkout-index' => 'Checkout',
-        'checkout-complete' => 'Checkout Complete',
-        'help-index' => 'Help Listing',
-        'help-show' => 'Help Ticket',
-        'help-create' => 'Help Create',
-        'verify-email' => 'Verify Email',
-        'login' => 'Login',
-        'register' => 'Register',
-        'password-set' => 'Set Password',
-        'password-reset' => 'Reset Password',
-        'password-email' => 'Email Password',
-        'password-confirm' => 'Confirm Password',
-        'email-verify' => 'Email Verify',
-    ],
-
 ];

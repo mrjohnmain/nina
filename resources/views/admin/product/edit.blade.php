@@ -1,5 +1,7 @@
 {!! Form::model($product, ['route' => ['admin.product.update', $product->id], 'method' => 'put', 'class' => 'product-update ajax-form', 'data-load' => '.product-list']) !!}
 
+    {!! Form::hidden('id', $product->id) !!
+
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">

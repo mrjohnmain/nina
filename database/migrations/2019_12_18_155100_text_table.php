@@ -16,11 +16,14 @@ class TextTable extends Migration
         Schema::create('text', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('user_id')->unsigned()->nullable()->index();
-            $table->string('reference');
-            $table->text('content');
+            $table->string('reference')->index();
+            $table->string('name');
+            $table->text('content')->nullable();
             $table->boolean('active')->default(false);
             $table->timestamps();
             $table->softDeletes();
+
+            $table->index(['reference', 'active']);
         });
     }
 

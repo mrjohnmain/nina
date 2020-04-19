@@ -1,20 +1,32 @@
-<ul>
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Reference</th>
+                <th>Active</th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th>Name</th>
+                <th>Reference</th>
+                <th>Active</th>
+            </tr>
+        </tfoot>
+        <tbody>
 
-    @foreach(config('nina.site-text') as $key => $name)
+            @foreach($text as $text_item)
 
-        <li>
-            @if($text = \App\Text::fromReference($key))
+                <tr href="{!! route('admin.text.edit', $text_item->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Click to edit Text">
+                    <td>{{ $text_item->name }}</td>
+                    <td>{{ $text_item->reference }}</td>
+                    <td><i class="far fa-{{ $text_item->active ? 'check-' : '' }}square" title="{{ $text_item->active ? 'Active' : 'Inactive' }}"></i>
+                    </td>
+                </tr>
 
-                {!! link_to_route('admin.text.edit', 'Edit Site Text for ' . $name, [$text->id], ['title' => 'Edit site text for ' . $name, 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
+            @endforeach
 
-            @else
-
-                {!! link_to_route('admin.text.create', 'Create Site Text for ' . $name, ['reference' => $key], ['title' => 'Create site text for ' . $name, 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
-
-            @endif
-
-        </li>
-
-    @endforeach
-
-</ul>
+        </tbody>
+    </table>
+</div>

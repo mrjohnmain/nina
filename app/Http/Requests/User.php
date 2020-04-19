@@ -25,7 +25,7 @@ class User extends FormRequest
     {
         $rules = [
             'name' => 'required|min:5',
-            'email' => 'required|email|unique:users,id,' . $this->input('user_id')
+            'email' => 'required|email|unique:users,email,' . $this->id
         ];
 
         if(trim($this->password1) && trim($this->password2)) {
@@ -35,3 +35,4 @@ class User extends FormRequest
         return $rules;
     }
 }
+            'reference' => 'required|unique:text,reference,' . $this->id

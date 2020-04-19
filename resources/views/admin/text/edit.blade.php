@@ -1,5 +1,7 @@
 {!! Form::open(['route' => ['admin.text.update', $text->id], 'method' => 'put', 'class' => 'text-update ajax-form', 'data-load' => '.text-list']) !!}
 
+    {!! Form::hidden('id', $text->id) !!}
+
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -7,6 +9,18 @@
         </button>
     </div>
     <div class="modal-body">
+
+        <div class="form-group">
+
+            {!! Form::text('name', $text->name, ['placeholder' => 'Name', 'class' => 'form-control required']) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            {!! Form::text('reference', $text->reference, ['placeholder' => 'Reference', 'class' => 'form-control required']) !!}
+
+        </div>
 
         <div class="form-group">
 

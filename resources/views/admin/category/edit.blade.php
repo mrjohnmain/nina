@@ -1,5 +1,7 @@
 {!! Form::open(['route' => ['admin.category.update', $category->id], 'method' => 'put', 'class' => 'category-update ajax-form', 'data-load' => '.category-list']) !!}
 
+    {!! Form::hidden('id', $category->id) !!
+
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">

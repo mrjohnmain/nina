@@ -1,5 +1,7 @@
 {!! Form::open(['route' => ['admin.currency.update', $currency->id], 'method' => 'put', 'class' => 'currency-update ajax-form', 'data-load' => '.currency-list']) !!}
 
+    {!! Form::hidden('id', $currency->id) !!
+
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
