@@ -39,15 +39,15 @@ class ProductController extends Controller
             $font  = 3;
             $width = imagefontwidth($font) * strlen($text);
             $height = imagefontheight($font);
-            $x = (config('app.dimensions.thumbnail.x') / 2) - ($width / 2);
-            $y = (config('app.dimensions.thumbnail.y') / 2) - ($height / 2);
+            $x = (config('nina.image.dimensions.thumbnail.x') / 2) - ($width / 2);
+            $y = (config('nina.image.dimensions.thumbnail.y') / 2) - ($height / 2);
 
-            $image = imagecreatetruecolor(config('app.dimensions.thumbnail.x'), config('app.dimensions.thumbnail.y'));
+            $image = imagecreatetruecolor(config('nina.image.dimensions.thumbnail.x'), config('nina.image.dimensions.thumbnail.y'));
 
             imagefill($image, 0, 0, imagecolorallocate($image, 240, 240, 240));
 
             $color = imagecolorallocate($image, 64, 64, 64);
-            imagerectangle($image, 1, 1, config('app.dimensions.thumbnail.x') - 2, config('app.dimensions.thumbnail.y') - 2, $color);
+            imagerectangle($image, 1, 1, config('nina.image.dimensions.thumbnail.x') - 2, config('nina.image.dimensions.thumbnail.y') - 2, $color);
 
             imagestring($image, $font, $x , $y, $text, $color);
 

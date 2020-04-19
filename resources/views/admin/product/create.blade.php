@@ -81,26 +81,30 @@
 
                     <div class="row">
 
-                        <div class="col-sm-3 form-group">
-                            <label>Quantity</label>
-                            {!! Form::selectRange('quantity', 0, 100, 1, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
+                        @if(\App\Library\Component::use('commerce'))
 
-                        </div>
+                            <div class="col-sm-3 form-group">
+                                <label>Quantity</label>
+                                {!! Form::selectRange('quantity', 0, 100, 1, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
 
-                        <div class="col-sm-3 form-group currency">
-                            <label>Cost</label>
-                            <div>
-                                {!! Form::number('cost' , '', ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
-                                <div class="symbol">£</div>
                             </div>
-                        </div>
 
-                        <div class="col-sm-3 form-group">
-                            <label>VAT Rate</label>
-                            <div>
-                                {!! Form::select('vat_rate_id', \App\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), '', ['class' => 'form-control', 'required' => 'required']) !!}
+                            <div class="col-sm-3 form-group currency">
+                                <label>Cost</label>
+                                <div>
+                                    {!! Form::number('cost' , '', ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
+                                    <div class="symbol">£</div>
+                                </div>
                             </div>
-                        </div>
+
+                            <div class="col-sm-3 form-group">
+                                <label>VAT Rate</label>
+                                <div>
+                                    {!! Form::select('vat_rate_id', \App\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), '', ['class' => 'form-control', 'required' => 'required']) !!}
+                                </div>
+                            </div>
+
+                        @endif
 
                         <div class="col-sm-3 form-group right bottom-align-container">
                             {!! Form::hidden('active', 0) !!}

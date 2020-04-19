@@ -4,6 +4,7 @@ namespace App;
 
 class ProductAttribute extends Base
 {
+    use \App\Trt\Active;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $temp_id;

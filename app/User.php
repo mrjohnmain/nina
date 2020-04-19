@@ -67,6 +67,20 @@ class User extends Authenticatable
     }
 
     /*
+     * Page relationsip
+     */
+    public function pages() {
+        return $this->hasMany(Page::class);
+    }
+
+    /*
+     * Post relationsip
+     */
+    public function posts() {
+        return $this->hasMany(Post::class);
+    }
+
+    /*
      * Help relationsip
      */
     public function help() {

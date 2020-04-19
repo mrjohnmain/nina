@@ -15,31 +15,37 @@
 
             <!-- Right Side Of Navbar -->
             <ul class="navbar-nav ml-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('home') }}" title="{{ __('tooltip.menu.home') }}">{{ __('Home') }}</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('category.index') }}" title="{{ __('tooltip.menu.category') }}">{{ __('Categories') }}</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('faq.index') }}" title="{{ __('tooltip.menu.faq') }}">{{ __('FAQs') }}</a>
+                </li>
+
                 <!-- Authentication Links -->
                 @guest
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('login') }}" title="{{ __('tooltip.menu.login') }}">{{ __('Login') }}</a>
-                    </li>
-                    @if (Route::has('register'))
+                    @if(\App\Library\Component::use('user'))
+
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('register') }}" title="{{ __('tooltip.menu.register') }}">{{ __('Register') }}</a>
+                            <a class="nav-link" href="{{ route('login') }}" title="{{ __('tooltip.menu.login') }}">{{ __('Login') }}</a>
                         </li>
+
+                        @if (Route::has('register'))
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('register') }}" title="{{ __('tooltip.menu.register') }}">{{ __('Register') }}</a>
+                            </li>
+                        @endif
+
                     @endif
 
                 @else
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('home') }}" title="{{ __('tooltip.menu.home') }}">{{ __('Home') }}</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('category.index') }}" title="{{ __('tooltip.menu.category') }}">{{ __('Categories') }}</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('faq.index') }}" title="{{ __('tooltip.menu.faq') }}">{{ __('FAQs') }}</a>
-                    </li>
 
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('help.index') }}" title="{{ __('tooltip.menu.help') }}">{{ __('Help') }}</a>
@@ -53,25 +59,34 @@
 
                     @endif
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('basket.index') }}" title="{{ __('tooltip.menu.basket') }}">{{ __('Basket') }}</a>
-                    </li>
+                    @if(\App\Library\Component::use('commerce'))
 
-                    <li class="nav-item dropdown">
-                        <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                            {{ $user->name }} <span class="caret"></span>
-                        </a>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('basket.index') }}" title="{{ __('tooltip.menu.basket') }}">{{ __('Basket') }}</a>
+                        </li>
 
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+                    @endif
 
-                            <a class="dropdown-item modal-toggle" data-toggle="modal" data-target="#remote-modal" href="{{ route('user.edit', $user->id) }}" title="{{ __('tooltip.menu.profile') }}">{{ __('Profile') }}</a>
+                    @if(\App\Library\Component::use('user'))
 
-                            <a class="dropdown-item" href="{{ route('logout') }}" title="{{ __('tooltip.menu.logout') }}">
-                                {{ __('Logout') }}
+                        <li class="nav-item dropdown">
+                            <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                                {{ $user->name }} <span class="caret"></span>
                             </a>
 
-                        </div>
-                    </li>
+                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+
+                                <a class="dropdown-item modal-toggle" data-toggle="modal" data-target="#remote-modal" href="{{ route('user.edit', $user->id) }}" title="{{ __('tooltip.menu.profile') }}">{{ __('Profile') }}</a>
+
+                                <a class="dropdown-item" href="{{ route('logout') }}" title="{{ __('tooltip.menu.logout') }}">
+                                    {{ __('Logout') }}
+                                </a>
+
+                            </div>
+                        </li>
+
+                    @endif
+
                 @endguest
             </ul>
         </div>

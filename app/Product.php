@@ -5,6 +5,7 @@ namespace App;
 class Product extends Base
 {
     use \App\Trt\Active;
+    use \App\Trt\Imageable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $temp_id;
@@ -122,101 +123,11 @@ class Product extends Base
                         $option->active = $request->input('product_option_active.' . $id) ?: false;
 
                         $option = $this->options()->save($option);
-
-                        if(is_array($request->input('image-product-option-delete.' . $id))) {
-                            collect($request->input('image-product-option-delete.' . $id))->each(function($id) use ($option) {
-                                if(is_numeric($id)) {
-                                    if($image = $option->images()->where('id', $id)->first())
-                                        $image->delete();
-                                }
-                                else {
-                                    $path = config('app.path.image.upload.product-option') . DIRECTORY_SEPARATOR . $id;
-
-                                    if(file_exists($path))
-                                        unlink($path);
-                                }
-                            });
-                        }
-
-                        if(is_array($request->input('image-product-option.' . $id))) {
-                            collect($request->input('image-product-option.' . $id))->each(function($filename) use ($option) {
-                                $image = new Image();
-                                $image->new_filename = $filename;
-                                $image->type = 'product-option';
-
-                                if($image->hasNewFile())
-                                    $option->images()->save($image);
-                            });
-                        }
+                        $option->saveImages($request);
                     }
                 }
             }
         }
-    }
-
-    /*
-     * Save images
-     * @param \Request $request Request
-     */
-    public function saveImages($request) {
-        if(is_array($request->input('image-product-delete.' . $this->id))) {
-            collect($request->image_delete)->each(function($id) {
-                if(is_numeric($id)) {
-                    if($image = $this->images()->where('id', $id)->first())
-                        $image->delete();
-                }
-                else {
-                    $path = config('app.path.image.upload.product') . DIRECTORY_SEPARATOR . $id;
-
-                    if(file_exists($path))
-                        unlink($path);
-                }
-            });
-        }
-
-        if(is_array($request->input('image-product.' . $this->id))) {
-            collect($request->input('image-product.' . $this->id))->each(function($filename) {
-                $image = new Image();
-                $image->type = 'product';
-                $image->new_filename = $filename;
-
-                if($image->hasNewFile())
-                    $this->images()->save($image);
-            });
-        }
-    }
-
-    /*
-     * Thumbnail image
-     * @return \Image|false
-     */
-    public function thumbnailImage() {
-        if($image = $this->images()->first())
-            return $image->thumbnail();
-        
-        return false;
-    }
-
-    /*
-     * Preview image
-     * @return \Image|false
-     */
-    public function previewImage() {
-        if($image = $this->images()->first())
-            return $image->preview();
-        
-        return false;
-    }
-
-    /*
-     * Large image
-     * @return \Image|false
-     */
-    public function largeImage() {
-        if($image = $this->images()->first())
-            return $image->large();
-        
-        return false;
     }
 
     /**

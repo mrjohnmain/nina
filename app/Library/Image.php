@@ -15,11 +15,11 @@ class Image
         $this->image = $image;
 
         try {
-            if(!\App\Library\File::pathWritable(config('app.path.image.convert.' . $image->type)))
-                abort(500, 'Image path is not writable - ' . config('app.path.image.convert.' . $image->type));
+            if(!\App\Library\File::pathWritable(config('nina.path.image.convert.' . $image->type)))
+                abort(500, 'Image path is not writable - ' . config('nina.path.image.convert.' . $image->type));
         }
         catch(\Exception $e) {
-            abort(500, 'Image path is not writable - ' . config('app.path.image.convert.' . $image->type));
+            abort(500, 'Image path is not writable - ' . config('nina.path.image.convert.' . $image->type));
         }
     }
 
@@ -49,7 +49,7 @@ class Image
      * @return resource
      */
     public static function thumbnail($image) {
-        return self::render($image, 'scale', ['width' => config('app.dimensions.thumbnail.x'), 'height' => config('app.dimensions.thumbnail.y')]);
+        return self::render($image, 'scale', ['width' => config('nina.image.dimensions.thumbnail.x'), 'height' => config('nina.image.dimensions.thumbnail.y')]);
     }
 
     /*
@@ -58,7 +58,7 @@ class Image
      * @return resource
      */
     public static function preview($image) {
-        return self::render($image, 'scale', ['width' => config('app.dimensions.preview.x'), 'height' => config('app.dimensions.preview.y')]);
+        return self::render($image, 'scale', ['width' => config('nina.image.dimensions.preview.x'), 'height' => config('nina.image.dimensions.preview.y')]);
     }
 
     /*
@@ -67,7 +67,7 @@ class Image
      * @return resource
      */
     public static function large($image) {
-        return self::render($image, 'scale', ['width' => config('app.dimensions.large.x'), 'height' => config('app.dimensions.large.y')]);
+        return self::render($image, 'scale', ['width' => config('nina.image.dimensions.large.x'), 'height' => config('nina.image.dimensions.large.y')]);
     }
 
     /*
@@ -109,7 +109,7 @@ class Image
     public function passthrough($arguments, $save = false, $quality = 85)
     {
         if ($save) {
-            $local_path = config('app.path.image.convert') . $this->image->filename . '_pass' . '.jpg';
+            $local_path = config('nina.path.image.convert') . $this->image->filename . '_pass' . '.jpg';
 
             \Image::make($this->image->path)->save(public_path($local_path), $quality);
             return url($local_path);
@@ -131,7 +131,7 @@ class Image
         $height = $arguments['height'] ?: 100;
 
         if ($save) {
-            $local_path = config('app.path.image.convert') . $this->image->filename . '_pad_' . $width . '_' . $height . '.jpg';
+            $local_path = config('nina.path.image.convert') . $this->image->filename . '_pad_' . $width . '_' . $height . '.jpg';
 
             \Image::make($this->image->path)->resize($width, $height, function($const) {
                 $const->aspectRatio();
@@ -159,7 +159,7 @@ class Image
         $height = $arguments['height'] ?: 100;
 
         if ($save) {
-            $local_path = config('app.path.image.convert') . $this->image->filename . '_crop_' . $width . '_' . $height . '.jpg';
+            $local_path = config('nina.path.image.convert') . $this->image->filename . '_crop_' . $width . '_' . $height . '.jpg';
 
             \Image::make($this->image->path)->fit($width, $height)->save(public_path($local_path), $quality);
             return url($local_path);
@@ -183,7 +183,7 @@ class Image
         $height = $arguments['height'] ?: 100;
 
         if ($save) {
-            $local_path = config('app.path.image.convert') . $this->image->filename . '_scale_' . $width . '_' . $height . '.jpg';
+            $local_path = config('nina.path.image.convert') . $this->image->filename . '_scale_' . $width . '_' . $height . '.jpg';
 
             \Image::make($this->image->path)->resize($width, $height)->save(public_path($local_path), $quality);
             return url($local_path);
@@ -206,7 +206,7 @@ class Image
         $width = $arguments['width'] ?: 100;
 
         if ($save) {
-            $local_path = config('app.path.image.convert') . $this->image->filename . '_width_' . $width . '.jpg';
+            $local_path = config('nina.path.image.convert') . $this->image->filename . '_width_' . $width . '.jpg';
 
             \Image::make($this->image->path)->resize($width, null, function($const) {
                 $const->aspectRatio();
@@ -233,7 +233,7 @@ class Image
         $height = $arguments['height'] ?: 100;
 
         if ($save) {
-            $local_path = config('app.path.image.convert') . $this->image->filename . '_height_' . $height . '.jpg';
+            $local_path = config('nina.path.image.convert') . $this->image->filename . '_height_' . $height . '.jpg';
 
             \Image::make($this->image->path)->resize(null, $height, function($const) {
                 $const->aspectRatio();
@@ -261,7 +261,7 @@ class Image
         $height = $arguments['height'] ?: 100;
 
         if ($save) {
-            $local_path = config('app.path.image.convert') . $this->image->filename . '_max_' . $width . '_' . $height . '.jpg';
+            $local_path = config('nina.path.image.convert') . $this->image->filename . '_max_' . $width . '_' . $height . '.jpg';
 
             \Image::make($this->image->path)->resize($width, $height, function($const) {
                 $const->aspectRatio();
@@ -290,7 +290,7 @@ class Image
         $text = $arguments['text'] ?: 'watermark';
 
         if ($save) {
-            $local_path = config('app.path.image.convert') . $this->image->filename . '_watermark.jpg';
+            $local_path = config('nina.path.image.convert') . $this->image->filename . '_watermark.jpg';
 
             \Image::make($this->image->path)->text($text, 0, 0, function($font) {
                 $font->size(12);

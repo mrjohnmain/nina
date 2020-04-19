@@ -21,6 +21,18 @@
 
         </div>
 
+        <div class="form-group">
+
+            {!! Form::text('telephone_home[billing]', $user_record->address_billing->telephone_home, ['placeholder' => 'Home Telephone', 'class' => 'form-control required email']) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            {!! Form::text('telephone_mobile[billing]', $user_record->address_billing->telephone_mobile, ['placeholder' => 'Mobile Telephone', 'class' => 'form-control required email']) !!}
+
+        </div>
+
         @include('user.address.edit', ['user_record' => new \App\User()])
 
         <div class="margin-top">

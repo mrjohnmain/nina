@@ -56,73 +56,81 @@
 
         </li>
 
-        <!-- Nav Item - Orders -->
-        <li class="nav-item dropdown no-arrow mx-1">
-            <a class="nav-link dropdown-toggle" href="#" id="new-order" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <i class="fas fa-shopping-cart fa-fw"></i>
-                <!-- Counter - Orders -->
-                <span class="badge badge-danger badge-counter">{{ \App\Order::new()->count() }}</span>
-            </a>
-            <!-- Dropdown - Orders -->
-            <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="new-order">
-                <h6 class="dropdown-header">
-                    New Orders
-                </h6>
+        @if(\App\Library\Component::use('commerce'))
 
-                @foreach(\App\Order::new()->ordered()->limit(10) as $order)
+            <!-- Nav Item - Orders -->
+            <li class="nav-item dropdown no-arrow mx-1">
+                <a class="nav-link dropdown-toggle" href="#" id="new-order" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fas fa-shopping-cart fa-fw"></i>
+                    <!-- Counter - Orders -->
+                    <span class="badge badge-danger badge-counter">{{ \App\Order::new()->count() }}</span>
+                </a>
+                <!-- Dropdown - Orders -->
+                <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="new-order">
+                    <h6 class="dropdown-header">
+                        New Orders
+                    </h6>
 
-                    <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.order.show', $order->id) }}">
-                        <div class="mr-3">
-                            <div class="icon-circle bg-primary">
-                                <i class="fas fa-file-alt text-white"></i>
+                    @foreach(\App\Order::new()->ordered()->limit(10) as $order)
+
+                        <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.order.show', $order->id) }}">
+                            <div class="mr-3">
+                                <div class="icon-circle bg-primary">
+                                    <i class="fas fa-file-alt text-white"></i>
+                                </div>
                             </div>
-                        </div>
-                        <div>
-                            <div class="small text-gray-500">{{ $order->created_at->format('d/m/Y H:i') }}</div>
-                            <span class="font-weight-bold">{{ $order->user->name }} ({{ $order->items()->count() . ' ' . str_plural('Product', $order->items()->count()) }})</span>
-                        </div>
-                    </a>
+                            <div>
+                                <div class="small text-gray-500">{{ $order->created_at->format('d/m/Y H:i') }}</div>
+                                <span class="font-weight-bold">{{ $order->user->name }} ({{ $order->items()->count() . ' ' . str_plural('Product', $order->items()->count()) }})</span>
+                            </div>
+                        </a>
 
-                @endforeach
+                    @endforeach
 
-                <a class="dropdown-item text-center small text-gray-500" href="{{ route('admin.order.index') }}">All Orders</a>
-            </div>
-        </li>
+                    <a class="dropdown-item text-center small text-gray-500" href="{{ route('admin.order.index') }}">All Orders</a>
+                </div>
+            </li>
 
-        <!-- Nav Item - Help -->
-        <li class="nav-item dropdown no-arrow mx-1">
+        @endif
 
-            <a class="nav-link dropdown-toggle" href="#" id="open-help" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <i class="fa fa-comments fa-fw"></i>
-                <!-- Counter - Help -->
-                <span class="badge badge-danger badge-counter">{{ \App\Help::open()->count() }}</span>
-            </a>
+        @if(\App\Library\Component::use('help'))
 
-            <!-- Dropdown - Help -->
-            <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="open-help">
-                <h6 class="dropdown-header">
-                    Help Requests
-                </h6>
+            <!-- Nav Item - Help -->
+            <li class="nav-item dropdown no-arrow mx-1">
 
-                @foreach(\App\Help::open()->ordered()->limit(10) as $help)
+                <a class="nav-link dropdown-toggle" href="#" id="open-help" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-comments fa-fw"></i>
+                    <!-- Counter - Help -->
+                    <span class="badge badge-danger badge-counter">{{ \App\Help::open()->count() }}</span>
+                </a>
 
-                    <a class="dropdown-item d-flex align-items-center" href="#">
-                        <div class="dropdown-list-image mr-3">
-                            <img class="rounded-circle" src="https://source.unsplash.com/fn_BT9fwg_E/60x60" alt="">
-                            <div class="status-indicator bg-success"></div>
-                        </div>
-                        <div class="font-weight-bold">
-                            <div class="text-truncate">{{ Str::limit($help->content, 6) }}</div>
-                            <div class="small text-gray-500">{{ $help->user->name }}</div>
-                        </div>
-                    </a>
+                <!-- Dropdown - Help -->
+                <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="open-help">
+                    <h6 class="dropdown-header">
+                        Help Requests
+                    </h6>
 
-                @endforeach
+                    @foreach(\App\Help::open()->ordered()->limit(10) as $help)
 
-                <a class="dropdown-item text-center small text-gray-500" href="{{ route('admin.help.index') }}">All Help Requests</a>
-            </div>
+                        <a class="dropdown-item d-flex align-items-center" href="#">
+                            <div class="dropdown-list-image mr-3">
+                                <img class="rounded-circle" src="https://source.unsplash.com/fn_BT9fwg_E/60x60" alt="">
+                                <div class="status-indicator bg-success"></div>
+                            </div>
+                            <div class="font-weight-bold">
+                                <div class="text-truncate">{{ Str::limit($help->content, 6) }}</div>
+                                <div class="small text-gray-500">{{ $help->user->name }}</div>
+                            </div>
+                        </a>
 
-        </li>
+                    @endforeach
+
+                    <a class="dropdown-item text-center small text-gray-500" href="{{ route('admin.help.index') }}">All Help Requests</a>
+                </div>
+
+            </li>
+
+        @endif
 
         <div class="topbar-divider d-none d-sm-block"></div>
 

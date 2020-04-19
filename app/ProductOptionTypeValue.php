@@ -4,6 +4,7 @@ namespace App;
 
 class ProductOptionTypeValue extends Base
 {
+    use \App\Trt\Active;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*

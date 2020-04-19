@@ -4,6 +4,8 @@ namespace App;
 
 class Currency extends Base
 {
+    use \App\Trt\Active;
+
     /*
      * Order relationsip
      */

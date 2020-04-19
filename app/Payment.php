@@ -4,14 +4,10 @@ namespace App;
 
 class Payment extends Base
 {
+    use \App\Trt\Ownable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
-    /*
-     * User relationsip
-     */
-    public function user() {
-        return $this->belongsTo(User::class);
-    }
+    protected $dates = ['charged_at', 'refunded_at'];
 
     /*
      * Order relationsip
@@ -25,5 +21,43 @@ class Payment extends Base
      */
     public function currency() {
         return $this->belongsTo(Currency::class);
+    }
+
+    /**
+     * Scope a query to only include charged records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeCharged($query)
+    {
+        return $query->whereNotNull('charged_at', true);
+    }
+
+    /**
+     * Scope a query to only include refunded records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeRefunded($query)
+    {
+        return $query->whereNotNull('refunded_at', true);
+    }
+
+    /*
+     * Charge
+     * @return boolean
+     */
+    public function charge() {
+        $this->update(['charged_at' => now()]);
+    }
+
+    /*
+     * Refund
+     * @return boolean
+     */
+    public function refund() {
+        $this->update(['refunded_at' => now()]);
     }
 }

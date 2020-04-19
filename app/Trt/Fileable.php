@@ -38,7 +38,7 @@ trait Fileable {
      */
     public function getBasePathAttribute() {
         $suffix = \Str::snake(class_basename(get_called_class()));
-        return config('app.path.' . $suffix) ?: storage_path();
+        return config('nina.path.' . $suffix) ?: storage_path();
     }
 
     /*

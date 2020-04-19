@@ -4,6 +4,7 @@ namespace App;
 
 class Text extends Base
 {
+    use \App\Trt\Ownable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /**
@@ -14,18 +15,11 @@ class Text extends Base
     protected $table = 'text';
 
     /*
-     * User relationsip
-     */
-    public function user() {
-        return $this->belongsTo(User::class);
-    }
-
-    /*
      * Get name via config
      * @return string
      */
     public function getNameAttribute() {
-        return config('app.site-text.' . $this->reference) ?: 'N/A';
+        return config('nina.site-text.' . $this->reference) ?: 'N/A';
     }
 
     /*

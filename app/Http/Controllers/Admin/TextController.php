@@ -42,7 +42,7 @@ class TextController extends \App\Http\Controllers\Controller
         if(!$request->reference)
             abort(403);
 
-        if($name = config('app.site-text.' . $request->reference)) {
+        if($name = config('nina.site-text.' . $request->reference)) {
             return view('admin.text.create')
                         ->with('title', 'Create New Site Text for ' . $name)
                         ->with('reference', $request->reference);

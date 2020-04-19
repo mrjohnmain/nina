@@ -1,6 +1,6 @@
 <ul>
 
-    @foreach(config('app.site-text') as $key => $name)
+    @foreach(config('nina.site-text') as $key => $name)
 
         <li>
             @if($text = \App\Text::fromReference($key))

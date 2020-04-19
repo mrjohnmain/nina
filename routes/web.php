@@ -106,12 +106,26 @@ Route::group(['middleware' => ['web']], function() {
             Route::resource('order', Admin\OrderController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
             Route::resource('order.payment', Admin\OrderController::class)->only(['index', 'show']);
 
+            Route::get('payment/{id}/charge', 'Admin\PaymentController@charge')->name('payment.charge');
+            Route::get('payment/{id}/refund', 'Admin\PaymentController@charge')->name('payment.refund');
+            Route::get('payment/list', 'Admin\PaymentController@list')->name('payment.list');
+            Route::resource('payment', Admin\PaymentController::class);
+
             Route::get('faq/list', 'Admin\FaqController@list')->name('faq.list');
             Route::post('faq/sort', 'Admin\FaqController@doSort')->name('faq.sort');
             Route::resource('faq', Admin\FaqController::class);
 
             Route::get('text/list', 'Admin\TextController@list')->name('text.list');
             Route::resource('text', Admin\TextController::class);
+
+            Route::get('page/list', 'Admin\PostController@list')->name('page.list');
+            Route::resource('page', Admin\PostController::class);
+
+            Route::get('post/list', 'Admin\PostController@list')->name('post.list');
+            Route::resource('post', Admin\PostController::class);
+
+            Route::get('registration-token/list', 'Admin\RegistrationTokenController@list')->name('registration-token.list');
+            Route::resource('registration-token', Admin\RegistrationTokenController::class);
 
             Route::get('help/{id}/close', 'Admin\HelpController@close')->name('help.close');
             Route::get('help/{id}/reopen', 'Admin\HelpController@reopen')->name('help.reopen');

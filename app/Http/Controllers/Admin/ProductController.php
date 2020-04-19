@@ -20,6 +20,7 @@ class ProductController extends \App\Http\Controllers\Controller
                     ->with('title', 'Products')
                     ->with('products', Product::active()->orderBy('name', 'asc')->get());
     }
+
     /**
      * Show the product list.
      *

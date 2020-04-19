@@ -12,7 +12,7 @@ trait Ownable {
     public static function bootOwnable()
     {
         /*
-         * Automatically set any compliance_framework_id field if not already set
+         * Automatically set user_id field
          */
         static::creating(function ($record) {
 
@@ -22,6 +22,13 @@ trait Ownable {
                 }
             }
         });
+    }
+
+    /*
+     * User relationsip
+     */
+    public function user() {
+        return $this->belongsTo(\App\User::class);
     }
 
     /*

@@ -24,43 +24,10 @@ abstract class Base extends \Eloquent {
     }
 
     /**
-     * Override boot method to add default logic
+     * Get the type string
+     * @return string
      */
-    public static function boot()
-    {
-        parent::boot();
-
-        /*
-         * Automatically set any compliance_framework_id field if not already set
-         */
-        static::creating(function ($record) {
-
-            if(\Schema::hasColumn($record->getTable(), 'user_id') && !isset($record->user_id)) {
-                if (\Auth::check()) {
-                    $record->user_id = \Auth::user()->id;
-                }
-            }
-
-            if(\Schema::hasColumn($record->getTable(), 'sequence') && !$record->sequence) {
-                $class = get_class($record);
-                $record->sequence = $class::max('sequence') + 1;
-            }
-        });
-    }
-
-    /**
-     * Image relationship
-     */
-    public function images()
-    {
-        return $this->morphMany(\App\Image::class, 'imageable');
-    }
-
-    /*
-     * Check if owned by me
-     * @return boolean
-     */
-    public function isMine() {
-        return $this->user_id == \Auth::id();
+    public function getTypeAttribute() {
+        return kebab_case(class_basename(get_called_class()));
     }
 }

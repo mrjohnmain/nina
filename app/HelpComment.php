@@ -15,11 +15,4 @@ class HelpComment extends Base
     public function help() {
         return $this->belongsTo(Help::class);
     }
-
-    /*
-     * User relationsip
-     */
-    public function user() {
-        return $this->belongsTo(User::class);
-    }
 }

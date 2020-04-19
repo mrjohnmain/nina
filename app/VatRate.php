@@ -4,6 +4,8 @@ namespace App;
 
 class VatRate extends Base
 {
+    use \App\Trt\Active;
+
     /*
      * Product relationsip
      */

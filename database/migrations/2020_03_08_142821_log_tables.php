@@ -15,16 +15,35 @@ class LogTables extends Migration
     {
         Schema::create('log_categories', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('user_id')->unsigned()->index();
             $table->integer('category_id')->unsigned()->index();
             $table->string('ip');
             $table->timestamps();
+
+            $table->index(['created_at']);
+            $table->index(['created_at', 'category_id']);
         });
 
         Schema::create('log_products', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('user_id')->unsigned()->index();
             $table->integer('product_id')->unsigned()->index();
             $table->string('ip');
             $table->timestamps();
+
+            $table->index(['created_at']);
+            $table->index(['created_at', 'category_id']);
+        });
+
+        Schema::create('log_posts', function (Blueprint $table) {
+            $table->increments('id');
+            $table->integer('user_id')->unsigned()->index();
+            $table->integer('post_id')->unsigned()->index();
+            $table->string('ip');
+            $table->timestamps();
+
+            $table->index(['created_at']);
+            $table->index(['created_at', 'category_id']);
         });
 
         Schema::create('log_access', function (Blueprint $table) {

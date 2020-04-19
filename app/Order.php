@@ -7,12 +7,7 @@ class Order extends Base
     use Trt\Ownable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
-    /*
-     * User relationsip
-     */
-    public function user() {
-        return $this->belongsTo(User::class);
-    }
+    protected $dates = ['shipped_at', 'charged_at', 'cancelled_at'];
 
     /*
      * Payment relationsip

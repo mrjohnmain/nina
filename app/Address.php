@@ -4,6 +4,8 @@ namespace App;
 
 class Address extends Base
 {
+    use \App\Trt\Active;
+
     /*
      * User relationsip
      */

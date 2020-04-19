@@ -61,7 +61,7 @@ class ImageController extends \App\Http\Controllers\Controller
     protected function importFiles(Request $request, $upload_reference, &$error) {
         if($files = $request->file($upload_reference)) {
 
-            if(\App\Library\File::pathWritable(config('app.path.image.upload.product-option'))) {
+            if(\App\Library\File::pathWritable(config('nina.path.image.upload.product-option'))) {
 
                 //So we can handle singles and multiples the same way
                 if(!is_array($files))
@@ -70,7 +70,7 @@ class ImageController extends \App\Http\Controllers\Controller
                 foreach($files as $file_upload) {
                     $file = \App\Library\File::load($file_upload);
 
-                    if(!$file->save(config('app.path.image.upload.product-option'))) {
+                    if(!$file->save(config('nina.path.image.upload.product-option'))) {
                         $error = $file->error();
                         return false;
                     }

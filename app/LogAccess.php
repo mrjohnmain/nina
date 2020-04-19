@@ -65,6 +65,7 @@ class LogAccess extends Base
         return self::create([
             'user_id' => $user ? $user->id : null,
             'email' => $email,
+            'ip' => request()->ip(),
             'activity' => $activity,
             'message' => $message,
             'success' => $success

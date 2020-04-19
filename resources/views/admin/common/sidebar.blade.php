@@ -26,10 +26,10 @@
 
     <!-- Heading -->
     <div class="sidebar-heading">
-        Activity
+        Core
     </div>
 
-    <!-- Nav Item - Charts -->
+    <!-- Nav Item - Users -->
     <li class="nav-item">
         <a class="nav-link" href="{{ route('admin.user.index') }}">
             <i class="fas fa-fw fa-users"></i>
@@ -37,113 +37,220 @@
         </a>
     </li>
 
-    <!-- Nav Item - Charts -->
-    <li class="nav-item">
-        <a class="nav-link" href="{{ route('admin.user.index') }}">
-            <i class="fas fa-fw fa-shopping-cart"></i>
-            <span>Orders</span>
-        </a>
-    </li>
+    @if(\App\Library\Component::use('registration'))
 
-    <!-- Nav Item - Charts -->
-    <li class="nav-item">
-        <a class="nav-link" href="{{ route('admin.category.index') }}">
-            <i class="fas fa-fw fa-comments"></i>
-            <span>Help</span>
-        </a>
-    </li>
+        <!-- Nav Item - Users -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.registration-token.index') }}">
+                <i class="fa fa-fw fa-user-plus"></i>
+                <span>Registration Tokens</span>
+            </a>
+        </li>
+
+    @endif
 
     <!-- Divider -->
     <hr class="sidebar-divider">
 
-    <!-- Heading -->
-    <div class="sidebar-heading">
-        Management
-    </div>
+    @if(\App\Library\Component::use('commerce') || \App\Library\Component::use('help'))
 
-    <!-- Nav Item - Pages Collapse Menu -->
-    <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#product" aria-expanded="true" aria-controls="product">
-            <i class="fas fa-fw fa-shopping-bag"></i>
-            <span>Products</span>
-        </a>
-        <div id="product" class="collapse" data-parent="#admin-sidebar">
-            <div class="bg-white py-2 collapse-inner rounded">
-                {!! link_to_route('admin.product.index', 'Listing', [], ['class' => 'collapse-item active']) !!}
-                <div class="collapse-divider"></div>
-                <h6 class="collapse-header">Components</h6>
-                {!! link_to_route('admin.product-option-type.index', 'Option Types', [], ['class' => 'collapse-item']) !!}
-                {!! link_to_route('admin.product-attribute-type.index', 'Attribute Types', [], ['class' => 'collapse-item']) !!}
-            </div>
+        <!-- Heading -->
+        <div class="sidebar-heading">
+            Activity
         </div>
-    </li>
 
-    <!-- Nav Item - Charts -->
-    <li class="nav-item">
-        <a class="nav-link" href="{{ route('admin.category.index') }}">
-            <i class="fas fa-fw fa-tags"></i>
-            <span>Categories</span>
-        </a>
-    </li>
+        @if(\App\Library\Component::use('commerce'))
 
-    <!-- Nav Item - Pages Collapse Menu -->
-    <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#finance" aria-expanded="true" aria-controls="finance">
-            <i class="fas fa-fw fa-money-bill"></i>
-            <span>Finance</span>
-        </a>
-        <div id="finance" class="collapse" data-parent="#admin-sidebar">
-            <div class="bg-white py-2 collapse-inner rounded">
-                {!! link_to_route('admin.vat-rate.index', 'VAT Rates', [], ['class' => 'collapse-item active']) !!}
-                <div class="collapse-divider"></div>
-                {!! link_to_route('admin.currency.index', 'Currencies', [], ['class' => 'collapse-item']) !!}
-            </div>
+            <!-- Nav Item - Orders -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.user.index') }}">
+                    <i class="fas fa-fw fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </a>
+            </li>
+
+            <!-- Nav Item - Payments -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.payment.index') }}">
+                    <i class="fas fa-fw fa-money-bill"></i>
+                    <span>Payments</span>
+                </a>
+            </li>
+
+        @endif
+
+        @if(\App\Library\Component::use('help'))
+
+            <!-- Nav Item - Help -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.category.index') }}">
+                    <i class="fas fa-fw fa-comments"></i>
+                    <span>Help</span>
+                </a>
+            </li>
+
+        @endif
+
+        <!-- Divider -->
+        <hr class="sidebar-divider">
+
+    @endif
+
+    @if(\App\Library\Component::use('post') || \App\Library\Component::use('page'))
+
+        <!-- Heading -->
+        <div class="sidebar-heading">
+            Content
         </div>
-    </li>
 
-    <!-- Divider -->
-    <hr class="sidebar-divider">
+        @if(\App\Library\Component::use('post'))
 
-    <!-- Heading -->
-    <div class="sidebar-heading">
-        Config
-    </div>
+            <!-- Nav Item - Page -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.post.index') }}">
+                    <i class="fas fa-fw fa-file"></i>
+                    <span>Posts</span>
+                </a>
+            </li>
 
-    <!-- Nav Item - Charts -->
-    <li class="nav-item">
-        <a class="nav-link" href="{{ route('admin.faq.index') }}">
-            <i class="fas fa-fw fa-question"></i>
-            <span>FAQ</span>
-        </a>
-    </li>
+        @endif
 
-    <!-- Nav Item - Charts -->
-    <li class="nav-item">
-        <a class="nav-link" href="{{ route('admin.text.index') }}">
-            <i class="fa fa-fw fa-pen"></i>
-            <span>Site Text</span>
-        </a>
-    </li>
+        @if(\App\Library\Component::use('page'))
 
-    <!-- Divider -->
-    <hr class="sidebar-divider">
+            <!-- Nav Item - Page -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.page.index') }}">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>Pages</span>
+                </a>
+            </li>
 
-    <!-- Heading -->
-    <div class="sidebar-heading">
-        Logging
-    </div>
+        @endif
 
-    <!-- Nav Item - Charts -->
-    <li class="nav-item">
-        <a class="nav-link" href="{{ route('admin.log.access') }}">
-            <i class="fas fa-fw fa-chart-area"></i>
-            <span>Access</span>
-        </a>
-    </li>
+        <!-- Divider -->
+        <hr class="sidebar-divider">
 
+    @endif
 
-    <!-- Divider -->
-    <hr class="sidebar-divider d-none d-md-block">
+    @if(\App\Library\Component::use('product') || \App\Library\Component::use('commerce') || \App\Library\Component::use('post'))
+
+        <!-- Heading -->
+        <div class="sidebar-heading">
+            Management
+        </div>
+
+        @if(\App\Library\Component::use('product'))
+
+            <!-- Nav Item - Products Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#product" aria-expanded="true" aria-controls="product">
+                    <i class="fas fa-fw fa-shopping-bag"></i>
+                    <span>Products</span>
+                </a>
+                <div id="product" class="collapse" data-parent="#admin-sidebar">
+                    <div class="bg-light-grey py-2 collapse-inner rounded">
+                        {!! link_to_route('admin.product.index', 'Listing', [], ['class' => 'collapse-item active']) !!}
+                        <div class="collapse-divider"></div>
+                        <h6 class="collapse-header">Components</h6>
+                        {!! link_to_route('admin.product-option-type.index', 'Option Types', [], ['class' => 'collapse-item']) !!}
+                        {!! link_to_route('admin.product-attribute-type.index', 'Attribute Types', [], ['class' => 'collapse-item']) !!}
+                    </div>
+                </div>
+            </li>
+
+        @endif
+
+        @if(\App\Library\Component::use('product') || \App\Library\Component::use('post'))
+
+            <!-- Nav Item - Category -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.category.index') }}">
+                    <i class="fas fa-fw fa-tags"></i>
+                    <span>Categories</span>
+                </a>
+            </li>
+
+        @endif
+
+        @if(\App\Library\Component::use('commerce'))
+
+            <!-- Nav Item - Finance Collapse Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#finance" aria-expanded="true" aria-controls="finance">
+                    <i class="fas fa-fw fa-money-bill"></i>
+                    <span>Finance</span>
+                </a>
+                <div id="finance" class="collapse" data-parent="#admin-sidebar">
+                    <div class="bg-light-grey py-2 collapse-inner rounded">
+                        {!! link_to_route('admin.vat-rate.index', 'VAT Rates', [], ['class' => 'collapse-item active']) !!}
+                        <div class="collapse-divider"></div>
+                        {!! link_to_route('admin.currency.index', 'Currencies', [], ['class' => 'collapse-item']) !!}
+                    </div>
+                </div>
+            </li>
+
+        @endif
+
+        <!-- Divider -->
+        <hr class="sidebar-divider">
+
+    @endif
+
+    @if(\App\Library\Component::use('faq') || \App\Library\Component::use('text'))
+
+        <!-- Heading -->
+        <div class="sidebar-heading">
+            Config
+        </div>
+
+        @if(\App\Library\Component::use('faq'))
+
+            <!-- Nav Item - FAQ -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.faq.index') }}">
+                    <i class="fas fa-fw fa-question"></i>
+                    <span>FAQ</span>
+                </a>
+            </li>
+
+        @endif
+
+        @if(\App\Library\Component::use('text'))
+
+            <!-- Nav Item - Site Text -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.text.index') }}">
+                    <i class="fa fa-fw fa-pen"></i>
+                    <span>Site Text</span>
+                </a>
+            </li>
+
+        @endif
+
+        <!-- Divider -->
+        <hr class="sidebar-divider">
+
+    @endif
+
+    @if(\App\Library\Component::use('log'))
+
+        <!-- Heading -->
+        <div class="sidebar-heading">
+            Logging
+        </div>
+
+        <!-- Nav Item - Access Logs -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.log.access') }}">
+                <i class="fas fa-fw fa-chart-area"></i>
+                <span>Access</span>
+            </a>
+        </li>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider">
+
+    @endif
 
     <!-- Sidebar Toggler (Sidebar) -->
     <div class="text-center d-none d-md-inline">

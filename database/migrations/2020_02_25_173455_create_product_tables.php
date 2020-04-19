@@ -101,6 +101,8 @@ class CreateProductTables extends Migration
             $table->string('reference');
             $table->integer('cost')->default(0);
             $table->decimal('exchange_rate', 10, 2)->default(1);
+            $table->timestamp('charged_at')->nullable();
+            $table->timestamp('refunded_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

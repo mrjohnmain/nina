@@ -22,10 +22,21 @@
     border-bottom-left-radius: 3px;
 }
 
-.card .card-header.bg-blue {
-    color: #fff !important;
-    border-color: #3490dc;
-    background-color: #3490dc;
+.card .card-header.bg-red {
+    border-color: #d9534f;
+    color: #fff;
+    background-color: #d9534f;
+}
+
+.card .card-header.bg-orange {
+    border-color: #f0ad4e;
+    color: #fff;
+    background-color: #f0ad4e;
+}
+.card .card-header.bg-yellow {
+    border-color: #f0dd4e;
+    color: #fff;
+    background-color: #f0dd4e;
 }
 
 .card .card-header.bg-green {
@@ -34,22 +45,22 @@
     background-color: #5cb85c;
 }
 
-.card .card-header.bg-yellow {
-    border-color: #f0dd4e;
+.card .card-header.bg-blue {
     color: #fff;
-    background-color: #f0dd4e;
+    border-color: #3490dc;
+    background-color: #3490dc;
 }
 
-.card .card-header.bg-red {
-    border-color: #d9534f;
-    color: #fff;
-    background-color: #d9534f;
-}
-
-.card .card-header.bg-purple {
+.card .card-header.bg-lilac {
     border-color: #c460dc;
     color: #fff;
     background-color: #c460dc;
+}
+
+.card .card-header.bg-purple {
+    border-color: #74307c;
+    color: #fff;
+    background-color: #74307c;
 }
 
 .card .card-header.bg-orange {
@@ -58,8 +69,10 @@
     background-color: #f0ad4e;
 }
 
-.card .card-header a {
-    color: #fff !important;
+.card .card-header.bg-black {
+    border-color: #000000;
+    color: #fff;
+    background-color: #000000;
 }
 
 .text-primary, .text-primary a {
@@ -164,4 +177,12 @@
 
 .select2-container {
     min-width: 100%;
+}
+
+.sidebar .nav-item .collapse .collapse-inner .collapse-item.active, .sidebar .nav-item .collapsing .collapse-inner .collapse-item.active {
+    color: #3a3b45;
+}
+
+.bg-light-grey {
+    background-color: #eeeeee;
 }

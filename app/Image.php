@@ -2,6 +2,7 @@
 
 class Image extends Base {
 
+    use \App\Trt\Active;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $attributes = [
@@ -74,7 +75,7 @@ class Image extends Base {
      * @return string
      */
     public function getNewPathAttribute() {
-        return config('app.path.image.upload.' . $this->type) . DIRECTORY_SEPARATOR . $this->new_filename;
+        return config('nina.path.image.upload.' . $this->type) . DIRECTORY_SEPARATOR . $this->new_filename;
     }
 
     /**
@@ -102,9 +103,9 @@ class Image extends Base {
      */
     public function path($archive = false) {
         if($archive)
-            return config('app.path.image.archive.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename;
+            return config('nina.path.image.archive.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename;
 
-        return config('app.path.image.full.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename;
+        return config('nina.path.image.full.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename;
     }
 
     /**
@@ -120,8 +121,8 @@ class Image extends Base {
      * @return boolean
      */
     public function deleteFile() {
-        if($this->hasFile() && \App\Library\File::pathWritable(config('app.path.image.archive.' . $this->type) )) {
-            return rename($this->path(), config('app.path.image.archive.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename);
+        if($this->hasFile() && \App\Library\File::pathWritable(config('nina.path.image.archive.' . $this->type) )) {
+            return rename($this->path(), config('nina.path.image.archive.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename);
         }
 
         return false;

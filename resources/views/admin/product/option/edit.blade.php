@@ -21,20 +21,24 @@
 
     <div class="row">
 
-        <div class="col-sm-4 form-group">
-            <label>Quantity</label>
-            {!! Form::selectRange('product_option_quantity[' . $product_option->id . ']', 0, 100, $product_option->quantity, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
+        @if(\App\Library\Component::use('commerce'))
 
-        </div>
+            <div class="col-sm-4 form-group">
+                <label>Quantity</label>
+                {!! Form::selectRange('product_option_quantity[' . $product_option->id . ']', 0, 100, $product_option->quantity, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
 
-        <div class="col-sm-4 form-group currency">
-            <label>Cost</label>
-            <div>
-                {!! Form::number('product_option_cost[' . $product_option->id . ']', $product_option->cost, ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
-                <div class="symbol">£</div>
             </div>
 
-        </div>
+            <div class="col-sm-4 form-group currency">
+                <label>Cost</label>
+                <div>
+                    {!! Form::number('product_option_cost[' . $product_option->id . ']', $product_option->cost, ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
+                    <div class="symbol">£</div>
+                </div>
+
+            </div>
+
+        @endif
 
         <div class="col-sm-4 form-group right bottom-align-container">
             {!! Form::hidden('product_option_active[' . $product_option->id . ']', 0) !!}

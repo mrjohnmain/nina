@@ -4,6 +4,8 @@ namespace App;
 
 class Voucher extends Base
 {
+    use \App\Trt\Active;
+
     /*
      * Order relationsip
      */

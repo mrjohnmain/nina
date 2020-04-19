@@ -19,13 +19,6 @@ class Help extends Base
     protected $dates = ['completed_at', 'created_at', 'updated_at'];
 
     /*
-     * User relationsip
-     */
-    public function user() {
-        return $this->belongsTo(User::class);
-    }
-
-    /*
      * Responder relationsip
      */
     public function responder() {
