@@ -24,10 +24,8 @@
 
             @foreach($payments as $payment)
 
-                <tr>
-                    <td>
-                        {!! link_to_route('admin.payment.show', $payment->charged_at ? $payment->charged_at->format('d/m/Y H:i') : $payment->created_at->format('d/m/Y H:i') , [$payment->id], ['title' => 'Click to view payment', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
-                    </td>
+                <tr href="{{ route('admin.payment.edit', [$payment->id]) }}" title="Click to view payment" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide">
+                    <td>{{ $payment->charged_at ? $payment->charged_at->format('d/m/Y H:i') : $payment->created_at->format('d/m/Y H:i') }}</td>
                     <td>{{ $payment->reference }}</td>
                     <td>{{ $payment->user ? $payment->user->name : 'N/A' }}</td>
                     <td>{{ $payment->order ? $payment->order->reference  : 'N/A' }}</td>

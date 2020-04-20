@@ -20,10 +20,8 @@
 
             @foreach($currencies as $currency)
 
-                <tr>
-                    <td>
-                        {!! link_to_route('admin.currency.edit', $currency->name, [$currency->id], ['title' => 'Click to edit Rate', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
-                    </td>
+                <tr href="{{ route('admin.currency.edit', [$currency->id]) }}" title="Click to view currency" class="modal-toggle" data-toggle="modal" data-target="#remote-modal">
+                    <td>{{ $currency->name }}</td>
                     <td>{{ $currency->symbol }}</td>
                     <td>{{ $currency->exchange_rate }}</td>
                     <td><i class="far fa-{{ $currency->active ? 'check-' : '' }}square" title="{{ $currency->active ? 'Active' : 'Inactive' }}"></i>

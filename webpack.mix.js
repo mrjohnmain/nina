@@ -42,5 +42,6 @@ mix.js([
 
 mix.copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/webfonts');
 mix.copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/build/webfonts');
+mix.copy('node_modules/tinymce/skins', 'public/tinymce/skins');
 
 mix.version();

@@ -40,7 +40,7 @@
 
                     <div class="form-group">
 
-                        {!! Form::textarea('content', '', ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control editor']) !!}
+                        {!! Form::textarea('content', '', ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control editor-minimal']) !!}
 
                     </div>
 

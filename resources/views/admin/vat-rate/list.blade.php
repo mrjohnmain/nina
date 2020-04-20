@@ -18,10 +18,8 @@
 
             @foreach($vat_rates as $vat_rate)
 
-                <tr>
-                    <td>
-                        {!! link_to_route('admin.vat-rate.edit', $vat_rate->name, [$vat_rate->id], ['title' => 'Click to edit Rate', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
-                    </td>
+                <tr href="{!! route('admin.vat-rate.edit', $vat_rate->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Click to edit VAT Rate">
+                    <td>{{ $vat_rate->name }}</td>
                     <td>{{ $vat_rate->value }}</td>
                     <td><i class="far fa-{{ $vat_rate->active ? 'check-' : '' }}square" title="{{ $vat_rate->active ? 'Active' : 'Inactive' }}"></i>
                     </td>
