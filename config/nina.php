@@ -16,7 +16,8 @@ return [
         'text' => env('MODULE_TEXT', false),
         'log' => env('MODULE_LOG', false),
         'page' => env('MODULE_PAGE', false),
-        'post' => env('MODULE_POST', false)
+        'post' => env('MODULE_POST', false),
+        'article' => env('MODULE_ARTICLE', false)
     ],
 
     /*

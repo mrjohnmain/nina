@@ -127,6 +127,18 @@
 
         @endif
 
+        @if(\App\Library\Component::use('article'))
+
+            <!-- Nav Item - Page -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.article.index') }}">
+                    <i class="fas fa-fw fa-scroll"></i>
+                    <span>Articles</span>
+                </a>
+            </li>
+
+        @endif
+
         @if(\App\Library\Component::use('faq'))
 
             <!-- Nav Item - FAQ -->
@@ -156,7 +168,7 @@
 
     @endif
 
-    @if(\App\Library\Component::use('product') || \App\Library\Component::use('commerce') || \App\Library\Component::use('post'))
+    @if(\App\Library\Component::use('product') || \App\Library\Component::use('commerce') || \App\Library\Component::useCategories())
 
         <!-- Heading -->
         <div class="sidebar-heading">
@@ -184,7 +196,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('product') || \App\Library\Component::use('post'))
+        @if(\App\Library\Component::useCategories())
 
             <!-- Nav Item - Category -->
             <li class="nav-item">

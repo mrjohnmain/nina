@@ -31,7 +31,7 @@ class Payment extends Base
      */
     public function scopeCharged($query)
     {
-        return $query->whereNotNull('charged_at', true);
+        return $query->whereNotNull('charged_at');
     }
 
     /**
@@ -42,7 +42,7 @@ class Payment extends Base
      */
     public function scopeRefunded($query)
     {
-        return $query->whereNotNull('refunded_at', true);
+        return $query->whereNotNull('refunded_at');
     }
 
     /*

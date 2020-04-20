@@ -1,10 +1,9 @@
 {
     "/js/admin.js": "/js/admin.js?id=6f2954f04b8561a321f7",
     "/js/app.js": "/js/app.js?id=3c2965e4fa8f5c69f983",
-    "/js/vendor.js": "/js/vendor.js?id=de790151a7e850ef301e",
-    "/css/app.css": "/css/app.css?id=47a4ef84f925a39c537a",
-    "/css/vendor.css": "/css/vendor.css?id=5c5dedd2a26887bc5ad8",
-    "/css/main.css": "/css/main.css?id=7ce7cf8ccd18440e8113",
-    "/css/admin.css": "/css/admin.css?id=2a7a5c2ec4e2654e7dce",
-    "/css/checkout.css": "/css/checkout.css?id=d41d8cd98f00b204e980"
+    "/js/vendor.js": "/js/vendor.js?id=4bfc306f09a35756130d",
+    "/css/app.css": "/css/app.css?id=afc7b891f71df9a8eaab",
+    "/css/admin.css": "/css/admin.css?id=643ad86a0156e21e2dd3",
+    "/css/checkout.css": "/css/checkout.css?id=d41d8cd98f00b204e980",
+    "/css/vendor.css": "/css/vendor.css?id=5c5dedd2a26887bc5ad8"
 }

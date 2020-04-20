@@ -12,6 +12,8 @@ const mix = require('laravel-mix');
  */
 
 mix.sass('resources/sass/app.scss', 'public/css');
+mix.sass('resources/sass/admin.scss', 'public/css');
+mix.sass('resources/sass/checkout.scss', 'public/css');
 
 mix.js([
     'resources/js/vendor/sb-admin-2.min.js',
@@ -37,21 +39,9 @@ mix.js([
     'resources/js/control.js'
 ], 'public/js/app.js');
 
-mix.styles([
-    'resources/css/app.css'
-], 'public/css/main.css');
-
 mix.js([
     'resources/js/admin.js'
 ], 'public/js/admin.js');
-
-mix.styles([
-    'resources/css/admin.css'
-], 'public/css/admin.css');
-
-mix.styles([
-    'resources/css/checkout.css',
-], 'public/css/checkout.css');
 
 mix.copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/webfonts');
 mix.copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/build/webfonts');

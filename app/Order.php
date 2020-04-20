@@ -67,7 +67,7 @@ class Order extends Base
      */
     public function scopeShipped($query)
     {
-        return $query->whereNotNull('shipped_at', true);
+        return $query->whereNotNull('shipped_at');
     }
 
     /**
@@ -78,7 +78,7 @@ class Order extends Base
      */
     public function scopeCharged($query)
     {
-        return $query->whereNotNull('charged_at', true);
+        return $query->whereNotNull('charged_at');
     }
 
     /**
@@ -89,7 +89,7 @@ class Order extends Base
      */
     public function scopeCancelled($query)
     {
-        return $query->whereNotNull('cancelled_at', true);
+        return $query->whereNotNull('cancelled_at');
     }
 
     /*

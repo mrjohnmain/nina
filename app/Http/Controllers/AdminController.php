@@ -15,7 +15,9 @@ class AdminController extends Controller
     {
         return view('admin.index')
                     ->with('title', 'Administration')
-                    ->with('access_logs', \App\Helper\Log::accessByUser());
+                    ->with('access_logs', \App\Helper\Log::accessByUser())
+                    ->with('colors', ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'lilac', 'indigo', 'purple', 'pink', 'brown', 'black'])
+                    ->with('index', 0);
     }
     /**
      * Search

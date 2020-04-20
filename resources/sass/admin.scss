@@ -1,0 +1,224 @@
+// Variables
+@import 'variables';
+
+.edit-navigation {
+  font-size: 0.8em;
+}
+
+.huge {
+    font-size: 40px;
+}
+
+.admin-menu {
+
+}
+
+.menu-item {
+    margin-bottom: 10px;
+}
+
+%card-header {
+    color: #fff;
+}
+
+.card {
+    .card-header.bg-red {
+        @extend %card-header;
+        border-color: $red;
+        background-color: $red;
+    }
+
+    .card-header.bg-orange {
+        @extend %card-header;
+        border-color: $orange;
+        background-color: $orange;
+    }
+
+    .card-header.bg-yellow {
+        @extend %card-header;
+        border-color: $yellow;
+        background-color: $yellow;
+    }
+
+    .card-header.bg-green {
+        @extend %card-header;
+        border-color: $green;
+        background-color: $green;
+    }
+
+    .card-header.bg-blue {
+        @extend %card-header;
+        border-color: $blue;
+        background-color: $blue;
+    }
+
+    .card-header.bg-lilac {
+        @extend %card-header;
+        border-color: $lilac;
+        background-color: $lilac;
+    }
+
+    .card-header.bg-purple {
+        @extend %card-header;
+        border-color: $purple;
+        background-color: $purple;
+    }
+
+    .card-header.bg-teal {
+        @extend %card-header;
+        border-color: $teal;
+        background-color: $teal;
+    }
+
+    .card-header.bg-indigo {
+        @extend %card-header;
+        border-color: $indigo;
+        background-color: $indigo;
+    }
+
+    .card-header.bg-pink {
+        @extend %card-header;
+        border-color: $pink;
+        background-color: $pink;
+    }
+
+    .card-header.bg-cyan {
+        @extend %card-header;
+        border-color: $cyan;
+        background-color: $cyan;
+    }
+
+    .card-header.bg-brown {
+        @extend %card-header;
+        border-color: $brown;
+        background-color: $brown;
+    }
+
+    .card-header.bg-black {
+        @extend %card-header;
+        border-color: $black;
+        background-color: $black;
+    }
+
+    .card-footer {
+        padding: 10px 15px;
+        background-color: #f5f5f5;
+        border-top: 1px solid #ddd;
+        border-bottom-right-radius: 3px;
+        border-bottom-left-radius: 3px;
+    }
+}
+
+.text-primary, .text-primary a {
+    color: #3490dc !important;
+}
+
+.text-green, .text-green a {
+    color: #5cb85c !important;
+}
+
+.text-red, .text-red a {
+    color: #d9534f !important;
+}
+
+.text-yellow, .text-yellow a {
+    color: #f0ad4e !important;
+}
+
+.tab-classic > .nav-tabs .nav-item {
+    margin-bottom: 0;
+}
+
+.tab-classic > .nav-tabs > li {
+  font-weight: 600;
+  margin-right: 2px;
+}
+
+.tab-classic > .nav-tabs > li > a {
+  background-color: #575757;
+  color: #b7b7b7;
+}
+
+.tab-classic > .nav-tabs > li > a.text-success {
+  color: #7cb67d;
+}
+
+.tab-classic > .nav-tabs > li > a.text-danger {
+  color: #e95452;
+}
+
+.tab-classic > .nav-tabs > li.active > a {
+  background-color: #ffffff;
+  color: #555;
+}
+
+.tab-classic .tab-content {
+    border: 1px solid #ddd;
+    padding: 10px;
+    background-color: #ffffff;
+}
+
+.option-container:after, .attribute-container:after {
+    content: ".";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden;
+}
+
+.form-group.centered {
+    margin-top: 6px;
+}
+
+.currency {
+    .symbol {
+        position: absolute;
+        left: 22px;
+        top: 34px;
+        color: #333333;
+    }
+
+    input[type=number] {
+        padding-left: 20px;
+        height: 28px;
+    }
+}
+
+.file-input {
+    width: 100%;
+    text-align: center;
+    border: 1px #676767 dashed;
+    padding: 10px;
+    background-color: #ffffff;
+}
+
+.file-input:empty:before {
+   content: 'Drop files here or click to browse';
+}
+
+.dropzone {
+    min-height: 20px;
+    padding: 10px;
+}
+
+.dropzone .dz-preview .dz-image {
+    width: 100px;
+    height: 100px;
+}
+
+.product-option, .product-attribute {
+    margin-bottom: 12px;
+    border-bottom: 1px solid #333333;
+}
+
+.select2-container {
+    min-width: 100%;
+}
+
+.sidebar .nav-item .collapse .collapse-inner .collapse-item.active, .sidebar .nav-item .collapsing .collapse-inner .collapse-item.active {
+    color: #3a3b45;
+}
+
+.bg-light-grey {
+    background-color: #eeeeee;
+}

@@ -22,6 +22,7 @@ class CreateArticleTables extends Migration
             $table->boolean('active')->default(false);
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['published_at', 'active']);
             $table->index(['name', 'active']);

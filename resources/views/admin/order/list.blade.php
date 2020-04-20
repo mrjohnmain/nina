@@ -22,16 +22,16 @@
         </tfoot>
         <tbody>
 
-            @foreach($payments as $payment)
+            @foreach($orders as $order)
 
                 <tr>
                     <td>
-                        {!! link_to_route('admin.order.show', $payment->charged_at ? $payment->charged_at->format('d/m/Y H:i') : $payment->created_at->format('d/m/Y H:i') , [$payment->id], ['title' => 'Click to view payment', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
+                        {!! link_to_route('admin.order.show', $order->charged_at ? $order->charged_at->format('d/m/Y H:i') : $order->created_at->format('d/m/Y H:i') , [$order->id], ['title' => 'Click to view order', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
                     </td>
-                    <td>{{ $payment->reference }}</td>
-                    <td>{{ $payment->user ? $payment->user->name : 'N/A' }}</td>
-                    <td>{{ $payment->order ? $payment->order->reference  : 'N/A' }}</td>
-                    <td>{{ $payment->currency->symbol }} {{ \App\Localisation\Currency::format($payment->cost) }}</td>
+                    <td>{{ $order->reference }}</td>
+                    <td>{{ $order->user ? $order->user->name : 'N/A' }}</td>
+                    <td>{{ $order->order ? $order->order->reference  : 'N/A' }}</td>
+                    <td>{{ $order->currency->symbol }} {{ \App\Localisation\Currency::format($order->cost) }}</td>
                     <td><i class="far fa-{{ $vat_rate->charged ? 'check-' : '' }}square" title="{{ $vat_rate->charged ? 'Charged' : 'Not Charged' }}"></i>
                     </td>
                 </tr>

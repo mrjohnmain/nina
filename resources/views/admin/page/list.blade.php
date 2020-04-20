@@ -22,7 +22,7 @@
 
                 <tr>
                     <td>
-                        {!! link_to_route('admin.page.edit', $page->name , [$payment->id], ['title' => 'Click to view page', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
+                        {!! link_to_route('admin.page.edit', $page->name , [$page->id], ['title' => 'Click to view page', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
                     </td>
                     <td>{{ $page->reference }}</td>
                     <td>{{ $page->updated_at->format('d/m/Y H:i') }}</td>

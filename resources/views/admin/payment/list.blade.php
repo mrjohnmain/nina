@@ -32,7 +32,7 @@
                     <td>{{ $payment->user ? $payment->user->name : 'N/A' }}</td>
                     <td>{{ $payment->order ? $payment->order->reference  : 'N/A' }}</td>
                     <td>{{ $payment->currency->symbol }} {{ \App\Localisation\Currency::format($payment->cost) }}</td>
-                    <td><i class="far fa-{{ $vat_rate->charged ? 'check-' : '' }}square" title="{{ $vat_rate->charged ? 'Charged' : 'Not Charged' }}"></i>
+                    <td><i class="far fa-{{ $payment->charged ? 'check-' : '' }}square" title="{{ $payment->charged ? 'Charged' : 'Not Charged' }}"></i>
                     </td>
                 </tr>
 
