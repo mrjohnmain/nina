@@ -136,12 +136,36 @@ $().ready(function() {
 
         return false;
     });
+
+    $('.admin-table').dataTable();
 });
 
 function observeAdmin() {
     autosize($('textarea'));
     $('select').select2();
     $('.toggle-switch').bootstrapToggle();
+
+    $('.datepicker').datepicker({
+        format: 'dd/mm/yyyy',
+        todayHighlight: true,
+        weekStart: 1,
+        autoclose: true,
+        startView: 1,
+    }).on('hide', function(e) {
+        e.stopPropagation();
+    });
+
+    $('.reference-source').on('change keyup', function() {
+        var form = $(this).parents('form');
+
+        if(form.find('.reference-generate').length) {
+            var reference = $.map($('.reference-source'), function(source) {
+                return $(source).val();
+            }).join('-').toLowerCase().replace(/[^a-z0-9\-]/gi, '-').replace(/\-+/gi, '-').replace(/^\-+|\-+$/g, '');
+
+            form.find('.reference-generate').val(reference);
+        }
+    });
 }
 
 window.prepareDropzone = function () {

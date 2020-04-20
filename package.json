@@ -24,6 +24,7 @@
         "bootstrap-colorpicker": "^3.2.0",
         "bootstrap4-toggle": "^3.6.1",
         "datatables.net": "^1.10.20",
+        "datatables.net-bs4": "^1.10.20",
         "dropzone": "^5.7.0",
         "fibers": "^4.0.2",
         "jquery": "^3.4",

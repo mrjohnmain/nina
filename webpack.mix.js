@@ -17,13 +17,10 @@ mix.sass('resources/sass/checkout.scss', 'public/css');
 
 mix.js([
     'resources/js/vendor/sb-admin-2.min.js',
-    'resources/js/vendor/jquery.dataTables.min.js',
-    'resources/js/vendor/dataTables.bootstrap4.min.js'
 ], 'public/js/vendor.js');
 
 mix.styles([
     'resources/css/vendor/sb-admin-2.min.css',
-    'resources/css/vendor/dataTables.bootstrap4.min.css',
     "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
     "node_modules/select2/dist/css/select2.min.css",
     'node_modules/pnotify/dist/PNotifyBrightTheme.css',
@@ -45,6 +42,5 @@ mix.js([
 
 mix.copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/webfonts');
 mix.copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/build/webfonts');
-mix.copy('node_modules/datatables/media/images', 'public/build/images');
 
 mix.version();

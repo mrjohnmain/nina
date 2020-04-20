@@ -5,10 +5,9 @@ namespace App;
 class Product extends Base
 {
     use \App\Trt\Active;
+    use \App\Trt\TempID;
     use \App\Trt\Imageable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
-
-    protected $temp_id;
 
     /**
      * Scope a query to sorty by name
@@ -128,20 +127,6 @@ class Product extends Base
                 }
             }
         }
-    }
-
-    /**
-     * Get the PK or temp ID
-     * @return integer|string
-     */
-    public function getIdAttribute($value) {
-        if($value)
-            return $value;
-
-        if(!$this->temp_id)
-            $this->temp_id = 'product-' . now()->format('YmdHis') . '-' . rand(0, 999);
-
-        return $this->temp_id;
     }
 
     /**

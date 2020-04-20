@@ -24,8 +24,10 @@ const router = new VueRouter({
 
 $().ready(function() {
 
+    /*
     new Vue({
       router,
     }).$mount('#app');
+    */
 
 });

@@ -126,6 +126,8 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::get('article/list', 'Admin\ArticleController@list')->name('article.list');
             Route::resource('article', Admin\ArticleController::class);
+            Route::resource('article.image', Admin\Article\ImageController::class, ['only' => ['index', 'show', 'store']]);
+            Route::resource('article.file', Admin\Article\FileController::class, ['only' => ['index', 'show', 'store']]);
 
             Route::get('registration-token/list', 'Admin\RegistrationTokenController@list')->name('registration-token.list');
             Route::resource('registration-token', Admin\RegistrationTokenController::class);

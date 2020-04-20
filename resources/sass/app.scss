@@ -6,7 +6,9 @@
 
 // Bootstrap
 @import '~bootstrap/scss/bootstrap';
+@import "~datatables.net-bs4/css/dataTables.bootstrap4.min.css";
 @import "~bootstrap4-toggle/css/bootstrap4-toggle.min.css";
+@import "~bootstrap-datepicker/dist/css/bootstrap-datepicker.standalone.min.css";
 
 h1 {
     font-size: 1.8em;

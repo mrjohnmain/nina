@@ -27,9 +27,9 @@ class ImageController extends \App\Http\Controllers\Controller
 
     public function show(Request $request, $product_id, $product_option_id) {
         if(is_numeric($id))
-            $image = \App\Model\Image::withTrashed()->find($id);
+            $image = \App\Image::withTrashed()->find($id);
         else
-            $image = \App\Model\Image::withTrashed()->where('temp_id', $id)->first();
+            $image = \App\Image::withTrashed()->where('temp_id', $id)->first();
 
         if(!$image)
             return response('File not found');

@@ -28,6 +28,6 @@ abstract class Base extends \Eloquent {
      * @return string
      */
     public function getTypeAttribute() {
-        return kebab_case(class_basename(get_called_class()));
+        return \Str::kebab(class_basename(get_called_class()));
     }
 }

@@ -12,7 +12,7 @@
 
         <div class="form-group">
 
-            {!! Form::text('name', $faq->name, ['placeholder' => 'Name', 'class' => 'form-control']) !!}
+            {!! Form::text('name', $faq->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 

@@ -10,19 +10,19 @@
 
         <div class="form-group">
 
-            {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control required']) !!}
+            {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::text('symbol', '', ['placeholder' => 'Symbol', 'class' => 'form-control required']) !!}
+            {!! Form::text('symbol', '', ['placeholder' => 'Symbol', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::number('exchange_rate', '', ['placeholder' => 'Exchange Rate', 'class' => 'form-control required', 'step' => 'any']) !!}
+            {!! Form::number('exchange_rate', '', ['placeholder' => 'Exchange Rate', 'class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
 
         </div>
 

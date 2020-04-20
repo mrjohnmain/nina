@@ -12,13 +12,13 @@
 
         <div class="form-group">
 
-            {!! Form::text('name', $vat_rate->name, ['placeholder' => 'Name', 'class' => 'form-control required']) !!}
+            {!! Form::text('name', $vat_rate->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::number('value', $vat_rate->value, ['placeholder' => 'Value', 'class' => 'form-control required']) !!}
+            {!! Form::number('value', $vat_rate->value, ['placeholder' => 'Value', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 

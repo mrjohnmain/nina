@@ -10,13 +10,13 @@
 
         <div class="form-group">
 
-            {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control required']) !!}
+            {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::text('reference', '', ['placeholder' => 'Reference', 'class' => 'form-control required']) !!}
+            {!! Form::text('reference', '', ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 

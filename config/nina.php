@@ -49,6 +49,17 @@ return [
                 'product-option' => base_path('files/image/convert/product-option'),
                 'category' => base_path('files/image/convert/category'),
             ],
+        ],
+        'file' => [
+            'upload' => [
+                'article' => base_path('files/attachment/upload/article'),
+            ],
+            'live' => [
+                'article' => base_path('files/attachment/article'),
+            ],
+            'archive' => [
+                'article' => base_path('files/attachment/article/archive'),
+            ],
         ]
     ],
 
