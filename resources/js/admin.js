@@ -138,6 +138,45 @@ $().ready(function() {
     });
 
     $('.admin-table').dataTable();
+
+    $('.search-tabs .nav-tabs li:first a').click();
+
+    $(document).on('submit', '.core-search', function(e) {
+        
+        $.ajax({
+            type: 'POST',
+            url: $(this).attr('action'),
+            data: $(this).serialize(),
+            success: function(response, text_response, xhr) {
+                if(xhr.status == 200) {
+                    $('.core-search-container').html(response);
+
+                    $('.search-tabs .nav-tabs li:first a').click();
+
+                    if($('.search-tabs table').length) {
+                        $('.search-tabs table').dataTable();
+                    }
+                }
+                else {
+                    errorResponse('Unable to load search results');
+                }
+            },
+            error: function(response, text_response, xhr) {
+                errorResponse(response);
+            }
+        });
+
+        return false;
+    });
+
+    $('.core-search').on('click', '.clear', function(e) {
+        $.getJSON($(this).attr('href'), function() {
+            $('.core-search .search-term').val('');
+            $('.core-search-container').empty();
+        })
+
+        return false;
+    });
 });
 
 function observeAdmin() {

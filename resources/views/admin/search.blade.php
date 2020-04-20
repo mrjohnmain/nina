@@ -1,13 +1,123 @@
-@extends('layouts.admin')
+@if($search_term && $has_search_data)
 
-@section('content')
+    <div class="tab-classic search-tabs" role="tabpanel">
 
-    <div id="dashboard"></div>
+        <ul class="nav nav-tabs" role="tablist">
 
-@endsection
+            @if($search_data['users']->isNotEmpty())
 
-@section('sidebar-content')
+                <li class="nav-item">
+                    <a data-toggle="tab" data-target="#search-users" class="nav-link">Users</a>
+                </li>
 
-    {!! nl2br(htmlentities(\App\Text::textFromReference('admin'))) !!}
+            @endif
 
-@endsection
+            @if($search_data['posts']->isNotEmpty())
+
+                <li class="nav-item">
+                    <a data-toggle="tab" data-target="#search-posts" class="nav-link">Posts</a>
+                </li>
+
+            @endif
+
+            @if($search_data['pages']->isNotEmpty())
+
+                <li class="nav-item">
+                    <a data-toggle="tab" data-target="#search-pages" class="nav-link">Pages</a>
+                </li>
+
+            @endif
+
+            @if($search_data['articles']->isNotEmpty())
+
+                <li class="nav-item">
+                    <a data-toggle="tab" data-target="#search-articles" class="nav-link">Articles</a>
+                </li>
+
+            @endif
+
+            @if($search_data['faqs']->isNotEmpty())
+
+                <li class="nav-item">
+                    <a data-toggle="tab" data-target="#search-faqs" class="nav-link">FAQs</a>
+                </li>
+
+            @endif
+
+            @if($search_data['text']->isNotEmpty())
+
+                <li class="nav-item">
+                    <a data-toggle="tab" data-target="#search-text" class="nav-link">Site Text</a>
+                </li>
+
+            @endif
+
+        </ul>
+
+        <div class="tab-content">
+
+            @if($search_data['users']->isNotEmpty())
+
+                <div id="search-users" class="tab-pane fade">
+
+                    @include('admin.user.list', ['users' => $search_data['users']])
+
+                </div>
+
+            @endif
+
+            @if($search_data['posts']->isNotEmpty())
+
+                <div id="search-posts" class="tab-pane fade">
+
+                    @include('admin.post.list', ['posts' => $search_data['posts']])
+
+                </div>
+
+            @endif
+
+            @if($search_data['pages']->isNotEmpty())
+
+                <div id="search-pages" class="tab-pane fade">
+
+                    @include('admin.page.list', ['pages' => $search_data['pages']])
+
+                </div>
+
+            @endif
+
+            @if($search_data['articles']->isNotEmpty())
+
+                <div id="search-articles" class="tab-pane fade">
+
+                    @include('admin.article.list', ['articles' => $search_data['articles']])
+
+                </div>
+
+            @endif
+
+            @if($search_data['faqs']->isNotEmpty())
+
+                <div id="search-faqs" class="tab-pane fade">
+
+                    @include('admin.faq.list', ['faqs' => $search_data['faqs']])
+
+                </div>
+
+            @endif
+
+            @if($search_data['text']->isNotEmpty())
+
+                <div id="search-text" class="tab-pane fade">
+
+                    @include('admin.article.list', ['text' => $search_data['text']])
+
+                </div>
+
+            @endif
+
+        </div>
+
+    </div>
+
+@endif

@@ -8,14 +8,14 @@
     </button>
 
     <!-- Topbar Search -->
-    {!! Form::open(['route' => ['admin.search'], 'method' => 'get', 'class' => 'd-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search']) !!}
+    {!! Form::open(['route' => ['admin.search.index'], 'method' => 'get', 'class' => 'd-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search']) !!}
 
         <div class="input-group">
 
           {!! Form::text('search_term', ($search_term ?? ''), ['class' => 'form-control bg-light border-0 small', 'placeholder' => 'Search for...', 'aria-label' => 'Search']) !!}
 
             <div class="input-group-append">
-                <button class="btn btn-primary" type="button">
+                <button class="btn btn-primary" type="submit" title="Search">
                     <i class="fas fa-search fa-sm"></i>
                 </button>
             </div>
@@ -36,14 +36,14 @@
             <!-- Dropdown - Messages -->
             <div class="dropdown-menu dropdown-menu-right p-3 shadow animated--grow-in" aria-labelledby="searchDropdown">
 
-                {!! Form::open(['route' => ['admin.search'], 'method' => 'get', 'class' => 'd-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search']) !!}
+                {!! Form::open(['route' => ['admin.search.index'], 'method' => 'get', 'class' => 'd-none d-sm-inline-block  mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search']) !!}
 
                     <div class="input-group">
 
                         {!! Form::text('search_term', ($search_term ?? ''), ['class' => 'form-control bg-light border-0 small', 'placeholder' => 'Search for...', 'aria-label' => 'Search']) !!}
 
                         <div class="input-group-append">
-                            <button class="btn btn-primary" type="button">
+                            <button class="btn btn-primary" type="submit" title="Search">
                                 <i class="fas fa-search fa-sm"></i>
                             </button>
                         </div>

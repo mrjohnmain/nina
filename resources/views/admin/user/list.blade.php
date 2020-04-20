@@ -15,7 +15,7 @@
 
         @foreach($users as $user)
 
-            <tr class="record-container">
+            <tr class="record-container" href="{{ route('admin.user.edit', [$user->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Edit User" data-type="user" data-load=".user-list">
                 <td>{{ $user->name }}</td>
                 <td>{{ $user->email }}</td>
                 <td>{{ $user->orders()->count() }}</td>
@@ -24,9 +24,6 @@
                 <td><i class="far fa-{{ $user->admin ? 'check-' : '' }}square" title="{{ $user->admin ? 'Active' : 'Inactive' }}"></i></td>
 
                 <td class="narrow">
-                    <a href="{{ route('admin.user.edit', [$user->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Edit User" data-type="user" data-load=".user-list">
-                        <i class="fa fa-pencil-alt"></i>
-                    </a>
                     <a href="{{ route('admin.user.destroy', [$user->id]) }}" class="delete btn btn-xs btn-danger" title="Delete User" data-type="user" data-load=".user-list">
                         <i class="fa fa-trash"></i>
                     </a>

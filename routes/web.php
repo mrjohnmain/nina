@@ -73,7 +73,10 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::get('/', 'AdminController@index')->name('index');
 
-            Route::get('search', 'AdminController@search')->name('search');
+            Route::group(['prefix' => 'search'], function() {
+                Route::any('/', 'Admin\SearchController@index')->name('search.index');
+                Route::get('clear', 'Admin\SearchController@clear')->name('search.clear');
+            });
 
             Route::get('user/list', 'Admin\UserController@list')->name('user.list');
             Route::resource('user', Admin\UserController::class);

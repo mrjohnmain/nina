@@ -54,7 +54,7 @@
                     @if($user->admin)
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.index') }}" title="{{ __('tooltip.menu.admin') }}">{{ __('Admin') }}</a>
+                            <a class="nav-link" href="{{ route('admin.index') }}" title="{{ __('tooltip.menu.admin') }}">{{ __('Administration') }}</a>
                         </li>
 
                     @endif
