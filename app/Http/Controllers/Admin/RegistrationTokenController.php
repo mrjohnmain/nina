@@ -1,0 +1,124 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\RegistrationToken;
+use App\Http\Requests\RegistrationToken as RegistrationTokenRequest;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
+class RegistrationTokenController extends \App\Http\Controllers\Controller
+{
+    /**
+     * Show the Registration Token dashboard.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function index()
+    {
+        return view('admin.registration-token.index')
+                    ->with('title', 'Registration Tokens')
+                    ->with('registration_tokens', RegistrationToken::available()->get());
+    }
+
+    /**
+     * Show the Registration Token list.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function list()
+    {
+        return view('admin.registration-token.list')
+                    ->with('registration_tokens', RegistrationToken::available()->get());
+    }
+
+    /**
+     * Create a record
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function create(Request $request)
+    {
+        return view('admin.registration-token.create')
+                    ->with('title', 'Create New Registration Token');
+    }
+
+    /**
+     * Store a record
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function store(RegistrationTokenRequest $request)
+    {
+        if($registration_token = RegistrationToken::create($request->all()))
+            return $this->sendSuccess('The Registration Token has been created');
+
+        abort(404);
+    }
+
+    /**
+     * Show the record
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function show(Request $request, $registration_token_id)
+    {
+        if($registration_token = RegistrationToken::find($registration_token_id)) {
+            return view('admin.registration-token.show')
+                        ->with('title', 'Editing ' . $registration_token->name)
+                        ->with('registration_token', $registration_token);
+        }
+
+        abort(404);
+    }
+
+    /**
+     * Edit the record
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function edit(Request $request, $registration_token_id)
+    {
+        if($registration_token = RegistrationToken::find($registration_token_id)) {
+            return view('admin.registration-token.edit')
+                        ->with('title', 'Editing ' . $registration_token->name)
+                        ->with('registration_token', $registration_token);
+        }
+
+        abort(404);
+    }
+
+    /**
+     * Update the record
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function update(RegistrationTokenRequest $request, $registration_token_id)
+    {
+        if($registration_token = RegistrationToken::find($registration_token_id)) {
+
+            if($registration_token->update($request->all()))
+                return $this->sendSuccess('The Registration Token has been updated');
+
+            return $this->sendFailure();
+        }
+
+        abort(404);
+    }
+
+    /**
+     * Delete the record
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function destroy(Request $request, $registration_token_id)
+    {
+        if($registration_token = RegistrationToken::find($registration_token_id)) {
+            $registration_token->delete();
+
+            return $this->sendSuccess('The Registration Token has been deleted');
+        }
+
+        abort(404);
+    }
+}

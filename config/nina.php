@@ -8,16 +8,16 @@ return [
     |--------------------------------------------------------------------------
     */
     'components' => [
-        'registration' => env('MODULE_REGISTRATION', false),
-        'help' => env('MODULE_HELP', false),
-        'commerce' => env('MODULE_COMMERCE', false),
-        'product' => env('MODULE_PRODUCT', false),
-        'faq' => env('MODULE_FAQ', false),
-        'text' => env('MODULE_TEXT', false),
-        'log' => env('MODULE_LOG', false),
-        'page' => env('MODULE_PAGE', false),
-        'post' => env('MODULE_POST', false),
-        'article' => env('MODULE_ARTICLE', false)
+        'registration' => env('COMPONENT_REGISTRATION', false),
+        'help' => env('COMPONENT_HELP', false),
+        'commerce' => env('COMPONENT_COMMERCE', false),
+        'product' => env('COMPONENT_PRODUCT', false),
+        'faq' => env('COMPONENT_FAQ', false),
+        'text' => env('COMPONENT_TEXT', false),
+        'log' => env('COMPONENT_LOG', false),
+        'page' => env('COMPONENT_PAGE', false),
+        'post' => env('COMPONENT_POST', false),
+        'article' => env('COMPONENT_ARTICLE', false)
     ],
 
     /*
