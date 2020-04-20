@@ -4,9 +4,9 @@
 
 @section('sidebar-content')
 
-    <p>{!! \App\Library\Util::sidebar('currency') !!}</p>
+    <p>{!! \MrJohnMain\Nina\Library\Util::sidebar('currency') !!}</p>
 
-    <p>{!! \App\Helper\Text::embed('currency-index') !!}</p>
+    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('currency-index') !!}</p>
 
 @endsection
 

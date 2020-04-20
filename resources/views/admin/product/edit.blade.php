@@ -87,7 +87,7 @@
 
                     <div class="row">
 
-                        @if(\App\Library\Component::use('commerce'))
+                        @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
                             <div class="col-sm-3 form-group">
                                 <label>Quantity</label>
@@ -106,7 +106,7 @@
                             <div class="col-sm-3 form-group">
                                 <label>VAT Rate</label>
                                 <div>
-                                    {!! Form::select('vat_rate_id', \App\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), $product->vat_rate_id, ['class' => 'form-control', 'required' => 'required']) !!}
+                                    {!! Form::select('vat_rate_id', \MrJohnMain\Nina\Models\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), $product->vat_rate_id, ['class' => 'form-control', 'required' => 'required']) !!}
                                 </div>
                             </div>
 

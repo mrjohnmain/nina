@@ -1,0 +1,49 @@
+<?php namespace MrJohnMain\Nina\Traits;
+
+/**
+ * @package Ecom
+ * @author John Main <john@johnmain.co.uk>
+ */
+trait Fileable {
+
+    /**
+     * File relationship
+     */
+    public function files()
+    {
+        return $this->morphMany(\App\File::class, 'fileable');
+    }
+
+    /*
+     * Save files
+     * @param \Request $request Request
+     */
+    public function saveFiles($request) {
+
+        if(is_array($request->input('file-' . $this->type . '-delete.' . $this->id))) {
+            collect($request->file_delete)->each(function($id) {
+                if(is_numeric($id)) {
+                    if($file = $this->files()->where('id', $id)->first())
+                        $file->delete();
+                }
+                else {
+                    $path = config('nina.path.file.upload.' . $this->type) . DIRECTORY_SEPARATOR . $id;
+
+                    if(file_exists($path))
+                        unlink($path);
+                }
+            });
+        }
+
+        if(is_array($request->input('file-' . $this->type . '.' . $this->id))) {
+            collect($request->input('file-' . $this->type . '.' . $this->id))->each(function($filename) {
+                $file = new File();
+                $file->type = $this->type;
+                $file->new_filename = $filename;
+
+                if($file->hasNewFile())
+                    $this->files()->save($file);
+            });
+        }
+    }
+}

@@ -71,7 +71,7 @@
 
                 <div class="card-body">
                     
-                    <p>{!! \App\Helper\Text::embed('password-reset') !!}</p>
+                    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('password-reset') !!}</p>
 
                 </div>
 

@@ -1,0 +1,22 @@
+<?php
+
+namespace MrJohnMain\Nina\Observers;
+
+use MrJohnMain\Nina\Models\HelpComment;
+
+class HelpCommentObserver
+{
+    /**
+     * Handle the design "created" event.
+     *
+     * @param  \App\HelpComment  $help_comment
+     * @return void
+     */
+    public function created(HelpComment $help_comment)
+    {
+        if(\Auth::user()->admin)
+            $help->user->notify(new \MrJohnMain\Nina\Notifications\Help\Comment($help));
+        else
+            \Helper\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Admin\Help\Comment($help));
+    }
+}

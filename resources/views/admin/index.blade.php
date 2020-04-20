@@ -67,7 +67,7 @@
                             <i class="fa fa-users fa-5x"></i>
                         </div>
                         <div class="col-sm-9 text-right">
-                            <div class="huge">{{ \App\User::count() }}</div>
+                            <div class="huge">{{ \MrJohnMain\Nina\Models\User::count() }}</div>
                             <div>Users</div>
                         </div>
                     </div>
@@ -81,7 +81,7 @@
             </div>
         </div>
 
-        @if(\App\Library\Component::use('registration'))
+        @if(\MrJohnMain\Nina\Library\Component::use('registration'))
 
             <div class="menu-item col-lg-6 col-md-6">
                 <div class="card">
@@ -91,7 +91,7 @@
                                 <i class="fa fa-comments fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \App\RegistrationToken::available()->count() }}</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\RegistrationToken::available()->count() }}</div>
                                 <div>Registration Tokens</div>
                             </div>
                         </div>
@@ -107,7 +107,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('page'))
+        @if(\MrJohnMain\Nina\Library\Component::use('page'))
 
             <div class="menu-item col-lg-6 col-md-6">
                 <div class="card">
@@ -117,7 +117,7 @@
                                 <i class="fa fa-folder fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \App\Page::count() }}</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\Page::count() }}</div>
                                 <div>Pages</div>
                             </div>
                         </div>
@@ -133,7 +133,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('post'))
+        @if(\MrJohnMain\Nina\Library\Component::use('post'))
 
             <div class="menu-item col-lg-6 col-md-6">
                 <div class="card">
@@ -143,7 +143,7 @@
                                 <i class="fa fa-file fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \App\Post::count() }}</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\Post::count() }}</div>
                                 <div>Posts</div>
                             </div>
                         </div>
@@ -159,7 +159,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('article'))
+        @if(\MrJohnMain\Nina\Library\Component::use('article'))
 
             <div class="menu-item col-lg-6 col-md-6">
                 <div class="card">
@@ -169,7 +169,7 @@
                                 <i class="fa fa-scroll fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \App\Article::count() }}</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\Article::count() }}</div>
                                 <div>Articles</div>
                             </div>
                         </div>
@@ -185,7 +185,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('text'))
+        @if(\MrJohnMain\Nina\Library\Component::use('text'))
 
             <div class="menu-item col-lg-6 col-md-6">
                 <div class="card">
@@ -195,7 +195,7 @@
                                 <i class="fa fa-pen fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \App\Text::count() }}</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\Text::count() }}</div>
                                 <div>Site Text</div>
                             </div>
                         </div>
@@ -211,7 +211,7 @@
 
         @endif
 
-        @if(\App\Library\Component::useCategories())
+        @if(\MrJohnMain\Nina\Library\Component::useCategories())
 
             <div class="menu-item col-lg-6 col-md-6">
                 <div class="card">
@@ -221,7 +221,7 @@
                                 <i class="fa fa-tags fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \App\Category::count() }}</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\Category::count() }}</div>
                                 <div>Categories</div>
                             </div>
                         </div>
@@ -237,7 +237,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('product'))
+        @if(\MrJohnMain\Nina\Library\Component::use('product'))
 
             <div class="menu-item col-lg-6 col-md-6">
                 <div class="card">
@@ -247,7 +247,7 @@
                                 <i class="fa fa-shopping-bag fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \App\Product::count() }}</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\Product::count() }}</div>
                                 <div>Products</div>
                             </div>
                         </div>
@@ -263,7 +263,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('commerce'))
+        @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
             <div class="menu-item col-lg-6 col-md-6">
                 <div class="card">
@@ -273,7 +273,7 @@
                                 <i class="fa fa-shopping-cart fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \App\Order::count() }}</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\Order::count() }}</div>
                                 <div>Orders</div>
                             </div>
                         </div>
@@ -295,7 +295,7 @@
                                 <i class="fa fa-money-bill fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \App\Payment::count() }}</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\Payment::count() }}</div>
                                 <div>Payments</div>
                             </div>
                         </div>
@@ -311,7 +311,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('help'))
+        @if(\MrJohnMain\Nina\Library\Component::use('help'))
 
             <div class="menu-item col-lg-6 col-md-6">
                 <div class="card">
@@ -321,7 +321,7 @@
                                 <i class="fa fa-comments fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \App\Help::open()->count() }}</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\Help::open()->count() }}</div>
                                 <div>Help Tickets</div>
                             </div>
                         </div>
@@ -337,7 +337,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('faq'))
+        @if(\MrJohnMain\Nina\Library\Component::use('faq'))
 
             <div class="menu-item col-lg-6 col-md-6">
                 <div class="card">
@@ -347,7 +347,7 @@
                                 <i class="fa fa-question fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \App\Faq::count() }}</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\Faq::count() }}</div>
                                 <div>FAQs</div>
                             </div>
                         </div>
@@ -369,6 +369,6 @@
 
 @section('sidebar-content')
 
-    {!! nl2br(htmlentities(\App\Text::textFromReference('admin'))) !!}
+    {!! nl2br(htmlentities(\MrJohnMain\Nina\Models\Text::textFromReference('admin'))) !!}
 
 @endsection

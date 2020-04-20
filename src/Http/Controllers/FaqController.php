@@ -1,0 +1,21 @@
+<?php
+
+namespace MrJohnMain\Nina\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+
+class FaqController extends Controller
+{
+    /**
+     * Show the FAW page.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function index()
+    {
+        return view('faq.index')
+                    ->with('title', 'Frequently Asked Questions')
+                    ->with('faqs', \App\Faq::active()->sequenced()->get());
+    }
+}

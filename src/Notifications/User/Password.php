@@ -1,0 +1,24 @@
+<?php
+
+namespace MrJohnMain\Nina\Notifications\User;
+
+use Illuminate\Notifications\Messages\MailMessage;
+
+class Password extends \MrJohnMain\Nina\Notifications\Base
+{
+    /**
+     * Get the mail representation of the notification.
+     *
+     * @param  mixed  $notifiable
+     * @return \Illuminate\Notifications\Messages\MailMessage
+     */
+    public function toMail($notifiable)
+    {
+        return (new MailMessage)
+                    ->subject('New User Account On ' . config('app.name'))
+                    ->greeting('Hi There')
+                    ->line('You have been registered for an account on ' . config('app.name'))
+                    ->line('Before you log in you must set up your password.')
+                    ->action('Click Here to Set Your Password and Login', route('password.set', [$notifiable->id]));
+    }
+}

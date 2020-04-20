@@ -16,7 +16,7 @@
 
     <p>You can also check out the {!! link_to_route('faq.index', 'FAQs', [], ['title' => 'Frequently Asked Questions']) !!} to see if there is an answer to your query there</p>
 
-    <p>{!! \App\Helper\Text::embed('help-index') !!}</p>
+    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('help-index') !!}</p>
 
 @endsection
 

@@ -37,7 +37,7 @@
         </a>
     </li>
 
-    @if(\App\Library\Component::use('registration'))
+    @if(\MrJohnMain\Nina\Library\Component::use('registration'))
 
         <!-- Nav Item - Users -->
         <li class="nav-item">
@@ -52,14 +52,14 @@
     <!-- Divider -->
     <hr class="sidebar-divider">
 
-    @if(\App\Library\Component::use('commerce') || \App\Library\Component::use('help'))
+    @if(\MrJohnMain\Nina\Library\Component::use('commerce') || \MrJohnMain\Nina\Library\Component::use('help'))
 
         <!-- Heading -->
         <div class="sidebar-heading">
             Activity
         </div>
 
-        @if(\App\Library\Component::use('commerce'))
+        @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
             <!-- Nav Item - Orders -->
             <li class="nav-item">
@@ -79,7 +79,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('help'))
+        @if(\MrJohnMain\Nina\Library\Component::use('help'))
 
             <!-- Nav Item - Help -->
             <li class="nav-item">
@@ -96,14 +96,14 @@
 
     @endif
 
-    @if(\App\Library\Component::useContent())
+    @if(\MrJohnMain\Nina\Library\Component::useContent())
 
         <!-- Heading -->
         <div class="sidebar-heading">
             Content
         </div>
 
-        @if(\App\Library\Component::use('post'))
+        @if(\MrJohnMain\Nina\Library\Component::use('post'))
 
             <!-- Nav Item - Page -->
             <li class="nav-item">
@@ -115,7 +115,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('page'))
+        @if(\MrJohnMain\Nina\Library\Component::use('page'))
 
             <!-- Nav Item - Page -->
             <li class="nav-item">
@@ -127,7 +127,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('article'))
+        @if(\MrJohnMain\Nina\Library\Component::use('article'))
 
             <!-- Nav Item - Page -->
             <li class="nav-item">
@@ -139,7 +139,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('faq'))
+        @if(\MrJohnMain\Nina\Library\Component::use('faq'))
 
             <!-- Nav Item - FAQ -->
             <li class="nav-item">
@@ -151,7 +151,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('text'))
+        @if(\MrJohnMain\Nina\Library\Component::use('text'))
 
             <!-- Nav Item - Site Text -->
             <li class="nav-item">
@@ -168,14 +168,14 @@
 
     @endif
 
-    @if(\App\Library\Component::use('product') || \App\Library\Component::use('commerce') || \App\Library\Component::useCategories())
+    @if(\MrJohnMain\Nina\Library\Component::use('product') || \MrJohnMain\Nina\Library\Component::use('commerce') || \MrJohnMain\Nina\Library\Component::useCategories())
 
         <!-- Heading -->
         <div class="sidebar-heading">
             Management
         </div>
 
-        @if(\App\Library\Component::use('product'))
+        @if(\MrJohnMain\Nina\Library\Component::use('product'))
 
             <!-- Nav Item - Products Collapse Menu -->
             <li class="nav-item">
@@ -196,7 +196,7 @@
 
         @endif
 
-        @if(\App\Library\Component::useCategories())
+        @if(\MrJohnMain\Nina\Library\Component::useCategories())
 
             <!-- Nav Item - Category -->
             <li class="nav-item">
@@ -208,7 +208,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('commerce'))
+        @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
             <!-- Nav Item - Finance Collapse Menu -->
             <li class="nav-item">
@@ -232,7 +232,7 @@
 
     @endif
 
-    @if(\App\Library\Component::use('log'))
+    @if(\MrJohnMain\Nina\Library\Component::use('log'))
 
         <!-- Heading -->
         <div class="sidebar-heading">

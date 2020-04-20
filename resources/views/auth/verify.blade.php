@@ -30,7 +30,7 @@
 
                 <div class="card-body">
                     
-                    <p>{!! \App\Helper\Text::embed('email-verify') !!}</p>
+                    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('email-verify') !!}</p>
 
                 </div>
 

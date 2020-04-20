@@ -1,0 +1,23 @@
+<?php
+
+namespace MrJohnMain\Nina\Models;
+
+class Article extends Base
+{
+    use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\TempID;
+    use \MrJohnMain\Nina\Traits\Ownable;
+    use \MrJohnMain\Nina\Traits\Contentable;
+    use \MrJohnMain\Nina\Traits\Imageable;
+    use \MrJohnMain\Nina\Traits\Fileable;
+    use \Illuminate\Database\Eloquent\SoftDeletes;
+
+    protected $dates = ['published_at', 'created_at', 'updated_at'];
+
+    /*
+     * Category relationsip
+     */
+    public function categories() {
+        return $this->belongsToMany(Category::class, 'article_categories');
+    }
+}

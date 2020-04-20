@@ -54,7 +54,7 @@
 
                 <div class="card-body">
                     
-                    <p>{!! \App\Helper\Text::embed('password-confirm') !!}</p>
+                    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('password-confirm') !!}</p>
 
                 </div>
 

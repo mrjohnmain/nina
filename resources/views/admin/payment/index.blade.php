@@ -2,7 +2,7 @@
 
 @section('sidebar-content')
 
-    <p>{!! \App\Library\Util::sidebar('payment') !!}</p>
+    <p>{!! \MrJohnMain\Nina\Library\Util::sidebar('payment') !!}</p>
 
 @endsection
 

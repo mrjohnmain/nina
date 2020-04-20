@@ -1,0 +1,24 @@
+<?php
+
+namespace MrJohnMain\Nina\Http\Middleware;
+
+use Closure;
+use Illuminate\Support\Facades\Auth;
+
+class View
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \Closure  $next
+     * @param  integer  $admin_level
+     * @return mixed
+     */
+    public function handle($request, Closure $next)
+    {
+        view()->share('user', \Auth::user() ?: with(new \App\User()));
+
+        return $next($request);
+    }
+}

@@ -33,7 +33,7 @@
 
         </div>
 
-        @include('user.address.edit', ['user_record' => new \App\User()])
+        @include('user.address.edit', ['user_record' => new \MrJohnMain\Nina\Models\User()])
 
         <div class="margin-top">
 

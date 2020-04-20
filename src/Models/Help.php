@@ -1,0 +1,114 @@
+<?php
+
+namespace MrJohnMain\Nina\Models;
+
+class Help extends Base
+{
+    use Trt\File;
+    use Trt\Ownable;
+    use Trt\Contentable;
+    use \Illuminate\Database\Eloquent\SoftDeletes;
+
+    /**
+     * Define the table name
+     *
+     * @var string
+     */
+    protected $table = 'help';
+
+    protected $dates = ['completed_at', 'created_at', 'updated_at'];
+
+    /*
+     * Responder relationsip
+     */
+    public function responder() {
+        return $this->belongsTo(User::class);
+    }
+
+    /*
+     * Comment relationsip
+     */
+    public function comments() {
+        return $this->hasMany(HelpComment::class)->orderBy('id', 'asc');
+    }
+
+    /**
+     * Scope a query to only include open records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeOpen($query)
+    {
+        return $query->whereNull('completed_at');
+    }
+
+    /**
+     * Scope a query to only include closed records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeClosed($query)
+    {
+        return $query->whereNotNull('completed_at');
+    }
+
+    /**
+     * Scope a query to order by date
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('id', 'desc');
+    }
+
+    /*
+     * Check if closed
+     * @return boolean
+     */
+    public function getClosedAttribute() {
+        return $this->completed_at ? true : false;
+    }
+
+    /*
+     * Check if open
+     * @return boolean
+     */
+    public function getOpenAttribute() {
+        return !$this->closed;
+    }
+
+    /*
+     * Status text
+     * @return string
+     */
+    public function getStatusAttribute() {
+        return $this->open ? 'Open' : 'Closed';
+    }
+
+    /*
+     * Close ticket
+     */
+    public function close() {
+        $this->update(['completed_at' => now()]);
+
+        if(\Auth::user()->admin)
+            $this->user->notify(new \MrJohnMain\Nina\Notifications\Help\Close($this));
+    }
+
+    /*
+     * Reopen ticket
+     */
+    public function reopen() {
+        $this->update(['completed_at' => null]);
+
+        if(\Auth::user()->admin)
+            $this->user->notify(new \MrJohnMain\Nina\Notifications\Help\Reopen($this));
+        else
+            \Helper\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Help\Admin\Reopen($this));
+
+    }
+}

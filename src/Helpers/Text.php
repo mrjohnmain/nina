@@ -1,0 +1,23 @@
+<?php
+
+namespace MrJohnMain\Nina\Helpers;
+
+class Text
+{
+    /*
+     * Find and format for embed
+     * @param string $reference Reference
+     * @return string
+     */
+    public static function embed($reference) {
+        return \MrJohnMain\Nina\Library\Util::parse(\App\Text::textFromReference($reference));
+    }
+
+    /*
+     * Find and format current route for embed
+     * @return string
+     */
+    public static function forRoute() {
+        return self::embed(\Route::currentRouteName());
+    }
+}

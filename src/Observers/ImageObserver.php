@@ -1,0 +1,45 @@
+<?php
+
+namespace MrJohnMain\Nina\Observers;
+
+use MrJohnMain\Nina\Models\Image;
+
+class ImageObserver
+{
+    /**
+     * Handle the "saved" event.
+     *
+     * @param \App\Image  $image
+     * @return void
+     */
+    public function saved(Image $image)
+    {
+        if($image->hasNewFile()) {
+
+            $image->deleteFile();
+
+            //Ensure uniqueness by prepending the record ID to the filename
+            $filename = $image->id . '-' . $image->new_filename;
+
+            if(\MrJohnMain\Nina\Library\File::pathWritable(config('nina.path.image.full.' . $image->type))) {
+
+                if(rename($image->new_path, config('nina.path.image.full.' . $image->type) . DIRECTORY_SEPARATOR . $filename)) {
+                    $image->filename = $filename;
+                    $image->new_filename = null;
+                    $image->save();
+                }
+            }
+        }
+    }
+
+    /**
+     * Handle the "deleted" event.
+     *
+     * @param \App\Image  $image
+     * @return void
+     */
+    public function deleted(Image $image)
+    {
+        $image->deleteFile();
+    }
+}

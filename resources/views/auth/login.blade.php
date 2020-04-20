@@ -80,7 +80,7 @@
 
                 <div class="card-body">
                     
-                    <p>{!! \App\Helper\Text::embed('login') !!}</p>
+                    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('login') !!}</p>
 
                 </div>
 

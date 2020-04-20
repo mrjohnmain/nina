@@ -56,14 +56,14 @@
 
         </li>
 
-        @if(\App\Library\Component::use('commerce'))
+        @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
             <!-- Nav Item - Orders -->
             <li class="nav-item dropdown no-arrow mx-1">
                 <a class="nav-link dropdown-toggle" href="#" id="new-order" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-shopping-cart fa-fw"></i>
                     <!-- Counter - Orders -->
-                    <span class="badge badge-danger badge-counter">{{ \App\Order::new()->count() }}</span>
+                    <span class="badge badge-danger badge-counter">{{ \MrJohnMain\Nina\Models\Order::new()->count() }}</span>
                 </a>
                 <!-- Dropdown - Orders -->
                 <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="new-order">
@@ -71,7 +71,7 @@
                         New Orders
                     </h6>
 
-                    @foreach(\App\Order::new()->ordered()->limit(10) as $order)
+                    @foreach(\MrJohnMain\Nina\Models\Order::new()->ordered()->limit(10) as $order)
 
                         <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.order.show', $order->id) }}">
                             <div class="mr-3">
@@ -93,7 +93,7 @@
 
         @endif
 
-        @if(\App\Library\Component::use('help'))
+        @if(\MrJohnMain\Nina\Library\Component::use('help'))
 
             <!-- Nav Item - Help -->
             <li class="nav-item dropdown no-arrow mx-1">
@@ -101,7 +101,7 @@
                 <a class="nav-link dropdown-toggle" href="#" id="open-help" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="fa fa-comments fa-fw"></i>
                     <!-- Counter - Help -->
-                    <span class="badge badge-danger badge-counter">{{ \App\Help::open()->count() }}</span>
+                    <span class="badge badge-danger badge-counter">{{ \MrJohnMain\Nina\Models\Help::open()->count() }}</span>
                 </a>
 
                 <!-- Dropdown - Help -->
@@ -110,7 +110,7 @@
                         Help Requests
                     </h6>
 
-                    @foreach(\App\Help::open()->ordered()->limit(10) as $help)
+                    @foreach(\MrJohnMain\Nina\Models\Help::open()->ordered()->limit(10) as $help)
 
                         <a class="dropdown-item d-flex align-items-center" href="#">
                             <div class="dropdown-list-image mr-3">

@@ -13,7 +13,7 @@
             </div>
 
             <label>Type</label>
-            {!! Form::select('product_attribute_type_id[' . $product_attribute->id . ']', \App\ProductAttributeType::active()->ordered()->get()->pluck('name', 'id'), $product_attribute->product_attribute_type_id, ['placeholder' => 'Type', 'class' => 'form-control', 'required' => 'required']) !!}
+            {!! Form::select('product_attribute_type_id[' . $product_attribute->id . ']', \MrJohnMain\Nina\Models\ProductAttributeType::active()->ordered()->get()->pluck('name', 'id'), $product_attribute->product_attribute_type_id, ['placeholder' => 'Type', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 

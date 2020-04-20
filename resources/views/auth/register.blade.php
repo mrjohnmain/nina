@@ -97,7 +97,7 @@
 
                 <div class="card-body">
                     
-                    <p>{!! \App\Helper\Text::embed('register') !!}</p>
+                    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('register') !!}</p>
 
                 </div>
 

@@ -1,0 +1,33 @@
+<?php namespace MrJohnMain\Nina\Models;
+
+/**
+ * @package Ecom
+ * @author John Main <john@johnmain.co.uk>
+ */
+abstract class Base extends \Eloquent {
+
+    /**
+     * The attributes that aren't mass assignable.
+     *
+     * @var array
+     */
+    protected $guarded = ['id'];
+
+    /**
+     * Constructor sets fillable to all columns
+     * @param array [$attributes=[]] Attributes
+     */
+    public function __construct(array $attributes = []) {
+        $this->fillable = \MrJohnMain\Nina\Library\Table::columns($this);
+        unset($this->fillable[0]); //ID will never be fillable
+        parent::__construct($attributes);
+    }
+
+    /**
+     * Get the type string
+     * @return string
+     */
+    public function getTypeAttribute() {
+        return \Str::kebab(class_basename(get_called_class()));
+    }
+}

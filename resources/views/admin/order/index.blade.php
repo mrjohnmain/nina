@@ -2,7 +2,7 @@
 
 @section('sidebar-content')
 
-    <p>{!! \App\Library\Util::sidebar('order') !!}</p>
+    <p>{!! \MrJohnMain\Nina\Library\Util::sidebar('order') !!}</p>
 
 @endsection
 

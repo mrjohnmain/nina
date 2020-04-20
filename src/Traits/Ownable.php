@@ -1,0 +1,49 @@
+<?php namespace MrJohnMain\Nina\Traits;
+
+/**
+ * @package Ecom
+ * @author John Main <john@johnmain.co.uk>
+ */
+trait Ownable {
+
+    /**
+     * Trait boot method to add default logic
+     */
+    public static function bootOwnable()
+    {
+        /*
+         * Automatically set user_id field
+         */
+        static::creating(function ($record) {
+
+            if(\Schema::hasColumn($record->getTable(), 'user_id') && !isset($record->user_id)) {
+                if (\Auth::check()) {
+                    $record->user_id = \Auth::id();
+                }
+            }
+        });
+    }
+
+    /*
+     * User relationsip
+     */
+    public function user() {
+        return $this->belongsTo(\App\User::class);
+    }
+
+    /*
+     * Check if owned by me
+     * @return boolean
+     */
+    public function isMine() {
+        return $this->user_id == \Auth::id();
+    }
+
+    /*
+     * Check if authorised
+     * @return boolean
+     */
+    public function isAuthorised() {
+        return \Auth::check() && \Auth::id() == $this->user_id || \Auth::user()->admin;
+    }
+}

@@ -69,7 +69,7 @@
 
                 <div class="card-body">
                     
-                    <p>{!! \App\Helper\Text::embed('password-set') !!}</p>
+                    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('password-set') !!}</p>
 
                 </div>
 

@@ -52,7 +52,7 @@
 
                 <div class="card-body">
                     
-                    <p>{!! \App\Helper\Text::embed('password-email') !!}</p>
+                    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('password-email') !!}</p>
 
                 </div>
 

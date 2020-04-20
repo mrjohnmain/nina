@@ -31,7 +31,7 @@
                     <td>{{ $order->reference }}</td>
                     <td>{{ $order->user ? $order->user->name : 'N/A' }}</td>
                     <td>{{ $order->order ? $order->order->reference  : 'N/A' }}</td>
-                    <td>{{ $order->currency->symbol }} {{ \App\Localisation\Currency::format($order->cost) }}</td>
+                    <td>{{ $order->currency->symbol }} {{ \MrJohnMain\Nina\Localisation\Currency::format($order->cost) }}</td>
                     <td><i class="far fa-{{ $vat_rate->charged ? 'check-' : '' }}square" title="{{ $vat_rate->charged ? 'Charged' : 'Not Charged' }}"></i>
                     </td>
                 </tr>

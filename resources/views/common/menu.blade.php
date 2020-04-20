@@ -31,7 +31,7 @@
                 <!-- Authentication Links -->
                 @guest
 
-                    @if(\App\Library\Component::use('user'))
+                    @if(\MrJohnMain\Nina\Library\Component::use('user'))
 
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('login') }}" title="{{ __('tooltip.menu.login') }}">{{ __('Login') }}</a>
@@ -59,7 +59,7 @@
 
                     @endif
 
-                    @if(\App\Library\Component::use('commerce'))
+                    @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('basket.index') }}" title="{{ __('tooltip.menu.basket') }}">{{ __('Basket') }}</a>
@@ -67,7 +67,7 @@
 
                     @endif
 
-                    @if(\App\Library\Component::use('user'))
+                    @if(\MrJohnMain\Nina\Library\Component::use('user'))
 
                         <li class="nav-item dropdown">
                             <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>

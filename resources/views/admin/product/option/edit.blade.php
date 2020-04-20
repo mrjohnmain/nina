@@ -13,7 +13,7 @@
             </div>
 
             <label>Type</label>
-            {!! Form::select('product_option_type_value_id[' . $product_option->id . ']', \App\Helper\Product::optionTypeValues(), $product_option->product_option_type_value_id, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
+            {!! Form::select('product_option_type_value_id[' . $product_option->id . ']', \MrJohnMain\Nina\Helpers\Product::optionTypeValues(), $product_option->product_option_type_value_id, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
@@ -21,7 +21,7 @@
 
     <div class="row">
 
-        @if(\App\Library\Component::use('commerce'))
+        @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
             <div class="col-sm-4 form-group">
                 <label>Quantity</label>
