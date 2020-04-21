@@ -1,6 +1,6 @@
 {
-    "name": "Nina: InterNet Architecture",
-    "description": "General purpose Laravel 7 architecture",
+    "name": "mrjohnmain/nina",
+    "description": "Nina: InterNet Architecture. General purpose Laravel 7 architecture.",
     "type": "library",
     "keywords": [
         "framework",
