@@ -14,9 +14,9 @@ class ProductController extends Controller
      */
     public function index()
     {
-        return view('product.index')
+        return view('nina::product.index')
                     ->with('title', 'Products')
-                    ->with('products', \App\Product::active()->simplePaginate(15));
+                    ->with('products', \MrJohnMain\Nina\Models\Product::active()->simplePaginate(15));
     }
 
     /**
@@ -26,7 +26,7 @@ class ProductController extends Controller
      */
     public function thumbnail(Request $request, $id)
     {
-        if($product = \App\Product::find($id)) {
+        if($product = \MrJohnMain\Nina\Models\Product::find($id)) {
             if(!$product->isAuthorised())
                 abort(403);
 

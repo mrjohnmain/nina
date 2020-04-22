@@ -20,8 +20,8 @@ class LogProduct extends Base
 
     /*
      * Log Product
-     * @param \App\Product $product Product
-     * @return \App\LogExport
+     * @param \MrJohnMain\Nina\Models\Product $product Product
+     * @return \MrJohnMain\Nina\Models\LogExport
      */
     public static function log($product) {
         return self::create([

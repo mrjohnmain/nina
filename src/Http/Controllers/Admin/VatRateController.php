@@ -16,7 +16,7 @@ class VatRateController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.vat-rate.index')
+        return view('nina::admin.vat-rate.index')
                     ->with('title', 'VAT Rates')
                     ->with('vat_rates', VatRate::orderBy('name', 'asc')->get());
     }
@@ -28,7 +28,7 @@ class VatRateController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function list()
     {
-        return view('admin.vat-rate.list')
+        return view('nina::admin.vat-rate.list')
                     ->with('vat_rates', VatRate::orderBy('name', 'asc')->get());
     }
 
@@ -39,7 +39,7 @@ class VatRateController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        return view('admin.vat-rate.create')
+        return view('nina::admin.vat-rate.create')
                     ->with('title', 'Create New VAT Rate');
     }
 
@@ -64,7 +64,7 @@ class VatRateController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $vat_rate_id)
     {
         if($vat_rate = VatRate::find($vat_rate_id)) {
-            return view('admin.vat-rate.show')
+            return view('nina::admin.vat-rate.show')
                         ->with('title', 'Editing ' . $vat_rate->name)
                         ->with('vat_rate', $vat_rate);
         }
@@ -80,7 +80,7 @@ class VatRateController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $vat_rate_id)
     {
         if($vat_rate = VatRate::find($vat_rate_id)) {
-            return view('admin.vat-rate.edit')
+            return view('nina::admin.vat-rate.edit')
                         ->with('title', 'Editing VAT Rate')
                         ->with('vat_rate', $vat_rate);
         }

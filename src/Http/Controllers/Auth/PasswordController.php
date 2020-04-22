@@ -22,7 +22,7 @@ class PasswordController extends Controller
             if($user->password)
                 return redirect()->route('home')->with('message', 'That account has already been setup');
 
-            return view('auth.passwords.set')->with('user', $user);
+            return view('nina::auth.passwords.set')->with('user', $user);
         }
 
         abort(404);
@@ -32,7 +32,7 @@ class PasswordController extends Controller
      * Create a new user instance after a valid registration.
      *
      * @param  array  $data
-     * @return \App\User
+     * @return \MrJohnMain\Nina\Models\User
      */
     protected function doSet(PasswordRequest $request, $user_id)
     {

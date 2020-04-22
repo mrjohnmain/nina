@@ -14,7 +14,7 @@ class LogController extends \MrJohnMain\Nina\Http\Controllers\HelpController
      */
     public function index()
     {
-        return view('admin.log.index')
+        return view('nina::admin.log.index')
                     ->with('title', 'Logs')
                     ->with('access_logs', \MrJohnMain\Nina\Helpers\Log::accessByUser())
                     ->with('import_logs', \MrJohnMain\Nina\Helpers\Log::import())
@@ -28,7 +28,7 @@ class LogController extends \MrJohnMain\Nina\Http\Controllers\HelpController
      */
     public function access()
     {
-        return view('admin.log.access')
+        return view('nina::admin.log.access')
                     ->with('title', 'Access Logs')
                     ->with('logs', \MrJohnMain\Nina\Helpers\Log::accessByUser(100));
     }
@@ -40,7 +40,7 @@ class LogController extends \MrJohnMain\Nina\Http\Controllers\HelpController
      */
     public function import()
     {
-        return view('admin.log.import')
+        return view('nina::admin.log.import')
                     ->with('title', 'Import Logs')
                     ->with('logs', \MrJohnMain\Nina\Helpers\Log::import(100));
     }
@@ -51,7 +51,7 @@ class LogController extends \MrJohnMain\Nina\Http\Controllers\HelpController
      */
     public function export()
     {
-        return view('admin.log.export')
+        return view('nina::admin.log.export')
                     ->with('title', 'Export Logs')
                     ->with('logs', \MrJohnMain\Nina\Helpers\Log::export(100));
     }

@@ -16,7 +16,7 @@ class FaqController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.faq.index')
+        return view('nina::admin.faq.index')
                     ->with('title', 'Frequently Asked Questions')
                     ->with('faqs', Faq::orderBy('sequence', 'asc')->get());
     }
@@ -28,7 +28,7 @@ class FaqController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function list()
     {
-        return view('admin.faq.list')
+        return view('nina::admin.faq.list')
                     ->with('faqs', Faq::orderBy('sequence', 'asc')->get());
     }
 
@@ -51,7 +51,7 @@ class FaqController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        return view('admin.faq.create')
+        return view('nina::admin.faq.create')
                     ->with('title', 'Create New FAQ');
     }
 
@@ -76,7 +76,7 @@ class FaqController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $faq_id)
     {
         if($faq = Faq::find($faq_id)) {
-            return view('admin.faq.show')
+            return view('nina::admin.faq.show')
                         ->with('title', 'Editing ' . $faq->name)
                         ->with('faq', $faq);
         }
@@ -92,7 +92,7 @@ class FaqController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $faq_id)
     {
         if($faq = Faq::find($faq_id)) {
-            return view('admin.faq.edit')
+            return view('nina::admin.faq.edit')
                         ->with('title', 'Editing ' . $faq->name)
                         ->with('faq', $faq);
         }

@@ -26,7 +26,7 @@ class SearchController extends \MrJohnMain\Nina\Http\Controllers\AdminController
                 return $element->isNotEmpty(); 
             })->isNotEmpty();
 
-            return view('admin.search')
+            return view('nina::admin.search')
                             ->with('search_term', session('search_term'))
                             ->with('search_data', $search_data)
                             ->with('has_search_data', $has_search_data);

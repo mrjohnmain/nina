@@ -26,17 +26,17 @@ class AjaxController extends \Controller
         $user = User::find($request->user_id);
 
         if ($validator->fails()) {
-            \App\logAccess::logFailure($user ?: $request->email, 'restore', 'Missing email / password');
+            \MrJohnMain\Nina\logAccess::logFailure($user ?: $request->email, 'restore', 'Missing email / password');
             return $this->sendFailure('Invalid email / password');
         }
 
         if(!$user) {
-            \App\logAccess::logFailure($request->email, 'restore', 'Unknown user ID');
+            \MrJohnMain\Nina\logAccess::logFailure($request->email, 'restore', 'Unknown user ID');
             return $this->sendFailure('Invalid request');
         }
 
         if($user->email != trim($request->email)) {
-            \App\logAccess::logFailure($user, 'restore', 'Different account');
+            \MrJohnMain\Nina\logAccess::logFailure($user, 'restore', 'Different account');
 
             return $this->sendFailure('That is not the same account with which you originally logged in');
         }
@@ -44,12 +44,12 @@ class AjaxController extends \Controller
         $credentials = ['email' => trim($request->email), 'password' => $request->password, 'active' => true];
 
         if (\Auth::attempt($credentials, $request->filled('remember'))) {
-            \App\logAccess::logSuccess($user, 'restore');
+            \MrJohnMain\Nina\logAccess::logSuccess($user, 'restore');
 
             return $this->sendSuccess('Your session has been restored');
         }
 
-        \App\logAccess::logFailure($user ?: $request->email, 'restore', 'Bad password');
+        \MrJohnMain\Nina\logAccess::logFailure($user ?: $request->email, 'restore', 'Bad password');
         return $this->sendFailure('Unknown username / password');
     }
 }

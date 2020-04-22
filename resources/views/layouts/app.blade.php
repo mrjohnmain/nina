@@ -28,15 +28,15 @@
 <body>
     <div id="app">
 
-        @include('common.menu')
-        @include('common.notices')
+        @include('nina::common.menu')
+        @include('nina::common.notices')
 
         <main class="py-4">
             @yield('content')
         </main>
     </div>
 
-    @include('common.footer')
+    @include('nina::common.footer')
 
 </body>
 </html>

@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('nina::layouts.admin')
 
 @section('content')
 
@@ -40,7 +40,7 @@
 
                     <div class="core-search-container margin-top">
 
-                        @include('admin.search')
+                        @include('nina::admin.search')
 
                     </div>
 

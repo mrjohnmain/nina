@@ -65,7 +65,7 @@
 
                             <div class="category-list">
 
-                                @include('admin.category.select', ['category' => null)
+                                @include('nina::admin.category.select', ['category' => null)
 
                             </div>
 

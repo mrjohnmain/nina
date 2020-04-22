@@ -17,7 +17,7 @@ class Text extends Base
     /*
      * Get from reference
      * @param string $reference Reference
-     * @return \App\Text
+     * @return \MrJohnMain\Nina\Models\Text
      */
     public static function fromReference($reference) {
         return self::where('reference', $reference)->first();

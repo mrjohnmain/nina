@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('nina::layouts.admin')
 
 @section('content')
 
@@ -10,7 +10,7 @@
 
             <div class="user-list" data-url="{{ route('admin.registration-token.list') }}">
 
-                @include('admin.registration-token.list')
+                @include('nina::admin.registration-token.list')
 
             </div>
 

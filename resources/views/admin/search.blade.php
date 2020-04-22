@@ -60,7 +60,7 @@
 
                 <div id="search-users" class="tab-pane fade">
 
-                    @include('admin.user.list', ['users' => $search_data['users']])
+                    @include('nina::admin.user.list', ['users' => $search_data['users']])
 
                 </div>
 
@@ -70,7 +70,7 @@
 
                 <div id="search-posts" class="tab-pane fade">
 
-                    @include('admin.post.list', ['posts' => $search_data['posts']])
+                    @include('nina::admin.post.list', ['posts' => $search_data['posts']])
 
                 </div>
 
@@ -80,7 +80,7 @@
 
                 <div id="search-pages" class="tab-pane fade">
 
-                    @include('admin.page.list', ['pages' => $search_data['pages']])
+                    @include('nina::admin.page.list', ['pages' => $search_data['pages']])
 
                 </div>
 
@@ -90,7 +90,7 @@
 
                 <div id="search-articles" class="tab-pane fade">
 
-                    @include('admin.article.list', ['articles' => $search_data['articles']])
+                    @include('nina::admin.article.list', ['articles' => $search_data['articles']])
 
                 </div>
 
@@ -100,7 +100,7 @@
 
                 <div id="search-faqs" class="tab-pane fade">
 
-                    @include('admin.faq.list', ['faqs' => $search_data['faqs']])
+                    @include('nina::admin.faq.list', ['faqs' => $search_data['faqs']])
 
                 </div>
 
@@ -110,7 +110,7 @@
 
                 <div id="search-text" class="tab-pane fade">
 
-                    @include('admin.article.list', ['text' => $search_data['text']])
+                    @include('nina::admin.article.list', ['text' => $search_data['text']])
 
                 </div>
 

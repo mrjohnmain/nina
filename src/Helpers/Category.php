@@ -12,7 +12,7 @@ class Category
 
         $values = [];
 
-        foreach(\App\Category::root()->sequenced()->get() as $category) {
+        foreach(\MrJohnMain\Nina\Models\Category::root()->sequenced()->get() as $category) {
 
             $values[$category->id] = $category->name;
 

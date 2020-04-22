@@ -132,7 +132,7 @@ class Product extends Base
     /**
      * Get by reference
      * @param string $reference Reference
-     * @return \App\Product
+     * @return \MrJohnMain\Nina\Models\Product
      */
     public static function getByReference($reference) {
         return self::where('reference', $reference)->first();

@@ -16,7 +16,7 @@ class ArticleController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.article.index')
+        return view('nina::admin.article.index')
                     ->with('title', 'Articles')
                     ->with('articles', Article::active()->orderBy('name', 'asc')->get());
     }
@@ -28,7 +28,7 @@ class ArticleController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function list()
     {
-        return view('admin.article.list')
+        return view('nina::admin.article.list')
                     ->with('articles', Article::active()->orderBy('name', 'asc')->get());
     }
 
@@ -39,9 +39,9 @@ class ArticleController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        return view('admin.article.create')
+        return view('nina::admin.article.create')
                     ->with('title', 'Create New Article')
-                    ->with('article', new \App\Article);
+                    ->with('article', new \MrJohnMain\Nina\Models\Article);
     }
 
     /**
@@ -70,7 +70,7 @@ class ArticleController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $article_id)
     {
         if($article = Article::find($article_id)) {
-            return view('admin.article.show')
+            return view('nina::admin.article.show')
                         ->with('title', 'Editing ' . $article->name)
                         ->with('article', $article);
         }
@@ -86,7 +86,7 @@ class ArticleController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $article_id)
     {
         if($article = Article::find($article_id)) {
-            return view('admin.article.edit')
+            return view('nina::admin.article.edit')
                         ->with('title', 'Editing ' . $article->name)
                         ->with('article', $article);
         }

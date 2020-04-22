@@ -23,6 +23,7 @@ class LoginController extends Controller
 
     use AuthenticatesUsers {
         attemptLogin as coreAttemptLogin;
+        showLoginForm as coreShowLoginForm;
     }
 
     /**
@@ -42,6 +43,15 @@ class LoginController extends Controller
         $this->middleware('guest')->except('logout');
     }
 
+    /**
+     * Show the application's login form.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function showLoginForm()
+    {
+        return view('nina::auth.login');
+    }
 
     /**
      * Attempt to log the user into the application.
@@ -52,15 +62,15 @@ class LoginController extends Controller
     protected function attemptLogin(Request $request)
     {
         if($request->email && $request->password) {
-            if($user = \App\User::where('email', $request->email)->first()) {
+            if($user = \MrJohnMain\Nina\Models\User::where('email', $request->email)->first()) {
 
                 if(!$user->active) {
-                    \App\LogAccess::logFailure($user, 'login', 'User inactive');
+                    \MrJohnMain\Nina\Models\LogAccess::logFailure($user, 'login', 'User inactive');
                     return $this->sendInactiveLoginResponse($request);
                 }
 
                 if($this->coreAttemptLogin($request)) {
-                    \App\LogAccess::logSuccess($user, 'login');
+                    \MrJohnMain\Nina\Models\LogAccess::logSuccess($user, 'login');
                     return true;
                 }
             }

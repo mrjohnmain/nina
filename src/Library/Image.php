@@ -8,7 +8,7 @@ class Image
 
     /*
      * Transform and render
-     * @param \App\Image $image Source image
+     * @param \MrJohnMain\Nina\Models\Image $image Source image
      * @return resource
      */
     public function __construct($image) {
@@ -25,7 +25,7 @@ class Image
 
     /*
      * Transform and render
-     * @param \App\Image $image Source image
+     * @param \MrJohnMain\Nina\Models\Image $image Source image
      * @param string $operation Operation
      * @param array [$arguments = []] Arguments
      * @return resource
@@ -45,7 +45,7 @@ class Image
 
     /*
      * Render thumbnail
-     * @param \App\Image $image Source image
+     * @param \MrJohnMain\Nina\Models\Image $image Source image
      * @return resource
      */
     public static function thumbnail($image) {
@@ -54,7 +54,7 @@ class Image
 
     /*
      * Render preview
-     * @param \App\Image $image Source image
+     * @param \MrJohnMain\Nina\Models\Image $image Source image
      * @return resource
      */
     public static function preview($image) {
@@ -63,7 +63,7 @@ class Image
 
     /*
      * Render large
-     * @param \App\Image $image Source image
+     * @param \MrJohnMain\Nina\Models\Image $image Source image
      * @return resource
      */
     public static function large($image) {
@@ -72,7 +72,7 @@ class Image
 
     /*
      * Render full
-     * @param \App\Image $image Source image
+     * @param \MrJohnMain\Nina\Models\Image $image Source image
      * @return resource
      */
     public static function full($image) {
@@ -81,7 +81,7 @@ class Image
 
     /*
      * Transform and save
-     * @param \App\Image $image Source image
+     * @param \MrJohnMain\Nina\Models\Image $image Source image
      * @param string $operation Operation
      * @param array [$arguments = []] Arguments
      * @return string|false

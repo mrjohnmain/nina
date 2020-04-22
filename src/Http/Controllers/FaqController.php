@@ -14,8 +14,8 @@ class FaqController extends Controller
      */
     public function index()
     {
-        return view('faq.index')
+        return view('nina::faq.index')
                     ->with('title', 'Frequently Asked Questions')
-                    ->with('faqs', \App\Faq::active()->sequenced()->get());
+                    ->with('faqs', \MrJohnMain\Nina\Models\Faq::active()->sequenced()->get());
     }
 }

@@ -11,7 +11,7 @@ class FileController extends \MrJohnMain\Nina\Http\Controllers\Controller
         if(!is_numeric($id))
             return $this->sendResponse([]);
 
-        if($article = \App\Article::find($id)) {
+        if($article = \MrJohnMain\Nina\Models\Article::find($id)) {
             $images = $article->images->map(function($image) use ($article) {
                 return ['id' => $image->id, 'name' => $image->name, 'size' => $image->size, 'dataURL' => route('article.image.thumbnail', [$article->id, $image->id])];
             });
@@ -24,9 +24,9 @@ class FileController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
     public function show(Request $request, $id) {
         if(is_numeric($id))
-            $image = \App\File::withTrashed()->find($id);
+            $image = \MrJohnMain\Nina\Models\File::withTrashed()->find($id);
         else
-            $image = \App\File::withTrashed()->where('temp_id', $id)->first();
+            $image = \MrJohnMain\Nina\Models\File::withTrashed()->where('temp_id', $id)->first();
 
         if(!$image)
             return response('File not found');

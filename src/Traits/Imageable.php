@@ -11,7 +11,7 @@ trait Imageable {
      */
     public function images()
     {
-        return $this->morphMany(\App\Image::class, 'imageable');
+        return $this->morphMany(\MrJohnMain\Nina\Models\Image::class, 'imageable');
     }
 
     /*

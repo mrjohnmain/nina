@@ -16,7 +16,7 @@ class OrderController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.order.index')
+        return view('nina::admin.order.index')
                     ->with('title', 'Orders')
                     ->with('categories', Order::active()->orderBy('sequence', 'asc')->get());
     }
@@ -29,7 +29,7 @@ class OrderController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $order_id)
     {
         if($order = Order::find($order_id)) {
-            return view('admin.order.show')
+            return view('nina::admin.order.show')
                         ->with('title', 'Editing ' . $order->name)
                         ->with('order', $order);
         }
@@ -45,7 +45,7 @@ class OrderController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $order_id)
     {
         if($order = Order::find($order_id)) {
-            return view('admin.order.edit')
+            return view('nina::admin.order.edit')
                         ->with('title', 'Editing ' . $order->name)
                         ->with('order', $order);
         }

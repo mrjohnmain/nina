@@ -29,6 +29,12 @@ class NinaServiceProvider extends ServiceProvider
             __DIR__ . '/../database/migrations/' => database_path('migrations')
         ], 'migrations');
 
+        $router = $this->app['router'];
+        $router->pushMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\View::class);
+
+        $router->middleware('component', \MrJohnMain\Nina\Http\Middleware\Component::class);
+        $router->middleware('admin', \MrJohnMain\Nina\Http\Middleware\Admin::class);
+
         $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'nina');
     }
 
@@ -46,5 +52,6 @@ class NinaServiceProvider extends ServiceProvider
          */
         $loader = \Illuminate\Foundation\AliasLoader::getInstance();
         $loader->alias('Carbon', 'Carbon\Carbon');
+        $loader->alias('Controller', 'Illuminate\Routing\Controller');
     }
 }

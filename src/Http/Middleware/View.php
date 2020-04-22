@@ -17,7 +17,7 @@ class View
      */
     public function handle($request, Closure $next)
     {
-        view()->share('user', \Auth::user() ?: with(new \App\User()));
+        view()->share('user', \Auth::user() ?: with(new \MrJohnMain\Nina\Models\User()));
 
         return $next($request);
     }

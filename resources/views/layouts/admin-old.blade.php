@@ -28,9 +28,9 @@
 <body>
     <div id="app">
 
-        @include('common.menu')
+        @include('nina::common.menu')
 
-        @include('common.notices')
+        @include('nina::common.notices')
 
         <main class="py-4">
             <div class="container">
@@ -43,7 +43,7 @@
 
                     <div class="col-md-4">
 
-                        @include('common.admin.sidebar')
+                        @include('nina::common.admin.sidebar')
 
                     </div>
                 </div>
@@ -51,7 +51,7 @@
         </main>
     </div>
 
-    @include('common.footer')
+    @include('nina::common.footer')
 
 </body>
 </html>

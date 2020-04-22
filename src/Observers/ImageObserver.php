@@ -9,7 +9,7 @@ class ImageObserver
     /**
      * Handle the "saved" event.
      *
-     * @param \App\Image  $image
+     * @param \MrJohnMain\Nina\Models\Image  $image
      * @return void
      */
     public function saved(Image $image)
@@ -35,7 +35,7 @@ class ImageObserver
     /**
      * Handle the "deleted" event.
      *
-     * @param \App\Image  $image
+     * @param \MrJohnMain\Nina\Models\Image  $image
      * @return void
      */
     public function deleted(Image $image)

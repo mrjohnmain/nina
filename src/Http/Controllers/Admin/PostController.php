@@ -16,7 +16,7 @@ class PostController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.post.index')
+        return view('nina::admin.post.index')
                     ->with('title', 'Posts')
                     ->with('posts', Post::active()->orderBy('name', 'asc')->get());
     }
@@ -28,7 +28,7 @@ class PostController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function list()
     {
-        return view('admin.post.list')
+        return view('nina::admin.post.list')
                     ->with('posts', Post::active()->orderBy('name', 'asc')->get());
     }
 
@@ -39,9 +39,9 @@ class PostController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        return view('admin.post.create')
+        return view('nina::admin.post.create')
                     ->with('title', 'Create New Post')
-                    ->with('post', new \App\Post);
+                    ->with('post', new \MrJohnMain\Nina\Models\Post);
     }
 
     /**
@@ -69,7 +69,7 @@ class PostController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $post_id)
     {
         if($post = Post::find($post_id)) {
-            return view('admin.post.show')
+            return view('nina::admin.post.show')
                         ->with('title', 'Editing ' . $post->name)
                         ->with('post', $post);
         }
@@ -85,7 +85,7 @@ class PostController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $post_id)
     {
         if($post = Post::find($post_id)) {
-            return view('admin.post.edit')
+            return view('nina::admin.post.edit')
                         ->with('title', 'Editing ' . $post->name)
                         ->with('post', $post);
         }

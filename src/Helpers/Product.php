@@ -12,7 +12,7 @@ class Product
 
         $values = [];
 
-        foreach(\App\ProductOptionType::active()->ordered()->get() as $option_type) {
+        foreach(\MrJohnMain\Nina\Models\ProductOptionType::active()->ordered()->get() as $option_type) {
 
             foreach($option_type->values as $value) {
                 $values[$value->id] = $option_type->name . ' - ' . $value->name;

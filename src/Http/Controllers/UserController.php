@@ -27,7 +27,7 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $user_id)
     {
         if($user = User::find($user_id)) {
-            return view('user.edit')
+            return view('nina::user.edit')
                         ->with('title', 'Profile');
         }
 

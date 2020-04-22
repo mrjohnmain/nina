@@ -13,12 +13,12 @@ class ItemController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index(Request $request, $basket_id)
     {
-        if($basket = \App\Basket::find($basket_id)) {
+        if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
 
             if(!$basket->isAuthorised())
                 abort(403);
 
-            return view('basket.basket-item.index')
+            return view('nina::basket.basket-item.index')
                             ->with('title', 'Baket Items')
                             ->with('basket', $basket)
                             ->with('basket_items', $basket->items);
@@ -34,7 +34,7 @@ class ItemController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function store(Request $request, $basket_id)
     {
-        if($basket = \App\Basket::find($basket_id)) {
+        if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
 
             if(!$basket->isAuthorised())
                 abort(403);
@@ -58,7 +58,7 @@ class ItemController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function destroy(Request $request, $basket_id, $basket_item_id)
     {
-        if($basket = \App\Basket::find($basket_id)) {
+        if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
 
             if($item = $basket->items->where('id', $basket_item_id)->first()) {
 

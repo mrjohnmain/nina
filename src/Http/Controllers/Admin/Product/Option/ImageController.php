@@ -11,7 +11,7 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
         if(!is_numeric($product_id) || !is_numeric($product_option_id))
             return $this->sendResponse([]);
 
-        if($product = \App\Product::find($product_id)) {
+        if($product = \MrJohnMain\Nina\Models\Product::find($product_id)) {
 
             if($product_option = $product->options()->where('product_options.id', $product_option_id)->first())
 
@@ -27,9 +27,9 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
     public function show(Request $request, $product_id, $product_option_id) {
         if(is_numeric($id))
-            $image = \App\Image::withTrashed()->find($id);
+            $image = \MrJohnMain\Nina\Models\Image::withTrashed()->find($id);
         else
-            $image = \App\Image::withTrashed()->where('temp_id', $id)->first();
+            $image = \MrJohnMain\Nina\Models\Image::withTrashed()->where('temp_id', $id)->first();
 
         if(!$image)
             return response('File not found');

@@ -53,7 +53,7 @@
 
         </div>
 
-        @include('user.address.edit')
+        @include('nina::user.address.edit')
 
         <div class="margin-top">
 

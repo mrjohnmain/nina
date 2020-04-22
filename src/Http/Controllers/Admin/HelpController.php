@@ -18,7 +18,7 @@ class HelpController extends \MrJohnMain\Nina\Http\Controllers\HelpController
      */
     public function index()
     {
-        return view('admin.help.index')
+        return view('nina::admin.help.index')
                     ->with('title', 'Help Tickets')
                     ->with('help_open', Help::open()->orderBy('id', 'desc')->get())
                     ->with('help_closed', Help::closed()->orderBy('id', 'desc')->get());

@@ -16,7 +16,7 @@ class ProductAttributeTypeController extends \MrJohnMain\Nina\Http\Controllers\C
      */
     public function index()
     {
-        return view('admin.product.index')
+        return view('nina::admin.product.index')
                     ->with('title', 'Product Attribute Types')
                     ->with('product_attribute_types', ProductAttributeType::active()->orderBy('name', 'asc')->get());
     }
@@ -27,7 +27,7 @@ class ProductAttributeTypeController extends \MrJohnMain\Nina\Http\Controllers\C
      */
     public function list()
     {
-        return view('admin.product.list')
+        return view('nina::admin.product.list')
                     ->with('product_attribute_types', ProductAttributeType::active()->orderBy('name', 'asc')->get());
     }
 
@@ -38,9 +38,9 @@ class ProductAttributeTypeController extends \MrJohnMain\Nina\Http\Controllers\C
      */
     public function create(Request $request)
     {
-        return view('admin.product.create')
+        return view('nina::admin.product.create')
                     ->with('title', 'Create New Product Attribute Type')
-                    ->with('product_attribute_type', new \App\ProductAttributeType);
+                    ->with('product_attribute_type', new \MrJohnMain\Nina\Models\ProductAttributeType);
     }
 
     /**
@@ -65,7 +65,7 @@ class ProductAttributeTypeController extends \MrJohnMain\Nina\Http\Controllers\C
     public function show(Request $request, $product_attribute_type_id)
     {
         if($product_attribute_type = ProductAttributeType::find($product_attribute_type_id)) {
-            return view('admin.product.show')
+            return view('nina::admin.product.show')
                         ->with('title', 'Editing ' . $product_attribute_type->name)
                         ->with('product_attribute_type', $product_attribute_type);
         }
@@ -81,7 +81,7 @@ class ProductAttributeTypeController extends \MrJohnMain\Nina\Http\Controllers\C
     public function edit(Request $request, $product_attribute_type_id)
     {
         if($product_attribute_type = ProductAttributeType::find($product_attribute_type_id)) {
-            return view('admin.product.edit')
+            return view('nina::admin.product.edit')
                         ->with('title', 'Editing ' . $product_attribute_type->name)
                         ->with('product', $product_attribute_type);
         }

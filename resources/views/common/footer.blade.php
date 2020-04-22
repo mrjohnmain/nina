@@ -19,4 +19,4 @@
     </div>
 </div>
 
-@include('common.login')
+@include('nina::common.login')

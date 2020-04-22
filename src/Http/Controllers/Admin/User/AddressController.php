@@ -14,8 +14,8 @@ class AddressController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index(Request $request, $id)
     {
-        if($user = \App\User::find($id)) {
-            return view('admin.user.address.index')
+        if($user = \MrJohnMain\Nina\Models\User::find($id)) {
+            return view('nina::admin.user.address.index')
                         ->with('title', 'User Options')
                         ->with('user', $user);
         }
@@ -30,11 +30,11 @@ class AddressController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request, $id)
     {
-        if($user = \App\User::find($id)) {
+        if($user = \MrJohnMain\Nina\Models\User::find($id)) {
 
-            return view('admin.user.address.create')
+            return view('nina::admin.user.address.create')
                         ->with('user', $user)
-                        ->with('address', new \App\Address())
+                        ->with('address', new \MrJohnMain\Nina\Models\Address())
                         ->with('index', $request->index ?: 0);
         }
 
@@ -48,7 +48,7 @@ class AddressController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function store(Request $request, $user_id)
     {
-        if($user = \App\User::find($id)) {
+        if($user = \MrJohnMain\Nina\Models\User::find($id)) {
 
             if($user->addresses()->create($request->all()))
                 return $this->sendSuccess('The Address has been created');
@@ -66,11 +66,11 @@ class AddressController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function edit(Request $request, $user_id, $address_id)
     {
-        if($user = \App\User::find($id)) {
+        if($user = \MrJohnMain\Nina\Models\User::find($id)) {
 
             if($address = $user->addresses()->where('addresss.id', $address_id)->first()) {
 
-                return view('admin.user.address.edit')
+                return view('nina::admin.user.address.edit')
                             ->with('user', $user)
                             ->with('address', $address)
                             ->with('index', $request->index ?: 0);
@@ -87,7 +87,7 @@ class AddressController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function update(Request $request, $user_id, $address_id)
     {
-        if($user = \App\User::find($id)) {
+        if($user = \MrJohnMain\Nina\Models\User::find($id)) {
 
             if($address = $user->addresses()->where('addresss.id', $address_id)->first()) {
 
@@ -108,7 +108,7 @@ class AddressController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function destroy(Request $request, $user_id, $address_id)
     {
-        if($user = \App\User::find($id)) {
+        if($user = \MrJohnMain\Nina\Models\User::find($id)) {
 
             if($address = $user->addresses()->where('addresss.id', $address_id)->first()) {
 

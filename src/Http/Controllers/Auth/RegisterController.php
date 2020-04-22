@@ -49,7 +49,7 @@ class RegisterController extends Controller
      */
     public function showRegistrationForm(Request $request)
     {
-        return view('auth.register')->with('code', $request->code ?: '');
+        return view('nina::auth.register')->with('code', $request->code ?: '');
     }
 
     /**
@@ -68,7 +68,7 @@ class RegisterController extends Controller
         ]);
 
         $validator->after(function ($validator) use ($data) {
-            if(!\App\RegistrationToken::where('email', trim($data['email']))
+            if(!\MrJohnMain\Nina\Models\RegistrationToken::where('email', trim($data['email']))
                                         ->where('code', trim($data['code']))
                                         ->whereNull('used_at')
                                         ->count()) {
@@ -83,7 +83,7 @@ class RegisterController extends Controller
      * Create a new user instance after a valid registration.
      *
      * @param  array  $data
-     * @return \App\User
+     * @return \MrJohnMain\Nina\Models\User
      */
     protected function create(array $data)
     {
@@ -94,11 +94,11 @@ class RegisterController extends Controller
             'active' => true,
         ]);
 
-        if($token = \App\RegistrationToken::where('email', trim($data['email']))->where('code', $data['code'])->whereNull('used_at')->first()) {
+        if($token = \MrJohnMain\Nina\Models\RegistrationToken::where('email', trim($data['email']))->where('code', $data['code'])->whereNull('used_at')->first()) {
             $token->update(['user_id' => $user->id, 'used_at' => now()]);
         }
 
-        \App\LogAccess::logSuccess($user, 'register');
+        \MrJohnMain\Nina\Models\LogAccess::logSuccess($user, 'register');
 
         return $user;
     }

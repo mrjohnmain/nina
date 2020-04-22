@@ -20,8 +20,8 @@ class LogPost extends Base
 
     /*
      * Log Post
-     * @param \App\Post $post Post
-     * @return \App\LogPost
+     * @param \MrJohnMain\Nina\Models\Post $post Post
+     * @return \MrJohnMain\Nina\Models\LogPost
      */
     public static function log($post) {
         return self::create([

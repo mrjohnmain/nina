@@ -69,7 +69,7 @@
 
                                 @foreach($product->categories as $category)
 
-                                    @include('admin.category.select', ['category' => $category])
+                                    @include('nina::admin.category.select', ['category' => $category])
 
                                 @endforeach
 
@@ -131,7 +131,7 @@
 
                             @foreach($product->attributes as $product_attribute)
 
-                                @include('admin.product.attribute.edit', ['product_attribute' => $product_attribute])
+                                @include('nina::admin.product.attribute.edit', ['product_attribute' => $product_attribute])
 
                             @endforeach
 
@@ -155,7 +155,7 @@
 
                             @foreach($product->options as $product_option)
 
-                                @include('admin.product.option.edit', ['product_option' => $product_option])
+                                @include('nina::admin.product.option.edit', ['product_option' => $product_option])
 
                             @endforeach
 

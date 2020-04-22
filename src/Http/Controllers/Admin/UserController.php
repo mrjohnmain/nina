@@ -16,7 +16,7 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.user.index')
+        return view('nina::admin.user.index')
                     ->with('title', 'Users')
                     ->with('users', User::get());
     }
@@ -27,7 +27,7 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function list()
     {
-        return view('admin.user.list')
+        return view('nina::admin.user.list')
                     ->with('users', User::get());
     }
 
@@ -38,7 +38,7 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        return view('admin.user.create')
+        return view('nina::admin.user.create')
                     ->with('title', 'Create New User');
     }
 
@@ -67,7 +67,7 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $user_id)
     {
         if($user = User::find($user_id)) {
-            return view('admin.user.show')
+            return view('nina::admin.user.show')
                         ->with('title', 'Editing ' . $user->name)
                         ->with('user_record', $user);
         }
@@ -83,7 +83,7 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $user_id)
     {
         if($user = User::find($user_id)) {
-            return view('admin.user.edit')
+            return view('nina::admin.user.edit')
                         ->with('title', 'Editing ' . $user->name)
                         ->with('user_record', $user);
         }

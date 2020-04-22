@@ -11,7 +11,7 @@ trait Fileable {
      */
     public function files()
     {
-        return $this->morphMany(\App\File::class, 'fileable');
+        return $this->morphMany(\MrJohnMain\Nina\Models\File::class, 'fileable');
     }
 
     /*

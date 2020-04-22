@@ -16,7 +16,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.category.index')
+        return view('nina::admin.category.index')
                     ->with('title', 'Categories')
                     ->with('categories', Category::active()->orderBy('sequence', 'asc')->get());
     }
@@ -28,7 +28,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function select(Request $request)
     {
-        return view('admin.category.select')
+        return view('nina::admin.category.select')
                     ->with('category', null);
     }
 
@@ -39,7 +39,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        return view('admin.category.create')
+        return view('nina::admin.category.create')
                     ->with('title', 'Create New Category');
     }
 
@@ -64,7 +64,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $category_id)
     {
         if($category = Category::find($category_id)) {
-            return view('admin.category.show')
+            return view('nina::admin.category.show')
                         ->with('title', 'Editing ' . $category->name)
                         ->with('category', $category);
         }
@@ -80,7 +80,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $category_id)
     {
         if($category = Category::find($category_id)) {
-            return view('admin.category.edit')
+            return view('nina::admin.category.edit')
                         ->with('title', 'Editing ' . $category->name)
                         ->with('category', $category);
         }

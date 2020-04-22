@@ -16,7 +16,7 @@ class RegistrationTokenController extends \MrJohnMain\Nina\Http\Controllers\Cont
      */
     public function index()
     {
-        return view('admin.registration-token.index')
+        return view('nina::admin.registration-token.index')
                     ->with('title', 'Registration Tokens')
                     ->with('registration_tokens', RegistrationToken::available()->get());
     }
@@ -28,7 +28,7 @@ class RegistrationTokenController extends \MrJohnMain\Nina\Http\Controllers\Cont
      */
     public function list()
     {
-        return view('admin.registration-token.list')
+        return view('nina::admin.registration-token.list')
                     ->with('registration_tokens', RegistrationToken::available()->get());
     }
 
@@ -39,7 +39,7 @@ class RegistrationTokenController extends \MrJohnMain\Nina\Http\Controllers\Cont
      */
     public function create(Request $request)
     {
-        return view('admin.registration-token.create')
+        return view('nina::admin.registration-token.create')
                     ->with('title', 'Create New Registration Token');
     }
 
@@ -64,7 +64,7 @@ class RegistrationTokenController extends \MrJohnMain\Nina\Http\Controllers\Cont
     public function show(Request $request, $registration_token_id)
     {
         if($registration_token = RegistrationToken::find($registration_token_id)) {
-            return view('admin.registration-token.show')
+            return view('nina::admin.registration-token.show')
                         ->with('title', 'Editing ' . $registration_token->name)
                         ->with('registration_token', $registration_token);
         }
@@ -80,7 +80,7 @@ class RegistrationTokenController extends \MrJohnMain\Nina\Http\Controllers\Cont
     public function edit(Request $request, $registration_token_id)
     {
         if($registration_token = RegistrationToken::find($registration_token_id)) {
-            return view('admin.registration-token.edit')
+            return view('nina::admin.registration-token.edit')
                         ->with('title', 'Editing ' . $registration_token->name)
                         ->with('registration_token', $registration_token);
         }

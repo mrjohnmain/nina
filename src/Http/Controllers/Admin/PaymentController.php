@@ -16,7 +16,7 @@ class PaymentController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.payment.index')
+        return view('nina::admin.payment.index')
                     ->with('title', 'Payments')
                     ->with('payments', Payment::orderBy('created_at', 'desc')->get());
 
@@ -29,7 +29,7 @@ class PaymentController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function list()
     {
-        return view('admin.payment.list')
+        return view('nina::admin.payment.list')
                     ->with('payments', Payment::orderBy('created_at', 'desc')->get());
     }
 
@@ -41,7 +41,7 @@ class PaymentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $payment_id)
     {
         if($payment = Payment::find($payment_id)) {
-            return view('admin.payment.show')
+            return view('nina::admin.payment.show')
                         ->with('title', 'Editing ' . $payment->name)
                         ->with('payment', $payment);
         }
@@ -57,7 +57,7 @@ class PaymentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $payment_id)
     {
         if($payment = Payment::find($payment_id)) {
-            return view('admin.payment.edit')
+            return view('nina::admin.payment.edit')
                         ->with('title', 'Editing ' . $payment->name)
                         ->with('payment', $payment);
         }

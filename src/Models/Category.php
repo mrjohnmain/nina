@@ -22,35 +22,35 @@ class Category extends Base
      * Product relationship
      */
     public function products() {
-        return $this->belongsToMany(\App\Product::class);
+        return $this->belongsToMany(\MrJohnMain\Nina\Models\Product::class);
     }
 
     /**
      * Post relationship
      */
     public function posts() {
-        return $this->belongsToMany(\App\Post::class);
+        return $this->belongsToMany(\MrJohnMain\Nina\Models\Post::class);
     }
 
     /**
      * Article relationship
      */
     public function articles() {
-        return $this->belongsToMany(\App\Article::class);
+        return $this->belongsToMany(\MrJohnMain\Nina\Models\Article::class);
     }
 
     /**
      * Parent relationship
      */
     public function parent() {
-        return $this->belongsTo(\App\Category::class, 'parent_id');
+        return $this->belongsTo(\MrJohnMain\Nina\Models\Category::class, 'parent_id');
     }
 
     /**
      * Child relationship
      */
     public function children() {
-        return $this->hasMany(\App\Category::class, 'parent_id');
+        return $this->hasMany(\MrJohnMain\Nina\Models\Category::class, 'parent_id');
     }
 
     /**

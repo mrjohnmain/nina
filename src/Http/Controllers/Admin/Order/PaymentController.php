@@ -18,7 +18,7 @@ class PaymentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function index($order_id)
     {
         if($order = Order::find($order_id)) {
-            return view('admin.order.payment.index')
+            return view('nina::admin.order.payment.index')
                         ->with('title', 'Payments')
                         ->with('order', $order)
                         ->with('payments', $order->payments);
@@ -34,7 +34,7 @@ class PaymentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($order = Order::find($order_id)) {
             if($payment = $order->payments->where('id', $payment_id)->first()) {
-                return view('admin.order.payment.show')
+                return view('nina::admin.order.payment.show')
                             ->with('title', 'Payment ' . $payment->reference)
                             ->with('order', $order)
                             ->with('payment', $payment);

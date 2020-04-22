@@ -13,12 +13,12 @@ class CommentController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request, $help_id)
     {
-        if($help = \App\Help::find($help_id)) {
+        if($help = \MrJohnMain\Nina\Models\Help::find($help_id)) {
 
             if(!$help->isAuthorised())
                 abort(403);
 
-            return view('help.comment.create')
+            return view('nina::help.comment.create')
                             ->with('title', 'Create Ticket Comment')
                             ->with('help', $help);
         }
@@ -33,7 +33,7 @@ class CommentController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function store(Request $request, $help_id)
     {
-        if($help = \App\Help::find($help_id)) {
+        if($help = \MrJohnMain\Nina\Models\Help::find($help_id)) {
 
             if(!$help->isAuthorised())
                 abort(403);
@@ -61,9 +61,9 @@ class CommentController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function destroy(Request $request, $help_id, $comment_id)
     {
-        if($help = \App\Help::find($help_id)) {
+        if($help = \MrJohnMain\Nina\Models\Help::find($help_id)) {
 
-            if($comment = \App\HelpComment::find($comment_id)) {
+            if($comment = \MrJohnMain\Nina\Models\HelpComment::find($comment_id)) {
 
                 if(!$comment->isAuthorised())
                     abort(403);
@@ -85,9 +85,9 @@ class CommentController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function download(Request $request, $help_id, $comment_id)
     {
-        if($help = \App\Help::find($help_id)) {
+        if($help = \MrJohnMain\Nina\Models\Help::find($help_id)) {
 
-            if($comment = \App\HelpComment::find($comment_id)) {
+            if($comment = \MrJohnMain\Nina\Models\HelpComment::find($comment_id)) {
 
                 if(!$comment->isAuthorised())
                     abort(403);

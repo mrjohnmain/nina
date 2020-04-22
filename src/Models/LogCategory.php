@@ -20,8 +20,8 @@ class LogCategory extends Base
 
     /*
      * Log Category
-     * @param \App\Category $category Category
-     * @return \App\LogCategory
+     * @param \MrJohnMain\Nina\Models\Category $category Category
+     * @return \MrJohnMain\Nina\Models\LogCategory
      */
     public static function log($category) {
         return self::create([

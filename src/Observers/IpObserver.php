@@ -9,7 +9,7 @@ class IpObserver
     /**
      * Handle the design "creating" event.
      *
-     * @param  \App\Base  $record
+     * @param  \MrJohnMain\Nina\Base  $record
      * @return void
      */
     public function creating(Base $record)

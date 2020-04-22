@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('nina::layouts.admin')
 
 @section('sidebar-content')
 
@@ -15,7 +15,7 @@
     
             <div class="order-list" data-url="{{ route('admin.order.list') }}">
 
-                @include('admin.order.list')
+                @include('nina::admin.order.list')
 
             </div>
 

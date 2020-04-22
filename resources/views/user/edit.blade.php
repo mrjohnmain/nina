@@ -51,7 +51,7 @@
 
         </div>
 
-        @include('user.address.edit', ['user_record' => $user])
+        @include('nina::user.address.edit', ['user_record' => $user])
 
     </div>
     <div class="modal-footer">

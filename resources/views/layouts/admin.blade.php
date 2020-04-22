@@ -23,7 +23,7 @@
     <!-- Page Wrapper -->
     <div id="wrapper">
 
-        @include('admin.common.menu')
+        @include('nina::admin.common.menu')
 
         <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
@@ -31,7 +31,7 @@
             <!-- Main Content -->
             <div id="content">
 
-                @include('admin.common.top-menu')
+                @include('nina::admin.common.top-menu')
 
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
@@ -45,7 +45,7 @@
 
                         <div class="col-md-4">
 
-                            @include('admin.common.sidebar')
+                            @include('nina::admin.common.sidebar')
 
                         </div>
                     </div>
@@ -55,7 +55,7 @@
 
             </div>
 
-            @include('admin.common.footer')
+            @include('nina::admin.common.footer')
 
         </div>
 

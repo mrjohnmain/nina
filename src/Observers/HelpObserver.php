@@ -9,7 +9,7 @@ class HelpObserver
     /**
      * Handle the design "created" event.
      *
-     * @param  \App\Help  $help
+     * @param  \MrJohnMain\Nina\Models\Help  $help
      * @return void
      */
     public function created(Help $help)

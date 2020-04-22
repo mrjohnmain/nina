@@ -20,10 +20,10 @@ class LogAccess extends Base
 
     /*
      * Log Access Success
-     * @param \App\User|string $user_or_email User or email
+     * @param \MrJohnMain\Nina\Models\User|string $user_or_email User or email
      * @param string $activity Activity
      * @param string [$message=null] Message
-     * @return \App\LogAccess
+     * @return \MrJohnMain\Nina\Models\LogAccess
      */
     public static function logSuccess($user_or_email, $activity, $message = null) {
         return self::log($user_or_email, $activity, $message, true);
@@ -31,10 +31,10 @@ class LogAccess extends Base
 
     /*
      * Log Access Failure
-     * @param \App\User|string $user_or_email User or email
+     * @param \MrJohnMain\Nina\Models\User|string $user_or_email User or email
      * @param string $activity Activity
      * @param string [$message=null] Message
-     * @return \App\LogAccess
+     * @return \MrJohnMain\Nina\Models\LogAccess
      */
     public static function logFailure($user_or_email, $activity, $message = null) {
         return self::log($user_or_email, $activity, $message, false);
@@ -42,11 +42,11 @@ class LogAccess extends Base
 
     /*
      * Log Access
-     * @param \App\User|string $user_or_email User or email
+     * @param \MrJohnMain\Nina\Models\User|string $user_or_email User or email
      * @param string $activity Activity
      * @param string [$message=null] Message
      * @param boolean [$success=true] Success
-     * @return \App\LogAccess
+     * @return \MrJohnMain\Nina\Models\LogAccess
      */
     public static function log($user_or_email, $activity, $message = null, $success = true) {
         if(is_string($user_or_email)) {

@@ -16,7 +16,7 @@ class CurrencyController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.currency.index')
+        return view('nina::admin.currency.index')
                     ->with('title', 'Currencies')
                     ->with('currencies', Currency::orderBy('name', 'asc')->get());
     }
@@ -28,7 +28,7 @@ class CurrencyController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function list()
     {
-        return view('admin.currency.list')
+        return view('nina::admin.currency.list')
                     ->with('currencies', Currency::orderBy('name', 'asc')->get());
     }
 
@@ -39,7 +39,7 @@ class CurrencyController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        return view('admin.currency.create')
+        return view('nina::admin.currency.create')
                     ->with('title', 'Create New Currency');
     }
 
@@ -64,7 +64,7 @@ class CurrencyController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $currency_id)
     {
         if($currency = Currency::find($currency_id)) {
-            return view('admin.currency.show')
+            return view('nina::admin.currency.show')
                         ->with('title', 'Editing ' . $currency->name)
                         ->with('currency', $currency);
         }
@@ -80,7 +80,7 @@ class CurrencyController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $currency_id)
     {
         if($currency = Currency::find($currency_id)) {
-            return view('admin.currency.edit')
+            return view('nina::admin.currency.edit')
                         ->with('title', 'Editing Currency')
                         ->with('currency', $currency);
         }

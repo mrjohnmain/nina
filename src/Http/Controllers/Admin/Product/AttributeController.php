@@ -14,8 +14,8 @@ class AttributeController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index(Request $request, $id)
     {
-        if($product = \App\Product::find($id)) {
-            return view('admin.product.attribute.index')
+        if($product = \MrJohnMain\Nina\Models\Product::find($id)) {
+            return view('nina::admin.product.attribute.index')
                         ->with('title', 'Product Attributes')
                         ->with('product', $product);
         }
@@ -30,11 +30,11 @@ class AttributeController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request, $id)
     {
-        $product = is_numeric($id) ? \App\Product::find($id) : null;
+        $product = is_numeric($id) ? \MrJohnMain\Nina\Models\Product::find($id) : null;
 
-        return view('admin.product.attribute.create')
+        return view('nina::admin.product.attribute.create')
                     ->with('product', $product)
-                    ->with('product_attribute', new \App\ProductAttribute())
+                    ->with('product_attribute', new \MrJohnMain\Nina\Models\ProductAttribute())
                     ->with('index', $request->index ?: 0);
     }
 
@@ -45,11 +45,11 @@ class AttributeController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function edit(Request $request, $product_id, $product_attribute_id)
     {
-        if($product = \App\Product::find($id)) {
+        if($product = \MrJohnMain\Nina\Models\Product::find($id)) {
 
             if($product_attribute = $product->attributes()->where('product_attributes.id', $product_attribute_id)->first()) {
 
-                return view('admin.product.attribute.edit')
+                return view('nina::admin.product.attribute.edit')
                             ->with('product', $product)
                             ->with('product_attribute', $product_attribute)
                             ->with('index', $request->index ?: 0);

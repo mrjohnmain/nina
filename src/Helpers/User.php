@@ -6,9 +6,9 @@ class User
 {
     /*
      * Get administrator
-     * @return \App\User
+     * @return \MrJohnMain\Nina\Models\User
      */
     public static function admin() {
-        return \App\User::where('admin', true)->first();
+        return \MrJohnMain\Nina\Models\User::where('admin', true)->first();
     }
 }

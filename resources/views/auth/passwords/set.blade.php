@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('nina::layouts.app')
 
 @section('content')
 <div class="container">

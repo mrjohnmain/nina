@@ -16,7 +16,7 @@ class PageController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.page.index')
+        return view('nina::admin.page.index')
                     ->with('title', 'Pages')
                     ->with('pages', Page::active()->orderBy('name', 'asc')->get());
     }
@@ -28,7 +28,7 @@ class PageController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function list()
     {
-        return view('admin.page.list')
+        return view('nina::admin.page.list')
                     ->with('pages', Page::active()->orderBy('name', 'asc')->get());
     }
 
@@ -39,9 +39,9 @@ class PageController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        return view('admin.page.create')
+        return view('nina::admin.page.create')
                     ->with('title', 'Create New Page')
-                    ->with('page', new \App\Page);
+                    ->with('page', new \MrJohnMain\Nina\Models\Page);
     }
 
     /**
@@ -69,7 +69,7 @@ class PageController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $page_id)
     {
         if($page = Page::find($page_id)) {
-            return view('admin.page.show')
+            return view('nina::admin.page.show')
                         ->with('title', 'Editing ' . $page->name)
                         ->with('page', $page);
         }
@@ -85,7 +85,7 @@ class PageController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $page_id)
     {
         if($page = Page::find($page_id)) {
-            return view('admin.page.edit')
+            return view('nina::admin.page.edit')
                         ->with('title', 'Editing ' . $page->name)
                         ->with('page', $page);
         }

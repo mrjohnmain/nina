@@ -16,7 +16,7 @@ class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.product.index')
+        return view('nina::admin.product.index')
                     ->with('title', 'Products')
                     ->with('products', Product::active()->orderBy('name', 'asc')->get());
     }
@@ -28,7 +28,7 @@ class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function list()
     {
-        return view('admin.product.list')
+        return view('nina::admin.product.list')
                     ->with('products', Product::active()->orderBy('name', 'asc')->get());
     }
 
@@ -39,9 +39,9 @@ class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        return view('admin.product.create')
+        return view('nina::admin.product.create')
                     ->with('title', 'Create New Product')
-                    ->with('product', new \App\Product);
+                    ->with('product', new \MrJohnMain\Nina\Models\Product);
     }
 
     /**
@@ -71,7 +71,7 @@ class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $product_id)
     {
         if($product = Product::find($product_id)) {
-            return view('admin.product.show')
+            return view('nina::admin.product.show')
                         ->with('title', 'Editing ' . $product->name)
                         ->with('product', $product);
         }
@@ -87,7 +87,7 @@ class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $product_id)
     {
         if($product = Product::find($product_id)) {
-            return view('admin.product.edit')
+            return view('nina::admin.product.edit')
                         ->with('title', 'Editing ' . $product->name)
                         ->with('product', $product);
         }

@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('nina::layouts.admin')
 
 @section('content')
 
@@ -27,7 +27,7 @@
     
             <div class="currency-list" data-url="{{ route('admin.currency.list') }}">
 
-                @include('admin.currency.list')
+                @include('nina::admin.currency.list')
 
             </div>
 

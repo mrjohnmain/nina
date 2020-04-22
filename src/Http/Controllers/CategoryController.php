@@ -14,8 +14,8 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        return view('gallery.index')
+        return view('nina::gallery.index')
                     ->with('title', 'Gallery')
-                    ->with('designs', \App\Design::shared()->simplePaginate(15));
+                    ->with('designs', \MrJohnMain\Nina\Design::shared()->simplePaginate(15));
     }
 }

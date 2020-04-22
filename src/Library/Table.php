@@ -7,7 +7,7 @@ class Table {
 
     /**
      * Fillable columns
-     * @param \App\Base $record Record
+     * @param \MrJohnMain\Nina\Base $record Record
      * @return array
      */
     public static function columns($record) {
@@ -21,7 +21,7 @@ class Table {
 
     /**
      * Has column
-     * @param \App\Base $record Record
+     * @param \MrJohnMain\Nina\Base $record Record
      * @param string $column Column
      * @return boolean
      */

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('nina::layouts.app')
 
 @section('content')
 
@@ -58,7 +58,7 @@
 
         <div class="col-md-4">
 
-            @include('common.sidebar')
+            @include('nina::common.sidebar')
 
         </div>
     </div>

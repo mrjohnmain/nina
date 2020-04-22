@@ -50,7 +50,8 @@
         "laravel": {
             "dont-discover": [],
             "providers": [
-                "MrJohnMain\\Nina\\NinaServiceProvider"
+                "MrJohnMain\\Nina\\NinaServiceProvider",
+                "MrJohnMain\\Nina\\RouteServiceProvider"
             ],
             "aliases": {}
         }

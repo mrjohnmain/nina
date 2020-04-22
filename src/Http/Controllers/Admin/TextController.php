@@ -16,7 +16,7 @@ class TextController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index()
     {
-        return view('admin.text.index')
+        return view('nina::admin.text.index')
                     ->with('title', 'Site Text')
                     ->with('text', Text::get());
     }
@@ -28,7 +28,7 @@ class TextController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function list()
     {
-        return view('admin.text.list')
+        return view('nina::admin.text.list')
                     ->with('text', Text::get());
     }
 
@@ -39,7 +39,7 @@ class TextController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request)
     {
-        return view('admin.text.create')
+        return view('nina::admin.text.create')
                     ->with('title', 'Create New Site Text');
     }
 
@@ -64,7 +64,7 @@ class TextController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function show(Request $request, $text_id)
     {
         if($text = Text::find($text_id)) {
-            return view('admin.text.show')
+            return view('nina::admin.text.show')
                         ->with('title', 'Site Text for ' . $text->name)
                         ->with('text', $text);
         }
@@ -80,7 +80,7 @@ class TextController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $text_id)
     {
         if($text = Text::find($text_id)) {
-            return view('admin.text.edit')
+            return view('nina::admin.text.edit')
                         ->with('title', 'Editing Site Text for ' . $text->name)
                         ->with('text', $text);
         }

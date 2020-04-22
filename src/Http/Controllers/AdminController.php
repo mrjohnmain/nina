@@ -16,10 +16,10 @@ class AdminController extends Controller
         $search_data = $this->searchData();
 
         $has_search_data = $search_data->filter(function($element) {
-            return $element->isNotEmpty(); 
+            return $element && $element->isNotEmpty(); 
         })->isNotEmpty();
 
-        return view('admin.index')
+        return view('nina::admin.index')
                     ->with('title', 'Administration')
                     ->with('access_logs', \MrJohnMain\Nina\Helpers\Log::accessByUser())
                     ->with('colors', ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'lilac', 'indigo', 'purple', 'pink', 'brown', 'black'])
@@ -36,34 +36,34 @@ class AdminController extends Controller
 
         if($search_term = session('search_term')) {
 
-            $users = \App\User::where('name', 'like', '%' . $search_term . '%')
+            $users = \MrJohnMain\Nina\Models\User::where('name', 'like', '%' . $search_term . '%')
                                         ->orWhere('email', 'like', '%' . $search_term . '%')
                                         ->orderby('name', 'asc')
                                         ->limit(50)
                                         ->get();
 
-            $posts = \App\Post::where('name', 'like', '%' . $search_term . '%')
+            $posts = \MrJohnMain\Nina\Models\Post::where('name', 'like', '%' . $search_term . '%')
                                         ->orderby('name', 'asc')
                                         ->limit(50)
                                         ->get();
 
-            $pages = \App\Page::where('name', 'like', '%' . $search_term . '%')
+            $pages = \MrJohnMain\Nina\Models\Page::where('name', 'like', '%' . $search_term . '%')
                                         ->orderby('name', 'asc')
                                         ->limit(50)
                                         ->get();
 
-            $articles = \App\Article::where('name', 'like', '%' . $search_term . '%')
+            $articles = \MrJohnMain\Nina\Models\Article::where('name', 'like', '%' . $search_term . '%')
                                         ->orderby('name', 'asc')
                                         ->limit(50)
                                         ->get();
 
-            $text = \App\Text::where('name', 'like', '%' . $search_term . '%')
+            $text = \MrJohnMain\Nina\Models\Text::where('name', 'like', '%' . $search_term . '%')
                                         ->orWhere('reference', 'like', '%' . $search_term . '%')
                                         ->orderby('name', 'asc')
                                         ->limit(50)
                                         ->get();
 
-            $faqs = \App\Faq::where('name', 'like', '%' . $search_term . '%')
+            $faqs = \MrJohnMain\Nina\Models\Faq::where('name', 'like', '%' . $search_term . '%')
                                         ->orderby('name', 'asc')
                                         ->limit(50)
                                         ->get();

@@ -16,7 +16,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
      */
     public function index()
     {
-        return view('admin.product.index')
+        return view('nina::admin.product.index')
                     ->with('title', 'Product Option Types')
                     ->with('product_option_types', ProductOptionType::active()->orderBy('name', 'asc')->get());
     }
@@ -27,7 +27,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
      */
     public function list()
     {
-        return view('admin.product.list')
+        return view('nina::admin.product.list')
                     ->with('product_option_types', ProductOptionType::active()->orderBy('name', 'asc')->get());
     }
 
@@ -38,9 +38,9 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
      */
     public function create(Request $request)
     {
-        return view('admin.product.create')
+        return view('nina::admin.product.create')
                     ->with('title', 'Create New Product Option Type')
-                    ->with('product_option_type', new \App\ProductOptionType);
+                    ->with('product_option_type', new \MrJohnMain\Nina\Models\ProductOptionType);
     }
 
     /**
@@ -65,7 +65,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
     public function show(Request $request, $product_option_type_id)
     {
         if($product_option_type = ProductOptionType::find($product_option_type_id)) {
-            return view('admin.product.show')
+            return view('nina::admin.product.show')
                         ->with('title', 'Editing ' . $product_option_type->name)
                         ->with('product_option_type', $product_option_type);
         }
@@ -81,7 +81,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
     public function edit(Request $request, $product_option_type_id)
     {
         if($product_option_type = ProductOptionType::find($product_option_type_id)) {
-            return view('admin.product.edit')
+            return view('nina::admin.product.edit')
                         ->with('title', 'Editing ' . $product_option_type->name)
                         ->with('product', $product_option_type);
         }

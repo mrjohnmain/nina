@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('nina::layouts.admin')
 
 @section('content')
 
@@ -10,19 +10,19 @@
 
             <div>
 
-                @include('admin.log.small.access')
+                @include('nina::admin.log.small.access')
 
             </div>
 
             <div class="margin-top">
 
-                @include('admin.log.small.import')
+                @include('nina::admin.log.small.import')
 
             </div>
 
             <div class="margin-top">
 
-                @include('admin.log.small.export')
+                @include('nina::admin.log.small.export')
 
             </div>
 

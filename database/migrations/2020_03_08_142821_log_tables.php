@@ -32,7 +32,7 @@ class LogTables extends Migration
             $table->timestamps();
 
             $table->index(['created_at']);
-            $table->index(['created_at', 'category_id']);
+            $table->index(['created_at', 'product_id']);
         });
 
         Schema::create('log_posts', function (Blueprint $table) {
@@ -43,7 +43,7 @@ class LogTables extends Migration
             $table->timestamps();
 
             $table->index(['created_at']);
-            $table->index(['created_at', 'category_id']);
+            $table->index(['created_at', 'post_id']);
         });
 
         Schema::create('log_access', function (Blueprint $table) {

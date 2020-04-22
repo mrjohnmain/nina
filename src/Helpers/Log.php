@@ -6,10 +6,10 @@ class Log
 {
     /*
      * Get access log by user
-     * @return \App\Collection
+     * @return \MrJohnMain\Nina\Collection
      */
     public static function accessByUser($limit = 10) {
-        return \App\LogAccess::from('log_access AS la1')
+        return \MrJohnMain\Nina\Models\LogAccess::from('log_access AS la1')
                         ->select('la1.*')
                         ->leftjoin('log_access AS la2', function($join) {
                             $join->on('la1.user_id', '=', 'la2.user_id');
@@ -22,20 +22,20 @@ class Log
 
     /*
      * Get import log
-     * @return \App\Collection
+     * @return \MrJohnMain\Nina\Collection
      */
     public static function import($limit = 10) {
-        return \App\LogImport::orderBy('id', 'desc')
+        return \MrJohnMain\Nina\Models\LogImport::orderBy('id', 'desc')
                         ->limit($limit)
                         ->get();
     }
 
     /*
      * Get export log
-     * @return \App\Collection
+     * @return \MrJohnMain\Nina\Collection
      */
     public static function export($limit = 10) {
-        return \App\LogExport::orderBy('id', 'desc')
+        return \MrJohnMain\Nina\Models\LogExport::orderBy('id', 'desc')
                         ->limit($limit)
                         ->get();
     }

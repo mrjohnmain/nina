@@ -23,7 +23,7 @@ Route::group(['middleware' => ['web']], function() {
     });
 
     Route::group(['prefix' => 'ajax', 'as' => 'ajax.'], function() {
-        Route::post('login', ['as' => 'login', 'uses' => '\App\Http\Controllers\Auth\AjaxController@login']);
+        Route::post('login', ['as' => 'login', 'uses' => 'Auth\AjaxController@login']);
     });
 
     Route::any('logout', 'Auth\LoginController@logout');

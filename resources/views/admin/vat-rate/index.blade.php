@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('nina::layouts.admin')
 
 @section('sidebar-content')
 
@@ -27,7 +27,7 @@
     
             <div class="vat-rate-list" data-url="{{ route('admin.vat-rate.list') }}">
 
-                @include('admin.vat-rate.list')
+                @include('nina::admin.vat-rate.list')
 
             </div>
 

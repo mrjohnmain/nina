@@ -14,7 +14,7 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function full(Request $request, $product_id, $product_option_id, $image_id)
     {
-        if($product = \App\Product::find($product_id)) {
+        if($product = \MrJohnMain\Nina\Models\Product::find($product_id)) {
             if($product_option = $product->options()->where('product_options.id', $product_option_id)->first()) {
                 if($image = $product_option->images()->where('images.id', $image_id)->first()) {
                     return $image->full();
@@ -32,7 +32,7 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function large(Request $request, $product_id, $product_option_id, $image_id)
     {
-        if($product = \App\Product::find($product_id)) {
+        if($product = \MrJohnMain\Nina\Models\Product::find($product_id)) {
             if($product_option = $product->options()->where('product_options.id', $product_option_id)->first()) {
                 if($image = $product_option->images()->where('images.id', $image_id)->first()) {
                     return $image->large();
@@ -50,7 +50,7 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function preview(Request $request, $product_id, $product_option_id, $image_id)
     {
-        if($product = \App\Product::find($product_id)) {
+        if($product = \MrJohnMain\Nina\Models\Product::find($product_id)) {
             if($product_option = $product->options()->where('product_options.id', $product_option_id)->first()) {
                 if($image = $product_option->images()->where('images.id', $image_id)->first()) {
                     return $image->preview();
@@ -68,7 +68,7 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function thumbnail(Request $request, $product_id, $product_option_id, $image_id)
     {
-        if($product = \App\Product::find($product_id)) {
+        if($product = \MrJohnMain\Nina\Models\Product::find($product_id)) {
             if($product_option = $product->options()->where('product_options.id', $product_option_id)->first()) {
                 if($image = $product_option->images()->where('images.id', $image_id)->first()) {
                     return $image->thumbnail();

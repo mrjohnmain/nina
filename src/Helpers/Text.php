@@ -10,7 +10,7 @@ class Text
      * @return string
      */
     public static function embed($reference) {
-        return \MrJohnMain\Nina\Library\Util::parse(\App\Text::textFromReference($reference));
+        return \MrJohnMain\Nina\Library\Util::parse(\MrJohnMain\Nina\Models\Text::textFromReference($reference));
     }
 
     /*

@@ -11,7 +11,7 @@ class RegistrationToken
     public static function generateCode() {
         $code = self::randomString();
 
-        if(\App\RegistrationToken::where('code', $code)->count())
+        if(\MrJohnMain\Nina\Models\RegistrationToken::where('code', $code)->count())
             return self::generateCode();
 
         return $code;

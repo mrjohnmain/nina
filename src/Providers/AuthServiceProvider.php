@@ -13,7 +13,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array
      */
     protected $policies = [
-        // 'App' => 'App\Policies\ModelPolicy',
+        // 'App' => 'MrJohnMain\Nina\Policies\ModelPolicy',
     ];
 
     /**

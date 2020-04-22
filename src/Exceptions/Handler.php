@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Exceptions;
+namespace MrJohnMain\Nina\Exceptions;
 
 use Exception;
 use Throwable;
