@@ -4,7 +4,7 @@ namespace MrJohnMain\Nina\Models;
 
 class Order extends Base
 {
-    use Trt\Ownable;
+    use \MrJohnMain\Nina\Traits\Ownable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $dates = ['shipped_at', 'charged_at', 'cancelled_at'];

@@ -4,9 +4,9 @@ namespace MrJohnMain\Nina\Models;
 
 class HelpComment extends Base
 {
-    use Trt\File;
-    use Trt\Ownable;
-    use Trt\Contentable;
+    use \MrJohnMain\Nina\Traits\File;
+    use \MrJohnMain\Nina\Traits\Ownable;
+    use \MrJohnMain\Nina\Traits\Contentable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*

@@ -13,24 +13,26 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        $base_dir = __DIR__ . '/../..';
+
         $this->publishes([
-            __DIR__ . '/../config/nina.php' => config_path('nina.php')
+            $base_dir . '/config/nina.php' => config_path('nina.php')
         ]);
 
-        $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
+        $this->loadRoutesFrom($base_dir . '/routes/web.php');
 
-        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'nina');
+        $this->loadViewsFrom($base_dir . '/resources/views', 'nina');
 
         $this->publishes([
-            __DIR__ . '/../public/css' => public_path('vendor/mrjohnmain/nina/css'),
+            $base_dir . '/public/css' => public_path('vendor/mrjohnmain/nina/css'),
         ], 'public');
 
         $this->publishes([
-            __DIR__ . '/../public/js' => public_path('vendor/mrjohnmain/nina/js'),
+            $base_dir . '/public/js' => public_path('vendor/mrjohnmain/nina/js'),
         ], 'public');
 
         $this->publishes([
-            __DIR__ . '/../database/migrations/' => database_path('migrations')
+            $base_dir . '/database/migrations/' => database_path('migrations')
         ], 'migrations');
 
         $router = $this->app['router'];

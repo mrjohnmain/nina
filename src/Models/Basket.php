@@ -4,7 +4,7 @@ namespace MrJohnMain\Nina\Models;
 
 class Basket extends Base
 {
-    use Trt\Ownable;
+    use \MrJohnMain\Nina\Traits\Ownable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
