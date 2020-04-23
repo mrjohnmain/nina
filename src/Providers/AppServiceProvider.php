@@ -1,6 +1,6 @@
 <?php
 
-namespace MrJohnMain\Nina;
+namespace MrJohnMain\Nina\Providers;
 
 use Illuminate\Support\ServiceProvider;
 
