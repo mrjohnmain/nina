@@ -168,6 +168,21 @@
 
     @endif
 
+    @if(\MrJohnMain\Nina\Library\Component::use('calendar'))
+
+        <!-- Nav Item - Site Text -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.calendar.index') }}">
+                <i class="fa fa-fw fa-calendar"></i>
+                <span>Calendars</span>
+            </a>
+        </li>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider">
+
+    @endif
+
     @if(\MrJohnMain\Nina\Library\Component::use('product') || \MrJohnMain\Nina\Library\Component::use('commerce') || \MrJohnMain\Nina\Library\Component::useCategories())
 
         <!-- Heading -->

@@ -13,7 +13,7 @@ class AdminUser extends Migration
      */
     public function up()
     {
-        App\User::create([
+        MrJohnMain\Nina\Models\User::create([
             'name' => 'John Main',
             'email' => 'john@thedaddy.org',
             'email_verified_at' => now(),

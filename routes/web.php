@@ -102,6 +102,14 @@ Route::group(['middleware' => ['web']], function() {
             Route::get('user/list', 'Admin\UserController@list')->name('user.list');
             Route::resource('user', Admin\UserController::class);
 
+            Route::group(['middleware' => ['component:calendar']], function() {
+
+                Route::get('calendar/list', 'Admin\CalendarController@list')->name('calendar.list');
+                Route::resource('calendar', Admin\CalendarController::class);
+                Route::resource('calendar.appointment', Admin\Calendar\AppointmentController::class);
+
+            });
+
             Route::group(['middleware' => ['component:category']], function() {
 
                 Route::get('category/list', 'Admin\CategoryController@list')->name('category.list');

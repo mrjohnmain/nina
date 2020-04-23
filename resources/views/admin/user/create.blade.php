@@ -23,13 +23,13 @@
 
         <div class="form-group">
 
-            {!! Form::text('telephone_home[billing]', $user_record->address_billing->telephone_home, ['placeholder' => 'Home Telephone', 'class' => 'form-control required email']) !!}
+            {!! Form::text('telephone_home[billing]', '', ['placeholder' => 'Home Telephone', 'class' => 'form-control required email']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::text('telephone_mobile[billing]', $user_record->address_billing->telephone_mobile, ['placeholder' => 'Mobile Telephone', 'class' => 'form-control required email']) !!}
+            {!! Form::text('telephone_mobile[billing]', '', ['placeholder' => 'Mobile Telephone', 'class' => 'form-control required email']) !!}
 
         </div>
 

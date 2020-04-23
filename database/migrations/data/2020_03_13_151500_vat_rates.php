@@ -13,22 +13,22 @@ class VatRates extends Migration
      */
     public function up()
     {
-        App\VatRate::create([
+        MrJohnMain\Nina\Models\VatRate::create([
             'name' => '0%',
             'value' => 0
         ]);
 
-        App\VatRate::create([
+        MrJohnMain\Nina\Models\VatRate::create([
             'name' => '5%',
             'value' => 5
         ]);
 
-        App\VatRate::create([
+        MrJohnMain\Nina\Models\VatRate::create([
             'name' => '17.5%',
             'value' => 17.5
         ]);
 
-        App\VatRate::create([
+        MrJohnMain\Nina\Models\VatRate::create([
             'name' => '20%',
             'value' => 20
         ]);

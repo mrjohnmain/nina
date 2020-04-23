@@ -16,13 +16,19 @@
 
             <div class="margin-top">
 
-                @include('nina::admin.log.small.import')
+                @include('nina::admin.log.small.post')
 
             </div>
 
             <div class="margin-top">
 
-                @include('nina::admin.log.small.export')
+                @include('nina::admin.log.small.product')
+
+            </div>
+
+            <div class="margin-top">
+
+                @include('nina::admin.log.small.category')
 
             </div>
 

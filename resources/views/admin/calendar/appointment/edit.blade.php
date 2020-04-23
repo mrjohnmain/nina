@@ -1,0 +1,78 @@
+{!! Form::open(['route' => ['admin.calendar.appointment.update', $calendar->id, $appointment->id], 'method' => 'put', 'class' => 'calendar-appointment-update ajax-form', 'data-load' => '.calendar-list']) !!}
+
+    <div class="modal-header">
+        <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+
+        <div class="form-group">
+
+            {!! Form::text('name', $appointment->name, ['placeholder' => 'Name', 'class' => 'form-control reference-source', 'required' => 'required']) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            {!! Form::text('reference', $appointment->reference, ['placeholder' => 'Reference', 'class' => 'form-control reference-generate', 'required' => 'required']) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            <div class="input-group date datepicker-from">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                </div>
+                {!! Form::text('start_at', ($appointment->start_at ? $appointment->start_at->format('d/m/Y') : ''), ['placeholder' => 'Start At', 'class' => 'form-control', 'required' => 'required']) !!}
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <div class="input-group date datepicker-to">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                </div>
+                {!! Form::text('end_at',  ($appointment->end_at ? $appointment->end_at->format('d/m/Y') : ''), ['placeholder' => 'End At', 'class' => 'form-control', 'required' => 'required']) !!}
+            </div>
+
+        </div>
+
+        <div class="form-group text-right">
+            <label>
+                {!! Form::hidden('recur_weekly', 0) !!}
+                {!! Form::checkbox('recur_weekly', 1, $appointment->recur_weekly, ['title' => 'Weekly', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Weekly', 'data-off' => 'Weekly', 'autocomplete' => 'off']) !!}
+            </label>
+        </div>
+
+        <div class="form-group text-right">
+            <label>
+                {!! Form::hidden('recur_monthly', 0) !!}
+                {!! Form::checkbox('recur_monthly', 1, $appointment->recur_monthly, ['title' => 'Monthly', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Monthly', 'data-off' => 'Monthly', 'autocomplete' => 'off']) !!}
+            </label>
+        </div>
+
+        <div class="form-group text-right">
+            <label>
+                {!! Form::hidden('active', 0) !!}
+                {!! Form::checkbox('active', 1, $appointment->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+            </label>
+        </div>
+    </div>
+    <div class="modal-footer">
+
+        <div class="text-right margin-top">
+
+            <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
+
+            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+
+        </div>
+
+    </div>
+
+{!! Form::close() !!}
