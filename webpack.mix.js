@@ -11,33 +11,32 @@ const mix = require('laravel-mix');
  |
  */
 
-mix.sass('resources/sass/app.scss', 'public/css');
-mix.sass('resources/sass/admin.scss', 'public/css');
-mix.sass('resources/sass/checkout.scss', 'public/css');
+mix.sass('resources/assets/sass/app.scss', 'public/css');
+mix.sass('resources/assets/sass/admin.scss', 'public/css');
+mix.sass('resources/assets/sass/checkout.scss', 'public/css');
 
 mix.js([
-    'resources/js/vendor/sb-admin-2.min.js',
+    'node_modules/startbootstrap-sb-admin-2/js/sb-admin-2.min.js'
 ], 'public/js/vendor.js');
 
 mix.styles([
-    'resources/css/vendor/sb-admin-2.min.css',
+    'node_modules/startbootstrap-sb-admin-2/css/sb-admin-2.min.css',
     "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
     "node_modules/select2/dist/css/select2.min.css",
     'node_modules/pnotify/dist/PNotifyBrightTheme.css',
     'node_modules/dropzone/dist/min/dropzone.min.css',
-    'resources/assets/css/vendor/vtip.css'
 ], 'public/css/vendor.css');
 
 mix.js([
-    'resources/js/app.js',
-    'resources/js/frontend.js',
-    'resources/js/router.js',
-    'resources/js/checkout.js',
-    'resources/js/control.js'
+    'resources/assets/js/app.js',
+    'resources/assets/js/frontend.js',
+    'resources/assets/js/router.js',
+    'resources/assets/js/checkout.js',
+    'resources/assets/js/control.js'
 ], 'public/js/app.js');
 
 mix.js([
-    'resources/js/admin.js'
+    'resources/assets/js/admin.js'
 ], 'public/js/admin.js');
 
 mix.copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/webfonts');

@@ -14,9 +14,9 @@
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
 
     <!-- Styles -->
-    <link href="{{ asset('css/vendor.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/admin.css') }}" rel="stylesheet">
+    <link href="{{ asset('vendor/mrjohnmain/nina/css/vendor.css') }}" rel="stylesheet">
+    <link href="{{ asset('vendor/mrjohnmain/nina/css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('vendor/mrjohnmain/nina/css/admin.css') }}" rel="stylesheet">
 </head>
 <body id="page-top">
 
@@ -67,10 +67,9 @@
     </a>
 
     <!-- Scripts -->
-    <script src="{{ asset('js/app.js') }}"></script>
-    <script src="{{ asset('js/vendor.js') }}"></script>
-    <script src="{{ asset('js/frontend.js') }}"></script>
-    <script src="{{ asset('js/admin.js') }}"></script>
+    <script src="{{ asset('vendor/mrjohnmain/nina/js/app.js') }}"></script>
+    <script src="{{ asset('vendor/mrjohnmain/nina/js/vendor.js') }}"></script>
+    <script src="{{ asset('vendor/mrjohnmain/nina/js/admin.js') }}"></script>
 
 </body>
 

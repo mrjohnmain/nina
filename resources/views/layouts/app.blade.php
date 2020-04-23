@@ -10,17 +10,16 @@
     <title>{{ $title ?? 'Home' }} | {{ config('app.name') }}</title>
 
     <!-- Scripts -->
-    <script src="{{ asset('js/app.js') }}"></script>
-    <script src="{{ asset('js/vendor.js') }}"></script>
-    <script src="{{ asset('js/frontend.js') }}"></script>
+    <script src="{{ asset('vendor/mrjohnmain/nina/js/app.js') }}"></script>
+    <script src="{{ asset('vendor/mrjohnmain/nina/js/vendor.js') }}"></script>
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
 
     <!-- Styles -->
-    <link href="{{ asset('css/vendor.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('vendor/mrjohnmain/nina/css/vendor.css') }}" rel="stylesheet">
+    <link href="{{ asset('vendor/mrjohnmain/nina/css/app.css') }}" rel="stylesheet">
 
     @yield('assets')
 

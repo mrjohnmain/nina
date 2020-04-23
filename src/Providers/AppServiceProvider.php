@@ -1,28 +1,46 @@
 <?php
 
-namespace MrJohnMain\Nina\Providers;
+namespace MrJohnMain\Nina;
 
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
-     *
-     * @return void
-     */
-    public function register()
-    {
-        //
-    }
-
-    /**
-     * Bootstrap any application services.
+     * Bootstrap the application events.
      *
      * @return void
      */
     public function boot()
     {
+        $this->publishes([
+            __DIR__ . '/../config/nina.php' => config_path('nina.php')
+        ]);
+
+        $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
+
+        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'nina');
+
+        $this->publishes([
+            __DIR__ . '/../public/css' => public_path('vendor/mrjohnmain/nina/css'),
+        ], 'public');
+
+        $this->publishes([
+            __DIR__ . '/../public/js' => public_path('vendor/mrjohnmain/nina/js'),
+        ], 'public');
+
+        $this->publishes([
+            __DIR__ . '/../database/migrations/' => database_path('migrations')
+        ], 'migrations');
+
+        $router = $this->app['router'];
+        $router->pushMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\View::class);
+
+        $router->middleware('component', \MrJohnMain\Nina\Http\Middleware\Component::class);
+        $router->middleware('admin', \MrJohnMain\Nina\Http\Middleware\Admin::class);
+
+        $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'nina');
+
         \MrJohnMain\Nina\Models\Category::observe(\MrJohnMain\Nina\Observers\CategoryObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ProductObserver::class);
         \MrJohnMain\Nina\Models\Basket::observe(\MrJohnMain\Nina\Observers\BasketObserver::class);
@@ -31,5 +49,22 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\HelpComment::observe(\MrJohnMain\Nina\Observers\HelpCommentObserver::class);
         \MrJohnMain\Nina\Models\Image::observe(\MrJohnMain\Nina\Observers\ImageObserver::class);
         \MrJohnMain\Nina\Models\LogAccess::observe(\MrJohnMain\Nina\Observers\IpObserver::class);
+    }
+
+    /**
+     * Register the service provider.
+     *
+     * @return void
+     */
+    public function register()
+    {
+        $app = $this->app;
+
+        /*
+         * Create aliases for the dependency.
+         */
+        $loader = \Illuminate\Foundation\AliasLoader::getInstance();
+        $loader->alias('Carbon', 'Carbon\Carbon');
+        $loader->alias('Controller', 'Illuminate\Routing\Controller');
     }
 }
