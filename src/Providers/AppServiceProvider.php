@@ -32,14 +32,22 @@ class AppServiceProvider extends ServiceProvider
         ], 'public');
 
         $this->publishes([
+            $base_dir . '/public/webfonts' => public_path('vendor/mrjohnmain/nina/webfonts'),
+        ], 'public');
+
+        $this->publishes([
+            $base_dir . '/public/tinymce' => public_path('vendor/mrjohnmain/nina/tinymce'),
+        ], 'public');
+
+        $this->publishes([
             $base_dir . '/database/migrations/' => database_path('migrations')
         ], 'migrations');
 
         $router = $this->app['router'];
         $router->pushMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\View::class);
 
-        $router->middleware('component', \MrJohnMain\Nina\Http\Middleware\Component::class);
-        $router->middleware('admin', \MrJohnMain\Nina\Http\Middleware\Admin::class);
+        $router->aliasMiddleware('component', \MrJohnMain\Nina\Http\Middleware\Component::class);
+        $router->aliasMiddleware('admin', \MrJohnMain\Nina\Http\Middleware\Admin::class);
 
         $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'nina');
 
