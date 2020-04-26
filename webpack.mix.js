@@ -15,10 +15,6 @@ mix.sass('resources/assets/sass/app.scss', 'public/css');
 mix.sass('resources/assets/sass/admin.scss', 'public/css');
 mix.sass('resources/assets/sass/checkout.scss', 'public/css');
 
-mix.js([
-    'node_modules/startbootstrap-sb-admin-2/js/sb-admin-2.min.js'
-], 'public/js/vendor.js');
-
 mix.styles([
     'node_modules/startbootstrap-sb-admin-2/css/sb-admin-2.min.css',
     "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
@@ -42,5 +38,4 @@ mix.js([
 mix.copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/webfonts');
 mix.copy('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/build/webfonts');
 mix.copy('node_modules/tinymce/skins', 'public/tinymce/skins');
-
-mix.version();
+mix.copy('node_modules/tinymce/plugins', 'public/tinymce/plugins');

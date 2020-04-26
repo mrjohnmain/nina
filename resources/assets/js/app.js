@@ -4,13 +4,18 @@
  * building robust, powerful web applications using Vue and Laravel.
  */
 
+window._ = require( 'lodash' );;
+window.$ = window.jQuery = require( 'jquery' );;
+window.Popper = require('popper.js').default;
+
 require('./bootstrap');
-require('select2/dist/js/select2.full');
-require('datatables.net/js/jquery.dataTables.min.js');
-require('datatables.net-bs4/js/dataTables.bootstrap4.min.js');
-require('bootstrap4-toggle/js/bootstrap4-toggle.min.js');
+require('jquery-ui-sortable-npm');
+require('select2');
+require('bootstrap4-toggle');
+
+$.fn.dataTable = require( 'datatables.net-bs4' );
 require('bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js');
-require('jquery-ui-sortable-npm/jquery-ui-sortable.min.js');
+require('startbootstrap-sb-admin-2/js/sb-admin-2.min.js');
 
 import autosize from 'autosize';
 global.autosize = autosize;
@@ -25,7 +30,7 @@ window.Vue = require('vue');
 PNotify.defaults.width = '360px;';
 PNotify.defaults.styling = 'bootstrap4';
 
-$.fn.datepicker.defaults.format = "mm/dd/yyyy";
+//$.fn.datepicker.defaults.format = "mm/dd/yyyy";
 
 var stack_center = {
         "dir1": "down",

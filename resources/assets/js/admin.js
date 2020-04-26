@@ -1,9 +1,4 @@
-$.fn.dataTable.ext.errMode = function (e, settings, techNote, message ) {
-    //errorNoticePopup('Your session has timed-out. Please login again.');
-};
-
-require('select2/dist/js/select2.full');
-require('dropzone/dist/min/dropzone.min.js');
+require('dropzone');
 
 var tinymce = require('tinymce/tinymce');
 require('tinymce/themes/silver');
@@ -200,26 +195,28 @@ function observeAdmin() {
             "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
             "searchreplace wordcount visualblocks visualchars code fullscreen",
             "insertdatetime media nonbreaking save table contextmenu directionality",
-            "emoticons template paste textcolor colorpicker textpattern placeholder"
+            "emoticons template paste textcolor colorpicker textpattern"
         ],
         toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image | code",
         image_advtab: true,
         invalid_elements : "script",
         fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
         skin: 'oxide',
-        skin_url: '/tinymce/skins/ui/oxide'
+        skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
+        base_url: '/vendor/mrjohnmain/nina/tinymce/'
     });
 
     tinymce.init({
         selector: 'textarea.editor-minimal',
         plugins: [
-            "table placeholder link anchor code"
+            "table link anchor code"
         ],
         toolbar: "styleselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link | code",
         invalid_elements : "script",
         fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
         skin: 'oxide',
-        skin_url: '/tinymce/skins/ui/oxide'
+        skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
+        base_url: '/vendor/mrjohnmain/nina/tinymce/'
     });
 
     $('.datepicker').datepicker({
