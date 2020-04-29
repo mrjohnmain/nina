@@ -4,7 +4,8 @@
             <tr>
                 <th>Title</th>
                 <th>Reference</th>
-                <th>Edited</th>
+                <th>Publish</th>
+                <th>Registered</th>
                 <th>Active</th>
             </tr>
         </thead>
@@ -12,7 +13,8 @@
             <tr>
                 <th>Title</th>
                 <th>Reference</th>
-                <th>Edited</th>
+                <th>Publish</th>
+                <th>Registered</th>
                 <th>Active</th>
             </tr>
         </tfoot>
@@ -23,9 +25,9 @@
                 <tr href="{{ route('admin.article.edit', [$article->id]) }}" title="Click to view article" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide">
                     <td>{{ $article->name }}</td>
                     <td>{{ $article->reference }}</td>
-                    <td>{{ $article->updated_at->format('d/m/Y H:i') }}</td>
-                    <td><i class="far fa-{{ $article->active ? 'check-' : '' }}square" title="{{ $article->active ? 'Active' : 'Inactive' }}"></i>
-                    </td>
+                    <td>{{ $article->published_at ? $article->published_at->format('d/m/Y H:i') : 'N/A' }}</td>
+                    <td><i class="far fa-{{ $article->active ? 'check-' : '' }}square" title="{{ $article->active ? 'Active' : 'Inactive' }}"></i></td>
+                    <td><i class="far fa-{{ $article->registered ? 'check-' : '' }}square" title="{{ $article->registered ? 'Registered User' : 'Registered User' }}"></i></td>
                 </tr>
 
             @endforeach

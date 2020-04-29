@@ -156,7 +156,7 @@
                 <div class="tab-pane fade" id="product-images" role="tabpanel" aria-labelledby="product-image-tab">
 
                     <div class="dropzone">
-                        <div class="file-input" data-url="{{ route('admin.product.image.store', $product->id) }}" data-type="product" data-id="{{ $product->id }}" data-existing="{{ route('admin.product.image.index', $product->id) }}"></div>
+                        <div class="file-input file-input-image" data-url="{{ route('admin.product.image.store', $product->id) }}" data-type="product" data-id="{{ $product->id }}" data-existing="{{ route('admin.product.image.index', $product->id) }}"></div>
                     </div>
 
                 </div>

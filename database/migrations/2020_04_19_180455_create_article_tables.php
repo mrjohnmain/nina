@@ -19,13 +19,16 @@ class CreateArticleTables extends Migration
             $table->string('name');
             $table->string('reference');
             $table->text('content')->nullable();
+            $table->boolean('registered')->default(false);
             $table->boolean('active')->default(false);
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
 
             $table->index(['published_at', 'active']);
+            $table->index(['published_at', 'registered', 'active']);
             $table->index(['name', 'active']);
+            $table->index(['name', 'registered', 'active']);
         });
 
         Schema::create('files', function (Blueprint $table) {

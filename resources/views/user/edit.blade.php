@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['user.update', $user->id], 'method' => 'put', 'class' => 'user-update ajax-form', 'data-load' => '.user-list']) !!}
+{!! Form::open(['route' => ['user.update'], 'method' => 'put', 'class' => 'user-update ajax-form', 'data-load' => '.user-list']) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>

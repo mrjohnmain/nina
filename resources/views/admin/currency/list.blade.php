@@ -20,7 +20,7 @@
 
             @foreach($currencies as $currency)
 
-                <tr href="{{ route('admin.currency.edit', [$currency->id]) }}" title="Click to view currency" class="modal-toggle" data-toggle="modal" data-target="#remote-modal">
+                <tr href="{{ route('admin.currency.edit', [$currency->id]) }}" title="Click to view currency" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal">
                     <td>{{ $currency->name }}</td>
                     <td>{{ $currency->symbol }}</td>
                     <td>{{ $currency->exchange_rate }}</td>

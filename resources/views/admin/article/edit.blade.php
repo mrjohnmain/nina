@@ -1,6 +1,6 @@
 {!! Form::model($article, ['route' => ['admin.article.update', $article->id], 'method' => 'put', 'class' => 'article-update ajax-form', 'data-load' => '.article-list']) !!}
 
-    {!! Form::hidden('id', $article->id) !!
+    {!! Form::hidden('id', $article->id) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
@@ -20,7 +20,7 @@
                     <a class="nav-link" href="#article-images" id="article-image-tab" data-toggle="tab" aria-controls="article-images" aria-selected="true">Images</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#article-files" id="article-file-tab" data-toggle="tab" aria-controls="article-files" aria-selected="true">Images</a>
+                    <a class="nav-link" href="#article-files" id="article-file-tab" data-toggle="tab" aria-controls="article-files" aria-selected="true">Files</a>
                 </li>
             </ul>
 
@@ -58,6 +58,13 @@
                     </div>
 
                     <div class="form-group text-right">
+                        {!! Form::hidden('registered', 0) !!}
+
+                        {!! Form::checkbox('registered', 1, $article->registered, ['class' => 'registered toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Registered User', 'data-off' => 'Registered User']) !!}
+
+                    </div>
+
+                    <div class="form-group text-right">
                         {!! Form::hidden('active', 0) !!}
 
                         {!! Form::checkbox('active', 1, $article->active, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
@@ -69,7 +76,7 @@
                 <div class="tab-pane fade" id="article-images" role="tabpanel" aria-labelledby="article-image-tab">
 
                     <div class="dropzone">
-                        <div class="file-input" data-url="{{ route('admin.article.image.store', $article->id) }}" data-type="article" data-id="{{ $article->id }}" data-existing="{{ route('admin.article.image.index', $article->id) }}"></div>
+                        <div class="file-input file-input-image" data-url="{{ route('admin.article.image.store', $article->id) }}" data-type="article" data-id="{{ $article->id }}" data-existing="{{ route('admin.article.image.index', $article->id) }}"></div>
                     </div>
 
                 </div>
@@ -77,7 +84,7 @@
                 <div class="tab-pane fade" id="article-files" role="tabpanel" aria-labelledby="article-file-tab">
 
                     <div class="dropzone">
-                        <div class="file-input" data-url="{{ route('admin.article.file.store', $article->id) }}" data-type="article" data-id="{{ $article->id }}" data-existing="{{ route('admin.article.file.index', $article->id) }}"></div>
+                        <div class="file-input file-input-file" data-url="{{ route('admin.article.file.store', $article->id) }}" data-type="article" data-id="{{ $article->id }}" data-existing="{{ route('admin.article.file.index', $article->id) }}"></div>
                     </div>
 
                 </div>

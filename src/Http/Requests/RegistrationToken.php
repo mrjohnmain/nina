@@ -24,7 +24,22 @@ class RegistrationToken extends FormRequest
     public function rules()
     {
         return [
-            //
+            'email' => 'required|email',
         ];
+    }
+
+    /** 
+     * Extend the default getValidatorInstance method
+     * so fields can be modified or added before validation
+     *
+     * @return \Illuminate\Contracts\Validation\Validator
+     */
+    protected function getValidatorInstance()
+    {
+        if($this->expires_at && strpos($this->expires_at, '/')) {
+            $this->merge(['expires_at' => \Carbon::createFromFormat('d/m/Y', $this->expires_at)]);
+        }
+
+        return parent::getValidatorInstance();
     }
 }

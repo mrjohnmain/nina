@@ -8,7 +8,7 @@
 
         <div class="card-body">
 
-            <div class="user-list" data-url="{{ route('admin.registration-token.list') }}">
+            <div class="registration-token-list" data-url="{{ route('admin.registration-token.list') }}">
 
                 @include('nina::admin.registration-token.list')
 

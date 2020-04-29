@@ -1,4 +1,7 @@
-<?php namespace MrJohnMain\Nina\Traits;
+<?php
+namespace MrJohnMain\Nina\Traits;
+
+use \MrJohnMain\Nina\Models\Image;
 
 /**
  * @package Ecom
@@ -21,7 +24,7 @@ trait Imageable {
     public function saveImages($request) {
 
         if(is_array($request->input('image-' . $this->type . '-delete.' . $this->id))) {
-            collect($request->image_delete)->each(function($id) {
+            collect($request->input('image-' . $this->type . '-delete.' . $this->id))->each(function($id) {
                 if(is_numeric($id)) {
                     if($image = $this->images()->where('id', $id)->first())
                         $image->delete();

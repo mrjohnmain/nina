@@ -18,7 +18,7 @@ class RegistrationTokenController extends \MrJohnMain\Nina\Http\Controllers\Cont
     {
         return view('nina::admin.registration-token.index')
                     ->with('title', 'Registration Tokens')
-                    ->with('registration_tokens', RegistrationToken::available()->get());
+                    ->with('registration_tokens', RegistrationToken::unused()->get());
     }
 
     /**
@@ -29,7 +29,7 @@ class RegistrationTokenController extends \MrJohnMain\Nina\Http\Controllers\Cont
     public function list()
     {
         return view('nina::admin.registration-token.list')
-                    ->with('registration_tokens', RegistrationToken::available()->get());
+                    ->with('registration_tokens', RegistrationToken::unused()->get());
     }
 
     /**
@@ -50,8 +50,11 @@ class RegistrationTokenController extends \MrJohnMain\Nina\Http\Controllers\Cont
      */
     public function store(RegistrationTokenRequest $request)
     {
-        if($registration_token = RegistrationToken::create($request->all()))
+        if($registration_token = RegistrationToken::create($request->all())) {
+            $registration_token->send($request->expires_at);
+
             return $this->sendSuccess('The Registration Token has been created');
+        }
 
         abort(404);
     }
@@ -117,6 +120,22 @@ class RegistrationTokenController extends \MrJohnMain\Nina\Http\Controllers\Cont
             $registration_token->delete();
 
             return $this->sendSuccess('The Registration Token has been deleted');
+        }
+
+        abort(404);
+    }
+
+    /**
+     * Resend
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function resend(Request $request, $registration_token_id)
+    {
+        if($registration_token = RegistrationToken::find($registration_token_id)) {
+            $registration_token->resend();
+
+            return $this->sendSuccess('The Registration Token has been resent');
         }
 
         abort(404);

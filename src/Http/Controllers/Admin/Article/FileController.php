@@ -12,11 +12,11 @@ class FileController extends \MrJohnMain\Nina\Http\Controllers\Controller
             return $this->sendResponse([]);
 
         if($article = \MrJohnMain\Nina\Models\Article::find($id)) {
-            $images = $article->images->map(function($image) use ($article) {
-                return ['id' => $image->id, 'name' => $image->name, 'size' => $image->size, 'dataURL' => route('article.image.thumbnail', [$article->id, $image->id])];
+            $files = $article->files->map(function($file) use ($article) {
+                return ['id' => $file->id, 'name' => $file->name, 'size' => $file->size];
             });
 
-            return $this->sendResponse($images);
+            return $this->sendResponse($files);
         }
 
         abort(404);
@@ -24,20 +24,20 @@ class FileController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
     public function show(Request $request, $id) {
         if(is_numeric($id))
-            $image = \MrJohnMain\Nina\Models\File::withTrashed()->find($id);
+            $file = \MrJohnMain\Nina\Models\File::withTrashed()->find($id);
         else
-            $image = \MrJohnMain\Nina\Models\File::withTrashed()->where('temp_id', $id)->first();
+            $file = \MrJohnMain\Nina\Models\File::withTrashed()->where('temp_id', $id)->first();
 
-        if(!$image)
+        if(!$file)
             return response('File not found');
 
-        if(!$image->isAuthorised())
+        if(!$file->isAuthorised())
             return response('Not authorised');
 
-        if(!$image->hasFile())
+        if(!$file->hasFile())
             return response('File not found');
 
-        return response()->download($image->path(), $image->clean_filename);
+        return response()->download($file->path(), $image->clean_filename);
     }
 
     public function store(Request $request, $id) {
@@ -58,7 +58,7 @@ class FileController extends \MrJohnMain\Nina\Http\Controllers\Controller
     protected function importFiles(Request $request, $upload_reference, &$error) {
         if($files = $request->file($upload_reference)) {
 
-            if(\MrJohnMain\Nina\Library\File::pathWritable(config('nina.path.image.upload.article'))) {
+            if(\MrJohnMain\Nina\Library\File::pathWritable(config('nina.path.file.upload.article'))) {
 
                 //So we can handle singles and multiples the same way
                 if(!is_array($files))
@@ -67,7 +67,7 @@ class FileController extends \MrJohnMain\Nina\Http\Controllers\Controller
                 foreach($files as $file_upload) {
                     $file = \MrJohnMain\Nina\Library\File::load($file_upload);
 
-                    if(!$file->save(config('nina.path.image.upload.article'))) {
+                    if(!$file->save(config('nina.path.file.upload.article'))) {
                         $error = $file->error();
                         return false;
                     }

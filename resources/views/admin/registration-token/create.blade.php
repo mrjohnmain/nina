@@ -1,0 +1,41 @@
+{!! Form::open(['route' => ['admin.registration-token.store'], 'method' => 'post', 'class' => 'registration-token-update ajax-form', 'data-load' => '.registration-token-list']) !!}
+
+    <div class="modal-header">
+        <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+
+        <div class="form-group">
+
+            {!! Form::text('email', '', ['placeholder' => 'Email Address', 'class' => 'form-control', 'required' => 'required', 'email' => 'email']) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            <div class="input-group date datepicker">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                </div>
+                {!! Form::text('expires_at', now()->addDay(config('nina.registration-token.expiry-days'))->format('d/m/Y'), ['placeholder' => 'Expiry Date', 'class' => 'form-control', 'required' => 'required']) !!}
+            </div>
+
+        </div>
+
+    </div>
+    <div class="modal-footer">
+
+        <div class="text-right margin-top">
+
+            <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
+
+            {!! Form::submit('Create', ['class' => 'btn btn-md btn-primary']) !!}
+
+        </div>
+
+    </div>
+
+{!! Form::close() !!}

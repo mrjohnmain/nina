@@ -105,7 +105,7 @@ class File extends Base {
         if($archive)
             return config('nina.path.file.archive.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename;
 
-        return config('nina.path.file.full.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename;
+        return config('nina.path.file.live.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename;
     }
 
     /**

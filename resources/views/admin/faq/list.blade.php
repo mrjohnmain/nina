@@ -6,7 +6,7 @@
 
         @foreach($faqs as $index => $faq)
 
-            <div class="card" id="faq_id_{{ $faq->id}}">
+            <div class="card record-container" id="faq_id_{{ $faq->id}}">
 
                 <div class="card-header" id="faq-heading-{{ $faq->id }}">
                     <h4 class="mb-0 clickable hover-collapse">

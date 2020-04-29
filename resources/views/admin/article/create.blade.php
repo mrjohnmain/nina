@@ -56,6 +56,13 @@
                     </div>
 
                     <div class="form-group text-right">
+                        {!! Form::hidden('registered', 0) !!}
+
+                        {!! Form::checkbox('registered', 1, false, ['class' => 'registered toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Registered User', 'data-off' => 'Registered User']) !!}
+
+                    </div>
+
+                    <div class="form-group text-right">
                         {!! Form::hidden('active', 0) !!}
 
                         {!! Form::checkbox('active', 1, false, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
@@ -67,7 +74,7 @@
                 <div class="tab-pane fade" id="article-images" role="tabpanel" aria-labelledby="article-image-tab">
 
                     <div class="dropzone">
-                        <div class="file-input" data-url="{{ route('admin.article.image.store', $article->id) }}" data-type="article" data-id="{{ $article->id }}" data-existing="{{ route('admin.article.image.index', $article->id) }}"></div>
+                        <div class="file-input file-input-image" data-url="{{ route('admin.article.image.store', $article->id) }}" data-type="article" data-id="{{ $article->id }}" data-existing="{{ route('admin.article.image.index', $article->id) }}"></div>
                     </div>
 
                 </div>
@@ -75,7 +82,7 @@
                 <div class="tab-pane fade" id="article-files" role="tabpanel" aria-labelledby="article-file-tab">
 
                     <div class="dropzone">
-                        <div class="file-input" data-url="{{ route('admin.article.file.store', $article->id) }}" data-type="article" data-id="{{ $article->id }}" data-existing="{{ route('admin.article.file.index', $article->id) }}"></div>
+                        <div class="file-input file-input-file" data-url="{{ route('admin.article.file.store', $article->id) }}" data-type="article" data-id="{{ $article->id }}" data-existing="{{ route('admin.article.file.index', $article->id) }}"></div>
                     </div>
 
                 </div>

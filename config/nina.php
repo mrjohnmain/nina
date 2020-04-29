@@ -34,21 +34,25 @@ return [
                 'product' => base_path('files/image/upload/product'),
                 'product-option' => base_path('files/image/upload/product-option'),
                 'category' => base_path('files/image/upload/category'),
+                'article' => base_path('files/image/upload/article'),
             ],
             'full' => [
                 'product' => base_path('files/image/product'),
                 'product-option' => base_path('files/image/product-option'),
                 'category' => base_path('files/image/category'),
+                'article' => base_path('files/image/article'),
             ],
             'archive' => [
                 'product' => base_path('files/image/product/archive'),
                 'product-option' => base_path('files/image/archive/product-option'),
                 'category' => base_path('files/image/archive/category'),
+                'article' => base_path('files/image/archive/article'),
             ],
             'convert' => [
                 'product' => base_path('files/image/convert/product'),
                 'product-option' => base_path('files/image/convert/product-option'),
                 'category' => base_path('files/image/convert/category'),
+                'article' => base_path('files/image/convert/article'),
             ],
         ],
         'file' => [
@@ -84,4 +88,7 @@ return [
                     ],
     ],
 
+    'registration-token' => [
+        'expiry-days' => 7
+    ]
 ];

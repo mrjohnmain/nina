@@ -63,7 +63,7 @@
         <div class="col-sm-12 form-group">
 
             <div class="dropzone">
-                <div class="file-input" data-url="{{ route('admin.product.option.image.store', [$product->id, $product_option->id]) }}" data-type="product-option" data-id="{{ $product_option->id }}" data-existing="{{ route('admin.product.option.image.index', [$product->id, $product_option->id]) }}"></div>
+                <div class="file-input file-input-image" data-url="{{ route('admin.product.option.image.store', [$product->id, $product_option->id]) }}" data-type="product-option" data-id="{{ $product_option->id }}" data-existing="{{ route('admin.product.option.image.index', [$product->id, $product_option->id]) }}"></div>
             </div>
 
         </div>

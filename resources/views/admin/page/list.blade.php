@@ -20,7 +20,7 @@
 
             @foreach($pages as $page)
 
-                <tr href="{{ route('admin.page.edit', [$page->id]) }}" title="Click to view page" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide">
+                <tr href="{{ route('admin.page.edit', [$page->id]) }}" title="Click to view page" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-wide">
                     <td>{{ $page->name }}</td>
                     <td>{{ $page->reference }}</td>
                     <td>{{ $page->updated_at->format('d/m/Y H:i') }}</td>

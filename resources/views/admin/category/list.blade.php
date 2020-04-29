@@ -6,7 +6,7 @@
 
         @foreach($categories as $index => $category)
 
-            <div class="card" id="category_id_{{ $category->id}}">
+            <div class="card record-container" id="category_id_{{ $category->id}}">
 
                 <div class="card-header" id="category-heading-{{ $category->id }}">
                     <h4 class="mb-0 clickable hover-collapse">

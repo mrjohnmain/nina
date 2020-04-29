@@ -4,11 +4,12 @@ namespace MrJohnMain\Nina\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use MrJohnMain\Nina\Models\Product;
 
 class ProductController extends Controller
 {
     /**
-     * Show the FAW page.
+     * Product index page
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
@@ -16,7 +17,26 @@ class ProductController extends Controller
     {
         return view('nina::product.index')
                     ->with('title', 'Products')
-                    ->with('products', \MrJohnMain\Nina\Models\Product::active()->simplePaginate(15));
+                    ->with('products', Product::active()->simplePaginate(15));
+    }
+
+    /**
+     * Show product
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function show(Request $request, $id)
+    {
+        if($product = Product::find($id)) {
+            if(!$product->isAuthorised())
+                abort(403);
+            
+            return view('nina::product.show')
+                        ->with('title', $product->name)
+                        ->with('product', $product);
+        }
+
+        abort(404);
     }
 
     /**
@@ -26,7 +46,7 @@ class ProductController extends Controller
      */
     public function thumbnail(Request $request, $id)
     {
-        if($product = \MrJohnMain\Nina\Models\Product::find($id)) {
+        if($product = Product::find($id)) {
             if(!$product->isAuthorised())
                 abort(403);
 

@@ -9,12 +9,12 @@ window.$ = window.jQuery = require( 'jquery' );;
 window.Popper = require('popper.js').default;
 
 require('./bootstrap');
+require('./vendor/datepicker'); //Only way I can get this to work
 require('jquery-ui-sortable-npm');
 require('select2');
 require('bootstrap4-toggle');
 
 $.fn.dataTable = require( 'datatables.net-bs4' );
-require('bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js');
 require('startbootstrap-sb-admin-2/js/sb-admin-2.min.js');
 
 import autosize from 'autosize';
@@ -30,7 +30,7 @@ window.Vue = require('vue');
 PNotify.defaults.width = '360px;';
 PNotify.defaults.styling = 'bootstrap4';
 
-//$.fn.datepicker.defaults.format = "mm/dd/yyyy";
+$.fn.datepicker.defaults.format = "mm/dd/yyyy";
 
 var stack_center = {
         "dir1": "down",

@@ -33,7 +33,7 @@ class Image extends Base {
             return $value;
 
         if(!$this->temp_id)
-            $this->temp_id = 'file-' . \Carbon::now()->format('YmdHis') . '-' . rand(0, 999);
+            $this->temp_id = 'image-' . \Carbon::now()->format('YmdHis') . '-' . rand(0, 999);
 
         return $this->temp_id;
     }

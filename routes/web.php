@@ -38,7 +38,11 @@ Route::group(['middleware' => ['web']], function() {
             }]);
         });
 
-        Route::resource('user', UserController::class)->only(['show', 'edit', 'update']);
+        Route::group(['prefix' => 'user'], function() {
+            Route::get('edit', 'UserController@edit')->name('user.edit');
+            Route::put('update', 'UserController@update')->name('user.update');
+        });
+
         Route::resource('user.address', User\AddressController::class);
 
         Route::group(['middleware' => ['component:help']], function() {
@@ -62,10 +66,13 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::resource('category', CategoryController::class)->only(['index', 'show']);
             Route::resource('category.product', Category\ProductController::class)->only(['index', 'show']);
+            Route::resource('category.article', Category\ArticleController::class)->only(['index', 'show']);
 
         });
 
         Route::group(['middleware' => ['component:product']], function() {
+
+            Route::resource('product', ProductController::class)->only(['index', 'show']);
 
             Route::get('product/{id}/thumbnail', 'ProductController@thumbnail')->name('product.thumbnail');
 
@@ -78,7 +85,19 @@ Route::group(['middleware' => ['web']], function() {
             Route::get('product/{product_id}/option/{product_option_id}/image/{image_id}/large', 'Product\Option\ImageController@large')->name('product.option.image.large');
             Route::get('product/{product_id}/option/{product_option_id}/image/{image_id}/preview', 'Product\Option\ImageController@preview')->name('product.option.image.preview');
             Route::get('product/{product_id}/option/{product_option_id}/image/{image_id}/thumbnail', 'Product\Option\ImageController@thumbnail')->name('product.option.image.thumbnail');
+        });
 
+
+        Route::group(['middleware' => ['component:article']], function() {
+
+            Route::resource('article', ArticleController::class)->only(['index', 'show']);
+
+            Route::get('article/{id}/thumbnail', 'ArticleController@thumbnail')->name('article.thumbnail');
+
+            Route::get('article/{article_id}/image/{image_id}/full', 'Article\ImageController@full')->name('article.image.full');
+            Route::get('article/{article_id}/image/{image_id}/large', 'Article\ImageController@large')->name('article.image.large');
+            Route::get('article/{article_id}/image/{image_id}/preview', 'Article\ImageController@preview')->name('article.image.preview');
+            Route::get('article/{article_id}/image/{image_id}/thumbnail', 'Article\ImageController@thumbnail')->name('article.image.thumbnail');
         });
 
         Route::group(['middleware' => ['component:commerce']], function() {
@@ -191,6 +210,7 @@ Route::group(['middleware' => ['web']], function() {
             Route::group(['middleware' => ['component:registration']], function() {
 
                 Route::get('registration-token/list', 'Admin\RegistrationTokenController@list')->name('registration-token.list');
+                Route::get('registration-token/{id}/resend', 'Admin\RegistrationTokenController@resend')->name('registration-token.resend');
                 Route::resource('registration-token', Admin\RegistrationTokenController::class);
             });
 

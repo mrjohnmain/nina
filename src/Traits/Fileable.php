@@ -1,4 +1,7 @@
-<?php namespace MrJohnMain\Nina\Traits;
+<?php
+namespace MrJohnMain\Nina\Traits;
+
+use \MrJohnMain\Nina\Models\File;
 
 /**
  * @package Ecom
@@ -21,7 +24,7 @@ trait Fileable {
     public function saveFiles($request) {
 
         if(is_array($request->input('file-' . $this->type . '-delete.' . $this->id))) {
-            collect($request->file_delete)->each(function($id) {
+            collect($request->input('file-' . $this->type . '-delete.' . $this->id))->each(function($id) {
                 if(is_numeric($id)) {
                     if($file = $this->files()->where('id', $id)->first())
                         $file->delete();

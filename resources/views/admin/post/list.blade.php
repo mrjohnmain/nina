@@ -22,7 +22,7 @@
 
             @foreach($posts as $post)
 
-                <tr href="{{ route('admin.post.edit', [$post->id]) }}" title="Click to view post" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide">
+                <tr href="{{ route('admin.post.edit', [$post->id]) }}" title="Click to view post" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-wide">
                     <td>{{ $post->name }}</td>
                     <td>{{ $post->reference }}</td>
                     <td>{{ $post->updated_at->format('d/m/Y H:i') }}</td>

@@ -22,7 +22,9 @@ class PasswordController extends Controller
             if($user->password)
                 return redirect()->route('home')->with('message', 'That account has already been setup');
 
-            return view('nina::auth.passwords.set')->with('user', $user);
+            $view = view()->exists('auth.passwords.set') ? view('auth.passwords.set') : view('nina::auth.passwords.set');
+
+            return $view->with('user', $user);
         }
 
         abort(404);

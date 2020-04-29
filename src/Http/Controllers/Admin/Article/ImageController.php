@@ -24,18 +24,18 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
     public function show(Request $request, $id) {
         if(is_numeric($id))
-            $image = \MrJohnMain\Nina\Models\Image::withTrashed()->find($id);
+            $image = \MrJohnMain\Nina\Models\File::withTrashed()->find($id);
         else
-            $image = \MrJohnMain\Nina\Models\Image::withTrashed()->where('temp_id', $id)->first();
+            $image = \MrJohnMain\Nina\Models\File::withTrashed()->where('temp_id', $id)->first();
 
         if(!$image)
-            return response('File not found');
+            return response('Image not found');
 
         if(!$image->isAuthorised())
             return response('Not authorised');
 
         if(!$image->hasFile())
-            return response('File not found');
+            return response('Image not found');
 
         return response()->download($image->path(), $image->clean_filename);
     }

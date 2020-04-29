@@ -3,6 +3,8 @@
 namespace MrJohnMain\Nina\Http\Controllers\Auth;
 
 use MrJohnMain\Nina\Models\User;
+use MrJohnMain\Nina\Models\RegistrationToken;
+use MrJohnMain\Nina\Models\LogAccess;
 use Illuminate\Http\Request;
 use MrJohnMain\Nina\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
@@ -49,7 +51,25 @@ class RegisterController extends Controller
      */
     public function showRegistrationForm(Request $request)
     {
-        return view('nina::auth.register')->with('code', $request->code ?: '');
+        $view = view()->exists('auth.register') ? view('auth.register') : view('nina::auth.register');
+
+        if($request->code) {
+            $registration_token = RegistrationToken::getByCode($request->code);
+
+            if(!$registration_token)
+                return redirect()->route('home')->withError('Registration code not found');
+
+            if($registration_token->used)
+                return redirect()->route('home')->withError('That registration code has already been used');
+
+            if($registration_token->expired)
+                return redirect()->route('home')->withError('That registration code has expired');
+        
+            return $view->with('title', 'Register')
+                            ->with('registration_token', $registration_token);
+        }
+
+        return $view->with('title', 'Register');
     }
 
     /**
@@ -68,11 +88,19 @@ class RegisterController extends Controller
         ]);
 
         $validator->after(function ($validator) use ($data) {
-            if(!\MrJohnMain\Nina\Models\RegistrationToken::where('email', trim($data['email']))
-                                        ->where('code', trim($data['code']))
-                                        ->whereNull('used_at')
-                                        ->count()) {
-                $validator->errors()->add('code', 'Invalid Token');
+            $registration_token = RegistrationToken::getByCode($data['code']);
+
+            if(!$registration_token) {
+                $validator->errors()->add('code', 'Registration code not found');
+            }
+            elseif(trim(strtolower($registration_token->email)) != trim(strtolower($data['email']))) {
+                $validator->errors()->add('code', 'The provided email address does not match the invitation');
+            }
+            elseif($registration_token->used) {
+                $validator->errors()->add('code', 'That registration code has already been used');
+            }
+            elseif($registration_token->expired) {
+                $validator->errors()->add('code', 'That registration code has expired');
             }
         });
 
@@ -87,19 +115,22 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
-            'active' => true,
-        ]);
+        if($registration_token = RegistrationToken::getByCode($data['code'])) {
 
-        if($token = \MrJohnMain\Nina\Models\RegistrationToken::where('email', trim($data['email']))->where('code', $data['code'])->whereNull('used_at')->first()) {
-            $token->update(['user_id' => $user->id, 'used_at' => now()]);
+            $user = User::create([
+                'name' => $data['name'],
+                'email' => $registration_token->email,
+                'password' => Hash::make($data['password']),
+                'active' => true,
+            ]);
+
+            $registration_token->setUsed($user);
+
+            LogAccess::logSuccess($user, 'register');
+
+            return $user;
         }
 
-        \MrJohnMain\Nina\Models\LogAccess::logSuccess($user, 'register');
-
-        return $user;
+        return false;
     }
 }
