@@ -10,34 +10,72 @@
     </div>
     <div class="modal-body">
 
-        <div class="form-group">
+        <div class="tab-classic" role="tabpanel">
 
-            {!! Form::text('name', $calendar->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#calendar-edit" id="calendar-edit-tab" data-toggle="tab" aria-controls="calendar-edit" aria-selected="true">Edit</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#calendar-appointments" id="calendar-appointment-tab" data-toggle="tab" aria-controls="calendar-appointments" aria-selected="true">Appointments</a>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+
+                <div class="tab-pane fade show active" id="calendar-edit" role="tabpanel" aria-labelledby="calendar-edit-tab">
+
+                    <div class="form-group">
+
+                        {!! Form::text('name', $calendar->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        {!! Form::text('reference', $calendar->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        {!! Form::textarea('content', $calendar->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
+
+                    </div>
+
+                    <div class="form-group text-right">
+                        <label>
+                            {!! Form::hidden('active', 0) !!}
+                            {!! Form::checkbox('active', 1, $calendar->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                        </label>
+                    </div>
+
+                    <div class="form-text text-muted text-right">
+                        Last updated on {{ $calendar->updated_at->format('d/m/Y') }}
+                    </div>
+
+                </div>
+
+                <div class="tab-pane fade" id="calendar-appointments" role="tabpanel" aria-labelledby="calendar-appointment-tab">
+
+                    <div class="appointment-list" data-url="{{ route('admin.calendar.appointment.list', $calendar->id) }}">
+
+                        @include('nina::admin.calendar.appointment.list')
+
+                    </div>
+
+                    <ul class="text-right">
+                        
+                        {!! link_to_route('admin.calendar.appointment.create', 'Add New', [$calendar->id], ['title' => 'Click to create new Appointment', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-2']) !!}
+
+                    </ul>
+
+                </div>
+
+            </div>
 
         </div>
 
-        <div class="form-group">
-
-            {!! Form::text('reference', $calendar->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
-
-        </div>
-
-        <div class="form-group">
-
-            {!! Form::textarea('content', $calendar->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
-
-        </div>
-
-        <div class="form-group text-right">
-            <label>
-                {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, $calendar->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-            </label>
-        </div>
-
-        <div class="form-text text-muted text-right">
-            Last updated on {{ $calendar->updated_at->format('d/m/Y') }}
-        </div>
     </div>
     <div class="modal-footer">
 

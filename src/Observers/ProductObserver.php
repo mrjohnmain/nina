@@ -4,6 +4,10 @@ namespace MrJohnMain\Nina\Observers;
 
 use MrJohnMain\Nina\Models\Product;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class ProductObserver
 {
     /**

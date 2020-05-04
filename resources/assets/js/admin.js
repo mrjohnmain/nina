@@ -21,10 +21,15 @@ $().ready(function() {
         }
     );
 
+    $(document).on('keyup', '.key', function(e){ 
+        var replaced = $(this).val().toLowerCase().replace(/[^a-z0-9\-]/, '-').replace(/\-+/, '-');
+        $(this).val(replaced);
+    });
+
     /*
      * Triggers observers on modals
      */
-    $('.modal').on('shown.bs.modal', function () {
+    $('.modal').on('loaded.bs.modal', function () {
         prepareDropzone();
         observeAdmin();
 
@@ -216,7 +221,7 @@ function observeAdmin() {
         plugins: [
             "table link anchor code"
         ],
-        toolbar: "styleselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link | code",
+        toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link",
         invalid_elements : "script",
         fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
         skin: 'oxide',
@@ -232,6 +237,12 @@ function observeAdmin() {
         startView: 1,
     }).on('hide', function(e) {
         e.stopPropagation();
+    });
+
+    $('.datetimepicker').datetimepicker({
+        format: 'DD/MM/YYYY HH:mm',
+        stepping: 5,
+        useCurrent: false
     });
 
     $('.reference-source').on('change keyup', function() {

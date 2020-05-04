@@ -22,22 +22,28 @@
 
         <div class="form-group">
 
-            <div class="input-group date datepicker-from">
-                <div class="input-group-prepend">
+            {!! Form::textarea('content', '', ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            <div class="input-group date datetimepicker" id="datetimepicker-start-new" data-target-input="nearest">
+                <div class="input-group-prepend" data-target="#datetimepicker-start-new" data-toggle="datetimepicker">
                     <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                 </div>
-                {!! Form::text('start_at', '', ['placeholder' => 'Start At', 'class' => 'form-control', 'required' => 'required']) !!}
+                {!! Form::text('start_at', '', ['placeholder' => 'Start At', 'class' => 'form-control  datetimepicker-input', 'required' => 'required', 'data-target' => '#datetimepicker-start-new', 'data-toggle' => 'datetimepicker']) !!}
             </div>
 
         </div>
 
         <div class="form-group">
 
-            <div class="input-group date datepicker-to">
-                <div class="input-group-prepend">
+            <div class="input-group date datetimepicker" id="datetimepicker-end-new" data-target-input="nearest">
+                <div class="input-group-prepend" data-target="#datetimepicker-end-new" data-toggle="datetimepicker">
                     <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                 </div>
-                {!! Form::text('end_at', '', ['placeholder' => 'End At', 'class' => 'form-control', 'required' => 'required']) !!}
+                {!! Form::text('end_at', '', ['placeholder' => 'End At', 'class' => 'form-control  datetimepicker-input', 'required' => 'required', 'data-target' => '#datetimepicker-end-new', 'data-toggle' => 'datetimepicker']) !!}
             </div>
 
         </div>

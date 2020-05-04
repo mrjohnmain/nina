@@ -4,6 +4,10 @@ namespace MrJohnMain\Nina\Observers;
 
 use MrJohnMain\Nina\Models\Help;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class HelpObserver
 {
     /**

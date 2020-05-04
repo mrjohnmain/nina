@@ -8,14 +8,14 @@ use Illuminate\Support\Facades\Validator;
 class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
     /**
-     * Show the FAW page.
+     * Show the product category page.
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index()
     {
-        return view('nina::gallery.index')
-                    ->with('title', 'Gallery')
-                    ->with('designs', \MrJohnMain\Nina\Design::shared()->simplePaginate(15));
+        return view('nina::category.product')
+                    ->with('title', 'Product Categories')
+                    ->with('categories', \MrJohnMain\Nina\Category::product()->simplePaginate(15));
     }
 }

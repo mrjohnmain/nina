@@ -1,10 +1,11 @@
 <?php
+
 namespace MrJohnMain\Nina\Traits;
 
 use \MrJohnMain\Nina\Models\File;
 
 /**
- * @package Ecom
+ * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
 trait Fileable {

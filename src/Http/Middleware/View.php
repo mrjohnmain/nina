@@ -5,6 +5,10 @@ namespace MrJohnMain\Nina\Http\Middleware;
 use Closure;
 use Illuminate\Support\Facades\Auth;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class View
 {
     /**

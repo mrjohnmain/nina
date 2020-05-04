@@ -7,6 +7,10 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 abstract class Base extends Notification implements ShouldQueue
 {
     use Queueable;

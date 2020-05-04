@@ -4,6 +4,10 @@ namespace MrJohnMain\Nina\Http\Middleware;
 
 use Closure;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class Component
 {
     /**

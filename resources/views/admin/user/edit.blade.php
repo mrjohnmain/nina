@@ -59,8 +59,8 @@
 
             <div class="float-right form-group">
                 <label>
-                    {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, $user_record->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                    {!! Form::hidden('author', 0) !!}
+                    {!! Form::checkbox('author', 1, $user_record->author, ['title' => 'Author', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Author', 'data-off' => 'Author', 'autocomplete' => 'off']) !!}
                 </label>
             </div>
 
@@ -68,6 +68,13 @@
                 <label>
                     {!! Form::hidden('admin', 0) !!}
                     {!! Form::checkbox('admin', 1, $user_record->admin, ['title' => 'Admin', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Admin', 'data-off' => 'Admin', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
+            <div class="float-right form-group">
+                <label>
+                    {!! Form::hidden('active', 0) !!}
+                    {!! Form::checkbox('active', 1, $user_record->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
                 </label>
             </div>
 

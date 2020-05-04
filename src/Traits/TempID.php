@@ -1,7 +1,9 @@
-<?php namespace MrJohnMain\Nina\Traits;
+<?php
+
+namespace MrJohnMain\Nina\Traits;
 
 /**
- * @package Ecom
+ * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
 trait TempID {

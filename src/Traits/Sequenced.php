@@ -1,7 +1,9 @@
-<?php namespace MrJohnMain\Nina\Traits;
+<?php
+
+namespace MrJohnMain\Nina\Traits;
 
 /**
- * @package Ecom
+ * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
 trait Sequenced {
@@ -24,13 +26,13 @@ trait Sequenced {
     }
 
     /**
-     * Scope a query to only include active records.
+     * Scope a query to order by sequence columns.
      *
      * @param  \Illuminate\Database\Eloquent\Builder  $query
      * @return \Illuminate\Database\Eloquent\Builder
      */
     public function scopeSequenced($query)
     {
-        return $query->orderBy('Sequenced', true);
+        return $query->orderBy('sequence', 'asc');
     }
 }

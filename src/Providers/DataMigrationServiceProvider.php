@@ -5,6 +5,10 @@ namespace MrJohnMain\Nina\Providers;
 use MrJohnMain\Nina\Database\Console\Migrations\MigrateDataCommand;
 use Illuminate\Database\Migrations\DatabaseMigrationRepository;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class DataMigrationServiceProvider extends \Illuminate\Database\MigrationServiceProvider
 {
     /**

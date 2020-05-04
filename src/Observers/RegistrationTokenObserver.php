@@ -4,8 +4,23 @@ namespace MrJohnMain\Nina\Observers;
 
 use MrJohnMain\Nina\Models\RegistrationToken;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class RegistrationTokenObserver
 {
+    /**
+     * Handle the "creating" event.
+     *
+     * @param  \MrJohnMain\Nina\Models\RegistrationToken  $registration_token
+     * @return void
+     */
+    public function creating(RegistrationToken $registration_token)
+    {
+        $registration_token->user_id = 0;
+    }
+
     /**
      * Handle the "saving" event.
      *

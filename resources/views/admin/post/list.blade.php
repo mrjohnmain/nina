@@ -6,7 +6,7 @@
                 <th>Reference</th>
                 <th>Edited</th>
                 <th>Published</th>
-                <th>Active</th>
+                <th class="narrow">Active</th>
             </tr>
         </thead>
         <tfoot>
@@ -27,7 +27,7 @@
                     <td>{{ $post->reference }}</td>
                     <td>{{ $post->updated_at->format('d/m/Y H:i') }}</td>
                     <td>{{ $post->published_at ? $post->published_at->format('d/m/Y H:i') : '' }}</td>
-                    <td><i class="far fa-{{ $post->active ? 'check-' : '' }}square" title="{{ $post->active ? 'Active' : 'Inactive' }}"></i>
+                    <td class="center"><i class="far fa-{{ $post->active ? 'check-' : '' }}square" title="{{ $post->active ? 'Active' : 'Inactive' }}"></i>
                     </td>
                 </tr>
 

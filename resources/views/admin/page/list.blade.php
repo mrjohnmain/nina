@@ -5,7 +5,7 @@
                 <th>Title</th>
                 <th>Reference</th>
                 <th>Edited</th>
-                <th>Active</th>
+                <th class="narrow">Active</th>
             </tr>
         </thead>
         <tfoot>
@@ -24,7 +24,7 @@
                     <td>{{ $page->name }}</td>
                     <td>{{ $page->reference }}</td>
                     <td>{{ $page->updated_at->format('d/m/Y H:i') }}</td>
-                    <td><i class="far fa-{{ $page->active ? 'check-' : '' }}square" title="{{ $page->active ? 'Active' : 'Inactive' }}"></i>
+                    <td class="center"><i class="far fa-{{ $page->active ? 'check-' : '' }}square" title="{{ $page->active ? 'Active' : 'Inactive' }}"></i>
                     </td>
                 </tr>
 

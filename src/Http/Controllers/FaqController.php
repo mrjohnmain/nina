@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Validator;
 class FaqController extends Controller
 {
     /**
-     * Show the FAW page.
+     * Show the FAQ page.
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */

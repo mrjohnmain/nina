@@ -10,34 +10,34 @@
 
         <div class="form-group">
 
-            {!! Form::text('name', $appointment->name, ['placeholder' => 'Name', 'class' => 'form-control reference-source', 'required' => 'required']) !!}
+            {!! Form::text('name', $appointment->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::text('reference', $appointment->reference, ['placeholder' => 'Reference', 'class' => 'form-control reference-generate', 'required' => 'required']) !!}
+            {!! Form::textarea('content', $appointment->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
 
         </div>
 
         <div class="form-group">
 
-            <div class="input-group date datepicker-from">
-                <div class="input-group-prepend">
+            <div class="input-group date datetimepicker" id="datetimepicker-start-{{ $appointment->id }}" data-target-input="nearest">
+                <div class="input-group-prepend" data-target="#datetimepicker-start-{{ $appointment->id }}" data-toggle="datetimepicker">
                     <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                 </div>
-                {!! Form::text('start_at', ($appointment->start_at ? $appointment->start_at->format('d/m/Y') : ''), ['placeholder' => 'Start At', 'class' => 'form-control', 'required' => 'required']) !!}
+                {!! Form::text('start_at', ($appointment->start_at ? $appointment->start_at->format('d/m/Y H:i') : ''), ['placeholder' => 'Start At', 'class' => 'form-control datetimepicker-input', 'required' => 'required', 'data-target' => '#datetimepicker-start-' . $appointment->id, 'data-toggle' => 'datetimepicker']) !!}
             </div>
 
         </div>
 
         <div class="form-group">
 
-            <div class="input-group date datepicker-to">
-                <div class="input-group-prepend">
+            <div class="input-group date datetimepicker" id="datetimepicker-end-{{ $appointment->id }}" data-target-input="nearest">
+                <div class="input-group-prepend" data-target="#datetimepicker-end-{{ $appointment->id }}" data-toggle="datetimepicker">
                     <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                 </div>
-                {!! Form::text('end_at',  ($appointment->end_at ? $appointment->end_at->format('d/m/Y') : ''), ['placeholder' => 'End At', 'class' => 'form-control', 'required' => 'required']) !!}
+                {!! Form::text('end_at',  ($appointment->end_at ? $appointment->end_at->format('d/m/Y H:i') : ''), ['placeholder' => 'End At', 'class' => 'form-control datetimepicker-input', 'required' => 'required', 'data-target' => '#datetimepicker-end-' . $appointment->id, 'data-toggle' => 'datetimepicker']) !!}
             </div>
 
         </div>

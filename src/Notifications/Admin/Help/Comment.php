@@ -4,6 +4,10 @@ namespace MrJohnMain\Nina\Notifications\Admin\Help;
 
 use Illuminate\Notifications\Messages\MailMessage;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class Comment extends \MrJohnMain\Nina\Notifications\Base
 {
     /**

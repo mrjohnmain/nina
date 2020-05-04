@@ -8,14 +8,35 @@ use Illuminate\Support\Facades\Validator;
 class CategoryController extends Controller
 {
     /**
-     * Show the FAW page.
+     * Show the Category page.
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('nina::gallery.index')
-                    ->with('title', 'Gallery')
-                    ->with('designs', \MrJohnMain\Nina\Design::shared()->simplePaginate(15));
+        $view = view()->exists('category.index') ? view('category.index') : view('nina::category.index');
+
+        return $view->with('title', 'Categories')
+                    ->with('categorys', \MrJohnMain\Nina\Models\Category::active()->get());
+    }
+
+    /**
+     * Show the Category page.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function show(Request $request, $id)
+    {
+        if($category =  \MrJohnMain\Nina\Models\Category::find($id)) {
+            if(!$category->active)
+                abort(403);
+
+            $view = view()->exists('category.show') ? view('category.show') : view('nina::category.show');
+
+            return $view->with('title', $category->name)
+                        ->with('category', $category);
+        }
+
+        abort(404);
     }
 }

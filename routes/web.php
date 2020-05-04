@@ -62,6 +62,13 @@ Route::group(['middleware' => ['web']], function() {
 
         });
 
+        Route::group(['middleware' => ['component:calendar']], function() {
+
+            Route::resource('calendar', CalendarController::class)->only(['index', 'show']);
+            Route::resource('calendar.appointment', Calendar\AppointmentController::class)->only(['index', 'show']);
+
+        });
+
         Route::group(['middleware' => ['component:category']], function() {
 
             Route::resource('category', CategoryController::class)->only(['index', 'show']);
@@ -118,13 +125,21 @@ Route::group(['middleware' => ['web']], function() {
                 Route::get('clear', 'Admin\SearchController@clear')->name('search.clear');
             });
 
+            Route::get('setting/list', 'Admin\SettingController@list')->name('setting.list');
+            Route::resource('setting', Admin\SettingController::class);
+
             Route::get('user/list', 'Admin\UserController@list')->name('user.list');
             Route::resource('user', Admin\UserController::class);
+
+            Route::get('information/list', 'Admin\InformationController@list')->name('information.list');
+            Route::resource('information', Admin\InformationController::class);
 
             Route::group(['middleware' => ['component:calendar']], function() {
 
                 Route::get('calendar/list', 'Admin\CalendarController@list')->name('calendar.list');
                 Route::resource('calendar', Admin\CalendarController::class);
+
+                Route::get('calendar/{id}/appointment/list', 'Admin\Calendar\AppointmentController@list')->name('calendar.appointment.list');
                 Route::resource('calendar.appointment', Admin\Calendar\AppointmentController::class);
 
             });

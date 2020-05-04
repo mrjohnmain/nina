@@ -1,6 +1,11 @@
 <?php
+
 namespace MrJohnMain\Nina\Traits\Controller;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 trait JSON {
 
     /**

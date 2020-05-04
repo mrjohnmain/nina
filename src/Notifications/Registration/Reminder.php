@@ -4,6 +4,10 @@ namespace MrJohnMain\Nina\Notifications\Registration;
 
 use Illuminate\Notifications\Messages\MailMessage;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class Reminder extends \MrJohnMain\Nina\Notifications\Base
 {
     /**

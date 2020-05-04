@@ -49,6 +49,14 @@
 
     @endif
 
+    <!-- Nav Item - Users -->
+    <li class="nav-item">
+        <a class="nav-link" href="{{ route('admin.setting.index') }}">
+            <i class="fas fa-fw fa-cog"></i>
+            <span>Settings</span>
+        </a>
+    </li>
+
     <!-- Divider -->
     <hr class="sidebar-divider">
 
@@ -96,77 +104,80 @@
 
     @endif
 
-    @if(\MrJohnMain\Nina\Library\Component::useContent())
+    <!-- Heading -->
+    <div class="sidebar-heading">
+        Content
+    </div>
 
-        <!-- Heading -->
-        <div class="sidebar-heading">
-            Content
-        </div>
+    <li class="nav-item">
+        <a class="nav-link" href="{{ route('admin.information.index') }}" title="{{ __('tooltip.menu.information') }}">
+            <i class="fas fa-fw fa-scroll"></i>
+            <span>Information</span>
+        </a>
+    </li>
 
-        @if(\MrJohnMain\Nina\Library\Component::use('post'))
+    @if(\MrJohnMain\Nina\Library\Component::use('post'))
 
-            <!-- Nav Item - Page -->
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.post.index') }}">
-                    <i class="fas fa-fw fa-file"></i>
-                    <span>Posts</span>
-                </a>
-            </li>
-
-        @endif
-
-        @if(\MrJohnMain\Nina\Library\Component::use('page'))
-
-            <!-- Nav Item - Page -->
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.page.index') }}">
-                    <i class="fas fa-fw fa-folder"></i>
-                    <span>Pages</span>
-                </a>
-            </li>
-
-        @endif
-
-        @if(\MrJohnMain\Nina\Library\Component::use('article'))
-
-            <!-- Nav Item - Page -->
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.article.index') }}">
-                    <i class="fas fa-fw fa-scroll"></i>
-                    <span>Articles</span>
-                </a>
-            </li>
-
-        @endif
-
-        @if(\MrJohnMain\Nina\Library\Component::use('faq'))
-
-            <!-- Nav Item - FAQ -->
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.faq.index') }}">
-                    <i class="fas fa-fw fa-question"></i>
-                    <span>FAQ</span>
-                </a>
-            </li>
-
-        @endif
-
-        @if(\MrJohnMain\Nina\Library\Component::use('text'))
-
-            <!-- Nav Item - Site Text -->
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.text.index') }}">
-                    <i class="fa fa-fw fa-pen"></i>
-                    <span>Site Text</span>
-                </a>
-            </li>
-
-        @endif
-
-        <!-- Divider -->
-        <hr class="sidebar-divider">
+        <!-- Nav Item - Page -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.post.index') }}">
+                <i class="fas fa-fw fa-file"></i>
+                <span>Posts</span>
+            </a>
+        </li>
 
     @endif
+
+    @if(\MrJohnMain\Nina\Library\Component::use('page'))
+
+        <!-- Nav Item - Page -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.page.index') }}">
+                <i class="fas fa-fw fa-folder"></i>
+                <span>Pages</span>
+            </a>
+        </li>
+
+    @endif
+
+    @if(\MrJohnMain\Nina\Library\Component::use('article'))
+
+        <!-- Nav Item - Page -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.article.index') }}">
+                <i class="fas fa-fw fa-scroll"></i>
+                <span>Articles</span>
+            </a>
+        </li>
+
+    @endif
+
+    @if(\MrJohnMain\Nina\Library\Component::use('faq'))
+
+        <!-- Nav Item - FAQ -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.faq.index') }}">
+                <i class="fas fa-fw fa-question"></i>
+                <span>FAQ</span>
+            </a>
+        </li>
+
+    @endif
+
+    @if(\MrJohnMain\Nina\Library\Component::use('text'))
+
+        <!-- Nav Item - Site Text -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.text.index') }}">
+                <i class="fa fa-fw fa-pen"></i>
+                <span>Site Text</span>
+            </a>
+        </li>
+
+    @endif
+
+    <!-- Divider -->
+    <hr class="sidebar-divider">
 
     @if(\MrJohnMain\Nina\Library\Component::use('calendar'))
 

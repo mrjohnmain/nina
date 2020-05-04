@@ -4,6 +4,10 @@ namespace MrJohnMain\Nina\Providers;
 
 use Illuminate\Support\ServiceProvider;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class AppServiceProvider extends ServiceProvider
 {
     /**

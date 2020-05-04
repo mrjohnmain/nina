@@ -1,7 +1,5 @@
 @extends('nina::layouts.app')
 
-@section('content')
-
 @section('sidebar-content')
 
     <p>We hope you'll find answers to all key questions here.</p>
@@ -11,57 +9,59 @@
 
 @endsection
 
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ $title }}</div>
+@section('content')
 
-                <div class="card-body">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">{{ $title }}</div>
 
-                    @if($faqs->count())
+                    <div class="card-body">
 
-                        <div class="accordion" id="accordion-faq">
+                        @if($faqs->count())
 
-                            @foreach($faqs as $index => $faq)
+                            <div class="accordion" id="accordion-faq">
 
-                                <div class="card">
-                                    <div class="card-header" id="faq-heading-{{ $faq->id }}">
-                                        <h4 class="mb-0 clickable">
-                                            <a data-toggle="collapse" data-target="#faq-{{ $faq->id }}" aria-expanded="true" aria-controls="faq-{{ $faq->id }}">
-                                                {{ $faq->name }}
-                                            </a>
-                                        </h4>
-                                    </div>
+                                @foreach($faqs as $index => $faq)
 
-                                    <div id="faq-{{ $faq->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="faq-heading-{{ $faq->id }}" data-parent="#accordion-faq">
-                                        <div class="card-body">
-                                            {!! nl2br(htmlentities($faq->content)) !!}
+                                    <div class="card">
+                                        <div class="card-header" id="faq-heading-{{ $faq->id }}">
+                                            <h4 class="mb-0 clickable">
+                                                <a data-toggle="collapse" data-target="#faq-{{ $faq->id }}" aria-expanded="true" aria-controls="faq-{{ $faq->id }}">
+                                                    {{ $faq->name }}
+                                                </a>
+                                            </h4>
+                                        </div>
+
+                                        <div id="faq-{{ $faq->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="faq-heading-{{ $faq->id }}" data-parent="#accordion-faq">
+                                            <div class="card-body">
+                                                {!! nl2br(htmlentities($faq->content)) !!}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
 
-                            @endforeach
+                                @endforeach
 
-                        </div>
+                            </div>
 
-                    @else
+                        @else
 
-                        <div class="form-text text-muted">There are no FAQs to display</div>
+                            <div class="form-text text-muted">There are no FAQs to display</div>
 
-                    @endif
+                        @endif
+
+                    </div>
 
                 </div>
+            </div>
+
+            <div class="col-md-4">
+
+                @include('nina::common.sidebar')
 
             </div>
         </div>
-
-        <div class="col-md-4">
-
-            @include('nina::common.sidebar')
-
-        </div>
     </div>
-</div>
 
 @endsection

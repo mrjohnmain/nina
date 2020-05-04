@@ -24,9 +24,21 @@
                     <a class="nav-link" href="{{ route('category.index') }}" title="{{ __('tooltip.menu.category') }}">{{ __('Categories') }}</a>
                 </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('faq.index') }}" title="{{ __('tooltip.menu.faq') }}">{{ __('FAQs') }}</a>
-                </li>
+                @foreach(\MrJohnMain\Nina\Models\Calendar::active()->get() as $calendar)
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('calendar.show', $calendar->id) }}" title="{{ __('tooltip.menu.calendar') }}">{{ $calendar->name }}</a>
+                    </li>
+
+                @endforeach
+
+                @if(\MrJohnMain\Nina\Library\Component::use('faq'))
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('faq.index') }}" title="{{ __('tooltip.menu.faq') }}">{{ __('FAQs') }}</a>
+                    </li>
+
+                @endif
 
                 <!-- Authentication Links -->
                 @guest

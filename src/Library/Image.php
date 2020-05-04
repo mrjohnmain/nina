@@ -2,6 +2,10 @@
 
 namespace MrJohnMain\Nina\Library;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class Image
 {
     protected $image;

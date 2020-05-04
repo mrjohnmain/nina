@@ -26,10 +26,11 @@ class CreateCalendarTables extends Migration
             $table->index(['name', 'active']);
         });
 
-        Schema::create('calendar_appointments', function (Blueprint $table) {
+        Schema::create('appointments', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('calendar_id')->nullable()->unsigned()->index();
             $table->string('name');
+            $table->text('content')->nullable();
             $table->timestamp('start_at')->nullable();
             $table->timestamp('end_at')->nullable();
             $table->boolean('recur_weekly')->default(false);
@@ -49,6 +50,6 @@ class CreateCalendarTables extends Migration
     public function down()
     {
         Schema::dropIfExists('calendars');
-        Schema::dropIfExists('calendar_appointments');
+        Schema::dropIfExists('appointments');
     }
 }

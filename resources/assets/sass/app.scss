@@ -9,6 +9,7 @@
 @import "~datatables.net-bs4/css/dataTables.bootstrap4.min.css";
 @import "~bootstrap4-toggle/css/bootstrap4-toggle.min.css";
 @import "~bootstrap-datepicker/dist/css/bootstrap-datepicker.standalone.min.css";
+@import '~tempusdominus-bootstrap-4/src/sass/tempusdominus-bootstrap-4-build.scss';
 
 h1 {
     font-size: 1.8em;
@@ -77,7 +78,7 @@ th.narrow, td.narrow {
     white-space: nowrap;
 }
 
-.clickable {
+.clickable, [data-toggle=modal] {
     cursor: pointer;
 }
 
@@ -88,6 +89,14 @@ th.narrow, td.narrow {
 
 .modal-header button, .modal-header .btn, .modal-footer button, .modal-footer .btn {
     color: #e3e3e3;
+}
+
+.modal.secondary .modal-dialog .modal-content {
+    margin: 50px -20px -50px 20px;
+}
+
+.modal.tertiary .modal-dialog .modal-content {
+    margin: 70px -40px -70px 40px;
 }
 
 .card-header {

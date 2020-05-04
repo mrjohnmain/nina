@@ -17,6 +17,22 @@
     </div>
 </div>
 
+<div class="modal secondary fade remote-modal" id="remote-modal-2" role="dialog" aria-labelledby="generic-label" aria-hidden="true" data-target-index="3">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            
+        </div>
+    </div>
+</div>
+
+<div class="modal tertiary fade remote-modal" id="remote-modal-3" role="dialog" aria-labelledby="generic-label" aria-hidden="true" data-target-index="4">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            
+        </div>
+    </div>
+</div>
+
 <div class="modal fade remote-modal remote-modal-wide" id="remote-modal-wide" role="dialog" aria-labelledby="generic-label" aria-hidden="true" data-target-index="3">
     <div class="modal-dialog" role="document">
         <div class="modal-content">

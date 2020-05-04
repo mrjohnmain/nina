@@ -14,6 +14,11 @@ require('jquery-ui-sortable-npm');
 require('select2');
 require('bootstrap4-toggle');
 
+import moment from 'moment';
+window.moment = moment;
+
+require('tempusdominus-bootstrap-4');
+
 $.fn.dataTable = require( 'datatables.net-bs4' );
 require('startbootstrap-sb-admin-2/js/sb-admin-2.min.js');
 
@@ -31,6 +36,19 @@ PNotify.defaults.width = '360px;';
 PNotify.defaults.styling = 'bootstrap4';
 
 $.fn.datepicker.defaults.format = "mm/dd/yyyy";
+
+$.fn.datetimepicker.Constructor.Default = $.extend({}, $.fn.datetimepicker.Constructor.Default, {
+            icons: {
+                time: 'far fa-clock',
+                date: 'far fa-calendar',
+                up: 'fas fa-arrow-up',
+                down: 'fas fa-arrow-down',
+                previous: 'fa fa-chevron-left',
+                next: 'fa fa-chevron-right',
+                today: 'far fa-calendar-check',
+                clear: 'fas fa-trash',
+                close: 'fas fa-times'
+            } });
 
 var stack_center = {
         "dir1": "down",
@@ -98,6 +116,17 @@ $().ready(function() {
 
     $(window).on('focus', function() {
         $.getJSON('/ajax/ping', function() {});
+    });
+
+    $('.modal').on('shown.bs.modal', function() {
+        var count = 0;
+
+        while ($(this).find('.modal-content').html().trim().length == 0 && count < 10) {
+            setTimeout(function() {}, 500);
+            count++;
+        }
+
+        $(this).trigger('loaded.bs.modal', []);
     });
 
     $(document).ajaxError(function(event, jqxhr, settings, exception) {
@@ -200,6 +229,7 @@ $().ready(function() {
 
                     if(form.data('load')) {
                         $.each(form.data('load').split(' '), function(index, selector) {
+                            console.log(selector);
                             loadAjax($(selector));
                         });
                     }
@@ -564,29 +594,7 @@ window.alertNoticePopup = function (message, persist) {
         text: message,
         textTrusted: true,
         animation: 'none',
-        buttons: {
-            closer_hover: false,
-            sticker: false
-        }
-    });
-};
-
-window.successNoticePopup = function (message, persist) {
-    PNotify.removeAll();
-
-    message = $.isArray(message) ? '<ul><li>' + message.join("</li><li>") + '</li></ul>' : message;
-
-    var hide = persist ? false : true;
-
-    PNotify.success({
-        stack: stack_center,
-        delay: 4000,
-        hide: hide,
-        mouse_reset: false,
-        title: 'Thank You',
-        text: message,
-        textTrusted: true,
-        animation: 'none',
+        icon: 'fas fa-exclamation-triangle',
         buttons: {
             closer_hover: false,
             sticker: false
@@ -610,6 +618,7 @@ window.errorNoticePopup = function (message, persist) {
         text: message,
         textTrusted: true,
         animation: 'none',
+        icon: 'fas fa-skull-crossbones',
         buttons: {
             closer_hover: false,
             sticker: false
@@ -633,6 +642,7 @@ window.successNoticePopup = function (message, persist) {
         text: message,
         textTrusted: true,
         animation: 'none',
+        icon: 'fas fa-check',
         buttons: {
             closer_hover: false,
             sticker: false

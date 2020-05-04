@@ -4,7 +4,7 @@
             <tr>
                 <th>Name</th>
                 <th>Reference</th>
-                <th>Active</th>
+                <th class="narrow">Active</th>
             </tr>
         </thead>
         <tfoot>
@@ -21,7 +21,7 @@
                 <tr href="{!! route('admin.text.edit', $text_item->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide" title="Click to edit Text">
                     <td>{{ $text_item->name }}</td>
                     <td>{{ $text_item->reference }}</td>
-                    <td><i class="far fa-{{ $text_item->active ? 'check-' : '' }}square" title="{{ $text_item->active ? 'Active' : 'Inactive' }}"></i>
+                    <td class="center"><i class="far fa-{{ $text_item->active ? 'check-' : '' }}square" title="{{ $text_item->active ? 'Active' : 'Inactive' }}"></i>
                     </td>
                 </tr>
 

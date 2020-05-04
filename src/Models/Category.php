@@ -2,9 +2,14 @@
 
 namespace MrJohnMain\Nina\Models;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class Category extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Orderable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /**
@@ -16,6 +21,39 @@ class Category extends Base
     public function scopeRoot($query)
     {
         return $query->whereNull('parent_id');
+    }
+
+    /**
+     * Scope a query to only include product records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeProduct($query)
+    {
+        return $query->where('products', true);
+    }
+
+    /**
+     * Scope a query to only include article records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeArticle($query)
+    {
+        return $query->where('articles', true);
+    }
+
+    /**
+     * Scope a query to only include post records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopePost($query)
+    {
+        return $query->where('posts', true);
     }
 
     /**

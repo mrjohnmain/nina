@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Validator;
 class CalendarController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
     /**
-     * Show the FAQ dashboard.
+     * Show the calendar dashboard.
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
@@ -22,7 +22,7 @@ class CalendarController extends \MrJohnMain\Nina\Http\Controllers\Controller
     }
 
     /**
-     * Show the FAQ list.
+     * Show the calendar list.
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */

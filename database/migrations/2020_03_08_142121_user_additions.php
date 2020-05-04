@@ -14,7 +14,8 @@ class UserAdditions extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->boolean('admin')->default(false)->after('remember_token');
+            $table->boolean('author')->default(false)->after('remember_token');
+            $table->boolean('admin')->default(false)->after('admin');
             $table->boolean('active')->default(false)->after('admin');
             $table->softDeletes();
         });
@@ -28,6 +29,7 @@ class UserAdditions extends Migration
     public function down()
     {
         Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('author');
             $table->dropColumn('admin');
             $table->dropColumn('active');
             $table->dropColumn('deleted_at');

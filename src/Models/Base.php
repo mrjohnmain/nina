@@ -1,7 +1,9 @@
-<?php namespace MrJohnMain\Nina\Models;
+<?php
+
+namespace MrJohnMain\Nina\Models;
 
 /**
- * @package Ecom
+ * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
 abstract class Base extends \Eloquent {

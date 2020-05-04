@@ -2,6 +2,10 @@
 
 use MrJohnMain\Nina\Extensions\FormBuilder;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class HtmlServiceProvider extends \Collective\Html\HtmlServiceProvider {
 
     /**
