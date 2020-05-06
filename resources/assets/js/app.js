@@ -229,8 +229,9 @@ $().ready(function() {
 
                     if(form.data('load')) {
                         $.each(form.data('load').split(' '), function(index, selector) {
-                            console.log(selector);
-                            loadAjax($(selector));
+                            loadAjax($(selector), function() {
+                                $('.admin-table').dataTable();
+                            });
                         });
                     }
                 }

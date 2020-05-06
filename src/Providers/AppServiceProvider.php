@@ -51,7 +51,9 @@ class AppServiceProvider extends ServiceProvider
         $router->pushMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\View::class);
 
         $router->aliasMiddleware('component', \MrJohnMain\Nina\Http\Middleware\Component::class);
+        $router->aliasMiddleware('author', \MrJohnMain\Nina\Http\Middleware\Author::class);
         $router->aliasMiddleware('admin', \MrJohnMain\Nina\Http\Middleware\Admin::class);
+        $router->aliasMiddleware('super', \MrJohnMain\Nina\Http\Middleware\Super::class);
 
         $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'nina');
 

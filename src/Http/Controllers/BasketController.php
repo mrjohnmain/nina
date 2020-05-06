@@ -63,7 +63,7 @@ class BasketController extends Controller
             if(!$basket->isAuthorised())
                 abort(403);
 
-            if(\Auth::id() != $basket->user_id && !\Auth::user()->admin)
+            if(\Auth::id() != $basket->user_id && !\Auth::user()->isAdmin())
                 \MrJohnMain\Nina\Models\LogView::log($basket);
 
             return view('nina::basket.show')

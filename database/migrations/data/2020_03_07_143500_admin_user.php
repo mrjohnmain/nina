@@ -19,7 +19,7 @@ class AdminUser extends Migration
             'email_verified_at' => now(),
             'password' => \Hash::make('qwerty'),
             'active' => true,
-            'admin' => true
+            'level' => 3
         ]);
     }
 

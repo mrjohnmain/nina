@@ -59,44 +59,22 @@
 
     <div class="row admin-menu">
 
-        <div class="menu-item col-lg-6 col-md-6">
-            <div class="card">
-                <div class="card-header bg-{{ $colors[$index++] }}">
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <i class="fa fa-users fa-5x"></i>
-                        </div>
-                        <div class="col-sm-9 text-right">
-                            <div class="huge">{{ \MrJohnMain\Nina\Models\User::count() }}</div>
-                            <div>Users</div>
-                        </div>
-                    </div>
-                </div>
-                <a href="{{ route('admin.user.index') }}">
-                    <div class="card-footer">
-                        <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
-                        View Details
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        @if(\MrJohnMain\Nina\Library\Component::use('registration'))
+        @if($user->isAdmin())
 
             <div class="menu-item col-lg-6 col-md-6">
                 <div class="card">
                     <div class="card-header bg-{{ $colors[$index++] }}">
                         <div class="row">
                             <div class="col-sm-3">
-                                <i class="fa fa-comments fa-5x"></i>
+                                <i class="fa fa-users fa-5x"></i>
                             </div>
                             <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \MrJohnMain\Nina\Models\RegistrationToken::available()->count() }}</div>
-                                <div>Registration Tokens</div>
+                                <div class="huge">{{ \MrJohnMain\Nina\Models\User::count() }}</div>
+                                <div>Users</div>
                             </div>
                         </div>
                     </div>
-                    <a href="{{ route('admin.help.index') }}">
+                    <a href="{{ route('admin.user.index') }}">
                         <div class="card-footer">
                             <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
                             View Details
@@ -104,6 +82,32 @@
                     </a>
                 </div>
             </div>
+
+            @if(\MrJohnMain\Nina\Library\Component::use('registration'))
+
+                <div class="menu-item col-lg-6 col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-{{ $colors[$index++] }}">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <i class="fa fa-comments fa-5x"></i>
+                                </div>
+                                <div class="col-sm-9 text-right">
+                                    <div class="huge">{{ \MrJohnMain\Nina\Models\RegistrationToken::available()->count() }}</div>
+                                    <div>Registration Tokens</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="{{ route('admin.help.index') }}">
+                            <div class="card-footer">
+                                <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                View Details
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            @endif
 
         @endif
 
@@ -237,106 +241,6 @@
 
         @endif
 
-        @if(\MrJohnMain\Nina\Library\Component::use('product'))
-
-            <div class="menu-item col-lg-6 col-md-6">
-                <div class="card">
-                    <div class="card-header bg-{{ $colors[$index++] }}">
-                        <div class="row">
-                            <div class="col-sm-3">
-                                <i class="fa fa-shopping-bag fa-5x"></i>
-                            </div>
-                            <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \MrJohnMain\Nina\Models\Product::count() }}</div>
-                                <div>Products</div>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="{{ route('admin.product.index') }}">
-                        <div class="card-footer">
-                            <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
-                            View Details
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-        @endif
-
-        @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
-
-            <div class="menu-item col-lg-6 col-md-6">
-                <div class="card">
-                    <div class="card-header bg-{{ $colors[$index++] }}">
-                        <div class="row">
-                            <div class="col-sm-3">
-                                <i class="fa fa-shopping-cart fa-5x"></i>
-                            </div>
-                            <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \MrJohnMain\Nina\Models\Order::count() }}</div>
-                                <div>Orders</div>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="{{ route('admin.order.index') }}">
-                        <div class="card-footer">
-                            <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
-                            View Details
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <div class="menu-item col-lg-6 col-md-6">
-                <div class="card">
-                    <div class="card-header bg-{{ $colors[$index++] }}">
-                        <div class="row">
-                            <div class="col-sm-3">
-                                <i class="fa fa-money-bill fa-5x"></i>
-                            </div>
-                            <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \MrJohnMain\Nina\Models\Payment::count() }}</div>
-                                <div>Payments</div>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="{{ route('admin.payment.index') }}">
-                        <div class="card-footer">
-                            <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
-                            View Details
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-        @endif
-
-        @if(\MrJohnMain\Nina\Library\Component::use('help'))
-
-            <div class="menu-item col-lg-6 col-md-6">
-                <div class="card">
-                    <div class="card-header bg-{{ $colors[$index++] }}">
-                        <div class="row">
-                            <div class="col-sm-3">
-                                <i class="fa fa-comments fa-5x"></i>
-                            </div>
-                            <div class="col-sm-9 text-right">
-                                <div class="huge">{{ \MrJohnMain\Nina\Models\Help::open()->count() }}</div>
-                                <div>Help Tickets</div>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="{{ route('admin.help.index') }}">
-                        <div class="card-footer">
-                            <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
-                            View Details
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-        @endif
-
         @if(\MrJohnMain\Nina\Library\Component::use('faq'))
 
             <div class="menu-item col-lg-6 col-md-6">
@@ -360,6 +264,110 @@
                     </a>
                 </div>
             </div>
+
+        @endif
+
+        @if($user->isAdmin())
+
+            @if(\MrJohnMain\Nina\Library\Component::use('product'))
+
+                <div class="menu-item col-lg-6 col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-{{ $colors[$index++] }}">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <i class="fa fa-shopping-bag fa-5x"></i>
+                                </div>
+                                <div class="col-sm-9 text-right">
+                                    <div class="huge">{{ \MrJohnMain\Nina\Models\Product::count() }}</div>
+                                    <div>Products</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="{{ route('admin.product.index') }}">
+                            <div class="card-footer">
+                                <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                View Details
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            @endif
+
+            @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
+
+                <div class="menu-item col-lg-6 col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-{{ $colors[$index++] }}">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <i class="fa fa-shopping-cart fa-5x"></i>
+                                </div>
+                                <div class="col-sm-9 text-right">
+                                    <div class="huge">{{ \MrJohnMain\Nina\Models\Order::count() }}</div>
+                                    <div>Orders</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="{{ route('admin.order.index') }}">
+                            <div class="card-footer">
+                                <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                View Details
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="menu-item col-lg-6 col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-{{ $colors[$index++] }}">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <i class="fa fa-money-bill fa-5x"></i>
+                                </div>
+                                <div class="col-sm-9 text-right">
+                                    <div class="huge">{{ \MrJohnMain\Nina\Models\Payment::count() }}</div>
+                                    <div>Payments</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="{{ route('admin.payment.index') }}">
+                            <div class="card-footer">
+                                <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                View Details
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            @endif
+
+            @if(\MrJohnMain\Nina\Library\Component::use('help'))
+
+                <div class="menu-item col-lg-6 col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-{{ $colors[$index++] }}">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <i class="fa fa-comments fa-5x"></i>
+                                </div>
+                                <div class="col-sm-9 text-right">
+                                    <div class="huge">{{ \MrJohnMain\Nina\Models\Help::open()->count() }}</div>
+                                    <div>Help Tickets</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="{{ route('admin.help.index') }}">
+                            <div class="card-footer">
+                                <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                View Details
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            @endif
 
         @endif
 

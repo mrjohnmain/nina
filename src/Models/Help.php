@@ -99,7 +99,7 @@ class Help extends Base
     public function close() {
         $this->update(['completed_at' => now()]);
 
-        if(\Auth::user()->admin)
+        if(\Auth::user()->isAdmin())
             $this->user->notify(new \MrJohnMain\Nina\Notifications\Help\Close($this));
     }
 
@@ -109,7 +109,7 @@ class Help extends Base
     public function reopen() {
         $this->update(['completed_at' => null]);
 
-        if(\Auth::user()->admin)
+        if(\Auth::user()->isAdmin())
             $this->user->notify(new \MrJohnMain\Nina\Notifications\Help\Reopen($this));
         else
             \Helper\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Help\Admin\Reopen($this));

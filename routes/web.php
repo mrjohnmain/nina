@@ -116,135 +116,156 @@ Route::group(['middleware' => ['web']], function() {
 
         });
 
-        Route::group(['middleware' => ['admin'], 'prefix' => 'admin', 'as' => 'admin.'], function() {
+        Route::group(['prefix' => 'admin', 'as' => 'admin.'], function() {
 
-            Route::get('/', 'AdminController@index')->name('index');
+            Route::group(['middleware' => ['author']], function() {
 
-            Route::group(['prefix' => 'search'], function() {
-                Route::any('/', 'Admin\SearchController@index')->name('search.index');
-                Route::get('clear', 'Admin\SearchController@clear')->name('search.clear');
-            });
+                Route::get('/', 'AdminController@index')->name('index');
 
-            Route::get('setting/list', 'Admin\SettingController@list')->name('setting.list');
-            Route::resource('setting', Admin\SettingController::class);
-
-            Route::get('user/list', 'Admin\UserController@list')->name('user.list');
-            Route::resource('user', Admin\UserController::class);
-
-            Route::get('information/list', 'Admin\InformationController@list')->name('information.list');
-            Route::resource('information', Admin\InformationController::class);
-
-            Route::group(['middleware' => ['component:calendar']], function() {
-
-                Route::get('calendar/list', 'Admin\CalendarController@list')->name('calendar.list');
-                Route::resource('calendar', Admin\CalendarController::class);
-
-                Route::get('calendar/{id}/appointment/list', 'Admin\Calendar\AppointmentController@list')->name('calendar.appointment.list');
-                Route::resource('calendar.appointment', Admin\Calendar\AppointmentController::class);
-
-            });
-
-            Route::group(['middleware' => ['component:category']], function() {
-
-                Route::get('category/list', 'Admin\CategoryController@list')->name('category.list');
-                Route::get('category/sort', 'Admin\CategoryController@sort')->name('category.sort');
-                Route::get('category/select', 'Admin\CategoryController@select')->name('category.select');
-                Route::resource('category', Admin\CategoryController::class);
-
-            });
-
-            Route::group(['middleware' => ['component:product']], function() {
-
-                Route::get('product/list', 'Admin\ProductController@list')->name('product.list');
-
-                Route::resource('product', Admin\ProductController::class);
-                Route::resource('product-option-type', Admin\ProductOptionTypeController::class);
-                Route::resource('product-attribute-type', Admin\ProductAttributeTypeController::class);
-                Route::resource('product.attribute', Admin\Product\AttributeController::class, ['only' => ['index', 'create', 'edit']]);
-                Route::resource('product.option', Admin\Product\OptionController::class, ['only' => ['index', 'create', 'edit']]);
-                Route::resource('product.option.image', Admin\Product\Option\ImageController::class, ['only' => ['index', 'show', 'store']]);
-                Route::resource('product.image', Admin\Product\ImageController::class, ['only' => ['index', 'show', 'store']]);
-            });
-
-            Route::group(['middleware' => ['component:commerce']], function() {
-
-                Route::get('vat-rate/list', 'Admin\VatRateController@list')->name('vat-rate.list');
-                Route::resource('vat-rate', Admin\VatRateController::class);
-
-                Route::get('currency/list', 'Admin\CurrencyController@list')->name('currency.list');
-                Route::resource('currency', Admin\CurrencyController::class);
-
-                Route::get('order/{id}/ship', 'Admin\OrderController@ship')->name('order.ship');
-                Route::get('order/{id}/charge', 'Admin\OrderController@charge')->name('order.charge');
-                Route::get('order/{id}/cancel', 'Admin\OrderController@cancel')->name('order.cancel');
-                Route::get('order/{id}/payment/{payment_id}/refund', 'Admin\OrderController@cancel')->name('order.payment.refund');
-                Route::resource('order', Admin\OrderController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
-                Route::resource('order.payment', Admin\OrderController::class)->only(['index', 'show']);
-
-                Route::get('payment/{id}/charge', 'Admin\PaymentController@charge')->name('payment.charge');
-                Route::get('payment/{id}/refund', 'Admin\PaymentController@charge')->name('payment.refund');
-                Route::get('payment/list', 'Admin\PaymentController@list')->name('payment.list');
-                Route::resource('payment', Admin\PaymentController::class);
-
-            });
-
-            Route::group(['middleware' => ['component:commerce']], function() {
-
-                Route::get('faq/list', 'Admin\FaqController@list')->name('faq.list');
-                Route::post('faq/sort', 'Admin\FaqController@doSort')->name('faq.sort');
-                Route::resource('faq', Admin\FaqController::class);
-
-            });
-
-            Route::group(['middleware' => ['component:text']], function() {
-
-                Route::get('text/list', 'Admin\TextController@list')->name('text.list');
-                Route::resource('text', Admin\TextController::class);
-            });
-
-            Route::group(['middleware' => ['component:page']], function() {
-
-                Route::get('page/list', 'Admin\PostController@list')->name('page.list');
-                Route::resource('page', Admin\PostController::class);
-            });
-
-            Route::group(['middleware' => ['component:post']], function() {
-
-                Route::get('post/list', 'Admin\PostController@list')->name('post.list');
-                Route::resource('post', Admin\PostController::class);
-            });
-
-            Route::group(['middleware' => ['component:article']], function() {
-
-                Route::get('article/list', 'Admin\ArticleController@list')->name('article.list');
-                Route::resource('article', Admin\ArticleController::class);
-                Route::resource('article.image', Admin\Article\ImageController::class, ['only' => ['index', 'show', 'store']]);
-                Route::resource('article.file', Admin\Article\FileController::class, ['only' => ['index', 'show', 'store']]);
-            });
-
-            Route::group(['middleware' => ['component:registration']], function() {
-
-                Route::get('registration-token/list', 'Admin\RegistrationTokenController@list')->name('registration-token.list');
-                Route::get('registration-token/{id}/resend', 'Admin\RegistrationTokenController@resend')->name('registration-token.resend');
-                Route::resource('registration-token', Admin\RegistrationTokenController::class);
-            });
-
-            Route::group(['middleware' => ['component:help']], function() {
-
-                Route::get('help/{id}/close', 'Admin\HelpController@close')->name('help.close');
-                Route::get('help/{id}/reopen', 'Admin\HelpController@reopen')->name('help.reopen');
-                Route::get('help/{id}/download', 'Admin\HelpController@download')->name('help.download');
-                Route::resource('help', Admin\HelpController::class)->only(['index', 'show', 'destroy']);
-                Route::get('help/{help_id}/comment/{comment_id}/download', 'Admin\Help\CommentController@download')->name('help.comment.download');
-                Route::resource('help.comment', Admin\Help\CommentController::class);
-            });
-
-            Route::group(['middleware' => ['component:log']], function() {
-
-                Route::group(['prefix' => 'log', 'as' => 'log.'], function() {
-                    Route::get('index', 'Admin\LogController@index')->name('index');
-                    Route::get('access', 'Admin\LogController@access')->name('access');
+                Route::group(['prefix' => 'search'], function() {
+                    Route::any('/', 'Admin\SearchController@index')->name('search.index');
+                    Route::get('clear', 'Admin\SearchController@clear')->name('search.clear');
                 });
+
+                Route::group(['middleware' => ['component:text']], function() {
+
+                    Route::get('text/list', 'Admin\TextController@list')->name('text.list');
+                    Route::resource('text', Admin\TextController::class);
+                });
+
+                Route::group(['middleware' => ['component:page']], function() {
+
+                    Route::get('page/list', 'Admin\PostController@list')->name('page.list');
+                    Route::resource('page', Admin\PostController::class);
+                });
+
+                Route::group(['middleware' => ['component:post']], function() {
+
+                    Route::get('post/list', 'Admin\PostController@list')->name('post.list');
+                    Route::resource('post', Admin\PostController::class);
+                });
+
+                Route::group(['middleware' => ['component:article']], function() {
+
+                    Route::get('article/list', 'Admin\ArticleController@list')->name('article.list');
+                    Route::resource('article', Admin\ArticleController::class);
+                    Route::resource('article.image', Admin\Article\ImageController::class, ['only' => ['index', 'show', 'store']]);
+                    Route::resource('article.file', Admin\Article\FileController::class, ['only' => ['index', 'show', 'store']]);
+                });
+
+                Route::group(['middleware' => ['component:faq']], function() {
+
+                    Route::get('faq/list', 'Admin\FaqController@list')->name('faq.list');
+                    Route::post('faq/sort', 'Admin\FaqController@doSort')->name('faq.sort');
+                    Route::resource('faq', Admin\FaqController::class);
+
+                });
+
+                Route::group(['middleware' => ['component:category']], function() {
+
+                    Route::get('category/list', 'Admin\CategoryController@list')->name('category.list');
+                    Route::get('category/sort', 'Admin\CategoryController@sort')->name('category.sort');
+                    Route::get('category/select', 'Admin\CategoryController@select')->name('category.select');
+                    Route::resource('category', Admin\CategoryController::class);
+
+                });
+            });
+
+            Route::group(['middleware' => ['admin']], function() {
+
+                Route::get('user/list', 'Admin\UserController@list')->name('user.list');
+                Route::resource('user', Admin\UserController::class);
+
+                Route::group(['middleware' => ['component:registration']], function() {
+
+                    Route::get('registration-token/list', 'Admin\RegistrationTokenController@list')->name('registration-token.list');
+                    Route::get('registration-token/{id}/resend', 'Admin\RegistrationTokenController@resend')->name('registration-token.resend');
+                    Route::resource('registration-token', Admin\RegistrationTokenController::class);
+                });
+
+                Route::group(['middleware' => ['component:calendar']], function() {
+
+                    Route::get('calendar/list', 'Admin\CalendarController@list')->name('calendar.list');
+                    Route::resource('calendar', Admin\CalendarController::class);
+
+                    Route::get('calendar/{id}/appointment/list', 'Admin\Calendar\AppointmentController@list')->name('calendar.appointment.list');
+                    Route::resource('calendar.appointment', Admin\Calendar\AppointmentController::class);
+
+                });
+
+                Route::group(['middleware' => ['component:form']], function() {
+
+                    Route::get('form/list', 'Admin\FormController@list')->name('form.list');
+                    Route::resource('form', Admin\FormController::class);
+
+                    Route::get('form/{id}/field/list', 'Admin\Form\FieldController@list')->name('form.field.list');
+                    Route::resource('form.field', Admin\Form\FieldController::class);
+
+                });
+
+                Route::group(['middleware' => ['component:product']], function() {
+
+                    Route::get('product/list', 'Admin\ProductController@list')->name('product.list');
+
+                    Route::resource('product', Admin\ProductController::class);
+                    Route::resource('product-option-type', Admin\ProductOptionTypeController::class);
+                    Route::resource('product-attribute-type', Admin\ProductAttributeTypeController::class);
+                    Route::resource('product.attribute', Admin\Product\AttributeController::class, ['only' => ['index', 'create', 'edit']]);
+                    Route::resource('product.option', Admin\Product\OptionController::class, ['only' => ['index', 'create', 'edit']]);
+                    Route::resource('product.option.image', Admin\Product\Option\ImageController::class, ['only' => ['index', 'show', 'store']]);
+                    Route::resource('product.image', Admin\Product\ImageController::class, ['only' => ['index', 'show', 'store']]);
+                });
+
+                Route::group(['middleware' => ['component:commerce']], function() {
+
+                    Route::get('vat-rate/list', 'Admin\VatRateController@list')->name('vat-rate.list');
+                    Route::resource('vat-rate', Admin\VatRateController::class);
+
+                    Route::get('currency/list', 'Admin\CurrencyController@list')->name('currency.list');
+                    Route::resource('currency', Admin\CurrencyController::class);
+
+                    Route::get('order/{id}/ship', 'Admin\OrderController@ship')->name('order.ship');
+                    Route::get('order/{id}/charge', 'Admin\OrderController@charge')->name('order.charge');
+                    Route::get('order/{id}/cancel', 'Admin\OrderController@cancel')->name('order.cancel');
+                    Route::get('order/{id}/payment/{payment_id}/refund', 'Admin\OrderController@cancel')->name('order.payment.refund');
+                    Route::resource('order', Admin\OrderController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
+                    Route::resource('order.payment', Admin\OrderController::class)->only(['index', 'show']);
+
+                    Route::get('payment/{id}/charge', 'Admin\PaymentController@charge')->name('payment.charge');
+                    Route::get('payment/{id}/refund', 'Admin\PaymentController@charge')->name('payment.refund');
+                    Route::get('payment/list', 'Admin\PaymentController@list')->name('payment.list');
+                    Route::resource('payment', Admin\PaymentController::class);
+
+                });
+
+                Route::group(['middleware' => ['component:help']], function() {
+
+                    Route::get('help/{id}/close', 'Admin\HelpController@close')->name('help.close');
+                    Route::get('help/{id}/reopen', 'Admin\HelpController@reopen')->name('help.reopen');
+                    Route::get('help/{id}/download', 'Admin\HelpController@download')->name('help.download');
+                    Route::resource('help', Admin\HelpController::class)->only(['index', 'show', 'destroy']);
+                    Route::get('help/{help_id}/comment/{comment_id}/download', 'Admin\Help\CommentController@download')->name('help.comment.download');
+                    Route::resource('help.comment', Admin\Help\CommentController::class);
+                });
+
+                Route::group(['middleware' => ['component:log']], function() {
+
+                    Route::group(['prefix' => 'log', 'as' => 'log.'], function() {
+                        Route::get('index', 'Admin\LogController@index')->name('index');
+                        Route::get('access', 'Admin\LogController@access')->name('access');
+                    });
+                });
+
+            });
+
+            Route::group(['middleware' => ['super']], function() {
+
+                Route::get('setting/list', 'Admin\SettingController@list')->name('setting.list');
+                Route::resource('setting', Admin\SettingController::class);
+
+                Route::get('information/list', 'Admin\InformationController@list')->name('information.list');
+                Route::resource('information', Admin\InformationController::class);
+
             });
 
         });

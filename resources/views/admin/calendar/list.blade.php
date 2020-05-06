@@ -16,7 +16,7 @@
                 <td class="center"><i class="far fa-{{ $calendar->active ? 'check-' : '' }}square" title="{{ $calendar->active ? 'Active' : 'Inactive' }}"></i></td>
 
                 <td>
-                    <a href="{{ route('admin.calendar.destroy', [$calendar->id]) }}" class="delete btn btn-xs btn-danger" title="Delete User" data-type="calendar" data-load=".calendar-list">
+                    <a href="{{ route('admin.calendar.destroy', [$calendar->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Calendar" data-type="calendar" data-load=".calendar-list">
                         <i class="fa fa-trash"></i>
                     </a>
                 </td>

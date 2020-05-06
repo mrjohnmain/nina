@@ -32,7 +32,7 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function list(Request $request, $calendar_id)
     {
-        if($calendar = \MrJohnMain\Nina\Models\Calendar::find($calendar_id)) {
+        if($calendar = Calendar::find($calendar_id)) {
 
             if(!$calendar->isAuthorised())
                 abort(403);
@@ -51,7 +51,7 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function create(Request $request, $calendar_id)
     {
-        if($calendar = \MrJohnMain\Nina\Models\Calendar::find($calendar_id)) {
+        if($calendar = Calendar::find($calendar_id)) {
 
             if(!$calendar->isAuthorised())
                 abort(403);
@@ -71,7 +71,7 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function store(AppointmentRequest $request, $calendar_id)
     {
-        if($calendar = \MrJohnMain\Nina\Models\Calendar::find($calendar_id)) {
+        if($calendar = Calendar::find($calendar_id)) {
 
             if(!$calendar->isAuthorised())
                 abort(403);

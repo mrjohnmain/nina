@@ -18,7 +18,7 @@ class HelpCommentObserver
      */
     public function created(HelpComment $help_comment)
     {
-        if(\Auth::user()->admin)
+        if(\Auth::user()->isAdmin())
             $help->user->notify(new \MrJohnMain\Nina\Notifications\Help\Comment($help));
         else
             \Helper\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Admin\Help\Comment($help));

@@ -13,7 +13,7 @@ class User extends FormRequest
      */
     public function authorize()
     {
-        return $this->user()->admin;
+        return $this->user()->isAdmin();
     }
 
     /**
@@ -35,4 +35,3 @@ class User extends FormRequest
         return $rules;
     }
 }
-            'reference' => 'required|unique:text,reference,' . $this->id

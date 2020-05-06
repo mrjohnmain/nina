@@ -19,6 +19,7 @@ return [
         'product' => env('COMPONENT_PRODUCT', false),
         'registration' => env('COMPONENT_REGISTRATION', false),
         'text' => env('COMPONENT_TEXT', false),
+        'form' => env('COMPONENT_FORM', false),
     ],
 
     /*

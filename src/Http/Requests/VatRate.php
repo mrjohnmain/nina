@@ -13,7 +13,7 @@ class VatRate extends FormRequest
      */
     public function authorize()
     {
-        return $this->user()->admin;
+        return $this->user()->isAdmin();
     }
 
     /**

@@ -6,7 +6,7 @@
                 <th>Name</th>
                 <th>Start</th>
                 <th>End</th>
-                <th>Active</th>
+                <th class="narrow">Active</th>
                 <th class="narrow"></th>
             </tr>
         </thead>

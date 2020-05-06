@@ -50,7 +50,7 @@ class Product extends Base
      * @return boolean
      */
     public function isAuthorised() {
-        return $this->active || (\Auth::check() && \Auth::user()->admin);
+        return $this->active || (\Auth::check() && \Auth::user()->isAdmin());
     }
 
     /*

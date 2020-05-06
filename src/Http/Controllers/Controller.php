@@ -20,7 +20,7 @@ class Controller extends BaseController
      */
     public function __construct() {
     
-        //Have to do it this waay as middleware hasn't loaded yet when the constructor is run
+        //Have to do it this way as middleware hasn't loaded yet when the constructor is run
         $this->middleware(function ($request, $next) {
             $this->active_user = \Auth::user();
 

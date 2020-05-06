@@ -1,0 +1,92 @@
+{!! Form::open(['route' => ['admin.form.update', $form->id], 'method' => 'put', 'class' => 'form-update ajax-form', 'data-load' => '.form-list']) !!}
+
+    {!! Form::hidden('id', $form->id) !!}
+
+    <div class="modal-header">
+        <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+
+        <div class="tab-classic" role="tabpanel">
+
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#form-edit" id="form-edit-tab" data-toggle="tab" aria-controls="form-edit" aria-selected="true">Edit</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#form-fields" id="form-field-tab" data-toggle="tab" aria-controls="form-fields" aria-selected="true">Fields</a>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+
+                <div class="tab-pane fade show active" id="form-edit" role="tabpanel" aria-labelledby="form-edit-tab">
+
+                    <div class="form-group">
+
+                        {!! Form::text('name', $form->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        {!! Form::text('reference', $form->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        {!! Form::textarea('content', $form->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
+
+                    </div>
+
+                    <div class="form-group text-right">
+                        <label>
+                            {!! Form::hidden('active', 0) !!}
+                            {!! Form::checkbox('active', 1, $form->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                        </label>
+                    </div>
+
+                    <div class="form-text text-muted text-right">
+                        Last updated on {{ $form->updated_at->format('d/m/Y') }}
+                    </div>
+
+                </div>
+
+                <div class="tab-pane fade" id="form-fields" role="tabpanel" aria-labelledby="form-field-tab">
+
+                    <div class="field-list" data-url="{{ route('admin.form.field.list', $form->id) }}">
+
+                        @include('nina::admin.form.field.list')
+
+                    </div>
+
+                    <ul class="text-right">
+                        
+                        {!! link_to_route('admin.form.field.create', 'Add New', [$form->id], ['title' => 'Click to create new Field', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-2']) !!}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="modal-footer">
+
+        <div class="text-right">
+
+            <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
+
+            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+
+        </div>
+
+    </div>
+
+{!! Form::close() !!}

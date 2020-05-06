@@ -53,25 +53,40 @@
 
         </div>
 
+        <div class="text-right form-group">
+            <div class="form-check-inline">
+                <label class="form-check-label">
+                    {!! Form::radio('level', 0, $user_record->isStandard(), ['class' => 'form-check-input']) !!} Standard
+                </label>
+            </div>
+            <div class="form-check-inline">
+                <label class="form-check-label">
+                    {!! Form::radio('level', 1, $user_record->isAuthor(), ['class' => 'form-check-input']) !!} Author
+                </label>
+            </div>
+            <div class="form-check-inline disabled">
+                <label class="form-check-label">
+                    {!! Form::radio('level', 2, $user_record->isAdmin(), ['class' => 'form-check-input']) !!} Admin
+                </label>
+            </div>
+
+            @if($user->isSuper())
+
+                <div class="form-check-inline disabled">
+                    <label class="form-check-label">
+                        {!! Form::radio('level', 3, $user_record->isSuper(), ['class' => 'form-check-input']) !!} Super
+                    </label>
+                </div> 
+
+            @endif
+
+        </div>
+
         @include('nina::user.address.edit')
 
         <div class="margin-top">
 
-            <div class="float-right form-group">
-                <label>
-                    {!! Form::hidden('author', 0) !!}
-                    {!! Form::checkbox('author', 1, $user_record->author, ['title' => 'Author', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Author', 'data-off' => 'Author', 'autocomplete' => 'off']) !!}
-                </label>
-            </div>
-
-            <div class="form-group">
-                <label>
-                    {!! Form::hidden('admin', 0) !!}
-                    {!! Form::checkbox('admin', 1, $user_record->admin, ['title' => 'Admin', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Admin', 'data-off' => 'Admin', 'autocomplete' => 'off']) !!}
-                </label>
-            </div>
-
-            <div class="float-right form-group">
+            <div class="text-right form-group">
                 <label>
                     {!! Form::hidden('active', 0) !!}
                     {!! Form::checkbox('active', 1, $user_record->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}

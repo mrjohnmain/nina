@@ -114,6 +114,38 @@ class User extends Authenticatable
     }
 
     /*
+     * Is standard
+     * @return boolean
+     */
+    public function isStandard() {
+        return $this->level == 0;
+    }
+
+    /*
+     * Is admin
+     * @return boolean
+     */
+    public function isAuthor() {
+        return $this->level > 0;
+    }
+
+    /*
+     * Is admin
+     * @return boolean
+     */
+    public function isAdmin() {
+        return $this->level > 1;
+    }
+
+    /*
+     * Is super
+     * @return boolean
+     */
+    public function isSuper() {
+        return $this->level > 2;
+    }
+
+    /*
      * Shipping address
      * @return Address
      */

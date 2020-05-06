@@ -5,26 +5,40 @@
             <tr>
                 <th>Name</th>
                 <th>Email</th>
-                <th class="narrow">Author</th>
-                <th class="narrow">Admin</th>
+                <th class="narrow">Level</th>
                 <th class="narrow">Active</th>
                 <th class="narrow"></th>
             </tr>
         </thead>
 
-        @foreach($users as $user)
+        @foreach($users as $user_record)
 
-            <tr class="record-container" href="{{ route('admin.user.edit', [$user->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Edit User" data-type="user" data-load=".user-list">
-                <td>{{ $user->name }}</td>
-                <td>{{ $user->email }}</td>
-                <td class="center"><i class="far fa-{{ $user->author ? 'check-' : '' }}square" title="{{ $user->author ? 'Author' : 'Not Author' }}"></i></td>
-                <td class="center"><i class="far fa-{{ $user->admin ? 'check-' : '' }}square" title="{{ $user->admin ? 'Active' : 'Inactive' }}"></i></td>
-                <td class="center"><i class="far fa-{{ $user->active ? 'check-' : '' }}square" title="{{ $user->active ? 'Active' : 'Inactive' }}"></i></td>
+            @if($user_record->level <= $user->level)
+
+                <tr class="record-container" href="{{ route('admin.user.edit', [$user_record->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Edit User" data-type="user" data-load=".user-list">
+
+            @else
+
+                <tr>
+
+            @endif
+
+                <td>{{ $user_record->name }}</td>
+                <td>{{ $user_record->email }}</td>
+                <td>{{ $user_record->level }}</td>
+
+                <td class="center"><i class="far fa-{{ $user_record->active ? 'check-' : '' }}square" title="{{ $user_record->active ? 'Active' : 'Inactive' }}"></i></td>
 
                 <td class="narrow">
-                    <a href="{{ route('admin.user.destroy', [$user->id]) }}" class="delete btn btn-xs btn-danger" title="Delete User" data-type="user" data-load=".user-list">
-                        <i class="fa fa-trash"></i>
-                    </a>
+
+                    @if($user_record->level <= $user->level)
+
+                        <a href="{{ route('admin.user.destroy', [$user_record->id]) }}" class="delete btn btn-xs btn-danger" title="Delete User" data-type="user" data-load=".user-list">
+                            <i class="fa fa-trash"></i>
+                        </a>
+
+                    @endif
+
                 </td>
             </tr>
 
@@ -34,8 +48,7 @@
             <tr>
                 <th>Name</th>
                 <th>Email</th>
-                <th>Author</th>
-                <th>Admin</th>
+                <th>Level</th>
                 <th>Active</th>
                 <th class="narrow"></th>
             </tr>

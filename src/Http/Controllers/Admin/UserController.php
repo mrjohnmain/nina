@@ -83,6 +83,10 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function edit(Request $request, $user_id)
     {
         if($user = User::find($user_id)) {
+
+            if($user->level > \Auth::user()->level)
+                return $this->sendFailure('You cannot edit any user with a higher admin level than yourself');
+
             return view('nina::admin.user.edit')
                         ->with('title', 'Editing ' . $user->name)
                         ->with('user_record', $user);
@@ -100,10 +104,13 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($user = User::find($user_id)) {
 
+            if($user->level > \Auth::user()->level)
+                return $this->sendFailure('You cannot edit any user with a higher admin level than yourself');
+
             $input = [
                 'name' => $request->name,
                 'email' => $request->email,
-                'admin' => $request->admin ? true : false,
+                'level' => $request->level,
                 'active' => $request->active ? true : false,
             ];
 
@@ -130,6 +137,10 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function destroy(Request $request, $user_id)
     {
         if($user = User::find($user_id)) {
+
+            if($user->level < \Auth::user()->level)
+                return $this->sendFailure('You cannot edit any user with a higher admin level than yourself');
+
             $user->delete();
 
             return $this->sendSuccess('The user has been deleted');

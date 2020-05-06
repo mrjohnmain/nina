@@ -24,76 +24,48 @@
     <!-- Divider -->
     <hr class="sidebar-divider">
 
-    <!-- Heading -->
-    <div class="sidebar-heading">
-        Core
-    </div>
-
-    <!-- Nav Item - Users -->
-    <li class="nav-item">
-        <a class="nav-link" href="{{ route('admin.user.index') }}">
-            <i class="fas fa-fw fa-users"></i>
-            <span>Users</span>
-        </a>
-    </li>
-
-    @if(\MrJohnMain\Nina\Library\Component::use('registration'))
-
-        <!-- Nav Item - Users -->
-        <li class="nav-item">
-            <a class="nav-link" href="{{ route('admin.registration-token.index') }}">
-                <i class="fa fa-fw fa-user-plus"></i>
-                <span>Registration Tokens</span>
-            </a>
-        </li>
-
-    @endif
-
-    <!-- Nav Item - Users -->
-    <li class="nav-item">
-        <a class="nav-link" href="{{ route('admin.setting.index') }}">
-            <i class="fas fa-fw fa-cog"></i>
-            <span>Settings</span>
-        </a>
-    </li>
-
-    <!-- Divider -->
-    <hr class="sidebar-divider">
-
-    @if(\MrJohnMain\Nina\Library\Component::use('commerce') || \MrJohnMain\Nina\Library\Component::use('help'))
+    @if($user->isAdmin())
 
         <!-- Heading -->
         <div class="sidebar-heading">
-            Activity
+            Core
         </div>
 
-        @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
+        <!-- Nav Item - Users -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.user.index') }}">
+                <i class="fas fa-fw fa-users"></i>
+                <span>Users</span>
+            </a>
+        </li>
 
-            <!-- Nav Item - Orders -->
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.user.index') }}">
-                    <i class="fas fa-fw fa-shopping-cart"></i>
-                    <span>Orders</span>
-                </a>
-            </li>
+        @if(\MrJohnMain\Nina\Library\Component::use('registration'))
 
-            <!-- Nav Item - Payments -->
+            <!-- Nav Item - Users -->
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.payment.index') }}">
-                    <i class="fas fa-fw fa-money-bill"></i>
-                    <span>Payments</span>
+                <a class="nav-link" href="{{ route('admin.registration-token.index') }}">
+                    <i class="fa fa-fw fa-user-plus"></i>
+                    <span>Registration Tokens</span>
                 </a>
             </li>
 
         @endif
 
-        @if(\MrJohnMain\Nina\Library\Component::use('help'))
+        @if($user->isSuper())
 
-            <!-- Nav Item - Help -->
+            <!-- Nav Item - Information -->
             <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.category.index') }}">
-                    <i class="fas fa-fw fa-comments"></i>
-                    <span>Help</span>
+                <a class="nav-link" href="{{ route('admin.information.index') }}" title="{{ __('tooltip.menu.information') }}">
+                    <i class="fas fa-fw fa-scroll"></i>
+                    <span>Site Information</span>
+                </a>
+            </li>
+
+            <!-- Nav Item - Settings -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.setting.index') }}">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Settings</span>
                 </a>
             </li>
 
@@ -102,19 +74,56 @@
         <!-- Divider -->
         <hr class="sidebar-divider">
 
+        @if(\MrJohnMain\Nina\Library\Component::use('commerce') || \MrJohnMain\Nina\Library\Component::use('help'))
+
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                Activity
+            </div>
+
+            @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
+
+                <!-- Nav Item - Orders -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.user.index') }}">
+                        <i class="fas fa-fw fa-shopping-cart"></i>
+                        <span>Orders</span>
+                    </a>
+                </li>
+
+                <!-- Nav Item - Payments -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.payment.index') }}">
+                        <i class="fas fa-fw fa-money-bill"></i>
+                        <span>Payments</span>
+                    </a>
+                </li>
+
+            @endif
+
+            @if(\MrJohnMain\Nina\Library\Component::use('help'))
+
+                <!-- Nav Item - Help -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.help.index') }}">
+                        <i class="fas fa-fw fa-comments"></i>
+                        <span>Help</span>
+                    </a>
+                </li>
+
+            @endif
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
+
+        @endif
+
     @endif
 
     <!-- Heading -->
     <div class="sidebar-heading">
         Content
     </div>
-
-    <li class="nav-item">
-        <a class="nav-link" href="{{ route('admin.information.index') }}" title="{{ __('tooltip.menu.information') }}">
-            <i class="fas fa-fw fa-scroll"></i>
-            <span>Information</span>
-        </a>
-    </li>
 
     @if(\MrJohnMain\Nina\Library\Component::use('post'))
 
@@ -176,105 +185,120 @@
 
     @endif
 
+    @if(\MrJohnMain\Nina\Library\Component::useCategories())
+
+        <!-- Nav Item - Category -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.category.index') }}">
+                <i class="fas fa-fw fa-tags"></i>
+                <span>Categories</span>
+            </a>
+        </li>
+
+    @endif
+
     <!-- Divider -->
     <hr class="sidebar-divider">
 
-    @if(\MrJohnMain\Nina\Library\Component::use('calendar'))
+    @if($user->isAdmin())
 
-        <!-- Nav Item - Site Text -->
-        <li class="nav-item">
-            <a class="nav-link" href="{{ route('admin.calendar.index') }}">
-                <i class="fa fa-fw fa-calendar"></i>
-                <span>Calendars</span>
-            </a>
-        </li>
+        @if(\MrJohnMain\Nina\Library\Component::use('product') || \MrJohnMain\Nina\Library\Component::use('commerce') ||
+        \MrJohnMain\Nina\Library\Component::use('form') ||
+        \MrJohnMain\Nina\Library\Component::use('calendar'))
 
-        <!-- Divider -->
-        <hr class="sidebar-divider">
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                Management
+            </div>
 
-    @endif
+            @if(\MrJohnMain\Nina\Library\Component::use('calendar'))
 
-    @if(\MrJohnMain\Nina\Library\Component::use('product') || \MrJohnMain\Nina\Library\Component::use('commerce') || \MrJohnMain\Nina\Library\Component::useCategories())
+                <!-- Nav Item - Calendar -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.calendar.index') }}">
+                        <i class="fa fa-fw fa-calendar"></i>
+                        <span>Calendars</span>
+                    </a>
+                </li>
 
-        <!-- Heading -->
-        <div class="sidebar-heading">
-            Management
-        </div>
+            @endif
 
-        @if(\MrJohnMain\Nina\Library\Component::use('product'))
+            @if(\MrJohnMain\Nina\Library\Component::use('form'))
 
-            <!-- Nav Item - Products Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#product" aria-expanded="true" aria-controls="product">
-                    <i class="fas fa-fw fa-shopping-bag"></i>
-                    <span>Products</span>
-                </a>
-                <div id="product" class="collapse" data-parent="#admin-sidebar">
-                    <div class="bg-light-grey py-2 collapse-inner rounded">
-                        {!! link_to_route('admin.product.index', 'Listing', [], ['class' => 'collapse-item active']) !!}
-                        <div class="collapse-divider"></div>
-                        <h6 class="collapse-header">Components</h6>
-                        {!! link_to_route('admin.product-option-type.index', 'Option Types', [], ['class' => 'collapse-item']) !!}
-                        {!! link_to_route('admin.product-attribute-type.index', 'Attribute Types', [], ['class' => 'collapse-item']) !!}
+                <!-- Nav Item - Form -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.form.index') }}">
+                        <i class="fas fa-fw fa-edit"></i>
+                        <span>Forms</span>
+                    </a>
+                </li>
+
+            @endif
+
+            @if(\MrJohnMain\Nina\Library\Component::use('product'))
+
+                <!-- Nav Item - Products Collapse Menu -->
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#product" aria-expanded="true" aria-controls="product">
+                        <i class="fas fa-fw fa-shopping-bag"></i>
+                        <span>Products</span>
+                    </a>
+                    <div id="product" class="collapse" data-parent="#admin-sidebar">
+                        <div class="bg-light-grey py-2 collapse-inner rounded">
+                            {!! link_to_route('admin.product.index', 'Listing', [], ['class' => 'collapse-item active']) !!}
+                            <div class="collapse-divider"></div>
+                            <h6 class="collapse-header">Components</h6>
+                            {!! link_to_route('admin.product-option-type.index', 'Option Types', [], ['class' => 'collapse-item']) !!}
+                            {!! link_to_route('admin.product-attribute-type.index', 'Attribute Types', [], ['class' => 'collapse-item']) !!}
+                        </div>
                     </div>
-                </div>
-            </li>
+                </li>
 
-        @endif
+            @endif
 
-        @if(\MrJohnMain\Nina\Library\Component::useCategories())
+            @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
-            <!-- Nav Item - Category -->
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.category.index') }}">
-                    <i class="fas fa-fw fa-tags"></i>
-                    <span>Categories</span>
-                </a>
-            </li>
-
-        @endif
-
-        @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
-
-            <!-- Nav Item - Finance Collapse Menu -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#finance" aria-expanded="true" aria-controls="finance">
-                    <i class="fas fa-fw fa-money-bill"></i>
-                    <span>Finance</span>
-                </a>
-                <div id="finance" class="collapse" data-parent="#admin-sidebar">
-                    <div class="bg-light-grey py-2 collapse-inner rounded">
-                        {!! link_to_route('admin.vat-rate.index', 'VAT Rates', [], ['class' => 'collapse-item active']) !!}
-                        <div class="collapse-divider"></div>
-                        {!! link_to_route('admin.currency.index', 'Currencies', [], ['class' => 'collapse-item']) !!}
+                <!-- Nav Item - Finance Collapse Menu -->
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#finance" aria-expanded="true" aria-controls="finance">
+                        <i class="fas fa-fw fa-money-bill"></i>
+                        <span>Finance</span>
+                    </a>
+                    <div id="finance" class="collapse" data-parent="#admin-sidebar">
+                        <div class="bg-light-grey py-2 collapse-inner rounded">
+                            {!! link_to_route('admin.vat-rate.index', 'VAT Rates', [], ['class' => 'collapse-item active']) !!}
+                            <div class="collapse-divider"></div>
+                            {!! link_to_route('admin.currency.index', 'Currencies', [], ['class' => 'collapse-item']) !!}
+                        </div>
                     </div>
-                </div>
-            </li>
+                </li>
+
+            @endif
+
+            <!-- Divider -->
+            <hr class="sidebar-divider">
 
         @endif
 
-        <!-- Divider -->
-        <hr class="sidebar-divider">
+        @if(\MrJohnMain\Nina\Library\Component::use('log'))
 
-    @endif
+            <!-- Heading -->
+            <div class="sidebar-heading">
+                Logging
+            </div>
 
-    @if(\MrJohnMain\Nina\Library\Component::use('log'))
+            <!-- Nav Item - Access Logs -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.log.access') }}">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Access</span>
+                </a>
+            </li>
 
-        <!-- Heading -->
-        <div class="sidebar-heading">
-            Logging
-        </div>
+            <!-- Divider -->
+            <hr class="sidebar-divider">
 
-        <!-- Nav Item - Access Logs -->
-        <li class="nav-item">
-            <a class="nav-link" href="{{ route('admin.log.access') }}">
-                <i class="fas fa-fw fa-chart-area"></i>
-                <span>Access</span>
-            </a>
-        </li>
-
-        <!-- Divider -->
-        <hr class="sidebar-divider">
+        @endif
 
     @endif
 
