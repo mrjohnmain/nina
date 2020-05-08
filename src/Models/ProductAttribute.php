@@ -14,14 +14,14 @@ class ProductAttribute extends Base
     protected $temp_id;
 
     /*
-     * Product relationsip
+     * Product relationship
      */
     public function product() {
         return $this->belongsTo(Product::class);
     }
 
     /*
-     * Product attribute type relationsip
+     * Product attribute type relationship
      */
     public function type() {
         return $this->belongsTo(ProductAttributeType::class);

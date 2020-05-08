@@ -19,7 +19,7 @@ class Article extends Base
     protected $dates = ['published_at', 'created_at', 'updated_at'];
 
     /*
-     * Category relationsip
+     * Category relationship
      */
     public function categories() {
         return $this->belongsToMany(Category::class, 'article_categories');

@@ -23,14 +23,14 @@ class Help extends Base
     protected $dates = ['completed_at', 'created_at', 'updated_at'];
 
     /*
-     * Responder relationsip
+     * Responder relationship
      */
     public function responder() {
         return $this->belongsTo(User::class);
     }
 
     /*
-     * Comment relationsip
+     * Comment relationship
      */
     public function comments() {
         return $this->hasMany(HelpComment::class)->orderBy('id', 'asc');

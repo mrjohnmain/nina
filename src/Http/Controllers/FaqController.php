@@ -3,6 +3,7 @@
 namespace MrJohnMain\Nina\Http\Controllers;
 
 use Illuminate\Http\Request;
+use MrJohnMain\Nina\Models\Faq;
 use Illuminate\Support\Facades\Validator;
 
 class FaqController extends Controller
@@ -14,8 +15,9 @@ class FaqController extends Controller
      */
     public function index()
     {
-        return view('nina::faq.index')
-                    ->with('title', 'Frequently Asked Questions')
-                    ->with('faqs', \MrJohnMain\Nina\Models\Faq::active()->sequenced()->get());
+        $view = view()->exists('faq.index') ? view('faq.index') : view('nina::faq.index');
+
+        return $view->with('title', 'Frequently Asked Questions')
+                    ->with('faqs', Faq::active()->sequenced()->get());
     }
 }

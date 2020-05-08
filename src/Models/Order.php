@@ -14,28 +14,28 @@ class Order extends Base
     protected $dates = ['shipped_at', 'charged_at', 'cancelled_at'];
 
     /*
-     * Payment relationsip
+     * Payment relationship
      */
     public function payments() {
         return $this->hasMany(Payment::class);
     }
 
     /*
-     * Item relationsip
+     * Item relationship
      */
     public function items() {
         return $this->hasMany(OrderItem::class);
     }
 
     /*
-     * Currency relationsip
+     * Currency relationship
      */
     public function currency() {
         return $this->belongsTo(Currency::class);
     }
 
     /*
-     * Voucher relationsip
+     * Voucher relationship
      */
     public function voucher() {
         return $this->belongsTo(Voucher::class);

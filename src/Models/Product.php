@@ -11,6 +11,7 @@ class Product extends Base
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\TempID;
     use \MrJohnMain\Nina\Traits\Imageable;
+    use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /**
@@ -25,21 +26,21 @@ class Product extends Base
     }
 
     /*
-     * Attribute relationsip
+     * Attribute relationship
      */
     public function attributes() {
         return $this->hasMany(ProductAttribute::class);
     }
 
     /*
-     * Option relationsip
+     * Option relationship
      */
     public function options() {
         return $this->hasMany(ProductOption::class);
     }
 
     /*
-     * Category relationsip
+     * Category relationship
      */
     public function categories() {
         return $this->belongsToMany(Category::class, 'product_categories');
@@ -131,14 +132,5 @@ class Product extends Base
                 }
             }
         }
-    }
-
-    /**
-     * Get by reference
-     * @param string $reference Reference
-     * @return \MrJohnMain\Nina\Models\Product
-     */
-    public static function getByReference($reference) {
-        return self::where('reference', $reference)->first();
     }
 }

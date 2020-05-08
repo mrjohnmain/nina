@@ -9,14 +9,14 @@ namespace MrJohnMain\Nina\Models;
 class LogCategory extends Base
 {
     /*
-     * User relationsip
+     * User relationship
      */
     public function user() {
         return $this->belongsTo(User::class)->withTrashed();
     }
 
     /*
-     * Category relationsip
+     * Category relationship
      */
     public function category() {
         return $this->belongsTo(Category::class)->withTrashed();

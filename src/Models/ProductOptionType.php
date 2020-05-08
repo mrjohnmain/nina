@@ -12,14 +12,14 @@ class ProductOptionType extends Base
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
-     * Product option relationsip
+     * Product option relationship
      */
     public function options() {
         return $this->hasMany(ProductOption::class);
     }
 
     /*
-     * Product option relationsip
+     * Product option relationship
      */
     public function values() {
         return $this->hasMany(ProductOptionTypeValue::class);

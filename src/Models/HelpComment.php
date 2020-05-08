@@ -14,7 +14,7 @@ class HelpComment extends Base
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
-     * Help relationsip
+     * Help relationship
      */
     public function help() {
         return $this->belongsTo(Help::class);

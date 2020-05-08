@@ -12,7 +12,7 @@ class Basket extends Base
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
-     * Item relationsip
+     * Item relationship
      */
     public function items() {
         return $this->hasMany(BasketItem::class);

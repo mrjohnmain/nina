@@ -14,16 +14,40 @@ class FormField extends Base
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
-     * Form relationsip
+     * Form relationship
      */
     public function form() {
         return $this->belongsTo(Form::class);
     }
 
     /*
-     * Response value relationsip
+     * Response value relationship
      */
     public function responseValues() {
         return $this->hasMany(ResponseValue::class);
+    }
+
+    /*
+     * Check if text
+     * @return boolean
+     */
+    public function isText() {
+        return $this->type == 'text';
+    }
+
+    /*
+     * Check if textarea
+     * @return boolean
+     */
+    public function isTextarea() {
+        return $this->type == 'textarea';
+    }
+
+    /*
+     * Check if checkbox
+     * @return boolean
+     */
+    public function isCheckbox() {
+        return $this->type == 'checkbox';
     }
 }

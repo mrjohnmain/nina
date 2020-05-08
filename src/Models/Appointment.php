@@ -17,7 +17,7 @@ class Appointment extends Base
     protected $dates = ['start_at', 'end_at', 'created_at', 'updated_at'];
 
     /*
-     * Calendar relationsip
+     * Calendar relationship
      */
     public function calendar() {
         return $this->belongsTo(Calendar::class);

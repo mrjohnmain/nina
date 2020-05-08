@@ -11,7 +11,7 @@ class Voucher extends Base
     use \MrJohnMain\Nina\Traits\Active;
 
     /*
-     * Order relationsip
+     * Order relationship
      */
     public function orders() {
         return $this->hasMany(ProductAttribute::class);

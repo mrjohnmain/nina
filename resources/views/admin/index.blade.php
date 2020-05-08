@@ -109,6 +109,32 @@
 
             @endif
 
+            @if(\MrJohnMain\Nina\Library\Component::use('form'))
+
+                <div class="menu-item col-lg-6 col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-{{ $colors[$index++] }}">
+                            <div class="row">
+                                <div class="col-sm-3">
+                                    <i class="fa fa-edit fa-5x"></i>
+                                </div>
+                                <div class="col-sm-9 text-right">
+                                    <div class="huge">{{ \MrJohnMain\Nina\Models\Form::count() }}</div>
+                                    <div>Forms</div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="{{ route('admin.form.index') }}">
+                            <div class="card-footer">
+                                <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
+                                View Details
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            @endif
+
         @endif
 
         @if(\MrJohnMain\Nina\Library\Component::use('page'))

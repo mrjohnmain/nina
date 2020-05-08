@@ -11,14 +11,14 @@ class OrderItem extends Base
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
-     * Order relationsip
+     * Order relationship
      */
     public function order() {
         return $this->belongsTo(Order::class);
     }
 
     /*
-     * Currency relationsip
+     * Currency relationship
      */
     public function currency() {
         return $this->belongsTo(Currency::class);

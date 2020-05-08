@@ -9,6 +9,7 @@ namespace MrJohnMain\Nina\Models;
 class Text extends Base
 {
     use \MrJohnMain\Nina\Traits\Ownable;
+    use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /**
@@ -17,15 +18,6 @@ class Text extends Base
      * @var string
      */
     protected $table = 'text';
-
-    /*
-     * Get from reference
-     * @param string $reference Reference
-     * @return \MrJohnMain\Nina\Models\Text
-     */
-    public static function fromReference($reference) {
-        return self::where('reference', $reference)->first();
-    }
 
     /*
      * Get text from reference

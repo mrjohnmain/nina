@@ -15,21 +15,21 @@ class ProductOption extends Base
     protected $temp_id;
 
     /*
-     * Product relationsip
+     * Product relationship
      */
     public function product() {
         return $this->belongsTo(Product::class);
     }
 
     /*
-     * Product option type relationsip
+     * Product option type relationship
      */
     public function type() {
         return $this->belongsTo(ProductOptionType::class);
     }
 
     /*
-     * Product option type relationsip
+     * Product option type relationship
      */
     public function value() {
         return $this->belongsTo(ProductOptionTypeValue::class);

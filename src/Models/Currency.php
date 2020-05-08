@@ -11,21 +11,21 @@ class Currency extends Base
     use \MrJohnMain\Nina\Traits\Active;
 
     /*
-     * Order relationsip
+     * Order relationship
      */
     public function orders() {
         return $this->hasMany(Order::class);
     }
 
     /*
-     * Order item relationsip
+     * Order item relationship
      */
     public function orderItems() {
         return $this->hasMany(OrderItem::class);
     }
 
     /*
-     * Payment relationsip
+     * Payment relationship
      */
     public function payments() {
         return $this->hasMany(Payment::class);

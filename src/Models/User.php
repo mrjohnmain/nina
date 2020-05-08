@@ -43,63 +43,63 @@ class User extends Authenticatable
     ];
 
     /*
-     * Address relationsip
+     * Address relationship
      */
     public function addresses() {
         return $this->hasMany(Address::class);
     }
 
     /*
-     * Basket relationsip
+     * Basket relationship
      */
     public function basket() {
         return $this->hasOne(Basket::class);
     }
 
     /*
-     * Order relationsip
+     * Order relationship
      */
     public function orders() {
         return $this->hasMany(Order::class);
     }
 
     /*
-     * Payment relationsip
+     * Payment relationship
      */
     public function payments() {
         return $this->hasMany(Payment::class);
     }
 
     /*
-     * Page relationsip
+     * Page relationship
      */
     public function pages() {
         return $this->hasMany(Page::class);
     }
 
     /*
-     * Post relationsip
+     * Post relationship
      */
     public function posts() {
         return $this->hasMany(Post::class);
     }
 
     /*
-     * Help relationsip
+     * Help relationship
      */
     public function help() {
         return $this->hasMany(Help::class)->orderBy('created_at', 'desc');
     }
 
     /*
-     * Open help relationsip
+     * Open help relationship
      */
     public function helpOpen() {
         return $this->help()->open();
     }
 
     /*
-     * Closed help relationsip
+     * Closed help relationship
      */
     public function helpClosed() {
         return $this->help()->closed();

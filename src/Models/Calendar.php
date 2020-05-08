@@ -15,14 +15,14 @@ class Calendar extends Base
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
-     * Appointment relationsip
+     * Appointment relationship
      */
     public function appointments() {
         return $this->hasMany(Appointment::class)->ordered();
     }
 
     /*
-     * Active appointment relationsip
+     * Active appointment relationship
      */
     public function activeAppointments() {
         return $this->appointments()->active();

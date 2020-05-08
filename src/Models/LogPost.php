@@ -9,14 +9,14 @@ namespace MrJohnMain\Nina\Models;
 class LogPost extends Base
 {
     /*
-     * User relationsip
+     * User relationship
      */
     public function user() {
         return $this->belongsTo(User::class)->withTrashed();
     }
 
     /*
-     * Post relationsip
+     * Post relationship
      */
     public function post() {
         return $this->belongsTo(Post::class)->withTrashed();

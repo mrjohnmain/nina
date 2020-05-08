@@ -11,7 +11,7 @@ class BasketItem extends Base
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
-     * Basket relationsip
+     * Basket relationship
      */
     public function basket() {
         return $this->belongsTo(Basket::class);

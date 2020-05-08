@@ -18,7 +18,7 @@ class ProductObserver
      */
     public function saving(Product $product)
     {
-        while(!$product->reference || Product::getByReference($product->reference)) {
+        while(!$product->reference || Product::findByReference($product->reference)) {
             $product->reference = substr(md5(mt_rand()), 0, 8);
         }
     }

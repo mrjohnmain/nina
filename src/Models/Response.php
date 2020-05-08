@@ -11,16 +11,28 @@ class Response extends Base
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
-     * Form relationsip
+     * Form relationship
      */
     public function form() {
         return $this->belongsTo(Form::class);
     }
 
     /*
-     * Response value relationsip
+     * Response value relationship
      */
     public function responseValues() {
         return $this->hasMany(ResponseValue::class);
+    }
+
+    /*
+     * Value for field
+     * @param \MrJohnMain\Nina\Models\FormField $field Field
+     * @return string
+     */
+    public function valueFor($field) {
+        if($response_value = $this->responseValues()->where('response_values.form_field_id', $field->id)->first())
+            return $response_value->value;
+
+        return '';
     }
 }

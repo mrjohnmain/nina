@@ -69,6 +69,12 @@ Route::group(['middleware' => ['web']], function() {
 
         });
 
+        Route::group(['middleware' => ['component:form']], function() {
+
+            Route::post('widget/{reference}/{id}', 'WidgetController@store')->name('widget.store');
+
+        });
+
         Route::group(['middleware' => ['component:category']], function() {
 
             Route::resource('category', CategoryController::class)->only(['index', 'show']);
@@ -200,6 +206,9 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('form/{id}/field/list', 'Admin\Form\FieldController@list')->name('form.field.list');
                     Route::resource('form.field', Admin\Form\FieldController::class);
+
+                    Route::get('form/{id}/response/list', 'Admin\Form\ResponseController@list')->name('form.response.list');
+                    Route::resource('form.response', Admin\Form\ResponseController::class)->only(['index', 'show', 'destroy']);
 
                 });
 

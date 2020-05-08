@@ -14,14 +14,14 @@ class Payment extends Base
     protected $dates = ['charged_at', 'refunded_at'];
 
     /*
-     * Order relationsip
+     * Order relationship
      */
     public function order() {
         return $this->belongsTo(Order::class);
     }
 
     /*
-     * Currency relationsip
+     * Currency relationship
      */
     public function currency() {
         return $this->belongsTo(Currency::class);

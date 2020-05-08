@@ -11,14 +11,14 @@ class Address extends Base
     use \MrJohnMain\Nina\Traits\Active;
 
     /*
-     * User relationsip
+     * User relationship
      */
     public function user() {
         return $this->belongsTo(User::class);
     }
 
     /*
-     * Order relationsip
+     * Order relationship
      */
     public function orders() {
         return $this->hasMany(Order::class);

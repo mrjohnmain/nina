@@ -27,7 +27,7 @@ trait Ownable {
     }
 
     /*
-     * User relationsip
+     * User relationship
      */
     public function user() {
         return $this->belongsTo(\MrJohnMain\Nina\Models\User::class);

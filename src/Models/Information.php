@@ -18,15 +18,6 @@ class Information extends Base
     protected $table = 'information';
 
     /*
-     * Get from reference
-     * @param string $reference Reference
-     * @return \MrJohnMain\Nina\Models\Text
-     */
-    public static function fromReference($reference) {
-        return self::where('reference', $reference)->first();
-    }
-
-    /*
      * Get text from reference
      * @param string $reference Reference
      * @return string

@@ -9,14 +9,14 @@ namespace MrJohnMain\Nina\Models;
 class LogProduct extends Base
 {
     /*
-     * User relationsip
+     * User relationship
      */
     public function user() {
         return $this->belongsTo(User::class)->withTrashed();
     }
 
     /*
-     * Product relationsip
+     * Product relationship
      */
     public function product() {
         return $this->belongsTo(Product::class)->withTrashed();

@@ -16,7 +16,7 @@ class LogAccess extends Base
     protected $table = 'log_access';
 
     /*
-     * User relationsip
+     * User relationship
      */
     public function user() {
         return $this->belongsTo(User::class)->withTrashed();

@@ -11,21 +11,21 @@ class VatRate extends Base
     use \MrJohnMain\Nina\Traits\Active;
 
     /*
-     * Product relationsip
+     * Product relationship
      */
     public function products() {
         return $this->hasMany(ProductAttribute::class);
     }
 
     /*
-     * Order item relationsip
+     * Order item relationship
      */
     public function orderItems() {
         return $this->hasMany(OrderItem::class);
     }
 
     /*
-     * Basket item relationsip
+     * Basket item relationship
      */
     public function basketItems() {
         return $this->hasMany(BasketItem::class);
