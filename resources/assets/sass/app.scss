@@ -91,6 +91,14 @@ th.narrow, td.narrow {
     color: #e3e3e3;
 }
 
+.modal.secondary {
+    z-index: 1100;
+}
+
+.modal.tertiary {
+    z-index: 1150;
+}
+
 .modal.secondary .modal-dialog .modal-content {
     margin: 50px -20px -50px 20px;
 }
@@ -179,4 +187,9 @@ label.btn.toggle-off {
 
 .modal-toggle {
     cursor: pointer !important;
+}
+
+input.hny {
+    position: fixed;
+    left: -1000000px;
 }

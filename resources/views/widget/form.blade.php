@@ -1,33 +1,47 @@
-{!! Form::open(['route' => ['widget.store', 'form', $form->id], 'method' => 'post', 'class' => 'form-submit widget-form']) !!}
+<div class="widget">
 
-    @foreach($form->activeFields as $field)
+    {!! Form::open(['route' => ['widget.store', 'form', $form->id], 'method' => 'post', 'class' => 'form-submit widget-form', 'data-hide-form' => 1, 'data-message-inline' => 1]) !!}
 
-        <div class="form-group">
+        {!! Form::text('hny', '', ['class' => 'hny']) !!}
 
-            <label>{{ $field->name }}</label>
+        @foreach($form->activeFields as $field)
 
-            @if($field->isText())
+            <div class="form-group">
 
-                {!! Form::text('field[' . $field->id . ']', '', ['placeholder' => $field->placeholder, 'class' => 'form-control', 'required' => 'required']) !!}
+                <label>{{ $field->name }}</label>
 
-            @elseif($field->isTextarea())
+                @if($field->isNumeric())
 
-                {!! Form::textarea('field[' . $field->id . ']', '', ['placeholder' => $field->placeholder, 'class' => 'form-control', 'required' => 'required']) !!}
+                    {!! Form::number('field[' . $field->id . ']', '', $field->attributes) !!}
 
-            @else
+                @elseif($field->isEmail())
 
-                {!! Form::checkbox('field[' . $field->id . ']', 1, false, ['class' => 'form-control', 'required' => 'required']) !!}
+                    {!! Form::email('field[' . $field->id . ']', '', $field->attributes) !!}
 
-            @endif
+                @elseif($field->isText())
+
+                    {!! Form::text('field[' . $field->id . ']', '', $field->attributes) !!}
+
+                @elseif($field->isTextarea())
+
+                    {!! Form::textarea('field[' . $field->id . ']', '', $field->attributes) !!}
+
+                @else
+
+                    {!! Form::checkbox('field[' . $field->id . ']', 1, false, $field->attributes) !!}
+
+                @endif
+
+            </div>
+
+        @endforeach
+
+        <div class="text-right margin-top">
+
+            {!! Form::submit('Submit', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 
-    @endforeach
+    {!! Form::close() !!}
 
-    <div class="text-right margin-top">
-
-        {!! Form::submit('Submit', ['class' => 'btn btn-md btn-primary']) !!}
-
-    </div>
-
-{!! Form::close() !!}
+</div>

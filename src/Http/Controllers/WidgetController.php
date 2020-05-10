@@ -4,6 +4,7 @@ namespace MrJohnMain\Nina\Http\Controllers;
 
 use Illuminate\Http\Request;
 use MrJohnMain\Nina\Models\Form;
+use MrJohnMain\Nina\Library\Widget;
 use MrJohnMain\Nina\Models\Response;
 use Illuminate\Support\Facades\Validator;
 
@@ -16,14 +17,8 @@ class WidgetController extends Controller
      */
     public function store(Request $request, $reference, $id)
     {
-        if($form = Form::find($id)) {
-
-            if(!$form->active)
-                abort(403);
-
-            if($response = Response::create($request->all())) {
-                return $this->sendSuccess();
-            }
+        if($message = Widget::process($reference, $id)) {
+            return $this->sendSuccess($message);
         }
 
         abort(404);

@@ -32,19 +32,58 @@
 
         </div>
 
-        <div class="form-group text-right">
-            <label>
-                {!! Form::hidden('required', 0) !!}
-                {!! Form::checkbox('required', 1, $field->required, ['title' => 'Required', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Required', 'data-off' => 'Required', 'autocomplete' => 'off']) !!}
-            </label>
+        <div class="row">
+
+            <div class="col-lg-6">
+
+                <div class="form-group">
+                    <label>
+                        {!! Form::hidden('email', 0) !!}
+                        {!! Form::checkbox('email', 1, $field->email, ['title' => 'Email', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Email', 'data-off' => 'Email', 'autocomplete' => 'off']) !!}
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="form-group text-right">
+                    <label>
+                        {!! Form::hidden('required', 0) !!}
+                        {!! Form::checkbox('required', 1, $field->required, ['title' => 'Required', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Required', 'data-off' => 'Required', 'autocomplete' => 'off']) !!}
+                    </label>
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="form-group text-right">
-            <label>
-                {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, $field->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-            </label>
+        <div class="row">
+
+            <div class="col-lg-6">
+
+                <div class="form-group">
+                    <label>
+                        {!! Form::hidden('numeric', 0) !!}
+                        {!! Form::checkbox('numeric', 1, $field->numeric, ['title' => 'Numeric', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Numeric', 'data-off' => 'Numeric', 'autocomplete' => 'off']) !!}
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="form-group text-right">
+                    <label>
+                        {!! Form::hidden('active', 0) !!}
+                        {!! Form::checkbox('active', 1, $field->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                    </label>
+                </div>
+
+            </div>
+
         </div>
+
     </div>
     <div class="modal-footer">
 

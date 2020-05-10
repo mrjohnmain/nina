@@ -256,6 +256,18 @@ function observeAdmin() {
             form.find('.reference-generate').val(reference);
         }
     });
+
+    $('.sortable').sortable({
+        update: function (event, ui) {
+
+            var data = $(this).sortable('serialize');
+            $.ajax({
+                data: data,
+                type: 'POST',
+                url: $(this).data('url')
+            });
+        }
+    });
 }
 
 window.prepareDropzone = function () {

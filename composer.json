@@ -64,7 +64,6 @@
             "MrJohnMain\\Nina\\": "src/"
         },
         "classmap": [
-            "database/seeds",
             "database/factories"
         ]
     },
@@ -72,7 +71,7 @@
     "prefer-stable": true,
     "scripts": {
         "post-install-cmd": [
-            "ln -s ../../../node_modules node_modules"
+            "ln -s ../../../node_modules node_modules",
             "php artisan clear-compiled",
             "php artisan optimize",
             "npm install",

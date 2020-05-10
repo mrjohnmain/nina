@@ -240,37 +240,59 @@ $().ready(function() {
                 }
             },
             error: function(response, text_response, xhr) {
-                if(response.message) {
-                    errorNoticePopup(response.message);
-                }
-                else if(response.responseJSON) {
-                    if(response.responseJSON.errors) {
-                        var errors = [];
+                processErrorResponse(response, text_response, xhr);
+            }
+        });
 
-                        $.each(response.responseJSON.errors, function(index, error_data) {
-                            errors = errors.concat(error_data);
-                        });
+        return false;
+    });
 
-                        errorNoticePopup(errors);
+    /*
+     * Handles widget form submission
+     */
+    $('body').on('submit', '.widget-form', function() {
+        var form = $(this);
+        var container = $(this).parents('.widget');
+
+        $.ajax({
+            type: $(this).attr('method'),
+            url: $(this).attr('action'),
+            data: $(this).serialize(),
+            success: function(response, text_response, xhr) {
+                if(xhr.status == 200 || response.success) {
+                    if(form.data('reset-form')) {
+                        form.trigger('reset');
                     }
-                    else if(response.responseJSON.message) {
-                        errorNoticePopup(response.responseJSON.message);
+
+                    if(form.data('hide-form')) {
+                        form.remove();
                     }
-                }
-                else if(response.responseText){
-                    var response_object = JSON.parse(response.responseText)
-                    if (response_object instanceof Array) {
-                        errorNoticePopup(response_object.join());
+
+                    if(form.data('hide-modal')) {
+                        form.parents('.modal').modal('hide');
                     }
-                    else if(response_object instanceof Object) {
-                        errorNoticePopup($.map(response_object, function(v) { return v; }));
+
+                    if(form.data('message-inline')) {
+                        container.append($('<h3>').append(response.message));
                     }
                     else {
-                        errorNoticePopup(response_object);
+                        successNoticePopup(response.message);
+                    }
+
+                    if(form.data('load')) {
+                        $.each(form.data('load').split(' '), function(index, selector) {
+                            loadAjax($(selector), function() {
+                                $('.admin-table').dataTable();
+                            });
+                        });
                     }
                 }
-                else
-                    errorNoticePopup('An error occurred');
+                else {
+                    errorResponse(response);
+                }
+            },
+            error: function(response, text_response, xhr) {
+                processErrorResponse(response, text_response, xhr);
             }
         });
 
@@ -729,3 +751,38 @@ window.onbeforeunload = function() {
         return 'You have unsaved changes. Are you sure you wish to continue.';
     }
 };
+
+window.processErrorResponse = function(response, text_response, xhr) {
+    if(response.message) {
+        errorNoticePopup(response.message);
+    }
+    else if(response.responseJSON) {
+        if(response.responseJSON.errors) {
+            var errors = [];
+
+            $.each(response.responseJSON.errors, function(index, error_data) {
+                errors = errors.concat(error_data);
+            });
+
+            errorNoticePopup(errors);
+        }
+        else if(response.responseJSON.message) {
+            errorNoticePopup(response.responseJSON.message);
+        }
+    }
+    else if(response.responseText){
+        var response_object = JSON.parse(response.responseText)
+        if (response_object instanceof Array) {
+            errorNoticePopup(response_object.join());
+        }
+        else if(response_object instanceof Object) {
+            errorNoticePopup($.map(response_object, function(v) { return v; }));
+        }
+        else {
+            errorNoticePopup(response_object);
+        }
+    }
+    else {
+        errorNoticePopup('An error occurred');
+    }
+}

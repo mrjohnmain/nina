@@ -23,10 +23,25 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
 
     /**
      * Process any submission logic
-     * @return boolean
+     * @return \MrJohnMain\Nina\Models\Response|false
      */
     public function process() {
+        if($response = $this->form->responses()->create([])) {
 
+            //Handle honeypot
+            if(request()->hny)
+                return 'Your ' . $this->form->name . ' Submission has been received';
+
+            foreach (request()->field as $id => $value) {
+                $response->responseValues()->create(['form_field_id' => $id, 'value' => $value]);
+            }
+
+            \MrJohnMain\Nina\Helpers\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Widget\Form($response));
+
+            return 'Your ' . $this->form->name . ' Submission has been received';
+        }
+
+        return false;
     }
 
     /**
@@ -40,11 +55,16 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
     }
 
     /**
-     * Load by reference
+     * Load by reference or ID
      * @return string
      */
     public static function load($reference) {
-        if($form = \MrJohnMain\Nina\Models\Form::findByReference($reference))
+        if(is_numeric($reference))
+            $form = \MrJohnMain\Nina\Models\Form::find($reference);
+        else
+            $form = \MrJohnMain\Nina\Models\Form::findByReference($reference);
+
+        if($form)
             return with(new self($form));
 
         return false;

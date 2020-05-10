@@ -64,6 +64,10 @@
 
                     </div>
 
+                    <div class="form-text text-muted">
+                        Drag fields to re-order
+                    </div>
+
                     <ul class="text-right">
                         
                         {!! link_to_route('admin.form.field.create', 'Add New', [$form->id], ['title' => 'Click to create new Field', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-2']) !!}

@@ -36,6 +36,22 @@ class FormField extends Base
     }
 
     /*
+     * Check if email
+     * @return boolean
+     */
+    public function isEmail() {
+        return $this->type == 'text' && $this->email;
+    }
+
+    /*
+     * Check if numeric
+     * @return boolean
+     */
+    public function isNumeric() {
+        return $this->type == 'text' && $this->numeric;
+    }
+
+    /*
      * Check if textarea
      * @return boolean
      */
@@ -49,5 +65,18 @@ class FormField extends Base
      */
     public function isCheckbox() {
         return $this->type == 'checkbox';
+    }
+
+    /*
+     * Get attributes
+     * @return string
+     */
+    public function getAttributesAttribute() {
+        $attributes = ['placeholder' => $this->placeholder, 'class' => 'form-control'];
+
+        if($this->required)
+            $attributes['required'] = 'required';
+
+        return $attributes;
     }
 }

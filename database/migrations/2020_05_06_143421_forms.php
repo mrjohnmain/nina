@@ -33,6 +33,8 @@ class Forms extends Migration
             $table->string('type')->default('text');
             $table->text('content')->nullable();
             $table->boolean('required')->default(false);
+            $table->boolean('numeric')->default(false);
+            $table->boolean('email')->default(false);
             $table->boolean('active')->default(false);
             $table->integer('sequence')->default(0);
             $table->timestamps();

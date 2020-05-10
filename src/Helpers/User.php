@@ -9,6 +9,6 @@ class User
      * @return \MrJohnMain\Nina\Models\User
      */
     public static function admin() {
-        return \MrJohnMain\Nina\Models\User::where('admin', true)->first();
+        return \MrJohnMain\Nina\Models\User::where('level', '>', 1)->first();
     }
 }

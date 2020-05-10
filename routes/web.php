@@ -205,6 +205,7 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('form', Admin\FormController::class);
 
                     Route::get('form/{id}/field/list', 'Admin\Form\FieldController@list')->name('form.field.list');
+                    Route::any('form/{id}/field/sort', 'Admin\Form\FieldController@sort')->name('form.field.sort');
                     Route::resource('form.field', Admin\Form\FieldController::class);
 
                     Route::get('form/{id}/response/list', 'Admin\Form\ResponseController@list')->name('form.response.list');

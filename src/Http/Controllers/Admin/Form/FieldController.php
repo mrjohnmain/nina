@@ -41,6 +41,23 @@ class FieldController extends \MrJohnMain\Nina\Http\Controllers\Controller
     }
 
     /**
+     * Sort the fields
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function sort(Request $request) {
+        if($request->field && is_array($request->field)) {
+            foreach($request->field as $index => $field_id) {
+                FormField::where('id', $field_id)->update(['sequence' => $index + 1]);
+            }
+
+            return $this->sendSuccess('Fields reordered');
+        }
+
+        return $this->sendFailure('Invalid data');
+    }
+
+    /**
      * Create a record
      *
      * @return \Illuminate\Contracts\Support\Renderable

@@ -1,13 +1,10 @@
 <div class="modal-header">
-    <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
+    <h4 class="modal-title" id="generic-label">{{ $title }} - {{ $response->created_at->format('d/m/Y H:i') }}</h4>
     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
         <span aria-hidden="true">&times;</span>
     </button>
 </div>
 <div class="modal-body">
-
-    <h2>{{ $response->created_at->format('d/m/Y H:i') }}</h2>
-    <h3>{{ $response->ip }}</h3>
 
     @foreach($form->activeFields as $field)
 
@@ -32,6 +29,13 @@
         </div>
 
     @endforeach
+
+    <div class="form-group text-right">
+
+        <strong>IP</strong>
+        {{ $response->ip }}
+
+    </div>
 
 </div>
 <div class="modal-footer">
