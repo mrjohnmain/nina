@@ -16,16 +16,4 @@ class Information extends Base
      * @var string
      */
     protected $table = 'information';
-
-    /*
-     * Get text from reference
-     * @param string $reference Reference
-     * @return string
-     */
-    public static function textFromReference($reference) {
-        if($text = self::where('reference', $reference)->where('active', true)->first())
-            return $text->content;
-
-        return '';
-    }
 }

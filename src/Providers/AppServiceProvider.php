@@ -87,5 +87,9 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Carbon', 'Carbon\Carbon');
         $loader->alias('Controller', 'Illuminate\Routing\Controller');
         $loader->alias('Widget', \MrJohnMain\Nina\Library\Widget::class);
+        $loader->alias('Information', \MrJohnMain\Nina\Library\Information::class);
+        $loader->alias('Text', \MrJohnMain\Nina\Library\Text::class);
+        
+        $loader->alias('Calendar', \MrJohnMain\Nina\Models\Calendar::class);
     }
 }

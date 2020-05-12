@@ -26,11 +26,14 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
      * @return \MrJohnMain\Nina\Models\Response|false
      */
     public function process() {
-        if($response = $this->form->responses()->create([])) {
 
-            //Handle honeypot
-            if(request()->hny)
-                return 'Your ' . $this->form->name . ' Submission has been received';
+        $message = 'Thank you. Your ' . $this->form->name . ' Submission has been received.';
+
+        //Handle honeypot
+        if(request()->hny)
+            return $message;
+
+        if($response = $this->form->responses()->create([])) {
 
             foreach (request()->field as $id => $value) {
                 $response->responseValues()->create(['form_field_id' => $id, 'value' => $value]);
@@ -38,7 +41,7 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
 
             \MrJohnMain\Nina\Helpers\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Widget\Form($response));
 
-            return 'Your ' . $this->form->name . ' Submission has been received';
+            return $message;
         }
 
         return false;

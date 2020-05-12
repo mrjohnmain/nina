@@ -1,6 +1,6 @@
 <?php
 
-namespace MrJohnMain\Nina\Helpers;
+namespace MrJohnMain\Nina\Library;
 
 class Text
 {

@@ -196,18 +196,6 @@ $().ready(function() {
         $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
     });
 
-    $('.sortable').sortable({
-        update: function (event, ui) {
-
-            var data = $(this).sortable('serialize');
-            $.ajax({
-                data: data,
-                type: 'POST',
-                url: $(this).data('url')
-            });
-        }
-    });
-
     /*
      * Handles ajax form submission
      */
@@ -254,6 +242,8 @@ $().ready(function() {
         var form = $(this);
         var container = $(this).parents('.widget');
 
+        form.find('input[type=submit]').prop('disabled', true);
+
         $.ajax({
             type: $(this).attr('method'),
             url: $(this).attr('action'),
@@ -273,7 +263,7 @@ $().ready(function() {
                     }
 
                     if(form.data('message-inline')) {
-                        container.append($('<h3>').append(response.message));
+                        container.append($('<div>').addClass('message').append(response.message));
                     }
                     else {
                         successNoticePopup(response.message);
