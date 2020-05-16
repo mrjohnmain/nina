@@ -12,6 +12,8 @@ class Post extends Base
     use \MrJohnMain\Nina\Traits\TempID;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \MrJohnMain\Nina\Traits\Contentable;
+    use \MrJohnMain\Nina\Traits\Publishable;
+    use \MrJohnMain\Nina\Traits\Referenceable;
     use \MrJohnMain\Nina\Traits\Imageable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 

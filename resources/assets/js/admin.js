@@ -33,6 +33,12 @@ $().ready(function() {
         prepareDropzone();
         observeAdmin();
 
+        $(this).find('.select2-hidden-accessible').select2('destroy');
+
+        $(this).find('select').not('.select-plain, .select-tags, .select2-hidden-accessible').select2({
+            dropdownParent: $(this)
+        });
+
         $('.tab-auto a:first').tab('show');
     });
 

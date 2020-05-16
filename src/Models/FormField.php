@@ -77,6 +77,11 @@ class FormField extends Base
         if($this->required)
             $attributes['required'] = 'required';
 
+        if($this->isTextarea()) {
+            $attributes['rows'] = 1;
+            $attributes['cols'] = null;
+        }
+
         return $attributes;
     }
 }

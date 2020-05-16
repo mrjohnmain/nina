@@ -1,0 +1,45 @@
+<?php
+
+namespace MrJohnMain\Nina\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use MrJohnMain\Nina\Models\Post;
+
+class PostController extends Controller
+{
+    /**
+     * Post index page
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function index()
+    {
+        $view = view()->exists('post.index') ? view('post.index') : view('nina::post.index');
+
+        return $view->with('title', 'Posts')
+                    ->with('posts', Post::live()->active()->orderBy('published_at', 'desc')->simplePaginate(15));
+    }
+
+    /**
+     * Show post
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function show(Request $request, $id)
+    {
+        if(is_numeric($id))
+            $post = Post::find($id);
+        else
+            $post = Post::findByReference($id);
+
+        if($post) {
+            $view = view()->exists('post.show') ? view('post.show') : view('nina::post.show');
+
+            return $view->with('title', $post->name)
+                        ->with('post', $post);
+        }
+
+        abort(404);
+    }
+}

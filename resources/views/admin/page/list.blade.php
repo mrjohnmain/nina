@@ -6,6 +6,7 @@
                 <th>Reference</th>
                 <th>Edited</th>
                 <th class="narrow">Active</th>
+                <th class="narrow"></th>
             </tr>
         </thead>
         <tfoot>
@@ -14,6 +15,7 @@
                 <th>Reference</th>
                 <th>Edited</th>
                 <th>Active</th>
+                <th class="narrow"></th>
             </tr>
         </tfoot>
         <tbody>
@@ -25,6 +27,11 @@
                     <td>{{ $page->reference }}</td>
                     <td>{{ $page->updated_at->format('d/m/Y H:i') }}</td>
                     <td class="center"><i class="far fa-{{ $page->active ? 'check-' : '' }}square" title="{{ $page->active ? 'Active' : 'Inactive' }}"></i>
+                    </td>
+                    <td>
+                        <a href="{{ route('admin.page.destroy', [$page->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Page" data-type="page" data-load=".page-list">
+                            <i class="fa fa-trash"></i>
+                        </a>
                     </td>
                 </tr>
 

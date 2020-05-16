@@ -18,7 +18,7 @@ class ArticleController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         return view('nina::admin.article.index')
                     ->with('title', 'Articles')
-                    ->with('articles', Article::active()->orderBy('name', 'asc')->get());
+                    ->with('articles', Article::orderBy('name', 'asc')->get());
     }
 
     /**
@@ -29,7 +29,7 @@ class ArticleController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function list()
     {
         return view('nina::admin.article.list')
-                    ->with('articles', Article::active()->orderBy('name', 'asc')->get());
+                    ->with('articles', Article::orderBy('name', 'asc')->get());
     }
 
     /**

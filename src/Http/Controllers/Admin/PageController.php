@@ -18,7 +18,7 @@ class PageController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         return view('nina::admin.page.index')
                     ->with('title', 'Pages')
-                    ->with('pages', Page::active()->orderBy('name', 'asc')->get());
+                    ->with('pages', Page::orderBy('name', 'asc')->get());
     }
 
     /**
@@ -29,7 +29,7 @@ class PageController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function list()
     {
         return view('nina::admin.page.list')
-                    ->with('pages', Page::active()->orderBy('name', 'asc')->get());
+                    ->with('pages', Page::orderBy('name', 'asc')->get());
     }
 
     /**
@@ -52,7 +52,6 @@ class PageController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function store(PageRequest $request)
     {
         if($page = Page::create($request->all())) {
-            $page->categories()->sync($request->category_id ?: []);
             $page->saveImages($request);
 
             return $this->sendSuccess('The Page has been created');
@@ -103,7 +102,6 @@ class PageController extends \MrJohnMain\Nina\Http\Controllers\Controller
         if($page = Page::find($page_id)) {
 
             if($page->update($request->all())) {
-                $page->categories()->sync($request->category_id ?: []);
                 $page->saveImages($request);
 
                 return $this->sendSuccess('The Page has been updated');

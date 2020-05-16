@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.form.field.update', $form->id, $field->id], 'method' => 'put', 'class' => 'form-field-update ajax-form', 'data-load' => '.form-list']) !!}
+{!! Form::open(['route' => ['admin.form.field.update', $form->id, $field->id], 'method' => 'put', 'class' => 'form-field-update ajax-form', 'data-load' => '.field-list']) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>

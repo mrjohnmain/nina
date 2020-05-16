@@ -4,6 +4,7 @@ namespace MrJohnMain\Nina\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use MrJohnMain\Nina\Models\Basket;
 use MrJohnMain\Nina\Http\Requests\Basket as BasketRequest;
 
 class BasketController extends Controller
@@ -15,8 +16,9 @@ class BasketController extends Controller
      */
     public function index()
     {
-        return view('nina::basket.index')
-                    ->with('title', 'My Basket')
+        $view = view()->exists('basket.index') ? view('basket.index') : view('nina::basket.index');
+
+        return $view->with('title', 'My Basket')
                     ->with('baskets', $this->active_user->basket);
     }
 
@@ -30,7 +32,7 @@ class BasketController extends Controller
         if(!\Auth::user()->canAddBasket())
             abort(403);
 
-        $basket = \MrJohnMain\Nina\Models\Basket::createFresh();
+        $basket = Basket::createFresh();
 
         return redirect()->route('basket.edit', $basket->id);
     }
@@ -45,7 +47,7 @@ class BasketController extends Controller
         if(!\Auth::user()->canAddBasket())
             abort(403);
 
-        if($basket = \MrJohnMain\Nina\Models\Basket::create($request->all())) {
+        if($basket = Basket::create($request->all())) {
             return $this->sendResponse($basket->attributesToArray());
         }
 
@@ -59,7 +61,7 @@ class BasketController extends Controller
      */
     public function show(Request $request, $basket_id)
     {
-        if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
+        if($basket = Basket::find($basket_id)) {
             if(!$basket->isAuthorised())
                 abort(403);
 
@@ -84,7 +86,7 @@ class BasketController extends Controller
         ini_set('memory_limit', '1000M');
         ini_set('max_execution_time', 600);
 
-        if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
+        if($basket = Basket::find($basket_id)) {
             if(!$basket->isAuthorised())
                 abort(403);
 
@@ -102,7 +104,7 @@ class BasketController extends Controller
      */
     public function edit(Request $request, $basket_id)
     {
-        if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
+        if($basket = Basket::find($basket_id)) {
             if(!$basket->isAuthorised())
                 abort(403);
 
@@ -121,7 +123,7 @@ class BasketController extends Controller
      */
     public function update(BasketRequest $request, $basket_id)
     {
-        if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
+        if($basket = Basket::find($basket_id)) {
             if(!$basket->isAuthorised())
                 abort(403);
 
@@ -147,7 +149,7 @@ class BasketController extends Controller
      */
     public function destroy(Request $request, $basket_id)
     {
-        if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
+        if($basket = Basket::find($basket_id)) {
             if(!$basket->isAuthorised())
                 abort(403);
 

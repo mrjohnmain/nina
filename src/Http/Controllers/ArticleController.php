@@ -15,9 +15,10 @@ class ArticleController extends Controller
      */
     public function index()
     {
-        return view('nina::article.index')
-                    ->with('title', 'Articles')
-                    ->with('articles', Article::active()->simplePaginate(15));
+        $view = view()->exists('article.index') ? view('article.index') : view('nina::article.index');
+
+        return $view->with('title', 'Articles')
+                    ->with('articles', Article::live()->active()->orderBy('published_at', 'desc')simplePaginate(15));
     }
 
     /**
@@ -27,12 +28,18 @@ class ArticleController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if($article = Article::find($id)) {
+        if(is_numeric($id))
+            $article = Page::find($id);
+        else
+            $article = Page::findByReference($id);
+
+        if($article) {
+            $view = view()->exists('article.show') ? view('article.show') : view('nina::article.show');
+
             if(!$article->isAuthorised())
                 abort(403);
             
-            return view('nina::article.show')
-                        ->with('title', $article->name)
+            return $view->with('title', $article->name)
                         ->with('article', $article);
         }
 

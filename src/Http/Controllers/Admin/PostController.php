@@ -18,7 +18,7 @@ class PostController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         return view('nina::admin.post.index')
                     ->with('title', 'Posts')
-                    ->with('posts', Post::active()->orderBy('name', 'asc')->get());
+                    ->with('posts', Post::orderBy('name', 'asc')->get());
     }
 
     /**
@@ -29,7 +29,7 @@ class PostController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function list()
     {
         return view('nina::admin.post.list')
-                    ->with('posts', Post::active()->orderBy('name', 'asc')->get());
+                    ->with('posts', Post::orderBy('name', 'asc')->get());
     }
 
     /**

@@ -4,6 +4,7 @@ namespace MrJohnMain\Nina\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use MrJohnMain\Nina\Models\Category;
 
 class CategoryController extends Controller
 {
@@ -17,7 +18,7 @@ class CategoryController extends Controller
         $view = view()->exists('category.index') ? view('category.index') : view('nina::category.index');
 
         return $view->with('title', 'Categories')
-                    ->with('categorys', \MrJohnMain\Nina\Models\Category::active()->get());
+                    ->with('categories', Category::active()->get());
     }
 
     /**
@@ -27,7 +28,7 @@ class CategoryController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if($category =  \MrJohnMain\Nina\Models\Category::find($id)) {
+        if($category = \Category::find($id)) {
             if(!$category->active)
                 abort(403);
 

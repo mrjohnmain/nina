@@ -335,6 +335,8 @@ $().ready(function() {
             $('body').addClass('modal-open');
         }
     });
+
+    autosize($('textarea'));
 });
 
 window.confirmCallback = function (message, cb, href) {

@@ -27,7 +27,7 @@
 
         @endif
 
-        @if($text = __(\Route::currentRouteName()))
+        @if($text = __('nina::' . \Route::currentRouteName()))
 
             <div class="form-text text-muted">
 

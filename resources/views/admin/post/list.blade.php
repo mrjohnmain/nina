@@ -7,6 +7,7 @@
                 <th>Edited</th>
                 <th>Published</th>
                 <th class="narrow">Active</th>
+                <th class="narrow"></th>
             </tr>
         </thead>
         <tfoot>
@@ -16,6 +17,7 @@
                 <th>Edited</th>
                 <th>Published</th>
                 <th>Active</th>
+                <th class="narrow"></th>
             </tr>
         </tfoot>
         <tbody>
@@ -28,6 +30,11 @@
                     <td>{{ $post->updated_at->format('d/m/Y H:i') }}</td>
                     <td>{{ $post->published_at ? $post->published_at->format('d/m/Y H:i') : '' }}</td>
                     <td class="center"><i class="far fa-{{ $post->active ? 'check-' : '' }}square" title="{{ $post->active ? 'Active' : 'Inactive' }}"></i>
+                    </td>
+                    <td>
+                        <a href="{{ route('admin.post.destroy', [$post->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Post" data-type="post" data-load=".post-list">
+                            <i class="fa fa-trash"></i>
+                        </a>
                     </td>
                 </tr>
 

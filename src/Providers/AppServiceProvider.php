@@ -55,7 +55,7 @@ class AppServiceProvider extends ServiceProvider
         $router->aliasMiddleware('admin', \MrJohnMain\Nina\Http\Middleware\Admin::class);
         $router->aliasMiddleware('super', \MrJohnMain\Nina\Http\Middleware\Super::class);
 
-        $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'nina');
+        $this->loadTranslationsFrom(__DIR__ . '/../../resources/lang', 'nina');
 
         \MrJohnMain\Nina\Models\Category::observe(\MrJohnMain\Nina\Observers\CategoryObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ProductObserver::class);
@@ -88,8 +88,12 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Controller', 'Illuminate\Routing\Controller');
         $loader->alias('Widget', \MrJohnMain\Nina\Library\Widget::class);
         $loader->alias('Information', \MrJohnMain\Nina\Library\Information::class);
+        $loader->alias('Setting', \MrJohnMain\Nina\Library\Setting::class);
         $loader->alias('Text', \MrJohnMain\Nina\Library\Text::class);
+        $loader->alias('Util', \MrJohnMain\Nina\Library\Util::class);
         
         $loader->alias('Calendar', \MrJohnMain\Nina\Models\Calendar::class);
+        $loader->alias('Page', \MrJohnMain\Nina\Models\Page::class);
+        $loader->alias('Post', \MrJohnMain\Nina\Models\Post::class);
     }
 }
