@@ -1,4 +1,4 @@
-@extends('nina::layouts.app')
+@extends(view()->exists('layouts.app') ? 'layouts.app' : 'nina::layouts.app')
 
 @section('sidebar-content')
 
