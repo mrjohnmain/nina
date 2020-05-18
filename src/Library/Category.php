@@ -13,7 +13,6 @@ class Category
      * @return string
      */
     public static function article() {
-        return \MrJohnMain\Nina\Library\Util::parse(\MrJohnMain\Nina\Models\Text::textFromReference($reference));
     }
 
     /*
@@ -21,7 +20,6 @@ class Category
      * @return string
      */
     public static function post() {
-        return self::embed(\Route::currentRouteName());
     }
 
     /*
