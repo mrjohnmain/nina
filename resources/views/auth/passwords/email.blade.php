@@ -53,7 +53,7 @@
 
                 <div class="card-body">
                     
-                    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('password-email') !!}</p>
+                    {!! Text::embed('auth.password-email') !!}
 
                 </div>
 

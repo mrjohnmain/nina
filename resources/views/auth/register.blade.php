@@ -120,7 +120,7 @@
 
                 <div class="card-body">
                     
-                    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('register') !!}</p>
+                    {!! Text::embed('auth.register') !!}
 
                 </div>
 

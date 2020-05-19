@@ -14,6 +14,7 @@ class Article extends Base
     use \MrJohnMain\Nina\Traits\Fileable;
     use \MrJohnMain\Nina\Traits\Imageable;
     use \MrJohnMain\Nina\Traits\Contentable;
+    use \MrJohnMain\Nina\Traits\Publishable;
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 

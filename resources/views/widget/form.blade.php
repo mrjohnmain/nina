@@ -1,6 +1,6 @@
 <div class="widget">
 
-    {!! Form::open(['route' => ['widget.store', 'form', $form->id], 'method' => 'post', 'class' => 'form-submit widget-form', 'data-hide-form' => 1, 'data-message-inline' => 1]) !!}
+    {!! Form::open(['route' => ['widget.store', ['form', $form->id]], 'method' => 'post', 'class' => 'form-submit widget-form', 'data-hide-form' => 1, 'data-message-inline' => 1]) !!}
 
         {!! Form::text('hny', '', ['class' => 'hny']) !!}
 

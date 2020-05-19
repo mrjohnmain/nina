@@ -70,7 +70,7 @@
 
                 <div class="card-body">
                     
-                    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('password-set') !!}</p>
+                    {!! Text::embed('auth.password-set') !!}
 
                 </div>
 

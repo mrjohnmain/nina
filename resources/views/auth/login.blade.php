@@ -80,7 +80,7 @@
 
                 <div class="card-body">
                     
-                    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('login') !!}</p>
+                    {!! Text::embed('auth.login') !!}
 
                 </div>
 
