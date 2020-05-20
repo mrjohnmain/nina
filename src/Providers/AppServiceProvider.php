@@ -86,11 +86,13 @@ class AppServiceProvider extends ServiceProvider
         $loader = \Illuminate\Foundation\AliasLoader::getInstance();
         $loader->alias('Carbon', 'Carbon\Carbon');
         $loader->alias('Controller', 'Illuminate\Routing\Controller');
+        $loader->alias('Article', \MrJohnMain\Nina\Library\Article::class);
         $loader->alias('Widget', \MrJohnMain\Nina\Library\Widget::class);
         $loader->alias('Information', \MrJohnMain\Nina\Library\Information::class);
         $loader->alias('Setting', \MrJohnMain\Nina\Library\Setting::class);
         $loader->alias('Text', \MrJohnMain\Nina\Library\Text::class);
         $loader->alias('Util', \MrJohnMain\Nina\Library\Util::class);
+        $loader->alias('Category', \MrJohnMain\Nina\Library\Category::class);
         
         $loader->alias('Calendar', \MrJohnMain\Nina\Models\Calendar::class);
         $loader->alias('Page', \MrJohnMain\Nina\Models\Page::class);

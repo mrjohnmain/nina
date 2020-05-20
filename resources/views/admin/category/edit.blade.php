@@ -1,6 +1,6 @@
 {!! Form::open(['route' => ['admin.category.update', $category->id], 'method' => 'put', 'class' => 'category-update ajax-form', 'data-load' => '.category-list']) !!}
 
-    {!! Form::hidden('id', $category->id) !!
+    {!! Form::hidden('id', $category->id) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
@@ -18,7 +18,7 @@
 
         <div class="form-group">
 
-            {!! Form::textarea('content', $category->content, ['placeholder' => 'Content', 'class' => 'form-control']) !!}
+            {!! Form::textarea('content', $category->content, ['placeholder' => 'Content', 'class' => 'form-control', 'rows' => 1, 'cols' => null]) !!}
 
         </div>
 
@@ -28,11 +28,36 @@
 
         </div>
 
-        <div class="form-group text-right">
+        <div class="form-group">
+
+            <div class="float-right">
+                <label>
+                    {!! Form::hidden('posts', 0) !!}
+                    {!! Form::checkbox('posts', 1, $category->posts, ['title' => 'Posts', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Posts', 'data-off' => 'Posts', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
             <label>
-                {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, $category->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                {!! Form::hidden('articles', 0) !!}
+                {!! Form::checkbox('articles', 1, $category->articles, ['title' => 'Articles', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Articles', 'data-off' => 'Articles', 'autocomplete' => 'off']) !!}
             </label>
+
+        </div>
+
+        <div class="form-group">
+
+            <div class="float-right">
+                <label>
+                    {!! Form::hidden('active', 0) !!}
+                    {!! Form::checkbox('active', 1, $category->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
+            <label>
+                {!! Form::hidden('products', 0) !!}
+                {!! Form::checkbox('products', 1, $category->products, ['title' => 'Products', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Products', 'data-off' => 'Products', 'autocomplete' => 'off']) !!}
+            </label>
+
         </div>
 
         <div class="form-text text-muted text-right">

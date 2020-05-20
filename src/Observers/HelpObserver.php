@@ -18,6 +18,6 @@ class HelpObserver
      */
     public function created(Help $help)
     {
-        Helper\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Admin\Help($help));
+        \MrJohnMain\Nina\Helpers\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Admin\Help($help));
     }
 }

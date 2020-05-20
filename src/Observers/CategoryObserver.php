@@ -11,6 +11,18 @@ use MrJohnMain\Nina\Models\Category;
 class CategoryObserver
 {
     /**
+     * Handle the category "saving" event.
+     *
+     * @param  \MrJohnMain\Nina\Models\Category  $category
+     * @return void
+     */
+    public function saving(Category $category)
+    {
+        if(!$category->parent_id)
+            $category->parent_id = null;
+    }
+
+    /**
      * Handle the category "created" event.
      *
      * @param  \MrJohnMain\Nina\Models\Category  $category

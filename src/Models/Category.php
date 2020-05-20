@@ -10,6 +10,7 @@ class Category extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Orderable;
+    use \MrJohnMain\Nina\Traits\Sequenced;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /**

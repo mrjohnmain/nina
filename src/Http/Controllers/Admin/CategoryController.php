@@ -22,6 +22,17 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
     }
 
     /**
+     * Show the FAQ list.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function list()
+    {
+        return view('nina::admin.category.list')
+                    ->with('categories', Category::active()->orderBy('sequence', 'asc')->get());
+    }
+
+    /**
      * Display selector
      *
      * @return \Illuminate\Contracts\Support\Renderable
