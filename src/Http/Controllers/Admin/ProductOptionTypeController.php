@@ -16,7 +16,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
      */
     public function index()
     {
-        return view('nina::admin.product.index')
+        return view('nina::admin.product-option-type.index')
                     ->with('title', 'Product Option Types')
                     ->with('product_option_types', ProductOptionType::active()->orderBy('name', 'asc')->get());
     }
@@ -27,7 +27,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
      */
     public function list()
     {
-        return view('nina::admin.product.list')
+        return view('nina::admin.product-option-type.list')
                     ->with('product_option_types', ProductOptionType::active()->orderBy('name', 'asc')->get());
     }
 
@@ -38,7 +38,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
      */
     public function create(Request $request)
     {
-        return view('nina::admin.product.create')
+        return view('nina::admin.product-option-type.create')
                     ->with('title', 'Create New Product Option Type')
                     ->with('product_option_type', new \MrJohnMain\Nina\Models\ProductOptionType);
     }
@@ -48,7 +48,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function store(ProductRequest $request)
+    public function store(ProductOptionTypeRequest $request)
     {
         if($product_option_type = ProductOptionType::create($request->all())) {
             return $this->sendSuccess('The Product Option Type has been created');
@@ -64,13 +64,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
      */
     public function show(Request $request, $product_option_type_id)
     {
-        if($product_option_type = ProductOptionType::find($product_option_type_id)) {
-            return view('nina::admin.product.show')
-                        ->with('title', 'Editing ' . $product_option_type->name)
-                        ->with('product_option_type', $product_option_type);
-        }
-
-        abort(404);
+        return $this->edit($request, $product_option_type_id);
     }
 
     /**
@@ -81,7 +75,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
     public function edit(Request $request, $product_option_type_id)
     {
         if($product_option_type = ProductOptionType::find($product_option_type_id)) {
-            return view('nina::admin.product.edit')
+            return view('nina::admin.product-option-type.edit')
                         ->with('title', 'Editing ' . $product_option_type->name)
                         ->with('product', $product_option_type);
         }
@@ -94,7 +88,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function update(ProductRequest $request, $product_option_type_id)
+    public function update(ProductOptionTypeRequest $request, $product_option_type_id)
     {
         if($product_option_type = ProductOptionType::find($product_option_type_id)) {
 

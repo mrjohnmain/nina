@@ -10,7 +10,13 @@
 
         <div class="form-group">
 
-            {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control']) !!}
+            {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control reference-source']) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            {!! Form::text('reference', '', ['placeholder' => 'Reference', 'class' => 'form-control reference-generate', 'required' => 'required']) !!}
 
         </div>
 

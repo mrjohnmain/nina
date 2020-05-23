@@ -26,8 +26,8 @@ class CreateSiteInfoTables extends Migration
         });
 
         \MrJohnMain\Nina\Models\Information::create(['name' => 'Site Name', 'reference' => 'site-name', 'content' => '', 'active' => true]);
-        \MrJohnMain\Nina\Models\Information::(['name' => 'Site Tag Line', 'reference' => 'site-tag-line', 'content' => '', 'active' => true]);
-        \MrJohnMain\Nina\Models\Information::(['name' => 'Site Description', 'reference' => 'site-description', 'content' => '', 'active' => true]);
+        \MrJohnMain\Nina\Models\Information::create(['name' => 'Site Tag Line', 'reference' => 'site-tag-line', 'content' => '', 'active' => true]);
+        \MrJohnMain\Nina\Models\Information::create(['name' => 'Site Description', 'reference' => 'site-description', 'content' => '', 'active' => true]);
     }
 
     /**

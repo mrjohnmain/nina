@@ -23,13 +23,13 @@
 
         @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
-            <div class="col-sm-4 form-group">
+            <div class="col-sm-6 form-group">
                 <label>Quantity</label>
                 {!! Form::selectRange('product_option_quantity[' . $product_option->id . ']', 0, 100, '', ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
 
             </div>
 
-            <div class="col-sm-4 form-group currency">
+            <div class="col-sm-6 form-group currency">
                 <label>Cost</label>
                 <div>
                     {!! Form::number('product_option_cost[' . $product_option->id . ']' , '', ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
@@ -38,13 +38,6 @@
             </div>
 
         @endif
-
-        <div class="col-sm-4 form-group right bottom-align-container">
-            {!! Form::hidden('product_option_active_' . $index, 0) !!}
-
-            {!! Form::checkbox('product_option_active[' . $product_option->id . ']', 1, false, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
-
-        </div>
 
     </div>
 
@@ -67,6 +60,14 @@
             </div>
 
         </div>
+
+    </div>
+
+    <div class="form-group text-right">
+
+        {!! Form::hidden('product_option_active_' . $index, 0) !!}
+
+        {!! Form::checkbox('product_option_active[' . $product_option->id . ']', 1, false, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
 
     </div>
 

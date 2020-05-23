@@ -86,12 +86,23 @@
 
         <div class="margin-top">
 
-            <div class="text-right form-group">
+            <div class="float-right form-group">
                 <label>
                     {!! Form::hidden('active', 0) !!}
                     {!! Form::checkbox('active', 1, $user_record->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
                 </label>
             </div>
+
+            @if($user_record->isAdmin())
+
+                <div class="form-group">
+                    <label>
+                        {!! Form::hidden('notifications', 0) !!}
+                        {!! Form::checkbox('notifications', 1, $user_record->notifications, ['title' => 'Notifications', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Notifications', 'data-off' => 'Notifications', 'autocomplete' => 'off']) !!}
+                    </label>
+                </div>
+
+            @endif
 
         </div>
 

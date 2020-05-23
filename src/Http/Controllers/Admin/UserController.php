@@ -112,10 +112,11 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
                 'email' => $request->email,
                 'level' => $request->level,
                 'active' => $request->active ? true : false,
+                'notifications' => $request->notifications ? true : false,
             ];
 
-            if($request->password)
-                $input['password'] = \Hash::make($request->password);
+            if($request->password1)
+                $input['password'] = \Hash::make($request->password1);
 
             if($user->update($input)) {
                 $user->saveAddress($request);

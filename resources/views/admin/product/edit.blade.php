@@ -1,6 +1,6 @@
 {!! Form::model($product, ['route' => ['admin.product.update', $product->id], 'method' => 'put', 'class' => 'product-update ajax-form', 'data-load' => '.product-list']) !!}
 
-    {!! Form::hidden('id', $product->id) !!
+    {!! Form::hidden('id', $product->id) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
@@ -89,13 +89,13 @@
 
                         @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
-                            <div class="col-sm-3 form-group">
+                            <div class="col-sm-4 form-group">
                                 <label>Quantity</label>
                                 {!! Form::selectRange('quantity', 0, 100, $product->quantity, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
 
                             </div>
 
-                            <div class="col-sm-3 form-group currency">
+                            <div class="col-sm-4 form-group currency">
                                 <label>Cost</label>
                                 <div>
                                     {!! Form::number('cost', $product->cost, ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
@@ -103,7 +103,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-3 form-group">
+                            <div class="col-sm-4 form-group">
                                 <label>VAT Rate</label>
                                 <div>
                                     {!! Form::select('vat_rate_id', \MrJohnMain\Nina\Models\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), $product->vat_rate_id, ['class' => 'form-control', 'required' => 'required']) !!}
@@ -112,12 +112,19 @@
 
                         @endif
 
-                        <div class="col-sm-3 form-group right bottom-align-container">
-                            {!! Form::hidden('active', 0) !!}
+                    </div>
 
-                            {!! Form::checkbox('active', 1, $product->active, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+                    <div class="form-group float-right">
+                        {!! Form::hidden('active', 0) !!}
 
-                        </div>
+                        {!! Form::checkbox('active', 1, $product->active, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+                        {!! Form::hidden('featured', 0) !!}
+
+                        {!! Form::checkbox('featured', 1, $product->featured, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Featured', 'data-off' => 'Not Featured']) !!}
 
                     </div>
 

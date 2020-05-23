@@ -53,7 +53,7 @@ class Forms extends Migration
             $table->increments('id');
             $table->integer('form_field_id')->unsigned()->index();
             $table->integer('response_id')->unsigned()->index();
-            $table->text('value')->index();
+            $table->text('value');
             $table->timestamps();
             $table->softDeletes();
         });

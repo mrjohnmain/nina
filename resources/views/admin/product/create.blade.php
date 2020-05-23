@@ -33,7 +33,7 @@
 
                         <div class="col-sm-12 form-group">
 
-                            {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+                            {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control reference-source', 'required' => 'required']) !!}
 
                         </div>
 
@@ -43,7 +43,7 @@
 
                         <div class="col-sm-12 form-group">
 
-                            {!! Form::text('reference', '', ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+                            {!! Form::text('reference', '', ['placeholder' => 'Reference', 'class' => 'form-control reference-generate', 'required' => 'required']) !!}
 
                         </div>
 
@@ -65,7 +65,7 @@
 
                             <div class="category-list">
 
-                                @include('nina::admin.category.select', ['category' => null)
+                                @include('nina::admin.category.select', ['category' => null])
 
                             </div>
 
@@ -83,13 +83,13 @@
 
                         @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
-                            <div class="col-sm-3 form-group">
+                            <div class="col-sm-4 form-group">
                                 <label>Quantity</label>
                                 {!! Form::selectRange('quantity', 0, 100, 1, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
 
                             </div>
 
-                            <div class="col-sm-3 form-group currency">
+                            <div class="col-sm-4 form-group currency">
                                 <label>Cost</label>
                                 <div>
                                     {!! Form::number('cost' , '', ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
@@ -97,7 +97,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-sm-3 form-group">
+                            <div class="col-sm-4 form-group">
                                 <label>VAT Rate</label>
                                 <div>
                                     {!! Form::select('vat_rate_id', \MrJohnMain\Nina\Models\VatRate::orderBy('name', 'asc')->pluck('name', 'id'), '', ['class' => 'form-control', 'required' => 'required']) !!}
@@ -106,12 +106,19 @@
 
                         @endif
 
-                        <div class="col-sm-3 form-group right bottom-align-container">
-                            {!! Form::hidden('active', 0) !!}
+                    </div>
 
-                            {!! Form::checkbox('active', 1, false, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+                    <div class="form-group float-right">
+                        {!! Form::hidden('active', 0) !!}
 
-                        </div>
+                        {!! Form::checkbox('active', 1, false, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+                        {!! Form::hidden('featured', 0) !!}
+
+                        {!! Form::checkbox('featured', 1, $product->featured, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Featured', 'data-off' => 'Not Featured']) !!}
 
                     </div>
 

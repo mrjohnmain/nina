@@ -72,19 +72,23 @@ class Product extends Base
         if(is_array($request->product_attribute_id)) {
 
             foreach($request->product_attribute_id as $id) {
-                $attribute = false;
 
-                if(is_numeric($id))
-                    $attribute = ProductAttribute::find($id);
+                if($request->input('product_attribute_type_id.' . $id)) {
 
-                if(!$attribute)
-                    $attribute = new ProductAttribute();
+                    $attribute = false;
 
-                $attribute->product_attribute_type_id = $request->input('product_attribute_type_id.' . $id);
-                $attribute->content = $request->input('product_attribute_content.' . $id);
-                $attribute->active = $request->input('product_attribute_active.' . $id) ?: false;
+                    if(is_numeric($id))
+                        $attribute = ProductAttribute::find($id);
 
-                $this->attributes()->save($attribute);
+                    if(!$attribute)
+                        $attribute = new ProductAttribute();
+
+                    $attribute->product_attribute_type_id = $request->input('product_attribute_type_id.' . $id);
+                    $attribute->content = $request->input('product_attribute_content.' . $id);
+                    $attribute->active = $request->input('product_attribute_active.' . $id) ?: false;
+
+                    $this->attributes()->save($attribute);
+                }
             }
         }
     }
@@ -109,6 +113,7 @@ class Product extends Base
             foreach($request->product_option_id as $id) {
 
                 if($request->input('product_option_type_value_id.' . $id)) {
+
                     if($product_option_type_value = ProductOptionTypeValue::find($request->input('product_option_type_value_id.' . $id))) {
 
                         $option = false;
