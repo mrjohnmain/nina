@@ -52,7 +52,7 @@ class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function store(ProductRequest $request)
     {
         if($product = Product::create($request->all())) {
-            $product->categories()->sync($request->category_id ?: []);
+            $product->categories()->sync(array_filter($request->category_id) ?: []);
             $product->saveAttributes($request);
             $product->saveOptions($request);
             $product->saveImages($request);
@@ -105,7 +105,7 @@ class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
         if($product = Product::find($product_id)) {
 
             if($product->update($request->all())) {
-                $product->categories()->sync($request->category_id ?: []);
+                $product->categories()->sync(array_filter($request->category_id) ?: []);
                 $product->saveAttributes($request);
                 $product->saveOptions($request);
                 $product->saveImages($request);

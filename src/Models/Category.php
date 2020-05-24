@@ -11,6 +11,7 @@ class Category extends Base
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Orderable;
     use \MrJohnMain\Nina\Traits\Sequenced;
+    use \MrJohnMain\Nina\Traits\Contentable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /**
@@ -72,6 +73,15 @@ class Category extends Base
     }
 
     /**
+     * Display hierarchical product relationship
+     */
+    public function displayProductsHierarchy() {
+        return Product::active()->select('products.*')
+                            ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
+                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+    }
+
+    /**
      * Post relationship
      */
     public function posts() {
@@ -86,6 +96,15 @@ class Category extends Base
     }
 
     /**
+     * Display hierarchical post relationship
+     */
+    public function displayPostsHierarchy() {
+        return Post::live()->active()->select('posts.*')
+                            ->join('post_categories', 'post_categories.product_id', '=', 'posts.id')
+                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+    }
+
+    /**
      * Article relationship
      */
     public function articles() {
@@ -97,6 +116,15 @@ class Category extends Base
      */
     public function displayArticles() {
         return $this->articles()->live()->active();
+    }
+
+    /**
+     * Display hierarchical article relationship
+     */
+    public function displayArticlesHierarchy() {
+        return Article::live()->active()->select('articles.*')
+                            ->join('article_categories', 'post_categories.product_id', '=', 'articles.id')
+                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
     }
 
     /**

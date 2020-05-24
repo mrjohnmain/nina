@@ -40,7 +40,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
         return $view->with('title', $base_category->name)
                     ->with('categories', $categories)
                     ->with('base_category', $base_category)
-                    ->with('posts', $base_category->displayPosts()->simplePaginate(15));
+                    ->with('posts', $base_category->displayPostsHierarchy()->simplePaginate(15));
 
         abort(404);
     }

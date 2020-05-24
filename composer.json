@@ -21,6 +21,7 @@
         "google/apiclient": "^2.0",
         "intervention/image": "^2.5",
         "intervention/imagecache": "^2.4",
+        "jenssegers/agent": "^2.6",
         "laravel/cashier": "^10.7",
         "laravel/framework": "^7.0",
         "laravel/socialite": "^4.3",

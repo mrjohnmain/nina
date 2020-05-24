@@ -52,7 +52,7 @@ class PostController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function store(PostRequest $request)
     {
         if($post = Post::create($request->all())) {
-            $post->categories()->sync($request->category_id ?: []);
+            $post->categories()->sync(array_filter($request->category_id) ?: []);
             $post->saveImages($request);
 
             return $this->sendSuccess('The Post has been created');
@@ -103,7 +103,7 @@ class PostController extends \MrJohnMain\Nina\Http\Controllers\Controller
         if($post = Post::find($post_id)) {
 
             if($post->update($request->all())) {
-                $post->categories()->sync($request->category_id ?: []);
+                $post->categories()->sync(array_filter($request->category_id) ?: []);
                 $post->saveImages($request);
 
                 return $this->sendSuccess('The Post has been updated');
