@@ -43,6 +43,8 @@ Route::group(['middleware' => ['web']], function() {
     Route::group(['middleware' => ['component:post']], function() {
 
         Route::resource('post', PostController::class)->only(['index', 'show']);
+        Route::get('post/category/{references}', 'Post\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('post.category.index');
+        Route::get('post/display/{references}', 'Post\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('post.category.show');
 
     });
 
@@ -62,14 +64,14 @@ Route::group(['middleware' => ['web']], function() {
     Route::group(['middleware' => ['component:category']], function() {
 
         Route::resource('category', CategoryController::class)->only(['index', 'show']);
-        Route::resource('category.product', Category\ProductController::class)->only(['index', 'show']);
-        Route::resource('category.article', Category\ArticleController::class)->only(['index', 'show']);
 
     });
 
     Route::group(['middleware' => ['component:product']], function() {
 
         Route::resource('product', ProductController::class)->only(['index', 'show']);
+        Route::get('product/category/{references}', 'Product\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.index');
+        Route::get('product/display/{references}', 'Product\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.show');
 
         Route::get('product/{id}/thumbnail', 'ProductController@thumbnail')->name('product.thumbnail');
 
@@ -87,6 +89,8 @@ Route::group(['middleware' => ['web']], function() {
     Route::group(['middleware' => ['component:article']], function() {
 
         Route::resource('article', ArticleController::class)->only(['index', 'show']);
+        Route::get('article/category/{references}', 'Article\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.index');
+        Route::get('article/display/{references}', 'Article\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.show');
 
         Route::get('article/{id}/thumbnail', 'ArticleController@thumbnail')->name('article.thumbnail');
 

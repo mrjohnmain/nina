@@ -61,21 +61,42 @@ class Category extends Base
      * Product relationship
      */
     public function products() {
-        return $this->belongsToMany(\MrJohnMain\Nina\Models\Product::class);
+        return $this->belongsToMany(\MrJohnMain\Nina\Models\Product::class, 'product_categories');
+    }
+
+    /**
+     * Display product relationship
+     */
+    public function displayProducts() {
+        return $this->products()->active();
     }
 
     /**
      * Post relationship
      */
     public function posts() {
-        return $this->belongsToMany(\MrJohnMain\Nina\Models\Post::class);
+        return $this->belongsToMany(\MrJohnMain\Nina\Models\Post::class, 'post_categories');
+    }
+
+    /**
+     * Display post relationship
+     */
+    public function displayPosts() {
+        return $this->posts()->live()->active();
     }
 
     /**
      * Article relationship
      */
     public function articles() {
-        return $this->belongsToMany(\MrJohnMain\Nina\Models\Article::class);
+        return $this->belongsToMany(\MrJohnMain\Nina\Models\Article::class, 'article_categories');
+    }
+
+    /**
+     * Display article relationship
+     */
+    public function displayArticles() {
+        return $this->articles()->live()->active();
     }
 
     /**
@@ -90,6 +111,27 @@ class Category extends Base
      */
     public function children() {
         return $this->hasMany(\MrJohnMain\Nina\Models\Category::class, 'parent_id');
+    }
+
+    /**
+     * Product child relationship
+     */
+    public function productChildren() {
+        return $this->children()->product()->active();
+    }
+
+    /**
+     * Article child relationship
+     */
+    public function articleChildren() {
+        return $this->children()->product()->active();
+    }
+
+    /**
+     * Post child relationship
+     */
+    public function postChildren() {
+        return $this->children()->product()->active();
     }
 
     /**
@@ -137,5 +179,37 @@ class Category extends Base
      */
     public function getHierarchicalNameAttribute() {
         return $this->parents->push($this)->pluck('name')->implode(' - ');
+    }
+
+    /**
+     * Get the category path
+     * @return \Collection
+     */
+    public function getPathAttribute() {
+        return $this->parents->push($this)->pluck('reference')->implode('/');
+    }
+
+    /**
+     * Check if article category
+     * @return boolean
+     */
+    public function isArticle() {
+        return $this->articles;
+    }
+
+    /**
+     * Check if product category
+     * @return boolean
+     */
+    public function isProduct() {
+        return $this->products;
+    }
+
+    /**
+     * Check if post category
+     * @return boolean
+     */
+    public function isPost() {
+        return $this->posts;
     }
 }

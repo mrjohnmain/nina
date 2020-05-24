@@ -20,7 +20,7 @@
                     <a href="{{ route('admin.form.response.index', [$form->id]) }}" class="btn btn-xs btn-secondary modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Show Responses">
                         <i class="fa fa-reply-all"></i>
                     </a>
-                    <a href="{{ route('admin.form.edit', [$form->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal-wide" title="Edit Calendar" data-type="form" data-load=".form-list">
+                    <a href="{{ route('admin.form.edit', [$form->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal-wide" title="Edit Form" data-type="form" data-load=".form-list">
                         <i class="far fa-edit"></i>
                     </a>
                     <a href="{{ route('admin.form.destroy', [$form->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Form" data-type="form" data-load=".form-list">

@@ -11,11 +11,12 @@ class Product extends Base
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\TempID;
     use \MrJohnMain\Nina\Traits\Imageable;
+    use \MrJohnMain\Nina\Traits\Categorisable;
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /**
-     * Scope a query to sorty by name
+     * Scope a query to sort by name
      *
      * @param  \Illuminate\Database\Eloquent\Builder  $query
      * @return \Illuminate\Database\Eloquent\Builder
@@ -23,6 +24,27 @@ class Product extends Base
     public function scopeOrdered($query)
     {
         return $query->orderBy('name', 'asc');
+    }
+    /**
+     * Scope a query to sort by views
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopePopularity($query)
+    {
+        return $query->orderBy('views', 'desc');
+    }
+
+    /**
+     * Scope to show featured
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeFeatured($query)
+    {
+        return $query->where('featured', true);
     }
 
     /*
@@ -43,7 +65,7 @@ class Product extends Base
      * Category relationship
      */
     public function categories() {
-        return $this->belongsToMany(Category::class, 'product_categories');
+        return $this->belongsToMany(Category::class, 'product_categories')->orderBy('name', 'asc');
     }
 
     /*
@@ -52,6 +74,14 @@ class Product extends Base
      */
     public function isAuthorised() {
         return $this->active || (\Auth::check() && \Auth::user()->isAdmin());
+    }
+
+    /*
+     * Flag view
+     * @return boolean
+     */
+    public function flagViewed() {
+        return $this->update(['views' => $this->views + 1]);
     }
 
     /*

@@ -28,9 +28,16 @@ class ProductController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if($product = Product::find($id)) {
+        if(is_numeric($id))
+            $product = Product::find($id);
+        else
+            $product = Product::findByReference($id);
+
+        if($product) {
             if(!$product->isAuthorised())
                 abort(403);
+
+            $product->flagViewed();
 
             $view = view()->exists('product.show') ? view('product.show') : view('nina::product.show');
 
@@ -48,7 +55,12 @@ class ProductController extends Controller
      */
     public function thumbnail(Request $request, $id)
     {
-        if($product = Product::find($id)) {
+        if(is_numeric($id))
+            $product = Product::find($id);
+        else
+            $product = Product::findByReference($id);
+
+        if($product) {
             if(!$product->isAuthorised())
                 abort(403);
 

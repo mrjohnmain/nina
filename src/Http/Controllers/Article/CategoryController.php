@@ -3,108 +3,91 @@
 namespace MrJohnMain\Nina\Http\Controllers\Article;
 
 use Illuminate\Http\Request;
+use MrJohnMain\Nina\Models\Article;
 use MrJohnMain\Nina\Models\Category;
 use Illuminate\Support\Facades\Validator;
 
 class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
     /**
-     * Level one category
+     * Show category
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function levelOne(Request $request, $level_one_id)
+    public function index(Request $request, $category_references)
     {
-        if(is_numeric($level_one_id))
-            $level_one_category = Category::find($level_one_id);
-        else
-            $level_one_category = Category::findByReference($level_one_id);
+        $categories = collect([]);
 
-        if($level_one_category) {
+        collect(explode('/', $category_references))->each(function($category_reference) use ($categories) {
+            if($category = Category::where('reference', $category_reference)->first()) {
+                if(!$category->isArticle()) {
+                    return redirect()->route('home');
+                }
 
-            $view = view()->exists('article.category.index') ? view('article.category.index') : view('nina::article.category.index');
-
-            return $view->with('title', $level_one_category->name)
-                        ->with('category', $level_one_category)
-                        ->with('articles', $level_one_category->activeArticles()->simplePaginate(15))
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Level two category
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function levelTwo(Request $request, $level_one_id, $level_two_id)
-    {
-        if(is_numeric($level_one_id))
-            $level_one_category = Category::find($level_one_id);
-        else
-            $level_one_category = Category::findByReference($level_one_id);
-
-        if($level_one_category) {
-
-            if(is_numeric($level_two_id))
-                $level_two_category = Category::find($level_two_id);
-            else
-                $level_two_category = Category::findByReference($level_two_id);
-
-            if($level_two_category)
-
-                $view = view()->exists('article.category.level-two') ? view('article.category.level-two') : view('nina::article.category.level-two');
-
-                return $view->with('title', $level_one_category->name . ' | ' . $level_two_category->name)
-                            ->with('level_one_category', $level_one_category)
-                            ->with('level_two_category', $level_two_category)
-                            ->with('category', $level_two_category)
-                            ->with('articles', $level_two_category->activeArticles()->simplePaginate(15))
-            }
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Level three category
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function levelThree(Request $request, $level_one_id, $level_two_id, $level_three_id)
-    {
-        if(is_numeric($level_one_id))
-            $level_one_category = Category::find($level_one_id);
-        else
-            $level_one_category = Category::findByReference($level_one_id);
-
-        if($level_one_category) {
-
-            if(is_numeric($level_two_id))
-                $level_two_category = Category::find($level_two_id);
-            else
-                $level_two_category = Category::findByReference($level_two_id);
-
-            if($level_two_category)
-
-                if(is_numeric($level_three_id))
-                    $level_three_category = Category::find($level_three_id);
-                else
-                    $level_three_category = Category::findByReference($level_three_id);
-
-                if($level_three_category)
-
-                    $view = view()->exists('article.category.level-three') ? view('article.category.level-three') : view('nina::article.category.level-three');
-
-                    return $view->with('title', $level_one_category->name . ' | ' . $level_two_category->name . ' | ' . $level_three_category->name)
-                                ->with('level_one_category', $level_one_category)
-                                ->with('level_two_category', $level_two_category)
-                                ->with('level_three_category', $level_three_category)
-                                ->with('category', $level_three_category)
-                                ->with('articles', $level_three_category->activeArticles()->simplePaginate(15))
+                if($categories->isEmpty() || $categories->last()->children()->pluck('categories.id')->contains($category->id)) {
+                    $categories->push($category);
+                }
+                else {
+                    return redirect()->route('home');
                 }
             }
-        }
+        });
+
+        $base_category = $categories->last();
+
+        $view = view()->exists('article.category.index') ? view('article.category.index') : view('nina::article.category.index');
+
+        return $view->with('title', $base_category->name)
+                    ->with('categories', $categories)
+                    ->with('base_category', $base_category)
+                    ->with('articles', $base_category->displayArticles()->simplePaginate(15));
+
+        abort(404);
+    }
+
+    /**
+     * Show article
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function show(Request $request, $category_references, $id)
+    {
+        if(is_numeric($id))
+            $article = Article::find($id);
+        else
+            $article = Article::findByReference($id);
+
+        if(!$article)
+            return redirect()->route('home');
+
+        $categories = collect([]);
+
+        collect(explode('/', $category_references))->each(function($category_reference) use ($categories) {
+            if($category = Category::where('reference', $category_reference)->first()) {
+                if(!$category->isArticle()) {
+                    return redirect()->route('home');
+                }
+
+                if($categories->isEmpty() || $categories->last()->children()->pluck('categories.id')->contains($category->id)) {
+                    $categories->push($category);
+                }
+                else {
+                    return redirect()->route('home');
+                }
+            }
+        });
+
+        $base_category = $categories->last();
+
+        if(!$base_category->activeArticles()->pluck('articles.id')->contains($article->id))
+            return redirect()->route('home');
+
+        $view = view()->exists('article.category.show') ? view('article.category.show') : view('nina::article.category.show');
+
+        return $view->with('title', $article->name)
+                    ->with('categories', $categories)
+                    ->with('base_category', $base_category)
+                    ->with('article', $article);
 
         abort(404);
     }

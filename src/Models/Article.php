@@ -15,8 +15,9 @@ class Article extends Base
     use \MrJohnMain\Nina\Traits\Imageable;
     use \MrJohnMain\Nina\Traits\Contentable;
     use \MrJohnMain\Nina\Traits\Publishable;
-    use \MrJohnMain\Nina\Traits\Permissionable;
+    use \MrJohnMain\Nina\Traits\Categorisable;
     use \MrJohnMain\Nina\Traits\Referenceable;
+    use \MrJohnMain\Nina\Traits\Permissionable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $dates = ['published_at', 'created_at', 'updated_at'];
