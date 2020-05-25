@@ -33,7 +33,7 @@ class Category extends Base
      */
     public function scopeProduct($query)
     {
-        return $query->where('products', true);
+        return $query->where('product', true);
     }
 
     /**
@@ -44,7 +44,7 @@ class Category extends Base
      */
     public function scopeArticle($query)
     {
-        return $query->where('articles', true);
+        return $query->where('article', true);
     }
 
     /**
@@ -55,7 +55,7 @@ class Category extends Base
      */
     public function scopePost($query)
     {
-        return $query->where('posts', true);
+        return $query->where('post', true);
     }
 
     /**
@@ -179,6 +179,20 @@ class Category extends Base
         }
 
         return $hierarchy;
+    }
+
+    /**
+     * Get all the categories in the hierarchy below this site
+     * @param string [$type=product] Category type
+     * @return \Collection
+     */
+    public function descendantsForType($type = 'product') {
+        if(!in_array($type, ['product', 'post', 'article']))
+            return collect([]);
+
+        return $this->children->where($type, true)->map(function($child) use ($type) {
+            return $child->descendantsForType($type)->prepend($child);
+        })->flatten()->keyBy('id');
     }
 
     /**

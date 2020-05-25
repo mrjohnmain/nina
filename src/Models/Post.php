@@ -26,4 +26,11 @@ class Post extends Base
     public function categories() {
         return $this->belongsToMany(Category::class, 'post_categories');
     }
+
+    /*
+     * Tag relationship
+     */
+    public function tags() {
+        return $this->belongsToMany(Tag::class, 'post_tags');
+    }
 }

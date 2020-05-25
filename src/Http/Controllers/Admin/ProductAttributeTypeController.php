@@ -77,7 +77,7 @@ class ProductAttributeTypeController extends \MrJohnMain\Nina\Http\Controllers\C
         if($product_attribute_type = ProductAttributeType::find($product_attribute_type_id)) {
             return view('nina::admin.product-attribute-type.edit')
                         ->with('title', 'Editing ' . $product_attribute_type->name)
-                        ->with('product', $product_attribute_type);
+                        ->with('product_attribute_type', $product_attribute_type);
         }
 
         abort(404);

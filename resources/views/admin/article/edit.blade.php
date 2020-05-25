@@ -57,6 +57,62 @@
 
                     </div>
 
+                    <div class="form-group category-container">
+
+                        <div class="category-list">
+
+                            @if($article->categories()->count())
+
+                                @foreach($article->categories as $category)
+
+                                    @include('nina::admin.category.select', ['category' => $category, 'type' => 'article'])
+
+                                @endforeach
+
+                            @else
+
+                                @include('nina::admin.category.select', ['category' => null, 'type' => 'article'])
+
+                            @endif
+
+                        </div>
+
+                        <div class="text-right margin-bottom">
+
+                            <button class="btn btn-secondary btn-sm category-add" data-url="{{ route('admin.category.select', 'article') }}">Add New Category</button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group tag-container">
+
+                        <div class="tag-list">
+
+                            @if($article->tags()->count())
+
+                                @foreach($article->tags as $tag)
+
+                                    @include('nina::admin.tag.edit', ['tag' => $tag])
+
+                                @endforeach
+
+                            @else
+
+                                @include('nina::admin.tag.edit', ['tag' => null])
+
+                            @endif
+
+                        </div>
+
+                        <div class="text-right margin-bottom">
+
+                            <button class="btn btn-secondary btn-sm tag-add" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
+
+                        </div>
+
+                    </div>
+
                     <div class="form-group text-right">
                         {!! Form::hidden('registered', 0) !!}
 

@@ -2,6 +2,8 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use Jenssegers\Agent\Agent;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
@@ -82,6 +84,11 @@ class Product extends Base
      * @return boolean
      */
     public function flagViewed() {
+        $agent = new Agent();
+
+        if($agent->isRobot())
+            return false;
+
         return $this->update(['views' => $this->views + 1]);
     }
 

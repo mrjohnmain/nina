@@ -186,10 +186,12 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('category/list', 'Admin\CategoryController@list')->name('category.list');
                     Route::get('category/sort', 'Admin\CategoryController@sort')->name('category.sort');
-                    Route::get('category/select', 'Admin\CategoryController@select')->name('category.select');
+                    Route::get('category/select/{type}', 'Admin\CategoryController@select')->name('category.select');
                     Route::resource('category', Admin\CategoryController::class);
 
                 });
+                
+                Route::get('tag/edit', 'Admin\TagController@edit')->name('tag.edit');
             });
 
             Route::group(['middleware' => ['admin']], function() {

@@ -26,7 +26,7 @@
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                 </div>
-                {!! Form::text('published_at', '', ['placeholder' => 'Publish Date', 'class' => 'form-control reference-source', 'required' => 'required']) !!}
+                {!! Form::text('published_at', date('d/m/Y'), ['placeholder' => 'Publish Date', 'class' => 'form-control reference-source', 'required' => 'required']) !!}
             </div>
 
         </div>
@@ -37,7 +37,39 @@
 
         </div>
 
-        <div class="form-group text-right">
+        <div class="form-group category-container">
+
+            <div class="category-list">
+
+                @include('nina::admin.category.select', ['category' => null, 'type' => 'post'])
+
+            </div>
+
+            <div class="text-right margin-bottom">
+
+                <button class="btn btn-secondary btn-sm category-add" data-url="{{ route('admin.category.select', 'post') }}">Add New Category</button>
+
+            </div>
+
+        </div>
+
+        <div class="form-group tag-container">
+
+            <div class="tag-list">
+
+                @include('nina::admin.tag.edit', ['tag' => null])
+
+            </div>
+
+            <div class="text-right margin-bottom">
+
+                <button class="btn btn-secondary btn-sm tag-add" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
+
+            </div>
+
+        </div>
+
+        <div class="clearer form-group text-right">
             <label>
                 {!! Form::hidden('active', 0) !!}
                 {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}

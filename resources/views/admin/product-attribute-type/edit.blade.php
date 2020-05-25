@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.product-attribute-type.update', $post->id], 'method' => 'put', 'class' => 'product-attribute-type-update ajax-form', 'data-load' => '.product-attribute-type-list']) !!}
+{!! Form::open(['route' => ['admin.product-attribute-type.update', $product_attribute_type->id], 'method' => 'put', 'class' => 'product-attribute-type-update ajax-form', 'data-load' => '.product-attribute-type-list']) !!}
 
     {!! Form::hidden('id', $product_attribute_type->id) !!}
 
@@ -28,10 +28,17 @@
 
         </div>
 
-        <div class="form-group text-right">
+        <div class="form-group float-right">
             <label>
                 {!! Form::hidden('active', 0) !!}
                 {!! Form::checkbox('active', 1, $product_attribute_type->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label>
+                {!! Form::hidden('highlight', 0) !!}
+                {!! Form::checkbox('highlight', 1, $product_attribute_type->highlight, ['title' => 'Highlight', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Highlight', 'data-off' => 'Highlight', 'autocomplete' => 'off']) !!}
             </label>
         </div>
 

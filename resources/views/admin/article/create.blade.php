@@ -40,17 +40,49 @@
 
                     <div class="form-group">
 
-                        {!! Form::textarea('content', '', ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control editor-minimal']) !!}
+                        <div class="input-group date datepicker">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                            </div>
+                            {!! Form::text('published_at', date('d/m/Y'), ['placeholder' => 'Publish Date', 'class' => 'form-control reference-source', 'required' => 'required']) !!}
+                        </div>
 
                     </div>
 
                     <div class="form-group">
 
-                        <div class="input-group date datepicker">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
-                            </div>
-                            {!! Form::text('published_at', '', ['placeholder' => 'Publish Date', 'class' => 'form-control reference-source', 'required' => 'required']) !!}
+                        {!! Form::textarea('content', '', ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control editor-minimal']) !!}
+
+                    </div>
+
+                    <div class="form-group category-container clear-container">
+
+                        <div class="category-list">
+
+                            @include('nina::admin.category.select', ['category' => null, 'type' => 'article'])
+
+                        </div>
+
+                        <div class="text-right margin-bottom">
+
+                            <button class="btn btn-secondary btn-sm category-add" data-url="{{ route('admin.category.select', 'article') }}">Add New Category</button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group tag-container clear-container">
+
+                        <div class="tag-list">
+
+                            @include('nina::admin.tag.edit', ['tag' => null])
+
+                        </div>
+
+                        <div class="text-right margin-bottom">
+
+                            <button class="btn btn-secondary btn-sm tag-add" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
+
                         </div>
 
                     </div>

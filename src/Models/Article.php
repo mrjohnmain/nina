@@ -28,4 +28,11 @@ class Article extends Base
     public function categories() {
         return $this->belongsToMany(Category::class, 'article_categories');
     }
+
+    /*
+     * Tag relationship
+     */
+    public function tags() {
+        return $this->belongsToMany(Tag::class, 'article_tags');
+    }
 }

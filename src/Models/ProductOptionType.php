@@ -9,6 +9,8 @@ namespace MrJohnMain\Nina\Models;
 class ProductOptionType extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Orderable;
+    use \MrJohnMain\Nina\Traits\Featurable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
@@ -19,20 +21,9 @@ class ProductOptionType extends Base
     }
 
     /*
-     * Product option relationship
+     * Product option type value relationship
      */
     public function values() {
         return $this->hasMany(ProductOptionTypeValue::class);
-    }
-
-    /**
-     * Scope a query to sorty by name
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
-    public function scopeOrdered($query)
-    {
-        return $query->orderBy('name', 'asc');
     }
 }

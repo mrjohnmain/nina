@@ -2,6 +2,8 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use Jenssegers\Agent\Agent;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
@@ -27,6 +29,10 @@ class LogActivity extends Base
      * @return \MrJohnMain\Nina\Models\LogActivity
      */
     public static function log() {
+        $agent = new Agent();
+
+        if($agent->isRobot())
+            return false;
 
         return self::create([
             'user_id' => \Auth::check() ? \Auth::user()->id : null,

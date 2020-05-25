@@ -77,7 +77,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
         if($product_option_type = ProductOptionType::find($product_option_type_id)) {
             return view('nina::admin.product-option-type.edit')
                         ->with('title', 'Editing ' . $product_option_type->name)
-                        ->with('product', $product_option_type);
+                        ->with('product_option_type', $product_option_type);
         }
 
         abort(404);

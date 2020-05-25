@@ -27,7 +27,7 @@
 
                                 <ul class="list-unstyled">
 
-                                    <li>{!! link_to_route('admin.product.edit', 'Edit', [$product->id], ['title' => 'Click to edit product', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
+                                    <li>{!! link_to_route('admin.product.edit', 'Edit', [$product->id], ['title' => 'Click to edit product', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-wide']) !!}</li>
 
                                     <li>{!! link_to_route('admin.product.destroy', 'Delete', [$product->id], ['class' => 'delete', 'title' => 'Delete product', 'data-type' => 'product']) !!}</li>
 

@@ -62,6 +62,31 @@ $().ready(function() {
     }
 
     /*
+     * Add category
+     */
+    $('.modal').on('click', '.category-add', function () {
+        $.get($(this).data('url'), function(response) {
+            $('.category-list').append(response);
+            observeAdmin();
+            dirty = true;
+        });
+
+        return false;
+    });
+
+    /*
+     * Add tag
+     */
+    $('.modal').on('click', '.tag-add', function () {
+        $.get($(this).data('url'), function(response) {
+            $('.tag-list').append(response);
+            dirty = true;
+        });
+
+        return false;
+    });
+
+    /*
      * Add product option
      */
     $('.modal').on('click', '.product-attribute-add', function () {
@@ -83,19 +108,6 @@ $().ready(function() {
         $.get($(this).data('url') + '?index=' + index, function(response) {
             $('.product-option-list').append(response);
             prepareDropzone();
-            observeAdmin();
-            dirty = true;
-        });
-
-        return false;
-    });
-
-    /*
-     * Add product category
-     */
-    $('.modal').on('click', '.product-category-add', function () {
-        $.get($(this).data('url'), function(response) {
-            $('.category-list').append(response);
             observeAdmin();
             dirty = true;
         });

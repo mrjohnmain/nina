@@ -8,6 +8,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
+    'index' => 'From here you can manage all data within your site',
     'user.index' => 'All the users of the site, including administrators and authors.',
     'registration-token.index' => 'Registration tokens provide a unique identifier that allows a person to register for a user account.',
 
@@ -25,7 +26,7 @@ return [
     'currency.index' => 'Currencies allow for products to be listed for other markets, with prices adjusted according to the exchange rate.',
     'vat-rate.index' => 'VAT Rates will be assigned to products and used in calculating total cost. It is important that rates are set correctly in line with tax law.',
 
-    'product.index' => 'Products are containers for specific elements on the site. These can be items for sale, if using the e-commerce tools, or they can be used more generically as a way of presenting information with associated images',
+    'product.index' => 'Products are containers for specific elements on the site. These can be items for sale, if using the e-commerce tools, or they can be used more generically as a way of presenting information with associated images, attributes, and options.',
     'product-option-type.index' => 'Product options are differnt SKUs of the same parent product. These might be used to distinguish things like different sizes, colours or finishes. Options can have their own prices, stock levels and images, indepentent of the parent product',
     'product-attribute-type.index' => 'Product attributes provide a dynamic way of adding additional descriptive fields to a product listing.',
 

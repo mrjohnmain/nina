@@ -32,6 +32,14 @@
                 {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
             </label>
         </div>
+
+        <div class="form-group">
+            <label>
+                {!! Form::hidden('highlight', 0) !!}
+                {!! Form::checkbox('highlight', 1, false, ['title' => 'Highlight', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Highlight', 'data-off' => 'Highlight', 'autocomplete' => 'off']) !!}
+            </label>
+        </div>
+
     </div>
     <div class="modal-footer">
 

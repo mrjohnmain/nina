@@ -37,10 +37,11 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function select(Request $request)
+    public function select(Request $request, $type)
     {
         return view('nina::admin.category.select')
-                    ->with('category', null);
+                    ->with('category', null)
+                    ->with('type', $type);
     }
 
     /**

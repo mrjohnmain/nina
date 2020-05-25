@@ -9,16 +9,21 @@ namespace MrJohnMain\Nina\Models;
 class ProductAttributeType extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Orderable;
+    use \MrJohnMain\Nina\Traits\Featurable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
-    /**
-     * Scope a query to sorty by name
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
-     * @return \Illuminate\Database\Eloquent\Builder
+    /*
+     * Product attribute relationship
      */
-    public function scopeOrdered($query)
-    {
-        return $query->orderBy('name', 'asc');
+    public function attributes() {
+        return $this->hasMany(ProductAttribute::class);
+    }
+
+    /*
+     * Product attribute value relationship
+     */
+    public function values() {
+        return $this->hasMany(ProductAttributeTypeValue::class);
     }
 }

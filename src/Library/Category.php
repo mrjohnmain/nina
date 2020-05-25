@@ -35,4 +35,28 @@ class Category
     public static function product() {
         return \MrJohnMain\Nina\Models\Category::product()->active()->root()->get();
     }
+
+    /*
+     * Option types and values in list
+     * @param string [$type=product] Category type
+     * @return array
+     */
+    public static function nested($type = 'product') {
+
+        $values = [];
+
+        if(!in_array($type, ['product', 'post', 'article']))
+            return $values;
+
+        foreach(\MrJohnMain\Nina\Models\Category::root()->sequenced()->where($type, true)->get() as $category) {
+
+            $values[$category->id] = $category->name;
+
+            foreach($category->descendantsForType($type) as $descendant) {
+                $values[$descendant->id] = $descendant->hierarchical_name;
+            }
+        }
+
+        return $values;
+    }
 }

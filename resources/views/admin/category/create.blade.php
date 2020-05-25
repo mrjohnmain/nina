@@ -36,14 +36,14 @@
 
             <div class="float-right">
                 <label>
-                    {!! Form::hidden('posts', 0) !!}
-                    {!! Form::checkbox('posts', 1, false, ['title' => 'Posts', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Posts', 'data-off' => 'Posts', 'autocomplete' => 'off']) !!}
+                    {!! Form::hidden('post', 0) !!}
+                    {!! Form::checkbox('post', 1, false, ['title' => 'Posts', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Posts', 'data-off' => 'Posts', 'autocomplete' => 'off']) !!}
                 </label>
             </div>
 
             <label>
-                {!! Form::hidden('articles', 0) !!}
-                {!! Form::checkbox('articles', 1, false, ['title' => 'Articles', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Articles', 'data-off' => 'Articles', 'autocomplete' => 'off']) !!}
+                {!! Form::hidden('article', 0) !!}
+                {!! Form::checkbox('article', 1, false, ['title' => 'Articles', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Articles', 'data-off' => 'Articles', 'autocomplete' => 'off']) !!}
             </label>
 
         </div>
@@ -58,8 +58,8 @@
             </div>
 
             <label>
-                {!! Form::hidden('products', 0) !!}
-                {!! Form::checkbox('products', 1, false, ['title' => 'Products', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Products', 'data-off' => 'Products', 'autocomplete' => 'off']) !!}
+                {!! Form::hidden('product', 0) !!}
+                {!! Form::checkbox('product', 1, false, ['title' => 'Products', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Products', 'data-off' => 'Products', 'autocomplete' => 'off']) !!}
             </label>
 
         </div>

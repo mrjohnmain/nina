@@ -67,17 +67,25 @@
 
                             <div class="category-list">
 
-                                @foreach($product->categories as $category)
+                                @if($product->categories()->count())
 
-                                    @include('nina::admin.category.select', ['category' => $category])
+                                    @foreach($product->categories as $category)
 
-                                @endforeach
+                                        @include('nina::admin.category.select', ['category' => $category, 'type' => 'product'])
+
+                                    @endforeach
+
+                                @else
+
+                                    @include('nina::admin.category.select', ['category' => null, 'type' => 'product'])
+
+                                @endif
 
                             </div>
 
-                            <div class="float-right margin-bottom">
+                            <div class="text-right margin-bottom">
 
-                                <button class="btn btn-secondary btn-sm product-category-add" data-url="{{ route('admin.category.select') }}">Add New Category</button>
+                                <button class="btn btn-secondary btn-sm category-add" data-url="{{ route('admin.category.select', 'product') }}">Add New Category</button>
 
                             </div>
 
@@ -124,7 +132,7 @@
                     <div class="form-group">
                         {!! Form::hidden('featured', 0) !!}
 
-                        {!! Form::checkbox('featured', 1, $product->featured, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Featured', 'data-off' => 'Not Featured']) !!}
+                        {!! Form::checkbox('featured', 1, $product->featured, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Featured', 'data-off' => 'Featured']) !!}
 
                     </div>
 
