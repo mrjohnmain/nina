@@ -16,7 +16,7 @@ trait Active {
      */
     public function scopeActive($query)
     {
-        return $query->where('active', true);
+        return $query->where($this->getTable() . '.active', true);
     }
 
     /**
@@ -27,6 +27,6 @@ trait Active {
      */
     public function scopeInactive($query)
     {
-        return $query->where('active', false);
+        return $query->where($this->getTable() . '.active', false);
     }
 }

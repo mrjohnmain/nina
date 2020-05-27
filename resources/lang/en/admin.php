@@ -27,7 +27,7 @@ return [
     'vat-rate.index' => 'VAT Rates will be assigned to products and used in calculating total cost. It is important that rates are set correctly in line with tax law.',
 
     'product.index' => 'Products are containers for specific elements on the site. These can be items for sale, if using the e-commerce tools, or they can be used more generically as a way of presenting information with associated images, attributes, and options.',
-    'product-option-type.index' => 'Product options are differnt SKUs of the same parent product. These might be used to distinguish things like different sizes, colours or finishes. Options can have their own prices, stock levels and images, indepentent of the parent product',
+    'product-option-type.index' => 'Product options are different SKUs of the same parent product. These might be used to distinguish things like different sizes, colours or finishes. Options can have their own prices, stock levels and images, indepentent of the parent product',
     'product-attribute-type.index' => 'Product attributes provide a dynamic way of adding additional descriptive fields to a product listing.',
 
     'information.index' => 'Site Information is fixed single-line text that can be embedded anywhere around the site. It is primarily used for things like straplines, notices, and meta-tag content.',

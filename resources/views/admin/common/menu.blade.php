@@ -161,6 +161,39 @@
 
     @endif
 
+    @if(\MrJohnMain\Nina\Library\Component::use('product'))
+
+        <!-- Nav Item - Products Collapse Menu -->
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#product" aria-expanded="true" aria-controls="product">
+                <i class="fas fa-fw fa-shopping-bag"></i>
+                <span>Products</span>
+            </a>
+            <div id="product" class="collapse" data-parent="#admin-sidebar">
+                <div class="bg-light-grey py-2 collapse-inner rounded">
+                    {!! link_to_route('admin.product.index', 'Listing', [], ['class' => 'collapse-item active']) !!}
+                    <div class="collapse-divider"></div>
+                    <h6 class="collapse-header">Components</h6>
+                    {!! link_to_route('admin.product-option-type.index', 'Option Types', [], ['class' => 'collapse-item']) !!}
+                    {!! link_to_route('admin.product-attribute-type.index', 'Attribute Types', [], ['class' => 'collapse-item']) !!}
+                </div>
+            </div>
+        </li>
+
+    @endif
+
+    @if(\MrJohnMain\Nina\Library\Component::useCategories())
+
+        <!-- Nav Item - Category -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.category.index') }}">
+                <i class="fas fa-fw fa-tags"></i>
+                <span>Categories</span>
+            </a>
+        </li>
+
+    @endif
+
     @if(\MrJohnMain\Nina\Library\Component::use('faq'))
 
         <!-- Nav Item - FAQ -->
@@ -181,39 +214,6 @@
                 <i class="fa fa-fw fa-pen"></i>
                 <span>Site Text</span>
             </a>
-        </li>
-
-    @endif
-
-    @if(\MrJohnMain\Nina\Library\Component::useCategories())
-
-        <!-- Nav Item - Category -->
-        <li class="nav-item">
-            <a class="nav-link" href="{{ route('admin.category.index') }}">
-                <i class="fas fa-fw fa-tags"></i>
-                <span>Categories</span>
-            </a>
-        </li>
-
-    @endif
-
-    @if(\MrJohnMain\Nina\Library\Component::use('product'))
-
-        <!-- Nav Item - Products Collapse Menu -->
-        <li class="nav-item">
-            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#product" aria-expanded="true" aria-controls="product">
-                <i class="fas fa-fw fa-shopping-bag"></i>
-                <span>Products</span>
-            </a>
-            <div id="product" class="collapse" data-parent="#admin-sidebar">
-                <div class="bg-light-grey py-2 collapse-inner rounded">
-                    {!! link_to_route('admin.product.index', 'Listing', [], ['class' => 'collapse-item active']) !!}
-                    <div class="collapse-divider"></div>
-                    <h6 class="collapse-header">Components</h6>
-                    {!! link_to_route('admin.product-option-type.index', 'Option Types', [], ['class' => 'collapse-item']) !!}
-                    {!! link_to_route('admin.product-attribute-type.index', 'Attribute Types', [], ['class' => 'collapse-item']) !!}
-                </div>
-            </div>
         </li>
 
     @endif

@@ -20,7 +20,7 @@ trait Categorisable {
      * @return \Collection
      */
     public function getPathAttribute() {
-        if($category = $this->activeCategories()->first())
+        if($category = $this->displayCategories()->first())
             return $category->path . '/' . $this->reference;
 
         return $this->reference;

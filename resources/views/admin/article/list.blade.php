@@ -5,7 +5,7 @@
                 <th>Title</th>
                 <th>Reference</th>
                 <th>Publish</th>
-                <th>Registered</th>
+                <th class="narrow">Registered</th>
                 <th class="narrow">Active</th>
                 <th class="narrow"></th>
             </tr>
@@ -28,8 +28,8 @@
                     <td>{{ $article->name }}</td>
                     <td>{{ $article->reference }}</td>
                     <td>{{ $article->published_at ? $article->published_at->format('d/m/Y H:i') : 'N/A' }}</td>
-                    <td class="center"><i class="far fa-{{ $article->active ? 'check-' : '' }}square" title="{{ $article->active ? 'Active' : 'Inactive' }}"></i></td>
                     <td class="center"><i class="far fa-{{ $article->registered ? 'check-' : '' }}square" title="{{ $article->registered ? 'Registered User' : 'Registered User' }}"></i></td>
+                    <td class="center"><i class="far fa-{{ $article->active ? 'check-' : '' }}square" title="{{ $article->active ? 'Active' : 'Inactive' }}"></i></td>
                     <td>
                         <a href="{{ route('admin.article.destroy', [$article->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Article" data-type="article" data-load=".article-list">
                             <i class="fa fa-trash"></i>

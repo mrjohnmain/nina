@@ -24,8 +24,8 @@ class ProductOption extends Base
     /*
      * Product option type relationship
      */
-    public function type() {
-        return $this->belongsTo(ProductOptionType::class);
+    public function optionType() {
+        return $this->belongsTo(ProductOptionType::class, 'product_option_type_id');
     }
 
     /*

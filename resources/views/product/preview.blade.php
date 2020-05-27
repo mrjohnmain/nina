@@ -1,28 +1,43 @@
-<div class="card record-container">
-    <div class="card-header" id="product-heading-{{ $product->id }}">
+<div class="card record-container product-container">
+    <div class="card-header">
         <h4 class="mb-0 clickable">
-            <a data-toggle="collapse" data-target="#product-{{ $product->id }}" aria-expanded="true" aria-controls="product-{{ $product->id }}">
-                {{ $product->name }}
-            </a>
+            {!! link_to_route('product.category.show', $product->name, [$product->path], ['title' => $product->name]) !!}
         </h4>
     </div>
 
-    <div id="product-{{ $product->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="product-heading-{{ $product->id }}" data-parent="#accordion-product">
-        <div class="card-body">
+    <div class="card-body">
 
-            <div class="row">
-                <div class="col-sm-6">
+        <div class="row">
+            <div class="col-sm-3">
 
-                    {!! Html::image(route('product.thumbnail', $product->id), $product->name . ' Thumbnail', ['class' => 'product-thumbnail']) !!}
+                {!! Html::image(route('product.thumbnail', $product->id), $product->name . ' Thumbnail', ['class' => 'product-thumbnail']) !!}
 
-                </div>
+            </div>
 
-                <div class="col-sm-6">
-            
-                    {!! $product->content_parsed !!}
+            <div class="col-sm-9">
 
-                </div>
+                <div class="content">{!! $product->content_parsed !!}</div>
+
+                @if($product->highlightedAttributes()->count())
+
+                    <ul class="list-unstyled attributes">
+
+                        @foreach($product->highlightedAttributes as $attribute)
+
+                            @if($attribute->attributeType)
+
+                                <li><span class="attribute-name">{{ $attribute->attributeType->name }}:</span> <span type="attribute-value">{{ $attribute->content }}</span></li>
+
+                            @endif
+
+                        @endforeach
+
+                    </ul>
+
+                @endif
+
             </div>
         </div>
     </div>
+
 </div>

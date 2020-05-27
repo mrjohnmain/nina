@@ -13,21 +13,13 @@ class Product extends Base
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\TempID;
     use \MrJohnMain\Nina\Traits\Imageable;
+    use \MrJohnMain\Nina\Traits\Orderable;
+    use \MrJohnMain\Nina\Traits\Featurable;
     use \MrJohnMain\Nina\Traits\Contentable;
     use \MrJohnMain\Nina\Traits\Categorisable;
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
-    /**
-     * Scope a query to sort by name
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
-    public function scopeOrdered($query)
-    {
-        return $query->orderBy('name', 'asc');
-    }
     /**
      * Scope a query to sort by views
      *
@@ -37,17 +29,6 @@ class Product extends Base
     public function scopePopularity($query)
     {
         return $query->orderBy('views', 'desc');
-    }
-
-    /**
-     * Scope to show featured
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
-    public function scopeFeatured($query)
-    {
-        return $query->where('featured', true);
     }
 
     /*
@@ -77,6 +58,26 @@ class Product extends Base
      */
     public function isAuthorised() {
         return $this->active || (\Auth::check() && \Auth::user()->isAdmin());
+    }
+
+    /*
+     * Highlighted attribute relationship
+     */
+    public function highlightedAttributes() {
+        return $this->attributes()->active()->select('product_attributes.*')
+                        ->join('product_attribute_types', 'product_attribute_types.id', '=', 'product_attributes.product_attribute_type_id')
+                        ->where('product_attribute_types.highlight', true)
+                        ->with('attributeType');
+    }
+
+    /*
+     * Highlighted option relationship
+     */
+    public function highlightedOptions() {
+        return $this->options()->active()->select('product_options.*')
+                        ->join('product_option_types', 'product_option_types.id', '=', 'product_options.product_option_type_id')
+                        ->where('product_option_types.highlight', true)
+                        ->with('optionType');
     }
 
     /*

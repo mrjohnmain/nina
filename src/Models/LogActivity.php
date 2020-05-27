@@ -35,7 +35,7 @@ class LogActivity extends Base
             return false;
 
         return self::create([
-            'user_id' => \Auth::check() ? \Auth::user()->id : null,
+            'user_id' => \Auth::id(),
             'path' => url()->current()
         ]);
     }

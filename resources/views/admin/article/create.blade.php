@@ -87,17 +87,17 @@
 
                     </div>
 
-                    <div class="form-group text-right">
-                        {!! Form::hidden('registered', 0) !!}
-
-                        {!! Form::checkbox('registered', 1, false, ['class' => 'registered toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Registered User', 'data-off' => 'Registered User']) !!}
-
-                    </div>
-
-                    <div class="form-group text-right">
+                    <div class="form-group float-right">
                         {!! Form::hidden('active', 0) !!}
 
                         {!! Form::checkbox('active', 1, false, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+                        {!! Form::hidden('registered', 0) !!}
+
+                        {!! Form::checkbox('registered', 1, false, ['class' => 'registered toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Registered User', 'data-off' => 'Registered User']) !!}
 
                     </div>
 

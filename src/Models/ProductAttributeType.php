@@ -10,7 +10,7 @@ class ProductAttributeType extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Orderable;
-    use \MrJohnMain\Nina\Traits\Featurable;
+    use \MrJohnMain\Nina\Traits\Highlightable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*

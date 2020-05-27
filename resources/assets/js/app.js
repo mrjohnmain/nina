@@ -118,17 +118,6 @@ $().ready(function() {
         $.getJSON('/ajax/ping', function() {});
     });
 
-    $('.modal').on('shown.bs.modal', function() {
-        var count = 0;
-
-        while ($(this).find('.modal-content').html().trim().length == 0 && count < 10) {
-            setTimeout(function() {}, 500);
-            count++;
-        }
-
-        $(this).trigger('loaded.bs.modal', []);
-    });
-
     $(document).ajaxError(function(event, jqxhr, settings, exception) {
         if(jqxhr.status == 401) {
             $('#ajax-login').modal('show');
@@ -322,7 +311,11 @@ $().ready(function() {
 
     $('.remote-modal').on('show.bs.modal', function (e) {
         var trigger = $(e.relatedTarget);
-        $(this).find('.modal-content').load(trigger.attr('href'));
+        var modal = $(this);
+
+        $(this).find('.modal-content').load(trigger.attr('href'), function() {
+            modal.trigger('loaded.bs.modal', []);
+        });
     });
 
     $('.remote-modal').on('hidden.bs.modal', function () {

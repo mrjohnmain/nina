@@ -23,30 +23,8 @@ class ProductAttribute extends Base
     /*
      * Product attribute type relationship
      */
-    public function type() {
-        return $this->belongsTo(ProductAttributeType::class);
-    }
-
-    /**
-     * Scope a query to only include active records.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
-    public function scopeActive($query)
-    {
-        return $query->where('active', true);
-    }
-
-    /**
-     * Scope a query to only include inactive records.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
-    public function scopeInactive($query)
-    {
-        return $query->where('active', false);
+    public function attributeType() {
+        return $this->belongsTo(ProductAttributeType::class, 'product_attribute_type_id');
     }
 
     /**
