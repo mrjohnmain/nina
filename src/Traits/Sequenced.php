@@ -33,6 +33,6 @@ trait Sequenced {
      */
     public function scopeSequenced($query)
     {
-        return $query->orderBy('sequence', 'asc');
+        return $query->orderBy($this->getTable() . '.sequence', 'asc');
     }
 }

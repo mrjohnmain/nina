@@ -13,6 +13,28 @@ class FormField extends Base
     use \MrJohnMain\Nina\Traits\Contentable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
+    /**
+     * Scope a query to include only required records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeRequired($query)
+    {
+        return $query->where('form_fields.required', true);
+    }
+
+    /**
+     * Scope a query to include only required records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeNumeric($query)
+    {
+        return $query->where('form_fields.numeric', true);
+    }
+
     /*
      * Form relationship
      */

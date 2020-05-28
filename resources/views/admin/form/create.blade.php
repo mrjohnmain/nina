@@ -26,12 +26,20 @@
 
         </div>
 
-        <div class="form-group text-right">
+        <div class="form-group float-right">
             <label>
                 {!! Form::hidden('active', 0) !!}
                 {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
             </label>
         </div>
+
+        <div class="form-group">
+            <label>
+                {!! Form::hidden('captcha', 0) !!}
+                {!! Form::checkbox('captcha', 1, false, ['title' => 'Use Captcha', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Captcha', 'data-off' => 'Captcha', 'autocomplete' => 'off']) !!}
+            </label>
+        </div>
+
     </div>
     <div class="modal-footer">
 

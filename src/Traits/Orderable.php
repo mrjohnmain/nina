@@ -16,6 +16,6 @@ trait Orderable {
      */
     public function scopeOrdered($query)
     {
-        return $query->orderBy('name', 'asc');
+        return $query->orderBy($this->getTable() . '.name', 'asc');
     }
 }

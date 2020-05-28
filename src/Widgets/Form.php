@@ -33,6 +33,15 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
         if(request()->hny)
             return $message;
 
+        $rules = $this->form->requiredFields()->pluck('form_fields.id')->mapWithKeys(function($id) {
+            return ['field.' . $id => 'required'];
+        });
+
+        if($this->form->captcha)
+            $rules->put('g-recaptcha-response', 'required|captcha');
+
+        request()->validate($rules);
+
         if($response = $this->form->responses()->create([])) {
 
             foreach (request()->field as $id => $value) {

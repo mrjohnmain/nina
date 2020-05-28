@@ -16,7 +16,7 @@ trait Featurable {
      */
     public function scopeFeatured($query)
     {
-        return $query->where('featured', true);
+        return $query->where($this->getTable() . '.featured', true);
     }
 
     /**
@@ -27,6 +27,6 @@ trait Featurable {
      */
     public function scopeUnfeatured($query)
     {
-        return $query->where('featured', false);
+        return $query->where($this->getTable() . '.featured', false);
     }
 }

@@ -19,6 +19,6 @@ trait Permissionable {
         if(\Auth::check())
             return $query;
 
-        return $query->where('registered', false);
+        return $query->where($this->getTable() . '.registered', false);
     }
 }

@@ -99,6 +99,7 @@ class AppServiceProvider extends ServiceProvider
          * Create aliases for the dependency.
          */
         $loader = \Illuminate\Foundation\AliasLoader::getInstance();
+
         $loader->alias('Carbon', 'Carbon\Carbon');
         $loader->alias('Controller', 'Illuminate\Routing\Controller');
         $loader->alias('Article', \MrJohnMain\Nina\Library\Article::class);
@@ -113,5 +114,7 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Calendar', \MrJohnMain\Nina\Models\Calendar::class);
         $loader->alias('Page', \MrJohnMain\Nina\Models\Page::class);
         $loader->alias('Post', \MrJohnMain\Nina\Models\Post::class);
+
+        $loader->alias('NoCaptcha', \Anhskohbo\NoCaptcha\Facades\NoCaptcha::class);
     }
 }

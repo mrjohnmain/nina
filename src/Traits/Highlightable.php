@@ -16,7 +16,7 @@ trait Highlightable {
      */
     public function scopeHighlighted($query)
     {
-        return $query->where('highlight', true);
+        return $query->where($this->getTable() . '.highlight', true);
     }
 
     /**
@@ -27,6 +27,6 @@ trait Highlightable {
      */
     public function scopeUnhighlighted($query)
     {
-        return $query->where('highlight', false);
+        return $query->where($this->getTable() . '.highlight', false);
     }
 }

@@ -1,5 +1,7 @@
 <div class="widget">
 
+     {!! NoCaptcha::renderJs() !!}
+
     {!! Form::open(['route' => ['widget.store', ['form', $form->id]], 'method' => 'post', 'class' => 'form-submit widget-form', 'data-hide-form' => 1, 'data-message-inline' => 1]) !!}
 
         {!! Form::text('hny', '', ['class' => 'hny']) !!}
@@ -35,6 +37,24 @@
             </div>
 
         @endforeach
+
+        @if($form->captcha)
+        
+            <div class="form-group">
+
+                {!! NoCaptcha::display() !!}
+
+                @if ($errors->has('g-recaptcha-response'))
+
+                    <span class="help-block">
+                        <strong>{{ $errors->first('g-recaptcha-response') }}</strong>
+                    </span>
+
+                @endif
+
+            </div>
+
+        @endif
 
         <div class="text-right margin-top">
 

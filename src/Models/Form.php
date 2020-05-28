@@ -29,6 +29,13 @@ class Form extends Base
     }
 
     /*
+     * Active field relationship
+     */
+    public function requiredFields() {
+        return $this->fields()->active()->required();
+    }
+
+    /*
      * Response relationship
      */
     public function responses() {
