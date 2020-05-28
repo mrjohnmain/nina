@@ -1,4 +1,4 @@
-@if($products->count())
+@if($products->isNotEmpty())
 
     <div class="accordion" id="accordion-product">
 
@@ -43,5 +43,9 @@
         @endforeach
 
     </div>
+
+@else
+
+    <div class="form-text text-muted">There are no products in the system</div>
 
 @endif

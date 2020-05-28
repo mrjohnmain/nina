@@ -269,9 +269,13 @@ $().ready(function() {
                 else {
                     errorResponse(response);
                 }
+
+                form.find('input[type=submit]').prop('disabled', false);
             },
             error: function(response, text_response, xhr) {
                 processErrorResponse(response, text_response, xhr);
+
+                form.find('input[type=submit]').prop('disabled', false);
             }
         });
 

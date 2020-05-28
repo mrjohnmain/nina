@@ -40,7 +40,7 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
         if($this->form->captcha)
             $rules->put('g-recaptcha-response', 'required|captcha');
 
-        request()->validate($rules);
+        request()->validate($rules->all());
 
         if($response = $this->form->responses()->create([])) {
 
