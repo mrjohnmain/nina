@@ -29,7 +29,8 @@
         "laravel/ui": "^2.0",
         "laravelcollective/html": "^6.0",
         "moneyphp/money": "^3.3",
-        "pda/pheanstalk": "^4.0"
+        "pda/pheanstalk": "^4.0",
+        "spatie/laravel-sitemap": "^5.7"
     },
     "require-dev": {
         "facade/ignition": "^2.0",

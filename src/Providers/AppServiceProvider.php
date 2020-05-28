@@ -55,6 +55,13 @@ class AppServiceProvider extends ServiceProvider
         $router->aliasMiddleware('admin', \MrJohnMain\Nina\Http\Middleware\Admin::class);
         $router->aliasMiddleware('super', \MrJohnMain\Nina\Http\Middleware\Super::class);
 
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                \MrJohnMain\Nina\Console\Commands\GenerateSitemap::class,
+            ]);
+        }
+
         $this->loadTranslationsFrom(__DIR__ . '/../../resources/lang', 'nina');
 
         \MrJohnMain\Nina\Models\Category::observe(\MrJohnMain\Nina\Observers\CategoryObserver::class);
