@@ -21,7 +21,7 @@ class Complete extends \MrJohnMain\Nina\Notifications\Base
         return (new MailMessage)
                     ->subject(config('app.name') . ' Registration Complete')
                     ->line('Your registration for ' . config('app.name') . ' is now complete.')
-                    ->line('Please keep your <strong>username</strong> and <strong>password</strong> safe as you will need them to access the system.')
+                    ->line('Please keep your username and password safe as you will need them to access the system.')
                     ->line('Thank you for registering');
     }
 }

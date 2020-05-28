@@ -102,6 +102,9 @@ class RegistrationToken extends Base
      */
     public function setUsed($user) {
         $this->update(['user_id' => $user->id, 'used_at' => now()]);
+
+        $this->notify(new \MrJohnMain\Nina\Notifications\Registration\Complete());
+        with(\MrJohnMain\Nina\Helpers\User::admin())->notify(new \MrJohnMain\Nina\Notifications\Registration\Accepted($this));
     }
 
     /**
