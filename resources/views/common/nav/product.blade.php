@@ -1,6 +1,6 @@
 @if(Product::count())
 
-    <li class="nav-item">
+    <li class="nav-item dropdown">
         <a class="nav-link" href="{{ route('product.index') }}" title="Products">Products</a>
 
         @if($product_categories = Category::product())

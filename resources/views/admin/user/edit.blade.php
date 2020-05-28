@@ -84,7 +84,7 @@
 
         @include('nina::user.address.edit')
 
-        <div class="margin-top">
+        <div class="margin-top clear-container">
 
             <div class="float-right form-group">
                 <label>
