@@ -18,6 +18,10 @@ class RegistrationTokenObserver
      */
     public function creating(RegistrationToken $registration_token)
     {
+        while(!$registration_token->code || RegistrationToken::getByCode($registration_token->code)) {
+            $registration_token->code = substr(md5(mt_rand()), 0, 8);
+        }
+
         $registration_token->user_id = 0;
     }
 
@@ -29,9 +33,6 @@ class RegistrationTokenObserver
      */
     public function saving(RegistrationToken $registration_token)
     {
-        while(!$registration_token->code || RegistrationToken::getByCode($registration_token->code)) {
-            $registration_token->code = substr(md5(mt_rand()), 0, 8);
-        }
     }
 
     /**

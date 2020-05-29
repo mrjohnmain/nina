@@ -139,7 +139,7 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($user = User::find($user_id)) {
 
-            if($user->level < \Auth::user()->level)
+            if($user->level > \Auth::user()->level)
                 return $this->sendFailure('You cannot edit any user with a higher admin level than yourself');
 
             $user->delete();
