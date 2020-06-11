@@ -9,105 +9,108 @@
     </div>
     <div class="modal-body">
 
-        <div class="form-group">
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" href="#user-detail" id="user-detail-tab" data-toggle="tab" aria-controls="user-detail" aria-selected="true">Details</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#user-category" id="user-category-tab" data-toggle="tab" aria-controls="user-category" aria-selected="true">Categories</a>
+            </li>
+        </ul>
 
-            {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+        <div class="tab-content">
 
-        </div>
+            <div class="tab-pane fade show active" id="user-detail" role="tabpanel" aria-labelledby="user-detail-tab">
 
-        <div class="form-group">
+                <div class="card-body">
 
-            {!! Form::text('email', '', ['placeholder' => 'Email', 'class' => 'form-control required email']) !!}
+                    <div class="form-group">
 
-        </div>
+                        {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
-        <div class="form-group">
+                    </div>
 
-            {!! Form::text('telephone_home[billing]', '', ['placeholder' => 'Home Telephone', 'class' => 'form-control required email']) !!}
+                    <div class="form-group">
 
-        </div>
+                        {!! Form::text('email', '', ['placeholder' => 'Email', 'class' => 'form-control required email']) !!}
 
-        <div class="form-group">
+                    </div>
 
-            {!! Form::text('telephone_mobile[billing]', '', ['placeholder' => 'Mobile Telephone', 'class' => 'form-control required email']) !!}
+                    <div class="form-group">
 
-        </div>
+                        {!! Form::text('telephone_home[billing]', '', ['placeholder' => 'Home Telephone', 'class' => 'form-control required email']) !!}
 
-        <div class="text-right form-group">
+                    </div>
 
-            <div class="form-check-inline">
-                <label class="form-check-label">
-                    {!! Form::radio('level', 0, true, ['class' => 'form-check-input']) !!} Standard
-                </label>
-            </div>
-            <div class="form-check-inline">
-                <label class="form-check-label">
-                    {!! Form::radio('level', 1, false, ['class' => 'form-check-input']) !!} Author
-                </label>
-            </div>
-            <div class="form-check-inline">
-                <label class="form-check-label">
-                    {!! Form::radio('level', 2, false, ['class' => 'form-check-input']) !!} Admin
-                </label>
-            </div>
+                    <div class="form-group">
 
-            @if($user->isSuper())
+                        {!! Form::text('telephone_mobile[billing]', '', ['placeholder' => 'Mobile Telephone', 'class' => 'form-control required email']) !!}
 
-                <div class="form-check-inline">
-                    <label class="form-check-label">
-                        {!! Form::radio('level', 3, false, ['class' => 'form-check-input']) !!} Super
-                    </label>
-                </div> 
+                    </div>
 
-            @endif
+                    <div class="text-right form-group">
 
-        </div>
+                        <div class="form-check-inline">
+                            <label class="form-check-label">
+                                {!! Form::radio('level', 0, true, ['class' => 'form-check-input user-level']) !!} Standard
+                            </label>
+                        </div>
+                        <div class="form-check-inline">
+                            <label class="form-check-label">
+                                {!! Form::radio('level', 1, false, ['class' => 'form-check-input user-level']) !!} Author
+                            </label>
+                        </div>
+                        <div class="form-check-inline">
+                            <label class="form-check-label">
+                                {!! Form::radio('level', 2, false, ['class' => 'form-check-input user-level']) !!} Admin
+                            </label>
+                        </div>
 
-        <div class="form-group">
+                        @if($user->isSuper())
 
-            @include('nina::user.address.edit', ['user_record' => new \MrJohnMain\Nina\Models\User()])
+                            <div class="form-check-inline">
+                                <label class="form-check-label">
+                                    {!! Form::radio('level', 3, false, ['class' => 'form-check-input user-level']) !!} Super
+                                </label>
+                            </div> 
 
-        </div>
+                        @endif
 
-        <div class="card form-group">
+                    </div>
 
-            <div class="card-header">Categories</div>
+                    @include('nina::user.address.edit', ['user_record' => new \MrJohnMain\Nina\Models\User()])
 
-            <div class="card-body">
+                    <div class="margin-top clear-container">
 
-                <div class="select-all-container">
+                        <div class="float-right form-group">
+                            <label>
+                                {!! Form::hidden('active', 0) !!}
+                                {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive', 'autocomplete' => 'off']) !!}
+                            </label>
+                        </div>
 
-                     <label>
-                         <input type="checkbox" class="select-all" name="select_all" /> Select All
-                     </label>
+                        <div class="form-group user-admin-notifications hidden">
+                            <label>
+                                {!! Form::hidden('notifications', 0) !!}
+                                {!! Form::checkbox('notifications', 1, false, ['title' => 'Notifications', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Notifications', 'data-off' => 'Notifications', 'autocomplete' => 'off']) !!}
+                            </label>
+                        </div>
 
-                    @include('nina::admin.category.select.multi', ['categories' => Category::nested(), 'parent' => null])
+                    </div>
 
                 </div>
 
             </div>
 
-        </div>
+            <div class="tab-pane fade" id="user-category" role="tabpanel" aria-labelledby="user-category-tab">
 
-        <div class="margin-top clear-container">
+                <div class="card-body">
 
-            <div class="float-right form-group">
-                <label>
-                    {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive', 'autocomplete' => 'off']) !!}
-                </label>
-            </div>
+                    @include('nina::admin.category.select.multi', ['parent' => null])
 
-            @if(false)
-
-                <div class="form-group">
-                    <label>
-                        {!! Form::hidden('notifications', 0) !!}
-                        {!! Form::checkbox('notifications', 1, false, ['title' => 'Notifications', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Notifications', 'data-off' => 'Notifications', 'autocomplete' => 'off']) !!}
-                    </label>
                 </div>
 
-            @endif
+            </div>
 
         </div>
 

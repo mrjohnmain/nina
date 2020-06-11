@@ -54,6 +54,8 @@
 
         </div>
 
+        @include('nina::admin.category.select.multi', ['parent' => null])
+
     </div>
     <div class="modal-footer">
 

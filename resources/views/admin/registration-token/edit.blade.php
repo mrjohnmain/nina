@@ -56,6 +56,8 @@
 
         </div>
 
+        @include('nina::admin.category.select.multi', ['parent' => $registration_token])
+
     </div>
     <div class="modal-footer">
 

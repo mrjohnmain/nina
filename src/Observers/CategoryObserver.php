@@ -32,5 +32,9 @@ class CategoryObserver
     {
         $hierarchical_name = $category->parents->push($category)->pluck('name')->implode(' | ');
         \DB::table('categories')->where('id', $category->id)->update(['hierarchical_name' => $hierarchical_name]);
+
+        foreach($category->children as $child) {
+            $child->save(); //In order to trigger a refresh of the cached hierarchical name
+        }
     }
 }

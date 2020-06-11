@@ -25,4 +25,13 @@ trait Categorisable {
 
         return $this->reference;
     }
+
+    /*
+     * Check if has category
+     * @param \MrJohnMain\Nina\Models\Category $category Category
+     * @return boolean
+     */
+    public function hasCategory($category) {
+        return $this->categories()->pluck('categories.id')->contains($category->id);
+    }
 }

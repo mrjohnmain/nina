@@ -232,6 +232,18 @@ $().ready(function() {
             }
         }
     });
+    
+    /*
+     * User level logic
+     */
+    $(document).on('change', '.user-level', function() {
+        if(parseInt($(this).val()) > 1) {
+            $('.user-admin-notifications').show();
+        }
+        else {
+            $('.user-admin-notifications').hide();
+        }
+    });
 
     $(document).on('submit', '.core-search', function(e) {
         

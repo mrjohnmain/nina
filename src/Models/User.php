@@ -16,6 +16,7 @@ class User extends Authenticatable
 {
     use Billable, Notifiable, SoftDeletes;
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Categorisable;
 
     /**
      * The attributes that aren't mass assignable.
@@ -110,15 +111,6 @@ class User extends Authenticatable
      */
     public function helpClosed() {
         return $this->help()->closed();
-    }
-
-    /*
-     * Check if has category
-     * @param \MrJohnMain\Nina\Models\Category $category Category
-     * @return boolean
-     */
-    public function hasCategory($category) {
-        return $this->categories()->pluck('categories.id')->contains($category->id);
     }
 
     /*

@@ -2,6 +2,8 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use Illuminate\Support\Facades\Hash;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
@@ -10,6 +12,7 @@ class RegistrationToken extends Base
 {
     use \MrJohnMain\Nina\Traits\Ownable;
     use \Illuminate\Notifications\Notifiable;
+    use \MrJohnMain\Nina\Traits\Categorisable;
 
     protected $dates = ['sent_at', 'expires_at', 'used_at'];
 
@@ -103,15 +106,30 @@ class RegistrationToken extends Base
     }
 
     /*
-     * Set used
-     * @param \MrJohnMain\Nina\Models\User $user User
-     * @return boolean
+     * Redeem tokena nd create user
+     * @param string $name Name
+     * @param strong $password Password
+     * @return \MrJohnMain\Nina\Models\User
      */
-    public function setUsed($user) {
+    public function redeem($name, $password) {
+
+        $user = User::create([
+            'name' => $name,
+            'email' => $this->email,
+            'level' => $this->level,
+            'password' => Hash::make($password),
+            'active' => true,
+        ]);
+
+        $user->categories()->sync($this->categories()->pluck('categories.id'));
+
         $this->update(['user_id' => $user->id, 'used_at' => now()]);
 
         $this->notify(new \MrJohnMain\Nina\Notifications\Registration\Complete());
+
         with(\MrJohnMain\Nina\Helpers\User::admin())->notify(new \MrJohnMain\Nina\Notifications\Registration\Accepted($this));
+
+        return $user;
     }
 
     /**

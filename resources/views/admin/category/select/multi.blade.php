@@ -1,19 +1,9 @@
-<ul class="list-nested">
+<div class="form-group select-all-container">
 
-    @foreach($categories as $category)
+     <label>
+         <input type="checkbox" class="select-all" name="select_all" /> Select All
+     </label>
 
-        <li>
-            <label>
+    @include('nina::admin.category.select.parent', ['categories' => Category::nested(), 'parent' => $parent])
 
-                {!! Form::checkbox('category_id[]', $category->id, ($parent && $parent->hasCategory($category)), ['title' => $category->name, 'class' => 'category-select', 'data-parent-reference' => $category->parents->pluck('id')->implode('-'), 'id' => 'category-' . $category->id]) !!}
-                {{ $category->name }}
-
-            </label>  
-
-            @include('nina::admin.category.select.multi', ['categories' => $category->nested, 'parent' => $parent])
-
-        </li>
-
-    @endforeach
-
-</ul>
+</div>

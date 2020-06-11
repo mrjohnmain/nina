@@ -10,123 +10,126 @@
     </div>
     <div class="modal-body">
 
-        <div class="form-group">
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" href="#user-detail" id="user-detail-tab" data-toggle="tab" aria-controls="user-detail" aria-selected="true">Details</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#user-category" id="user-category-tab" data-toggle="tab" aria-controls="user-category" aria-selected="true">Categories</a>
+            </li>
+        </ul>
 
-            {!! Form::text('name', $user_record->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+        <div class="tab-content">
 
-        </div>
+            <div class="tab-pane fade show active" id="user-detail" role="tabpanel" aria-labelledby="user-detail-tab">
 
-        <div class="form-group">
+                <div class="card-body">
 
-            {!! Form::text('email', $user_record->email, ['placeholder' => 'Email', 'class' => 'form-control required email']) !!}
+                    <div class="form-group">
 
-        </div>
+                        {!! Form::text('name', $user_record->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
-        <div class="password-container collapse" id="password-{{ $user_record->id }}">
+                    </div>
 
-            <div class="form-group">
-                {!! Form::password('password1', ['class' => 'form-control password1 ignore password', 'id' => 'password1', 'placeholder' => 'Password']) !!}
-            </div>
+                    <div class="form-group">
 
-            <div class="form-group">
-                {!! Form::password('password2', ['class' => 'form-control password2 ignore password', 'id' => 'password2', 'placeholder' => 'Repeat Password']) !!}
-            </div>
+                        {!! Form::text('email', $user_record->email, ['placeholder' => 'Email', 'class' => 'form-control required email']) !!}
 
-        </div>
+                    </div>
 
-        <div class="text-right margin-top margin-bottom">
-            <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user_record->id }}" aria-expanded="true" aria-controls="password-{{ $user_record->id }}">
-                <i class="fa fa-key"></i>
-                Change Password
-            </button>
-        </div>
+                    <div class="password-container collapse" id="password-{{ $user_record->id }}">
 
-        <div class="form-group">
+                        <div class="form-group">
+                            {!! Form::password('password1', ['class' => 'form-control password1 ignore password', 'id' => 'password1', 'placeholder' => 'Password']) !!}
+                        </div>
 
-            {!! Form::text('telephone_home[billing]', $user_record->address_billing->telephone_home, ['placeholder' => 'Home Telephone', 'class' => 'form-control required email']) !!}
+                        <div class="form-group">
+                            {!! Form::password('password2', ['class' => 'form-control password2 ignore password', 'id' => 'password2', 'placeholder' => 'Repeat Password']) !!}
+                        </div>
 
-        </div>
+                    </div>
 
-        <div class="form-group">
+                    <div class="text-right margin-top margin-bottom">
+                        <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user_record->id }}" aria-expanded="true" aria-controls="password-{{ $user_record->id }}">
+                            <i class="fa fa-key"></i>
+                            Change Password
+                        </button>
+                    </div>
 
-            {!! Form::text('telephone_mobile[billing]', $user_record->address_billing->telephone_mobile, ['placeholder' => 'Mobile Telephone', 'class' => 'form-control required email']) !!}
+                    <div class="form-group">
 
-        </div>
+                        {!! Form::text('telephone_home[billing]', $user_record->address_billing->telephone_home, ['placeholder' => 'Home Telephone', 'class' => 'form-control required email']) !!}
 
-        <div class="text-right form-group">
-            <div class="form-check-inline">
-                <label class="form-check-label">
-                    {!! Form::radio('level', 0, $user_record->isStandard(), ['class' => 'form-check-input']) !!} Standard
-                </label>
-            </div>
-            <div class="form-check-inline">
-                <label class="form-check-label">
-                    {!! Form::radio('level', 1, $user_record->isAuthor(), ['class' => 'form-check-input']) !!} Author
-                </label>
-            </div>
-            <div class="form-check-inline">
-                <label class="form-check-label">
-                    {!! Form::radio('level', 2, $user_record->isAdmin(), ['class' => 'form-check-input']) !!} Admin
-                </label>
-            </div>
+                    </div>
 
-            @if($user->isSuper())
+                    <div class="form-group">
 
-                <div class="form-check-inline">
-                    <label class="form-check-label">
-                        {!! Form::radio('level', 3, $user_record->isSuper(), ['class' => 'form-check-input']) !!} Super
-                    </label>
-                </div> 
+                        {!! Form::text('telephone_mobile[billing]', $user_record->address_billing->telephone_mobile, ['placeholder' => 'Mobile Telephone', 'class' => 'form-control required email']) !!}
 
-            @endif
+                    </div>
 
-        </div>
+                    <div class="text-right form-group">
+                        <div class="form-check-inline">
+                            <label class="form-check-label">
+                                {!! Form::radio('level', 0, $user_record->isStandard(), ['class' => 'form-check-input user-level']) !!} Standard
+                            </label>
+                        </div>
+                        <div class="form-check-inline">
+                            <label class="form-check-label">
+                                {!! Form::radio('level', 1, $user_record->isAuthor(), ['class' => 'form-check-input user-level']) !!} Author
+                            </label>
+                        </div>
+                        <div class="form-check-inline">
+                            <label class="form-check-label">
+                                {!! Form::radio('level', 2, $user_record->isAdmin(), ['class' => 'form-check-input user-level']) !!} Admin
+                            </label>
+                        </div>
 
-        <div class="form-group">
+                        @if($user->isSuper())
 
-            @include('nina::user.address.edit')
+                            <div class="form-check-inline">
+                                <label class="form-check-label">
+                                    {!! Form::radio('level', 3, $user_record->isSuper(), ['class' => 'form-check-input user-level']) !!} Super
+                                </label>
+                            </div> 
 
-        </div>
+                        @endif
 
-        <div class="card form-group">
+                    </div>
 
-            <div class="card-header">Categories</div>
+                    @include('nina::user.address.edit')
 
-            <div class="card-body">
+                    <div class="margin-top clear-container">
 
-                <div class="select-all-container">
+                        <div class="float-right form-group">
+                            <label>
+                                {!! Form::hidden('active', 0) !!}
+                                {!! Form::checkbox('active', 1, $user_record->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive', 'autocomplete' => 'off']) !!}
+                            </label>
+                        </div>
 
-                     <label>
-                         <input type="checkbox" class="select-all" name="select_all" /> Select All
-                     </label>
+                        <div class="form-group user-admin-notifications {{ $user_record->isAdmin() ? '' : 'hidden' }}">
+                            <label>
+                                {!! Form::hidden('notifications', 0) !!}
+                                {!! Form::checkbox('notifications', 1, $user_record->notifications, ['title' => 'Notifications', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Notifications', 'data-off' => 'Notifications', 'autocomplete' => 'off']) !!}
+                            </label>
+                        </div>
 
-                    @include('nina::admin.category.select.multi', ['categories' => Category::nested(), 'parent' => $user_record])
+                    </div>
 
                 </div>
 
             </div>
 
-        </div>
+            <div class="tab-pane fade" id="user-category" role="tabpanel" aria-labelledby="user-category-tab">
 
-        <div class="margin-top clear-container">
+                <div class="card-body">
 
-            <div class="float-right form-group">
-                <label>
-                    {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, $user_record->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive', 'autocomplete' => 'off']) !!}
-                </label>
-            </div>
+                    @include('nina::admin.category.select.multi', ['parent' => $user_record])
 
-            @if($user_record->isAdmin())
-
-                <div class="form-group">
-                    <label>
-                        {!! Form::hidden('notifications', 0) !!}
-                        {!! Form::checkbox('notifications', 1, $user_record->notifications, ['title' => 'Notifications', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Notifications', 'data-off' => 'Notifications', 'autocomplete' => 'off']) !!}
-                    </label>
                 </div>
 
-            @endif
+            </div>
 
         </div>
 

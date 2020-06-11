@@ -7,7 +7,6 @@ use MrJohnMain\Nina\Models\RegistrationToken;
 use MrJohnMain\Nina\Models\LogAccess;
 use Illuminate\Http\Request;
 use MrJohnMain\Nina\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Hash;
 use MrJohnMain\Nina\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Foundation\Auth\RegistersUsers;
@@ -117,19 +116,10 @@ class RegisterController extends Controller
     {
         if($registration_token = RegistrationToken::getByCode($data['code'])) {
 
-            $user = User::create([
-                'name' => $data['name'],
-                'email' => $registration_token->email,
-                'level' => $registration_token->level,
-                'password' => Hash::make($data['password']),
-                'active' => true,
-            ]);
-
-            $registration_token->setUsed($user);
-
-            LogAccess::logSuccess($user, 'register');
-
-            return $user;
+            if($user = $registration_token->redeem($data['name'], $data['password'])) {
+                LogAccess::logSuccess($user, 'register');
+                return $user;
+            }
         }
 
         return false;
