@@ -1,4 +1,4 @@
-@if($faqs->count())
+@if($faqs->isNotEmpty())
 
     <p>Select an FAQ to edit</p>
 

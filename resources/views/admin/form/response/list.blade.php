@@ -1,5 +1,5 @@
 <div class="table-responsive">
-    <table class="table table-bordered admin-table">
+    <table class="table table-bordered admin-table" data-order='[[0, "desc"]]'>
 
         <thead>
             <tr>
@@ -18,7 +18,8 @@
 
         @foreach($form->responses as $response)
 
-            <tr class="record-container">
+            <tr href="{{ route('admin.form.response.show', [$form->id, $response->id]) }}" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-2" title="Click to view response">
+
                 <td>{{ $response->created_at->format('d/m/Y H:i') }}</td>
 
                 @if($field = $form->activeFields()->first())
@@ -29,10 +30,7 @@
 
                 <td>{{ $response->ip }}</td>
 
-                <td class="narrow">
-                    <a href="{{ route('admin.form.response.show', [$form->id, $response->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal-2" title="View response">
-                        <i class="fa fa-binoculars"></i>
-                    </a>
+                <td>
 
                     <a href="{{ route('admin.form.response.destroy', [$form->id, $response->id]) }}" class="delete btn btn-xs btn-danger" title="Delete User" data-type="response" data-load=".response-list">
                         <i class="fa fa-trash"></i>

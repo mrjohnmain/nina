@@ -103,13 +103,14 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Carbon', 'Carbon\Carbon');
         $loader->alias('Controller', 'Illuminate\Routing\Controller');
         $loader->alias('Article', \MrJohnMain\Nina\Library\Article::class);
-        $loader->alias('Widget', \MrJohnMain\Nina\Library\Widget::class);
+        $loader->alias('Category', \MrJohnMain\Nina\Library\Category::class);
         $loader->alias('Information', \MrJohnMain\Nina\Library\Information::class);
+        $loader->alias('Menu', \MrJohnMain\Nina\Library\Menu::class);
+        $loader->alias('Product', \MrJohnMain\Nina\Library\Product::class);
         $loader->alias('Setting', \MrJohnMain\Nina\Library\Setting::class);
         $loader->alias('Text', \MrJohnMain\Nina\Library\Text::class);
         $loader->alias('Util', \MrJohnMain\Nina\Library\Util::class);
-        $loader->alias('Category', \MrJohnMain\Nina\Library\Category::class);
-        $loader->alias('Product', \MrJohnMain\Nina\Library\Product::class);
+        $loader->alias('Widget', \MrJohnMain\Nina\Library\Widget::class);
         
         $loader->alias('Calendar', \MrJohnMain\Nina\Models\Calendar::class);
         $loader->alias('Page', \MrJohnMain\Nina\Models\Page::class);

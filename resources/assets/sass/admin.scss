@@ -11,6 +11,13 @@
 
 .admin-menu {
 
+    .card-header {
+
+        a, a:visited, a:active {
+            color: #ffffff;
+        }
+    }
+
 }
 
 .menu-item {
@@ -241,4 +248,13 @@
     height: 0;
     clear: both;
     visibility: hidden;
+}
+
+.list-nested {
+    list-style: none;
+    padding-left: 0;
+}
+
+.list-nested .list-nested {
+    padding-left: 1rem;
 }

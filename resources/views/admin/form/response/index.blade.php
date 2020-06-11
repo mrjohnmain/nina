@@ -8,7 +8,11 @@
 
     @if($form->responses()->count())
 
-        @include('nina::admin.form.response.list')
+        <div class="response-list" data-url="{{ route('admin.form.response.list', $form->id) }}">
+
+            @include('nina::admin.form.response.list')
+
+        </div>
 
     @else
 

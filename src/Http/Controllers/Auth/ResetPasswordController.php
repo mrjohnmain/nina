@@ -2,6 +2,7 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Auth;
 
+use Illuminate\Http\Request;
 use MrJohnMain\Nina\Http\Controllers\Controller;
 use MrJohnMain\Nina\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\ResetsPasswords;
@@ -27,4 +28,22 @@ class ResetPasswordController extends Controller
      * @var string
      */
     protected $redirectTo = RouteServiceProvider::HOME;
+
+    /**
+     * Display the password reset view for the given token.
+     *
+     * If no token is present, display the link request form.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  string|null  $token
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function showResetForm(Request $request, $token = null)
+    {
+        $view = view()->exists('auth.passwords.reset') ? view('auth.passwords.reset') : view('nina::auth.passwords.reset');
+
+        return $view->with(
+            ['token' => $token, 'email' => $request->email]
+        );
+    }
 }

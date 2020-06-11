@@ -37,26 +37,47 @@ class Category
     }
 
     /*
-     * Option types and values in list
+     * Nested categories
      * @param string [$type=product] Category type
      * @return array
      */
-    public static function nested($type = 'product') {
+    public static function nested($type = false) {
 
-        $values = [];
+        if($type) {
+            if(!in_array($type, ['product', 'post', 'article']))
+                return [];
 
-        if(!in_array($type, ['product', 'post', 'article']))
-            return $values;
-
-        foreach(\MrJohnMain\Nina\Models\Category::root()->sequenced()->where($type, true)->get() as $category) {
-
-            $values[$category->id] = $category->name;
-
-            foreach($category->descendantsForType($type) as $descendant) {
-                $values[$descendant->id] = $descendant->hierarchical_name;
-            }
+            $root_categories = \MrJohnMain\Nina\Models\Category::root()->sequenced()->where($type, true)->get();
+        }
+        else {
+            $root_categories = \MrJohnMain\Nina\Models\Category::root()->sequenced()->get();
         }
 
-        return $values;
+        return $root_categories->map(function($child) use ($type) {
+            $child->nested = $child->hierarchicalDescendantsForType($type);
+            return $child;
+        });
+    }
+
+    /*
+     * Flattened categories
+     * @param string [$type=product] Category type
+     * @return array
+     */
+    public static function flat($type = false) {
+
+        if($type) {
+            if(!in_array($type, ['product', 'post', 'article']))
+                return [];
+
+            $root_categories = \MrJohnMain\Nina\Models\Category::root()->sequenced()->where($type, true)->get();
+        }
+        else {
+            $root_categories = \MrJohnMain\Nina\Models\Category::root()->sequenced()->get();
+        }
+
+        return $root_categories->map(function($child) use ($type) {
+            return $child->descendants;
+        })->flatten();
     }
 }

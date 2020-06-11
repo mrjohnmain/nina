@@ -18,7 +18,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         return view('nina::admin.category.index')
                     ->with('title', 'Categories')
-                    ->with('categories', Category::active()->orderBy('sequence', 'asc')->get());
+                    ->with('categories', Category::get());
     }
 
     /**
@@ -29,7 +29,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function list()
     {
         return view('nina::admin.category.list')
-                    ->with('categories', Category::active()->orderBy('sequence', 'asc')->get());
+                    ->with('categories', Category::get());
     }
 
     /**

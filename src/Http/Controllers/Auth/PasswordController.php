@@ -2,9 +2,9 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Auth;
 
+use Illuminate\Http\Request;
 use MrJohnMain\Nina\Models\User;
 use MrJohnMain\Nina\Http\Requests\Password as PasswordRequest;
-use Illuminate\Http\Request;
 use MrJohnMain\Nina\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;

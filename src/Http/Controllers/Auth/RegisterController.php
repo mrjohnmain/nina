@@ -120,6 +120,7 @@ class RegisterController extends Controller
             $user = User::create([
                 'name' => $data['name'],
                 'email' => $registration_token->email,
+                'level' => $registration_token->level,
                 'password' => Hash::make($data['password']),
                 'active' => true,
             ]);

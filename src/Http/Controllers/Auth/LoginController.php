@@ -23,7 +23,6 @@ class LoginController extends Controller
 
     use AuthenticatesUsers {
         attemptLogin as coreAttemptLogin;
-        showLoginForm as coreShowLoginForm;
     }
 
     /**
@@ -92,6 +91,17 @@ class LoginController extends Controller
         throw ValidationException::withMessages([
             $this->username() => ['Your user account is not active'],
         ]);
+    }
+
+    /**
+     * The user has logged out of the application.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return mixed
+     */
+    protected function loggedOut(Request $request)
+    {
+        return redirect()->route('home')->with('message', 'You have been logged out');
     }
     
 }

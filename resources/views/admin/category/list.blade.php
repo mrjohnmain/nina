@@ -27,7 +27,7 @@
                     <tr href="{{ route('admin.category.edit', [$category->id]) }}" title="Click to view category" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-wide">
                         <td>{{ $category->name }}</td>
                         <td>{{ $category->reference }}</td>
-                        <td>{{ $category->parents->pluck('name')->implode(' : ') }}</td>
+                        <td>{{ $category->parents->pluck('name')->implode(' | ') }}</td>
                         <td class="center"><i class="far fa-{{ $category->active ? 'check-' : '' }}square" title="{{ $category->active ? 'Active' : 'Inactive' }}"></i>
                         </td>
                         <td>

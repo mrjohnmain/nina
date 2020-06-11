@@ -26,66 +26,19 @@ class RegistrationTokenObserver
     }
 
     /**
-     * Handle the "saving" event.
-     *
-     * @param  \MrJohnMain\Nina\Models\RegistrationToken  $registration_token
-     * @return void
-     */
-    public function saving(RegistrationToken $registration_token)
-    {
-    }
-
-    /**
-     * Handle the registration_token "created" event.
+     * Handle the registration_token "saved" event.
      *
      * @param  \MrJohnMain\Nina\Models\RegistrationToken  $registration_token
      * @return void
      */
     public function saved(RegistrationToken $registration_token)
     {
-    }
-
-    /**
-     * Handle the registration_token "updated" event.
-     *
-     * @param  \MrJohnMain\Nina\Models\RegistrationToken  $registration_token
-     * @return void
-     */
-    public function updated(RegistrationToken $registration_token)
-    {
-        
-    }
-
-    /**
-     * Handle the registration_token "deleted" event.
-     *
-     * @param  \MrJohnMain\Nina\Models\RegistrationToken  $registration_token
-     * @return void
-     */
-    public function deleted(RegistrationToken $registration_token)
-    {
-        //
-    }
-
-    /**
-     * Handle the registration_token "restored" event.
-     *
-     * @param  \MrJohnMain\Nina\Models\RegistrationToken  $registration_token
-     * @return void
-     */
-    public function restored(RegistrationToken $registration_token)
-    {
-        //
-    }
-
-    /**
-     * Handle the registration_token "force deleted" event.
-     *
-     * @param  \MrJohnMain\Nina\Models\RegistrationToken  $registration_token
-     * @return void
-     */
-    public function forceDeleted(RegistrationToken $registration_token)
-    {
-        //
+        if($registration_token->all_categories) {
+            $registration_token->categories()->detach();
+        }
+    
+        if(request()->category_id && is_array(request()->category_id)) {
+            $registration_token->categories()->sync(request()->category_id);
+        }
     }
 }

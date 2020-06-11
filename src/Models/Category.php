@@ -14,6 +14,8 @@ class Category extends Base
     use \MrJohnMain\Nina\Traits\Contentable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
+    public $nested;
+
     /**
      * Scope a query to only include root records.
      *
@@ -56,6 +58,20 @@ class Category extends Base
     public function scopePost($query)
     {
         return $query->where('post', true);
+    }
+
+    /*
+     * User relationship
+     */
+    public function users() {
+        return $this->belongsToMany(User::class, 'registration_token_categories');
+    }
+
+    /*
+     * Registration token relationship
+     */
+    public function registrationTokens() {
+        return $this->belongsToMany(RegistrationToken::class, 'registration_token_categories');
     }
 
     /**
@@ -152,14 +168,14 @@ class Category extends Base
      * Article child relationship
      */
     public function articleChildren() {
-        return $this->children()->product()->active();
+        return $this->children()->article()->active();
     }
 
     /**
      * Post child relationship
      */
     public function postChildren() {
-        return $this->children()->product()->active();
+        return $this->children()->post()->active();
     }
 
     /**
@@ -183,16 +199,19 @@ class Category extends Base
 
     /**
      * Get all the categories in the hierarchy below this site
-     * @param string [$type=product] Category type
+     * @param string [$type=null] Category type
      * @return \Collection
      */
-    public function descendantsForType($type = 'product') {
-        if(!in_array($type, ['product', 'post', 'article']))
-            return collect([]);
+    public function hierarchicalDescendantsForType($type = null) {
+        if($type && in_array($type, ['product', 'post', 'article']))
+            $children = $this->children()->sequenced()->where($type, true);
+        else
+            $children = $this->children()->sequenced()->get();
 
-        return $this->children->where($type, true)->map(function($child) use ($type) {
-            return $child->descendantsForType($type)->prepend($child);
-        })->flatten()->keyBy('id');
+        return $children->map(function($child) use ($type) {
+            $child->nested = $child->hierarchicalDescendantsForType($type);
+            return $child;
+        });
     }
 
     /**
@@ -203,24 +222,6 @@ class Category extends Base
         return $this->children->map(function($child) {
             return $child->descendants->prepend($child);
         })->flatten()->keyBy('id');
-    }
-
-    /**
-     * Get all the categories in the hierarchy below this site
-     * @return \Collection
-     */
-    public function getHierarchicalDescendantsAttribute() {
-        return $this->children->map(function($child) {
-            return ['record' => $child, 'children' => $child->descendants];
-        });
-    }
-
-    /**
-     * Get all the categories in the hierarchy below this site
-     * @return \Collection
-     */
-    public function getHierarchicalNameAttribute() {
-        return $this->parents->push($this)->pluck('name')->implode(' - ');
     }
 
     /**

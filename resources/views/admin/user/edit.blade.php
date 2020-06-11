@@ -64,7 +64,7 @@
                     {!! Form::radio('level', 1, $user_record->isAuthor(), ['class' => 'form-check-input']) !!} Author
                 </label>
             </div>
-            <div class="form-check-inline disabled">
+            <div class="form-check-inline">
                 <label class="form-check-label">
                     {!! Form::radio('level', 2, $user_record->isAdmin(), ['class' => 'form-check-input']) !!} Admin
                 </label>
@@ -72,7 +72,7 @@
 
             @if($user->isSuper())
 
-                <div class="form-check-inline disabled">
+                <div class="form-check-inline">
                     <label class="form-check-label">
                         {!! Form::radio('level', 3, $user_record->isSuper(), ['class' => 'form-check-input']) !!} Super
                     </label>
@@ -82,14 +82,38 @@
 
         </div>
 
-        @include('nina::user.address.edit')
+        <div class="form-group">
+
+            @include('nina::user.address.edit')
+
+        </div>
+
+        <div class="card form-group">
+
+            <div class="card-header">Categories</div>
+
+            <div class="card-body">
+
+                <div class="select-all-container">
+
+                     <label>
+                         <input type="checkbox" class="select-all" name="select_all" /> Select All
+                     </label>
+
+                    @include('nina::admin.category.select.multi', ['categories' => Category::nested(), 'parent' => $user_record])
+
+                </div>
+
+            </div>
+
+        </div>
 
         <div class="margin-top clear-container">
 
             <div class="float-right form-group">
                 <label>
                     {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, $user_record->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                    {!! Form::checkbox('active', 1, $user_record->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive', 'autocomplete' => 'off']) !!}
                 </label>
             </div>
 

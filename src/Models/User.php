@@ -85,6 +85,13 @@ class User extends Authenticatable
     }
 
     /*
+     * Category relationship
+     */
+    public function categories() {
+        return $this->belongsToMany(Category::class, 'user_categories');
+    }
+
+    /*
      * Help relationship
      */
     public function help() {
@@ -106,11 +113,12 @@ class User extends Authenticatable
     }
 
     /*
-     * Check if can add design
+     * Check if has category
+     * @param \MrJohnMain\Nina\Models\Category $category Category
      * @return boolean
      */
-    public function canAddDesign() {
-        return $this->designs()->active()->count() < $this->max_designs;
+    public function hasCategory($category) {
+        return $this->categories()->pluck('categories.id')->contains($category->id);
     }
 
     /*
@@ -143,6 +151,23 @@ class User extends Authenticatable
      */
     public function isSuper() {
         return $this->level > 2;
+    }
+
+    /*
+     * Text level
+     * @return string
+     */
+    public function getTextLevelAttribute() {
+        switch($this->level) {
+            case 0:
+                return 'Standard';
+            case 1:
+                return 'Author';
+            case 2:
+                return 'Admin';
+            case 3:
+                return 'Super';
+        }
     }
 
     /*

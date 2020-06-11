@@ -34,6 +34,7 @@
         </div>
 
         <div class="text-right form-group">
+
             <div class="form-check-inline">
                 <label class="form-check-label">
                     {!! Form::radio('level', 0, true, ['class' => 'form-check-input']) !!} Standard
@@ -44,7 +45,7 @@
                     {!! Form::radio('level', 1, false, ['class' => 'form-check-input']) !!} Author
                 </label>
             </div>
-            <div class="form-check-inline disabled">
+            <div class="form-check-inline">
                 <label class="form-check-label">
                     {!! Form::radio('level', 2, false, ['class' => 'form-check-input']) !!} Admin
                 </label>
@@ -52,7 +53,7 @@
 
             @if($user->isSuper())
 
-                <div class="form-check-inline disabled">
+                <div class="form-check-inline">
                     <label class="form-check-label">
                         {!! Form::radio('level', 3, false, ['class' => 'form-check-input']) !!} Super
                     </label>
@@ -62,16 +63,51 @@
 
         </div>
 
-        @include('nina::user.address.edit', ['user_record' => new \MrJohnMain\Nina\Models\User()])
+        <div class="form-group">
 
-        <div class="margin-top">
+            @include('nina::user.address.edit', ['user_record' => new \MrJohnMain\Nina\Models\User()])
 
-            <div class="text-right form-group">
+        </div>
+
+        <div class="card form-group">
+
+            <div class="card-header">Categories</div>
+
+            <div class="card-body">
+
+                <div class="select-all-container">
+
+                     <label>
+                         <input type="checkbox" class="select-all" name="select_all" /> Select All
+                     </label>
+
+                    @include('nina::admin.category.select.multi', ['categories' => Category::nested(), 'parent' => null])
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="margin-top clear-container">
+
+            <div class="float-right form-group">
                 <label>
                     {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                    {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive', 'autocomplete' => 'off']) !!}
                 </label>
             </div>
+
+            @if(false)
+
+                <div class="form-group">
+                    <label>
+                        {!! Form::hidden('notifications', 0) !!}
+                        {!! Form::checkbox('notifications', 1, false, ['title' => 'Notifications', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Notifications', 'data-off' => 'Notifications', 'autocomplete' => 'off']) !!}
+                    </label>
+                </div>
+
+            @endif
 
         </div>
 

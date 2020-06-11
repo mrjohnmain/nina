@@ -3,7 +3,7 @@
 <ul class="navbar-nav bg-gradient-secondary sidebar sidebar-dark accordion" id="admin-sidebar">
 
     <!-- Sidebar - Brand -->
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('home') }}">
         <div class="sidebar-brand-icon rotate-n-15">
           <i class="fas fa-fw fa-cog"></i>
         </div>
@@ -46,6 +46,18 @@
                 <a class="nav-link" href="{{ route('admin.registration-token.index') }}">
                     <i class="fa fa-fw fa-user-plus"></i>
                     <span>Registration Tokens</span>
+                </a>
+            </li>
+
+        @endif
+
+        @if(\MrJohnMain\Nina\Library\Component::use('form'))
+
+            <!-- Nav Item - Form -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.response.index') }}">
+                    <i class="fas fa-fw fa-edit"></i>
+                    <span>Form Responses</span>
                 </a>
             </li>
 

@@ -30,7 +30,7 @@
 
         <div class="form-group">
 
-            {!! Form::select('parent_id', \MrJohnMain\Nina\Models\Category::orderBy('name', 'asc')->pluck('name', 'id'), $category->parent_id, ['placeholder' => 'Parent', 'class' => 'form-control']) !!}
+            {!! Form::select('parent_id', \MrJohnMain\Nina\Models\Category::orderBy('hierarchical_name', 'asc')->pluck('hierarchical_name', 'id'), $category->parent_id, ['placeholder' => 'Parent', 'class' => 'form-control']) !!}
 
         </div>
 

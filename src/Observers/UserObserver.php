@@ -21,4 +21,22 @@ class UserObserver
         if($user->level < 2)
             $user->notifications = false;
     }
+
+    /**
+     * Handle the user "saved" event.
+     *
+     * @param  \MrJohnMain\Nina\Models\User  $user
+     * @return void
+     */
+    public function saved(User $user)
+    {
+        if($user->all_categories) {
+            $user->categories()->detach();
+        }
+    
+        if(request()->category_id && is_array(request()->category_id)) {
+            $user->categories()->sync(request()->category_id);
+        }
+    }
+
 }

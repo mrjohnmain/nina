@@ -7,7 +7,8 @@ require('tinymce/plugins/emoticons');
 require('tinymce/plugins/code');
 require('tinymce/plugins/paste');
 require('tinymce/plugins/print');
-require('tinymce/plugins/textcolor');
+require('tinymce/plugins/image');
+require('tinymce/jquery.tinymce');
 
 import Admin from './components/Admin'
 
@@ -38,8 +39,6 @@ $().ready(function() {
         $(this).find('select').not('.select-plain, .select-tags, .select2-hidden-accessible').select2({
             dropdownParent: $(this)
         });
-
-        $('.tab-auto a:first').tab('show');
     });
 
     if($('#dashboard').length) {
@@ -168,6 +167,72 @@ $().ready(function() {
 
     $('.search-tabs .nav-tabs li:first a').click();
 
+    /*
+     * Select all checkboxes in this group
+     */
+    $(document).on('click', 'input.select-all', function() {
+        var checked = $(this).is(':checked');
+
+        if($(this).data('select-all-target')) {
+            $.each($(this).parents('.select-all-container').find($(this).data('select-all-target')), function(id, checkbox) {
+                if(!$(checkbox).is(':disabled'))
+                    $(checkbox).prop('checked', checked);
+            });
+        }
+        else {
+            $.each($(this).parents('.select-all-container').find('input[type=checkbox]:not(.select-all-ignore)'), function(id, checkbox) {
+                if(!$(checkbox).is(':disabled'))
+                    $(checkbox).prop('checked', checked);
+            });
+        }
+    });
+
+    /*
+     * Select all checkboxes in this group
+     */
+    $(document).on('click', 'a.select-all', function() {
+        $.each($(this).parents('.select-all-container').find('input[type=checkbox]:not(.select-all-ignore)'), function(id, checkbox) {
+            if(!$(checkbox).is(':disabled'))
+                $(checkbox).prop('checked', true);
+        });
+
+        return false;
+    });
+    
+    /*
+     * Deselect all checkboxes in this group
+     */
+    $(document).on('click', 'a.deselect-all', function() {
+        $.each($(this).parents('.select-all-container').find('input[type=checkbox]'), function(id, checkbox) {
+            if(!$(checkbox).is(':disabled'))
+                $(checkbox).prop('checked', false);
+        });
+
+        return false;
+    });
+    
+    /*
+     * Toggle parent categories
+     */
+    $(document).on('change', '.category-select', function() {
+        if(!$(this).is(':checked'))
+            return;
+
+        if($(this).data('parent-reference')) {
+
+            if(isNaN($(this).data('parent-reference'))) {
+                var ids = $(this).data('parent-reference').split('-');
+
+                $.each(ids, function(index, id) {
+                    $('#category-' + id).prop('checked', true);
+                });
+            }
+            else {
+                $('#category-' + $(this).data('parent-reference')).prop('checked', true);
+            }
+        }
+    });
+
     $(document).on('submit', '.core-search', function(e) {
         
         $.ajax({
@@ -206,45 +271,96 @@ $().ready(function() {
     });
 
     $('.registration-token-list').on('click', '.resend', function() {
-        confirmCallback('Are you sure you wish to resend this registration token?', function() {}, $(this).attr('href'));
+        confirmCallback('Are you sure you wish to resend this registration token?', function() {
+            loadAjax($('.registration-token-list'));
+        }, $(this).attr('href'));
+
         return false;
     });
+
+    observeAdmin();
 });
 
 function observeAdmin() {
+    $('.tab-auto a:first').tab('show');
+
     autosize($('textarea'));
+
     $('select').select2();
     $('.toggle-switch').bootstrapToggle();
 
-    tinymce.init({
-        selector: 'textarea.editor',
-        theme: "modern",
-        plugins: [
-            "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
-            "searchreplace wordcount visualblocks visualchars code fullscreen",
-            "insertdatetime media nonbreaking save table contextmenu directionality",
-            "emoticons template paste textcolor colorpicker textpattern"
-        ],
-        toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image | code",
-        image_advtab: true,
-        invalid_elements : "script",
-        fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
-        skin: 'oxide',
-        skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
-        base_url: '/vendor/mrjohnmain/nina/tinymce/'
+    $('textarea.editor').each(function() {
+        $(this).tinymce({
+            selector: '',
+            theme: "modern",
+            plugins: [
+                "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
+                "searchreplace wordcount visualblocks visualchars code fullscreen",
+                "insertdatetime media nonbreaking save table contextmenu directionality",
+                "emoticons template paste textcolor colorpicker textpattern"
+            ],
+            toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image | code",
+            image_advtab: true,
+            invalid_elements : "script",
+            fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
+            skin: 'oxide',
+            skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
+            base_url: '/vendor/mrjohnmain/nina/tinymce/'
+        });
     });
 
-    tinymce.init({
-        selector: 'textarea.editor-minimal',
-        plugins: [
-            "table link anchor code"
-        ],
-        toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link",
-        invalid_elements : "script",
-        fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
-        skin: 'oxide',
-        skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
-        base_url: '/vendor/mrjohnmain/nina/tinymce/'
+    $('textarea.editor-image').each(function() {
+        $(this).tinymce({
+            selector: '',
+            theme: "modern",
+            plugins: [
+                "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
+                "searchreplace wordcount visualblocks visualchars code fullscreen",
+                "insertdatetime media nonbreaking save table contextmenu directionality",
+                "emoticons template paste textcolor colorpicker textpattern"
+            ],
+            toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image | code",
+            image_advtab: true,
+            invalid_elements : "script",
+            fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
+            skin: 'oxide',
+            skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
+            base_url: '/vendor/mrjohnmain/nina/tinymce/',
+            automatic_uploads: true,
+            images_upload_url: $(this).data('url'),
+            images_reuse_filename: true
+        });
+    });
+
+    $('textarea.editor-minimal').each(function() {
+        $(this).tinymce({
+            plugins: [
+                "table link anchor code image"
+            ],
+            toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image" ,
+            invalid_elements : "script",
+            fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
+            skin: 'oxide',
+            skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
+            base_url: '/vendor/mrjohnmain/nina/tinymce/'
+        });
+    });
+
+    $('textarea.editor-minimal-image').each(function() {
+        $(this).tinymce({
+            plugins: [
+                "table link anchor code image"
+            ],
+            toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image" ,
+            invalid_elements : "script",
+            fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
+            skin: 'oxide',
+            skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
+            base_url: '/vendor/mrjohnmain/nina/tinymce/',
+            automatic_uploads: true,
+            images_upload_url: $(this).data('url'),
+            images_reuse_filename: true
+        });
     });
 
     $('.datepicker').datepicker({

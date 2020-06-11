@@ -58,6 +58,13 @@ class RegistrationToken extends Base
     }
 
     /*
+     * Category relationship
+     */
+    public function categories() {
+        return $this->belongsToMany(Category::class, 'registration_token_categories');
+    }
+
+    /*
      * Check if used
      * @return boolean
      */

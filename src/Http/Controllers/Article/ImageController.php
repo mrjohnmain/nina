@@ -3,6 +3,7 @@
 namespace MrJohnMain\Nina\Http\Controllers\Article;
 
 use Illuminate\Http\Request;
+use MrJohnMain\Nina\Models\Article;
 use Illuminate\Support\Facades\Validator;
 
 class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
@@ -14,7 +15,7 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function full(Request $request, $article_id, $image_id)
     {
-        if($article = \MrJohnMain\Nina\Models\Article::find($article_id)) {
+        if($article = Article::find($article_id)) {
             if($image = $article->images()->where('images.id', $image_id)->first()) {
                 return $image->full();
             }
@@ -30,7 +31,7 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function large(Request $request, $article_id, $image_id)
     {
-        if($article = \MrJohnMain\Nina\Models\Article::find($article_id)) {
+        if($article = Article::find($article_id)) {
             if($image = $article->images()->where('images.id', $image_id)->first()) {
                 return $image->large();
             }
@@ -46,7 +47,7 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function preview(Request $request, $article_id, $image_id)
     {
-        if($article = \MrJohnMain\Nina\Models\Article::find($article_id)) {
+        if($article = Article::find($article_id)) {
             if($image = $article->images()->where('images.id', $image_id)->first()) {
                 return $image->preview();
             }
@@ -62,7 +63,7 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function thumbnail(Request $request, $article_id, $image_id)
     {
-        if($article = \MrJohnMain\Nina\Models\Article::find($article_id)) {
+        if($article = Article::find($article_id)) {
             if($image = $article->images()->where('images.id', $image_id)->first()) {
                 return $image->thumbnail();
             }

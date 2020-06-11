@@ -27,6 +27,35 @@
 
         </div>
 
+        <div class="text-right form-group">
+            <div class="form-check-inline">
+                <label class="form-check-label">
+                    {!! Form::radio('level', 0, ($registration_token->level == 0), ['class' => 'form-check-input']) !!} Standard
+                </label>
+            </div>
+            <div class="form-check-inline">
+                <label class="form-check-label">
+                    {!! Form::radio('level', 1, ($registration_token->level == 1), ['class' => 'form-check-input']) !!} Author
+                </label>
+            </div>
+            <div class="form-check-inline">
+                <label class="form-check-label">
+                    {!! Form::radio('level', 2, ($registration_token->level == 2), ['class' => 'form-check-input']) !!} Admin
+                </label>
+            </div>
+
+            @if($user->isSuper())
+
+                <div class="form-check-inline">
+                    <label class="form-check-label">
+                        {!! Form::radio('level', 3, ($registration_token->level == 3), ['class' => 'form-check-input']) !!} Super
+                    </label>
+                </div> 
+
+            @endif
+
+        </div>
+
     </div>
     <div class="modal-footer">
 
