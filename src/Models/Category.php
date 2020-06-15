@@ -94,7 +94,8 @@ class Category extends Base
     public function displayProductsHierarchy() {
         return Product::active()->select('products.*')
                             ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
-                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id))
+                            ->groupBy('products.id');
     }
 
     /**
@@ -116,8 +117,9 @@ class Category extends Base
      */
     public function displayPostsHierarchy() {
         return Post::live()->active()->select('posts.*')
-                            ->join('post_categories', 'post_categories.product_id', '=', 'posts.id')
-                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+                            ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
+                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id))
+                            ->groupBy('posts.id');
     }
 
     /**
@@ -139,8 +141,9 @@ class Category extends Base
      */
     public function displayArticlesHierarchy() {
         return Article::live()->active()->select('articles.*')
-                            ->join('article_categories', 'post_categories.product_id', '=', 'articles.id')
-                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+                            ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
+                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id))
+                            ->groupBy('articles.id');
     }
 
     /**
@@ -199,23 +202,6 @@ class Category extends Base
 
     /**
      * Get all the categories in the hierarchy below this site
-     * @param string [$type=null] Category type
-     * @return \Collection
-     */
-    public function hierarchicalDescendantsForType($type = null) {
-        if($type && in_array($type, ['product', 'post', 'article']))
-            $children = $this->children()->sequenced()->where($type, true);
-        else
-            $children = $this->children()->sequenced()->get();
-
-        return $children->map(function($child) use ($type) {
-            $child->nested = $child->hierarchicalDescendantsForType($type);
-            return $child;
-        });
-    }
-
-    /**
-     * Get all the categories in the hierarchy below this site
      * @return \Collection
      */
     public function getDescendantsAttribute() {
@@ -254,5 +240,91 @@ class Category extends Base
      */
     public function isPost() {
         return $this->posts;
+    }
+
+    /**
+     * Check if we can view
+     * @return boolean
+     */
+    public function getCanViewAttribute() {
+        if(\Auth::check()) {
+            return (\Auth::user()->all_categories || \Auth::user()->hasCategory($this));
+        }
+
+        return !$this->registered;
+    }
+
+    /**
+     * Count collatoral in this and descendants
+     * @param string [$type=null] Category type
+     * @return integer
+     */
+    public function collatoralCount($type, $force = false) {
+        if($force) {
+            switch($type) {
+                case 'product':
+                    return $this->displayProductsHierarchy()->count();
+                case 'post':
+                    return $this->displayPostsHierarchy()->count();
+                case 'article':
+                    return $this->displayArticlesHierarchy()->count();
+            }
+
+            return 0;
+        }
+
+        switch($type) {
+            case 'product':
+                return $this->product_count;
+            case 'post':
+                return $this->post_count;
+            case 'article':
+                return $this->article_count;
+        }
+
+        return 0;
+    }
+
+    /**
+     * Check for collatoral
+     * @param string [$type=null] Category type
+     * @return boolean
+     */
+    public function hasCollatoral($type) {
+        return $this->collatoralCount($type) > 0;
+    }
+
+    /**
+     * Get all the categories in the hierarchy below this site
+     * @param string [$type=null] Category type
+     * @return \Collection
+     */
+    public function hierarchicalDescendantsForType($type = null, $visible_only = false) {
+        if($type && in_array($type, ['product', 'post', 'article']))
+            $children = $this->children()->sequenced()->where($type, true)->get();
+        else
+            $children = $this->children()->sequenced()->get();
+
+        return $children->map(function($child) use ($type, $visible_only) {
+            if($visible_only) {
+                if(!$child->can_view)
+                    return false;
+
+                if(!$child->hasCollatoral($type))
+                    return false;
+            }
+
+            $child->nested = $child->hierarchicalDescendantsForType($type);
+            return $child;
+        })->filter();
+    }
+
+    /**
+     * Get all the categories in the hierarchy below this site
+     * @param string [$type=null] Category type
+     * @return \Collection
+     */
+    public function visibleHierarchicalDescendantsForType($type = null) {
+        return $this->hierarchicalDescendantsForType($type, true);
     }
 }

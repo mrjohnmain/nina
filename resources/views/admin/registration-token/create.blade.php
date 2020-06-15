@@ -26,6 +26,7 @@
         </div>
 
         <div class="text-right form-group">
+
             <div class="form-check-inline">
                 <label class="form-check-label">
                     {!! Form::radio('level', 0, true, ['class' => 'form-check-input']) !!} Standard
@@ -54,7 +55,22 @@
 
         </div>
 
-        @include('nina::admin.category.select.multi', ['parent' => null])
+        <div class="clear-container">
+
+            <div class="form-group float-right">
+                <label>
+                    {!! Form::hidden('all_categories', 0) !!}
+                    {!! Form::checkbox('all_categories', 1, false, ['title' => 'All Categories', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'All Categories', 'data-off' => 'All Categories', 'autocomplete' => 'off', 'class' => 'all-categories']) !!}
+                </label>
+            </div>
+
+            <div class="category-container">
+
+                @include('nina::admin.category.select.multi', ['parent' => null])
+
+            </div>
+
+        </div>
 
     </div>
     <div class="modal-footer">

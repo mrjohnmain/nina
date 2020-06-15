@@ -158,12 +158,16 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('page/list', 'Admin\PageController@list')->name('page.list');
                     Route::resource('page', Admin\PageController::class);
+                    Route::resource('page.image', Admin\Page\ImageController::class, ['only' => ['index', 'show', 'store']]);
+
                 });
 
                 Route::group(['middleware' => ['component:post']], function() {
 
                     Route::get('post/list', 'Admin\PostController@list')->name('post.list');
                     Route::resource('post', Admin\PostController::class);
+                    Route::resource('post.image', Admin\Post\ImageController::class, ['only' => ['index', 'show', 'store']]);
+
                 });
 
                 Route::group(['middleware' => ['component:article']], function() {
@@ -227,6 +231,8 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('form/{id}/response/list', 'Admin\Form\ResponseController@list')->name('form.response.list');
                     Route::resource('form.response', Admin\Form\ResponseController::class)->only(['index', 'show', 'destroy']);
+
+                    Route::resource('response', Admin\ResponseController::class)->only(['index']);
 
                 });
 

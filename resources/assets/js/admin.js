@@ -215,24 +215,26 @@ $().ready(function() {
      * Toggle parent categories
      */
     $(document).on('change', '.category-select', function() {
-        if(!$(this).is(':checked'))
-            return;
+        if($(this).is(':checked')) {
+            if($(this).data('parent-reference')) {
 
-        if($(this).data('parent-reference')) {
+                if(isNaN($(this).data('parent-reference'))) {
+                    var ids = $(this).data('parent-reference').split('-');
 
-            if(isNaN($(this).data('parent-reference'))) {
-                var ids = $(this).data('parent-reference').split('-');
-
-                $.each(ids, function(index, id) {
-                    $('#category-' + id).prop('checked', true);
-                });
-            }
-            else {
-                $('#category-' + $(this).data('parent-reference')).prop('checked', true);
+                    $.each(ids, function(index, id) {
+                        $('#category-' + id).prop('checked', true);
+                    });
+                }
+                else {
+                    $('#category-' + $(this).data('parent-reference')).prop('checked', true);
+                }
             }
         }
+        else {
+            $(this).parents('li:first').find('input[type=checkbox]').prop('checked', false);
+        }
     });
-    
+
     /*
      * User level logic
      */
@@ -242,6 +244,18 @@ $().ready(function() {
         }
         else {
             $('.user-admin-notifications').hide();
+        }
+    });
+
+    /*
+     * All categories logic
+     */
+    $(document).on('change', '.all-categories', function() {
+        if($(this).is(':checked')) {
+            $('.category-container').slideUp();
+        }
+        else {
+            $('.category-container').slideDown();
         }
     });
 

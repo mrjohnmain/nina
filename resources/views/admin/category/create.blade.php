@@ -50,6 +50,15 @@
 
         <div class="form-group">
 
+            <label>
+                {!! Form::hidden('product', 0) !!}
+                {!! Form::checkbox('product', 1, false, ['title' => 'Products', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Products', 'data-off' => 'Products', 'autocomplete' => 'off']) !!}
+            </label>
+
+        </div>
+
+        <div class="form-group">
+
             <div class="float-right">
                 <label>
                     {!! Form::hidden('active', 0) !!}
@@ -58,8 +67,8 @@
             </div>
 
             <label>
-                {!! Form::hidden('product', 0) !!}
-                {!! Form::checkbox('product', 1, false, ['title' => 'Products', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Products', 'data-off' => 'Products', 'autocomplete' => 'off']) !!}
+                {!! Form::hidden('registered', 0) !!}
+                {!! Form::checkbox('registered', 1, false, ['class' => 'registered toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Registered User', 'data-off' => 'Registered User']) !!}
             </label>
 
         </div>

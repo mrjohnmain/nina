@@ -104,9 +104,20 @@
 
             <div class="tab-pane fade" id="user-category" role="tabpanel" aria-labelledby="user-category-tab">
 
-                <div class="card-body">
+                <div class="card-body clear-container">
 
-                    @include('nina::admin.category.select.multi', ['parent' => null])
+                    <div class="form-group float-right">
+                        <label>
+                            {!! Form::hidden('all_categories', 0) !!}
+                            {!! Form::checkbox('all_categories', 1, false, ['title' => 'All Categories', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'All Categories', 'data-off' => 'All Categories', 'autocomplete' => 'off', 'class' => 'all-categories']) !!}
+                        </label>
+                    </div>
+
+                    <div class="category-container">
+
+                        @include('nina::admin.category.select.multi', ['parent' => null])
+
+                    </div>
 
                 </div>
 

@@ -18,9 +18,9 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         $categories = collect([]);
 
-        collect(explode('/', $category_references))->each(function($category_reference) use ($categories) {
+        foreach(explode('/', $category_references) as $category_reference) {
             if($category = Category::where('reference', $category_reference)->first()) {
-                if(!$category->isPost()) {
+                if(!$category->can_view || !$category->isPost()) {
                     return redirect()->route('home');
                 }
 
@@ -31,7 +31,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
                     return redirect()->route('home');
                 }
             }
-        });
+        }
 
         $base_category = $categories->last();
 
@@ -62,9 +62,9 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
         $categories = collect([]);
 
-        collect(explode('/', $category_references))->each(function($category_reference) use ($categories) {
+        foreach(explode('/', $category_references) as $category_reference) {
             if($category = Category::where('reference', $category_reference)->first()) {
-                if(!$category->isPost()) {
+                if(!$category->can_view || !$category->isPost()) {
                     return redirect()->route('home');
                 }
 
@@ -75,7 +75,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
                     return redirect()->route('home');
                 }
             }
-        });
+        }
 
         $base_category = $categories->last();
 

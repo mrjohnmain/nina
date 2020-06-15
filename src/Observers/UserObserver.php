@@ -33,8 +33,7 @@ class UserObserver
         if($user->all_categories) {
             $user->categories()->detach();
         }
-    
-        if(request()->category_id && is_array(request()->category_id)) {
+        elseif(request()->category_id && is_array(request()->category_id)) {
             $user->categories()->sync(request()->category_id);
         }
     }

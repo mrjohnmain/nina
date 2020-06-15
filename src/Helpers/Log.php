@@ -6,7 +6,7 @@ class Log
 {
     /*
      * Get access log by user
-     * @return \MrJohnMain\Nina\Collection
+     * @return \Collection
      */
     public static function accessByUser($limit = 10) {
         return \MrJohnMain\Nina\Models\LogAccess::from('log_access AS la1')
@@ -22,7 +22,7 @@ class Log
 
     /*
      * Get import log
-     * @return \MrJohnMain\Nina\Collection
+     * @return \Collection
      */
     public static function import($limit = 10) {
         return \MrJohnMain\Nina\Models\LogImport::orderBy('id', 'desc')
@@ -32,7 +32,7 @@ class Log
 
     /*
      * Get export log
-     * @return \MrJohnMain\Nina\Collection
+     * @return \Collection
      */
     public static function export($limit = 10) {
         return \MrJohnMain\Nina\Models\LogExport::orderBy('id', 'desc')

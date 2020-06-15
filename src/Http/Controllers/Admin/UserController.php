@@ -113,6 +113,7 @@ class UserController extends \MrJohnMain\Nina\Http\Controllers\Controller
                 'level' => $request->level,
                 'active' => $request->active ? true : false,
                 'notifications' => $request->notifications ? true : false,
+                'all_categories' => $request->all_categories ? true : false,
             ];
 
             if($request->password1)
