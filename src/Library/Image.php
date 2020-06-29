@@ -19,7 +19,7 @@ class Image
         $this->image = $image;
 
         try {
-            if(!\MrJohnMain\Nina\Library\File::pathWritable(config('nina.path.image.convert.' . $image->type)))
+            if(!File::pathWritable(config('nina.path.image.convert.' . $image->type)))
                 abort(500, 'Image path is not writable - ' . config('nina.path.image.convert.' . $image->type));
         }
         catch(\Exception $e) {

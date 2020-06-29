@@ -317,8 +317,6 @@ function observeAdmin() {
 
     $('textarea.editor').each(function() {
         $(this).tinymce({
-            selector: '',
-            theme: "modern",
             plugins: [
                 "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
                 "searchreplace wordcount visualblocks visualchars code fullscreen",
@@ -337,8 +335,6 @@ function observeAdmin() {
 
     $('textarea.editor-image').each(function() {
         $(this).tinymce({
-            selector: '',
-            theme: "modern",
             plugins: [
                 "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
                 "searchreplace wordcount visualblocks visualchars code fullscreen",

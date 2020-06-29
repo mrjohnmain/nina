@@ -36,6 +36,8 @@ return [
                 'product-option' => base_path('files/image/upload/product-option'),
                 'category' => base_path('files/image/upload/category'),
                 'article' => base_path('files/image/upload/article'),
+                'page' => base_path('files/image/upload/page'),
+                'post' => base_path('files/image/upload/post'),
             ],
             'full' => [
                 'product' => base_path('files/image/product'),
@@ -54,7 +56,7 @@ return [
                 'product-option' => base_path('files/image/convert/product-option'),
                 'category' => base_path('files/image/convert/category'),
                 'article' => base_path('files/image/convert/article'),
-            ],
+            ]
         ],
         'file' => [
             'upload' => [

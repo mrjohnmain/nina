@@ -53,14 +53,6 @@ class Product extends Base
     }
 
     /*
-     * Check if authorised
-     * @return boolean
-     */
-    public function isAuthorised() {
-        return $this->active || (\Auth::check() && \Auth::user()->isAdmin());
-    }
-
-    /*
      * Highlighted attribute relationship
      */
     public function highlightedAttributes() {

@@ -46,6 +46,19 @@ Route::group(['middleware' => ['web']], function() {
         Route::get('post/category/{references}', 'Post\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('post.category.index');
         Route::get('post/display/{references}', 'Post\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('post.category.show');
 
+        Route::group(['prefix' => 'image'], function() {
+
+            Route::get('{parent_id}/{image_id}/full', 'Post\ImageController@full')->name('post.image.full');
+            Route::get('{parent_id}/{image_id}/large', 'Post\ImageController@large')->name('post.image.large');
+            Route::get('{parent_id}/{image_id}/full', 'Post\ImageController@preview')->name('post.image.preview');
+            Route::get('{parent_id}/{image_id}/width/{width}', 'Post\ImageController@width')->name('post.image.width');
+            Route::get('{parent_id}/{image_id}/height/{height}', 'Post\ImageController@height')->name('post.image.height');
+            Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Post\ImageController@scale')->name('post.image.scale');
+            Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Post\ImageController@pad')->name('post.image.pad');
+            Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Post\ImageController@crop')->name('post.image.crop');
+
+        });
+
     });
 
     Route::group(['middleware' => ['component:calendar']], function() {
@@ -67,38 +80,66 @@ Route::group(['middleware' => ['web']], function() {
 
     });
 
-    Route::group(['middleware' => ['component:product']], function() {
+    Route::group(['middleware' => ['component:product'], 'prefix' => 'product'], function() {
 
-        Route::resource('product', ProductController::class)->only(['index', 'show']);
-        Route::get('product/category/{references}', 'Product\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.index');
-        Route::get('product/display/{references}', 'Product\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.show');
+        Route::get('category/{references}', 'Product\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.index');
+        Route::get('display/{references}', 'Product\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.show');
 
-        Route::get('product/{id}/thumbnail', 'ProductController@thumbnail')->name('product.thumbnail');
+        Route::get('{id}/thumbnail', 'ProductController@thumbnail')->name('product.thumbnail');
 
-        Route::get('product/{product_id}/image/{image_id}/full', 'Product\ImageController@full')->name('product.image.full');
-        Route::get('product/{product_id}/image/{image_id}/large', 'Product\ImageController@large')->name('product.image.large');
-        Route::get('product/{product_id}/image/{image_id}/preview', 'Product\ImageController@preview')->name('product.image.preview');
-        Route::get('product/{product_id}/image/{image_id}/thumbnail', 'Product\ImageController@thumbnail')->name('product.image.thumbnail');
+        Route::get('{product_id}/image/{image_id}/full', 'Product\ImageController@full')->name('product.image.full');
+        Route::get('{product_id}/image/{image_id}/large', 'Product\ImageController@large')->name('product.image.large');
+        Route::get('{product_id}/image/{image_id}/preview', 'Product\ImageController@preview')->name('product.image.preview');
+        Route::get('{product_id}/image/{image_id}/thumbnail', 'Product\ImageController@thumbnail')->name('product.image.thumbnail');
 
-        Route::get('product/{product_id}/option/{product_option_id}/image/{image_id}/full', 'Product\Option\ImageController@full')->name('product.option.image.full');
-        Route::get('product/{product_id}/option/{product_option_id}/image/{image_id}/large', 'Product\Option\ImageController@large')->name('product.option.image.large');
-        Route::get('product/{product_id}/option/{product_option_id}/image/{image_id}/preview', 'Product\Option\ImageController@preview')->name('product.option.image.preview');
-        Route::get('product/{product_id}/option/{product_option_id}/image/{image_id}/thumbnail', 'Product\Option\ImageController@thumbnail')->name('product.option.image.thumbnail');
+        Route::get('{product_id}/option/{product_option_id}/image/{image_id}/full', 'Product\Option\ImageController@full')->name('product.option.image.full');
+        Route::get('{product_id}/option/{product_option_id}/image/{image_id}/large', 'Product\Option\ImageController@large')->name('product.option.image.large');
+        Route::get('{product_id}/option/{product_option_id}/image/{image_id}/preview', 'Product\Option\ImageController@preview')->name('product.option.image.preview');
+        Route::get('{product_id}/option/{product_option_id}/image/{image_id}/thumbnail', 'Product\Option\ImageController@thumbnail')->name('product.option.image.thumbnail');
+
+        Route::group(['prefix' => 'image'], function() {
+
+            Route::get('{parent_id}/{image_id}/full', 'Product\ImageController@full')->name('product.image.full');
+            Route::get('{parent_id}/{image_id}/large', 'Product\ImageController@large')->name('product.image.large');
+            Route::get('{parent_id}/{image_id}/full', 'Product\ImageController@preview')->name('product.image.preview');
+            Route::get('{parent_id}/{image_id}/width/{width}', 'Product\ImageController@width')->name('product.image.width');
+            Route::get('{parent_id}/{image_id}/height/{height}', 'Product\ImageController@height')->name('product.image.height');
+            Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Product\ImageController@scale')->name('product.image.scale');
+            Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Product\ImageController@pad')->name('product.image.pad');
+            Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Product\ImageController@crop')->name('product.image.crop');
+
+        });
     });
 
-    Route::group(['middleware' => ['component:article']], function() {
+    Route::resource('product', ProductController::class)->only(['index', 'show']);
 
-        Route::resource('article', ArticleController::class)->only(['index', 'show']);
-        Route::get('article/category/{references}', 'Article\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.index');
-        Route::get('article/display/{references}', 'Article\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.show');
+    Route::group(['middleware' => ['component:article'], 'prefix' => 'article'], function() {
 
-        Route::get('article/{id}/thumbnail', 'ArticleController@thumbnail')->name('article.thumbnail');
+        Route::get('category/{references}', 'Article\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.index');
+        Route::get('display/{references}', 'Article\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.show');
 
-        Route::get('article/{article_id}/image/{image_id}/full', 'Article\ImageController@full')->name('article.image.full');
-        Route::get('article/{article_id}/image/{image_id}/large', 'Article\ImageController@large')->name('article.image.large');
-        Route::get('article/{article_id}/image/{image_id}/preview', 'Article\ImageController@preview')->name('article.image.preview');
-        Route::get('article/{article_id}/image/{image_id}/thumbnail', 'Article\ImageController@thumbnail')->name('article.image.thumbnail');
+        Route::get('{id}/thumbnail', 'ArticleController@thumbnail')->name('article.thumbnail');
+
+        Route::get('{article_id}/image/{image_id}/full', 'Article\ImageController@full')->name('article.image.full');
+        Route::get('{article_id}/image/{image_id}/large', 'Article\ImageController@large')->name('article.image.large');
+        Route::get('{article_id}/image/{image_id}/preview', 'Article\ImageController@preview')->name('article.image.preview');
+        Route::get('{article_id}/image/{image_id}/thumbnail', 'Article\ImageController@thumbnail')->name('article.image.thumbnail');
+
+        Route::group(['prefix' => 'image'], function() {
+
+            Route::get('{parent_id}/{image_id}/full', 'Article\ImageController@full')->name('article.image.full');
+            Route::get('{parent_id}/{image_id}/large', 'Article\ImageController@large')->name('article.image.large');
+            Route::get('{parent_id}/{image_id}/full', 'Article\ImageController@preview')->name('article.image.preview');
+            Route::get('{parent_id}/{image_id}/width/{width}', 'Article\ImageController@width')->name('article.image.width');
+            Route::get('{parent_id}/{image_id}/height/{height}', 'Article\ImageController@height')->name('article.image.height');
+            Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Article\ImageController@scale')->name('article.image.scale');
+            Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Article\ImageController@pad')->name('article.image.pad');
+            Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Article\ImageController@crop')->name('article.image.crop');
+
+        });
     });
+
+    Route::resource('article', ArticleController::class)->only(['index', 'show']);
 
     Route::group(['middleware' => ['component:commerce']], function() {
 

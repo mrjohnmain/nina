@@ -7,6 +7,7 @@
 class Image extends Base {
 
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $attributes = [
@@ -51,14 +52,6 @@ class Image extends Base {
     }
 
     /**
-     * Get reference
-     * @return string
-     */
-    public function getReferenceAttribute($value) {
-        return $this->product->id . '_' . $this->id;
-    }
-
-    /**
      * Get the clean filename
      * @return string
      */
@@ -80,6 +73,23 @@ class Image extends Base {
      */
     public function getNewPathAttribute() {
         return config('nina.path.image.upload.' . $this->type) . DIRECTORY_SEPARATOR . $this->new_filename;
+    }
+
+    /*
+     * Check if can view
+     * @return boolean
+     */
+    public function getCanViewAttribute() {
+        if(!$this->active)
+            return false;
+
+        if($this->media)
+            return true;
+
+        if($this->imageable)
+            return $this->imageable->can_view;
+
+        return \Auth::check() && \Auth::user()->isAdmin();
     }
 
     /**
@@ -151,7 +161,6 @@ class Image extends Base {
         if($this->hasFile())
             return \MrJohnMain\Nina\Library\Image::preview($this);
 
-        
         return false;
     }
 
@@ -163,7 +172,6 @@ class Image extends Base {
         if($this->hasFile())
             return \MrJohnMain\Nina\Library\Image::large($this);
 
-        
         return false;
     }
 
@@ -176,6 +184,14 @@ class Image extends Base {
             return \MrJohnMain\Nina\Library\Image::full($this);
 
         return false;
+    }
+
+    /*
+     * Get full URL
+     * @return string|false
+     */
+    public function getUrlAttribute() {
+        return $this->full();
     }
 
     /*

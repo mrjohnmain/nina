@@ -53,7 +53,7 @@
 
                     <div class="form-group">
 
-                        {!! Form::textarea('content', $article->content, ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control editor-minimal']) !!}
+                        {!! Form::textarea('content', $article->content, ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control editor-image', 'data-url' => route('admin.article.image.store', $article->id)]) !!}
 
                     </div>
 

@@ -37,15 +37,15 @@ class File {
      * Get the file name
      * @return string
      */
-    public function getName() {
+    public function getNameAttribute() {
         return $this->name;
     }
 
     /**
-     * Get the file name
+     * Set the file name
      * @param string $name Name
      */
-    public function setName($name) {
+    public function setNameAttribute($name) {
         return $this->name = $name;
     }
 
@@ -53,7 +53,7 @@ class File {
      * Get the file path
      * @return string
      */
-    public function getPath() {
+    public function getPathAttribute() {
         return $this->hasFile() ? $this->file->getPath() : '';
     }
     
@@ -61,7 +61,7 @@ class File {
      * Get the file extension
      * @return string
      */
-    public function getExtension() {
+    public function getExtensionAttribute() {
         return $this->hasFile() ? $this->file->getClientOriginalExtension() : '';
     }
     
@@ -69,7 +69,7 @@ class File {
      * Get the mime type
      * @return string
      */
-    public function getMimeType() {
+    public function getMimeTypeAttribute() {
         return $this->hasFile() ? $this->file->getClientMimeType() : '';
     }
     
@@ -77,7 +77,7 @@ class File {
      * Get the size
      * @return string
      */
-    public function getSize() {
+    public function getSizeAttribute() {
         return $this->hasFile() ? $this->file->getClientSize() : '';
     }
     

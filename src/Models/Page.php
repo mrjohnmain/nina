@@ -16,4 +16,12 @@ class Page extends Base
     use \MrJohnMain\Nina\Traits\Sequenced;
     use \MrJohnMain\Nina\Traits\Imageable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
+
+    /*
+     * Check if can view
+     * @return boolean
+     */
+    public function getCanViewAttribute() {
+        return $this->active || (\Auth::check() && \Auth::user()->isAdmin());
+    }
 }

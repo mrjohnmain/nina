@@ -34,4 +34,23 @@ trait Categorisable {
     public function hasCategory($category) {
         return $this->categories()->pluck('categories.id')->contains($category->id);
     }
+
+    /*
+     * Check if can view
+     * @return boolean
+     */
+    public function getCanViewAttribute() {
+        if(\Auth::check() && \Auth::user()->isAdmin())
+            return true;
+
+        if(!$this->active)
+            return false;
+
+        foreach($this->displayCategories as $category) {
+            if(!$category->can_view)
+                return false;
+        }
+
+        return true;
+    }
 }
