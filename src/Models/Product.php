@@ -11,11 +11,12 @@ use Jenssegers\Agent\Agent;
 class Product extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
-    use \MrJohnMain\Nina\Traits\TempID;
+    use \MrJohnMain\Nina\Traits\Fileable;
     use \MrJohnMain\Nina\Traits\Imageable;
     use \MrJohnMain\Nina\Traits\Orderable;
     use \MrJohnMain\Nina\Traits\Featurable;
     use \MrJohnMain\Nina\Traits\Contentable;
+    use \MrJohnMain\Nina\Traits\Identifiable;
     use \MrJohnMain\Nina\Traits\Categorisable;
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;

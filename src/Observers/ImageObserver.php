@@ -11,6 +11,19 @@ use MrJohnMain\Nina\Models\Image;
 class ImageObserver
 {
     /**
+     * Handle the "saving" event.
+     *
+     * @param  \MrJohnMain\Nina\Models\Image  $image
+     * @return void
+     */
+    public function saving(Image $image)
+    {
+        while(!$image->reference || Image::findByReference($image->reference)) {
+            $image->reference = substr(md5(mt_rand()), 0, 8);
+        }
+    }
+
+    /**
      * Handle the "saved" event.
      *
      * @param \MrJohnMain\Nina\Models\Image  $image
@@ -23,7 +36,7 @@ class ImageObserver
             $image->deleteFile();
 
             //Ensure uniqueness by prepending the record ID to the filename
-            $filename = $image->id . '-' . $image->new_filename;
+            $filename = $image->id . '-' . $image->clean_new_filename;
 
             if(\MrJohnMain\Nina\Library\File::pathWritable(config('nina.path.image.full.' . $image->type))) {
 

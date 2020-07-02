@@ -18,7 +18,7 @@ class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         return view('nina::admin.product.index')
                     ->with('title', 'Products')
-                    ->with('products', Product::active()->orderBy('name', 'asc')->get());
+                    ->with('products', Product::orderBy('name', 'asc')->get());
     }
 
     /**
@@ -29,7 +29,7 @@ class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function list()
     {
         return view('nina::admin.product.list')
-                    ->with('products', Product::active()->orderBy('name', 'asc')->get());
+                    ->with('products', Product::orderBy('name', 'asc')->get());
     }
 
     /**

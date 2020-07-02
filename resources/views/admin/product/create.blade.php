@@ -1,7 +1,12 @@
 {!! Form::open(['route' => ['admin.product.store'], 'method' => 'post', 'class' => 'product-update ajax-form', 'data-load' => '.product-list']) !!}
 
+    {!! Form::hidden('identifier', $product->identifier) !!}
+
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
+        <button type="button" class="full-width-toggle" aria-label="Full Width Toggle" title="Toggle Full Width">
+            &lt;&gt;
+        </button>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -15,6 +20,9 @@
                     <a class="nav-link active" href="#product-details" id="product-detail-tab" data-toggle="tab" aria-controls="product-details" aria-selected="true">Details</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="#product-content" id="product-content-tab" data-toggle="tab" aria-controls="product-content" aria-selected="true">Content</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="#product-attributes" id="product-attribute-tab" data-toggle="tab" aria-controls="product-attributes" aria-selected="true">Attributes</a>
                 </li>
                 <li class="nav-item">
@@ -22,6 +30,9 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#product-images" id="product-image-tab" data-toggle="tab" aria-controls="product-images" aria-selected="true">Images</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#product-files" id="product-file-tab" data-toggle="tab" aria-controls="product-files" aria-selected="true">Files</a>
                 </li>
             </ul>
 
@@ -44,16 +55,6 @@
                         <div class="col-sm-12 form-group">
 
                             {!! Form::text('reference', '', ['placeholder' => 'Reference', 'class' => 'form-control reference-generate', 'required' => 'required']) !!}
-
-                        </div>
-
-                    </div>
-
-                    <div class="row">
-
-                        <div class="col-sm-12 form-group">
-
-                            {!! Form::textarea('content', '', ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control']) !!}
 
                         </div>
 
@@ -124,6 +125,16 @@
 
                 </div>
 
+                <div class="tab-pane fade" id="product-content" role="tabpanel" aria-labelledby="product-content-tab">
+
+                    <div class="form-group">
+
+                        {!! Form::textarea('content', '', ['placeholder' => 'Content', 'class' => 'form-control editor-image', 'data-url' => route('admin.product.image.media', $product->identifier)]) !!}
+
+                    </div>
+
+                </div>
+
                 <div class="tab-pane fade" id="product-attributes" role="tabpanel" aria-labelledby="product-attribute-tab">
 
                     <div class="attribute-container">
@@ -134,7 +145,7 @@
 
                         <div class="float-right margin-top">
 
-                            <button class="btn btn-secondary btn-sm product-attribute-add" data-url="{{ route('admin.product.attribute.create', $product->id) }}">Add New Attribute</button>
+                            <button class="btn btn-secondary btn-sm product-attribute-add" data-url="{{ route('admin.product.attribute.create', $product->identifier) }}">Add New Attribute</button>
 
                         </div>
 
@@ -152,7 +163,7 @@
 
                         <div class="float-right margin-top">
 
-                            <button class="btn btn-secondary btn-sm product-option-add" data-url="{{ route('admin.product.option.create', $product->id) }}">Add New Option</button>
+                            <button class="btn btn-secondary btn-sm product-option-add" data-url="{{ route('admin.product.option.create', $product->identifier) }}">Add New Option</button>
 
                         </div>
 
@@ -163,7 +174,15 @@
                 <div class="tab-pane fade" id="product-images" role="tabpanel" aria-labelledby="product-image-tab">
 
                     <div class="dropzone">
-                        <div class="file-input file-input-image" data-url="{{ route('admin.product.image.store', $product->id) }}" data-type="product" data-id="{{ $product->id }}" data-existing="{{ route('admin.product.image.index', $product->id) }}"></div>
+                        <div class="file-input file-input-image" data-url="{{ route('admin.product.image.store', $product->identifier) }}" data-type="product" data-id="{{ $product->identifier }}"></div>
+                    </div>
+
+                </div>
+
+                <div class="tab-pane fade" id="product-files" role="tabpanel" aria-labelledby="product-file-tab">
+
+                    <div class="dropzone">
+                        <div class="file-input file-input-file" data-url="{{ route('admin.product.file.store', $product->identifier) }}" data-type="product" data-id="{{ $product->identifier }}"></div>
                     </div>
 
                 </div>

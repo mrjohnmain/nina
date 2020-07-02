@@ -44,29 +44,38 @@ return [
                 'product-option' => base_path('files/image/product-option'),
                 'category' => base_path('files/image/category'),
                 'article' => base_path('files/image/article'),
+                'page' => base_path('files/image/page'),
+                'post' => base_path('files/image/post'),
             ],
             'archive' => [
                 'product' => base_path('files/image/product/archive'),
                 'product-option' => base_path('files/image/archive/product-option'),
                 'category' => base_path('files/image/archive/category'),
                 'article' => base_path('files/image/archive/article'),
+                'page' => base_path('files/image/archive/page'),
+                'post' => base_path('files/image/archive/post'),
             ],
             'convert' => [
                 'product' => base_path('files/image/convert/product'),
                 'product-option' => base_path('files/image/convert/product-option'),
                 'category' => base_path('files/image/convert/category'),
                 'article' => base_path('files/image/convert/article'),
+                'page' => base_path('files/image/convert/page'),
+                'post' => base_path('files/image/convert/post'),
             ]
         ],
         'file' => [
             'upload' => [
                 'article' => base_path('files/attachment/upload/article'),
+                'product' => base_path('files/attachment/upload/product'),
             ],
             'live' => [
                 'article' => base_path('files/attachment/article'),
+                'product' => base_path('files/attachment/product'),
             ],
             'archive' => [
-                'article' => base_path('files/attachment/article/archive'),
+                'article' => base_path('files/attachment/archive/article'),
+                'product' => base_path('files/attachment/archive/product'),
             ],
         ]
     ],

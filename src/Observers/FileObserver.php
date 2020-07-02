@@ -23,7 +23,7 @@ class FileObserver
             $file->deleteFile();
 
             //Ensure uniqueness by prepending the record ID to the filename
-            $filename = $file->id . '-' . $file->new_filename;
+            $filename = $file->id . '-' . $file->clean_new_filename;
 
             if(\MrJohnMain\Nina\Library\File::pathWritable(config('nina.path.file.live.' . $file->type))) {
 

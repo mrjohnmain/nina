@@ -91,6 +91,10 @@ th.narrow, td.narrow {
     color: #e3e3e3;
 }
 
+.modal-header-text, .modal-title {
+    flex-grow: 1;
+}
+
 .modal.secondary {
     z-index: 1100;
 }
@@ -144,7 +148,7 @@ label.btn.toggle-off {
 }
 
 .remote-modal-wide .modal-dialog {
-    max-width: 650px !important;
+    min-width: 650px;
 }
 
 .left {
@@ -206,4 +210,27 @@ input.hny {
     top:0;
     left:100%;
     margin-top:-6px;
+}
+
+.close, .close:focus, .close:hover, .full-width-toggle {
+    text-shadow: none;
+    opacity: .5;
+    font-size: 22pt;
+    color: #ffffff;
+    font-weight: 300;
+    margin: -1rem -1rem -1rem 0;
+}
+
+.full-width-toggle {
+    -webkit-appearance: none;
+    cursor: pointer;
+    background: 0 0;
+    border: 0;
+    line-height: 1;
+    padding: 1rem 0.5rem;
+}
+
+.modal-dialog.full-width {
+    max-width: none;
+    width: 85% !important;
 }

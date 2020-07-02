@@ -8,7 +8,7 @@ namespace MrJohnMain\Nina\Library;
  */
 class File {
 
-    protected $name;
+    public $name;
     protected $file = false;
     protected $error = false;
     protected $error_text = null;
@@ -31,22 +31,6 @@ class File {
      */
     public function hasFile() {
         return ($this->file && $this->file->isValid());
-    }
-
-    /**
-     * Get the file name
-     * @return string
-     */
-    public function getNameAttribute() {
-        return $this->name;
-    }
-
-    /**
-     * Set the file name
-     * @param string $name Name
-     */
-    public function setNameAttribute($name) {
-        return $this->name = $name;
     }
 
     /**

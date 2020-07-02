@@ -4,6 +4,9 @@
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
+        <button type="button" class="full-width-toggle" aria-label="Full Width Toggle" title="Toggle Full Width">
+            &lt;&gt;
+        </button>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -35,7 +38,7 @@
 
         <div class="form-group">
 
-            {!! Form::textarea('content', $post->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'rows' => 1, 'cols' => null, 'data-url' => route('admin.post.image.store', $post->id)]) !!}
+            {!! Form::textarea('content', $post->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.post.image.media', $post->identifier)]) !!}
 
         </div>
 

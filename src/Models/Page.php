@@ -9,9 +9,9 @@ namespace MrJohnMain\Nina\Models;
 class Page extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
-    use \MrJohnMain\Nina\Traits\TempID;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \MrJohnMain\Nina\Traits\Contentable;
+    use \MrJohnMain\Nina\Traits\Identifiable;
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \MrJohnMain\Nina\Traits\Sequenced;
     use \MrJohnMain\Nina\Traits\Imageable;

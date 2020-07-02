@@ -61,6 +61,22 @@ $().ready(function() {
     }
 
     /*
+     * Toggle full width
+     */
+    $('.modal').on('click', '.full-width-toggle', function() {
+        var dialog = $(this).parents('.modal-dialog');
+
+        if(dialog.hasClass('full-width')) {
+            dialog.removeClass('full-width');
+            dialog.find('.full-width-toggle').html('&lt;&gt;');
+        }
+        else {
+            dialog.addClass('full-width');
+            dialog.find('.full-width-toggle').html('&gt;&lt;');
+        }
+    });
+
+    /*
      * Add category
      */
     $('.modal').on('click', '.category-add', function () {
@@ -320,8 +336,8 @@ function observeAdmin() {
             plugins: [
                 "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
                 "searchreplace wordcount visualblocks visualchars code fullscreen",
-                "insertdatetime media nonbreaking save table contextmenu directionality",
-                "emoticons template paste textcolor colorpicker textpattern"
+                "insertdatetime media nonbreaking save table directionality",
+                "emoticons template paste textpattern"
             ],
             toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image | code",
             image_advtab: true,
@@ -329,7 +345,8 @@ function observeAdmin() {
             fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
             skin: 'oxide',
             skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
-            base_url: '/vendor/mrjohnmain/nina/tinymce/'
+            base_url: '/vendor/mrjohnmain/nina/tinymce/',
+            height : "480"
         });
     });
 
@@ -338,8 +355,8 @@ function observeAdmin() {
             plugins: [
                 "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
                 "searchreplace wordcount visualblocks visualchars code fullscreen",
-                "insertdatetime media nonbreaking save table contextmenu directionality",
-                "emoticons template paste textcolor colorpicker textpattern"
+                "insertdatetime media nonbreaking save table directionality",
+                "emoticons template paste textpattern"
             ],
             toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image | code",
             image_advtab: true,
@@ -350,7 +367,11 @@ function observeAdmin() {
             base_url: '/vendor/mrjohnmain/nina/tinymce/',
             automatic_uploads: true,
             images_upload_url: $(this).data('url'),
-            images_reuse_filename: true
+            images_reuse_filename: true,
+            relative_urls : false,
+            remove_script_host : false,
+            convert_urls : true,
+            height : "480"
         });
     });
 
@@ -381,7 +402,11 @@ function observeAdmin() {
             base_url: '/vendor/mrjohnmain/nina/tinymce/',
             automatic_uploads: true,
             images_upload_url: $(this).data('url'),
-            images_reuse_filename: true
+            images_reuse_filename: true,
+            relative_urls : false,
+            remove_script_host : false,
+            convert_urls : true,
+            height : "380"
         });
     });
 
@@ -454,7 +479,7 @@ window.prepareDropzone = function () {
             init: function() {
                 var dz = this;
 
-                if(Number.isInteger(id)) {
+                if(id && existing_url) {
                     $.getJSON(existing_url, function (response) {
                         $.each(response.data, function(index, image) {
                             image.accepted = true;
@@ -556,7 +581,7 @@ window.prepareDropzone = function () {
             init: function() {
                 var dz = this;
 
-                if(Number.isInteger(id)) {
+                if(id && existing_url) {
                     $.getJSON(existing_url, function (response) {
                         $.each(response.data, function(index, file) {
                             file.accepted = true;

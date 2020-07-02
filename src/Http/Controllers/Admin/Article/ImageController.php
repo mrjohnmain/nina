@@ -5,4 +5,6 @@ namespace MrJohnMain\Nina\Http\Controllers\Admin\Article;
 class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
     use \MrJohnMain\Nina\Traits\Controller\ImageAdmin;
+
+    protected $type = 'article';
 }

@@ -1,7 +1,12 @@
 {!! Form::open(['route' => ['admin.page.store'], 'method' => 'post', 'class' => 'page-update ajax-form', 'data-load' => '.page-list']) !!}
 
+    {!! Form::hidden('identifier', $page->identifier) !!}
+
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
+        <button type="button" class="full-width-toggle" aria-label="Full Width Toggle" title="Toggle Full Width">
+            &lt;&gt;
+        </button>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -22,7 +27,7 @@
 
         <div class="form-group">
 
-            {!! Form::textarea('content', '', ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
+            {!! Form::textarea('content', '', ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.page.image.media', $page->identifier)]) !!}
 
         </div>
 

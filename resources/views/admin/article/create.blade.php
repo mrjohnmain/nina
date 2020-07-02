@@ -1,7 +1,12 @@
 {!! Form::open(['route' => ['admin.article.store'], 'method' => 'post', 'class' => 'article-update ajax-form', 'data-load' => '.article-list']) !!}
 
+    {!! Form::hidden('identifier', $article->identifier) !!}
+
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
+        <button type="button" class="full-width-toggle" aria-label="Full Width Toggle" title="Toggle Full Width">
+            &lt;&gt;
+        </button>
         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
         </button>
@@ -13,6 +18,9 @@
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
                     <a class="nav-link active" href="#article-details" id="article-detail-tab" data-toggle="tab" aria-controls="article-details" aria-selected="true">Details</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#article-content" id="article-content-tab" data-toggle="tab" aria-controls="article-content" aria-selected="true">Content</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#article-images" id="article-image-tab" data-toggle="tab" aria-controls="article-images" aria-selected="true">Images</a>
@@ -46,12 +54,6 @@
                             </div>
                             {!! Form::text('published_at', date('d/m/Y'), ['placeholder' => 'Publish Date', 'class' => 'form-control reference-source', 'required' => 'required']) !!}
                         </div>
-
-                    </div>
-
-                    <div class="form-group">
-
-                        {!! Form::textarea('content', '', ['rows' => 1, 'cols' => null, 'placeholder' => 'Content', 'class' => 'form-control editor-image']) !!}
 
                     </div>
 
@@ -103,10 +105,20 @@
 
                 </div>
 
+                <div class="tab-pane fade" id="article-content" role="tabpanel" aria-labelledby="article-content-tab">
+
+                    <div class="form-group">
+
+                        {!! Form::textarea('content', '', ['placeholder' => 'Content', 'class' => 'form-control editor-image', 'data-url' => route('admin.article.image.media', $article->identifier)]) !!}
+
+                    </div>
+
+                </div>
+
                 <div class="tab-pane fade" id="article-images" role="tabpanel" aria-labelledby="article-image-tab">
 
                     <div class="dropzone">
-                        <div class="file-input file-input-image" data-url="{{ route('admin.article.image.store', $article->id) }}" data-type="article" data-id="{{ $article->id }}" data-existing="{{ route('admin.article.image.index', $article->id) }}"></div>
+                        <div class="file-input file-input-image" data-url="{{ route('admin.article.image.store', $article->identifier) }}" data-type="article" data-id="{{ $article->identifier }}"></div>
                     </div>
 
                 </div>
@@ -114,7 +126,7 @@
                 <div class="tab-pane fade" id="article-files" role="tabpanel" aria-labelledby="article-file-tab">
 
                     <div class="dropzone">
-                        <div class="file-input file-input-file" data-url="{{ route('admin.article.file.store', $article->id) }}" data-type="article" data-id="{{ $article->id }}" data-existing="{{ route('admin.article.file.index', $article->id) }}"></div>
+                        <div class="file-input file-input-file" data-url="{{ route('admin.article.file.store', $article->identifier) }}" data-type="article" data-id="{{ $article->identifier }}"></div>
                     </div>
 
                 </div>

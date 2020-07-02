@@ -24,8 +24,8 @@ trait Fileable {
      */
     public function saveFiles($request) {
 
-        if(is_array($request->input('file-' . $this->type . '-delete.' . $this->id))) {
-            collect($request->input('file-' . $this->type . '-delete.' . $this->id))->each(function($id) {
+        if(is_array($request->input('file-' . $this->type . '-delete.' . $this->identifier))) {
+            collect($request->input('file-' . $this->type . '-delete.' . $this->identifier))->each(function($id) {
                 if(is_numeric($id)) {
                     if($file = $this->files()->where('id', $id)->first())
                         $file->delete();
@@ -39,8 +39,8 @@ trait Fileable {
             });
         }
 
-        if(is_array($request->input('file-' . $this->type . '.' . $this->id))) {
-            collect($request->input('file-' . $this->type . '.' . $this->id))->each(function($filename) {
+        if(is_array($request->input('file-' . $this->type . '.' . $this->identifier))) {
+            collect($request->input('file-' . $this->type . '.' . $this->identifier))->each(function($filename) {
                 $file = new File();
                 $file->type = $this->type;
                 $file->new_filename = $filename;

@@ -18,14 +18,30 @@ trait Imageable {
         return $this->morphMany(\MrJohnMain\Nina\Models\Image::class, 'imageable');
     }
 
+    /**
+     * Media image relationship
+     */
+    public function mediaImages()
+    {
+        return $this->images()->media();
+    }
+
+    /**
+     * Static image relationship
+     */
+    public function staticImages()
+    {
+        return $this->images()->static();
+    }
+
     /*
      * Save images
      * @param \Request $request Request
      */
     public function saveImages($request) {
 
-        if(is_array($request->input('image-' . $this->type . '-delete.' . $this->id))) {
-            collect($request->input('image-' . $this->type . '-delete.' . $this->id))->each(function($id) {
+        if(is_array($request->input('image-' . $this->type . '-delete.' . $this->identifier))) {
+            collect($request->input('image-' . $this->type . '-delete.' . $this->identifier))->each(function($id) {
                 if(is_numeric($id)) {
                     if($image = $this->images()->where('id', $id)->first())
                         $image->delete();
@@ -39,11 +55,12 @@ trait Imageable {
             });
         }
 
-        if(is_array($request->input('image-' . $this->type . '.' . $this->id))) {
-            collect($request->input('image-' . $this->type . '.' . $this->id))->each(function($filename) {
+        if(is_array($request->input('image-' . $this->type . '.' . $this->identifier))) {
+            collect($request->input('image-' . $this->type . '.' . $this->identifier))->each(function($filename) {
                 $image = new Image();
                 $image->type = $this->type;
                 $image->new_filename = $filename;
+                $image->imageable_identifier = $this->identifier;
 
                 if($image->hasNewFile())
                     $this->images()->save($image);

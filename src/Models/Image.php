@@ -22,6 +22,28 @@ class Image extends Base {
     public $new_filename;
 
     /**
+     * Scope a query to only include medua records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeMedia($query)
+    {
+        return $query->where('media', true);
+    }
+
+    /**
+     * Scope a query to only include static (non-medua) records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeStatic($query)
+    {
+        return $query->where('media', false);
+    }
+
+    /**
      * Imageable parent relationship
      */
     public function imageable()
@@ -60,6 +82,14 @@ class Image extends Base {
     }
 
     /**
+     * Get the clean new filename
+     * @return string
+     */
+    public function getCleanNewFilenameAttribute($value) {
+        return preg_replace('/^([0-9]+\-[0-9]+\-)+/', '', $this->new_filename);
+    }
+
+    /**
      * Path to new file
      * @return string
      */
@@ -80,11 +110,11 @@ class Image extends Base {
      * @return boolean
      */
     public function getCanViewAttribute() {
-        if(!$this->active)
-            return false;
-
         if($this->media)
             return true;
+
+        if(!$this->active)
+            return false;
 
         if($this->imageable)
             return $this->imageable->can_view;
@@ -191,7 +221,15 @@ class Image extends Base {
      * @return string|false
      */
     public function getUrlAttribute() {
-        return $this->full();
+        return route($this->type . '.image.full', [$this->imageable_identifier, $this->id]);
+    }
+
+    /*
+     * Get thumbnail URL
+     * @return string|false
+     */
+    public function getThumbnailAttribute() {
+        return route($this->type . '.image.thumbnail', [$this->imageable_identifier, $this->id]);
     }
 
     /*

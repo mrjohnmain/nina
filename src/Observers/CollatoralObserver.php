@@ -3,6 +3,7 @@
 namespace MrJohnMain\Nina\Observers;
 
 use MrJohnMain\Nina\Models\Base;
+use MrJohnMain\Nina\Helpers\Cache;
 
 /**
  * @package NINA
@@ -20,7 +21,7 @@ class CollatoralObserver
     {
         //Hanging off this flag because it should cover our needs - will be dirty if new, or if changed from visible to not
         if($record->isDirty('active')) {
-            MrJohnMain\Nina\Helpers\Cache::record($record);
+            Cache::record($record);
         }
     }
 }

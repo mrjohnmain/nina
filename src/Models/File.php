@@ -57,7 +57,7 @@ class File extends Base {
      * @return string
      */
     public function getReferenceAttribute($value) {
-        return $this->product->id . '_' . $this->id;
+        return $this->fileable->id . '_' . $this->id;
     }
 
     /**
@@ -66,6 +66,33 @@ class File extends Base {
      */
     public function getCleanFilenameAttribute($value) {
         return preg_replace('/^([0-9]+\_)+/', '', $this->filename);
+    }
+
+    /**
+     * Get the clean new filename
+     * @return string
+     */
+    public function getCleanNewFilenameAttribute($value) {
+        return preg_replace('/^([0-9]+\-[0-9]+\-)+/', '', $this->new_filename);
+    }
+
+    /*
+     * Get full URL
+     * @return string|false
+     */
+    public function getUrlAttribute() {
+        return route($this->type . '.file.show', [$this->fileable->id, $this->id]);
+    }
+
+    /*
+     * Get size
+     * @return string|false
+     */
+    public function getSizeAttribute() {
+        if($this->hasFile())
+            return filesize($this->path());
+
+        return false;
     }
 
     /**
