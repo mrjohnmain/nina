@@ -1,0 +1,35 @@
+// Variables
+@import 'variables';
+
+.category-nav {
+    li {
+        float: left;
+        margin-right: 0.5rem;
+        padding-right: 0.5rem;
+        border-right: 1px solid $grey;
+    }
+
+    li:last-child {
+        border-right: none;
+    }
+}
+
+ul.category-nav, ul.files, ul.images {
+    list-style: none;
+}
+
+ul.files, ul.images {
+    
+    li {
+        float: left;
+        margin: 0.5rem;
+    }
+}
+
+ul.images {
+
+    li {
+        border: 1px solid $grey;
+    }
+
+}

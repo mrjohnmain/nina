@@ -217,19 +217,43 @@ class Image extends Base {
     }
 
     /*
-     * Get full URL
+     * Get thumbnail URL
      * @return string|false
      */
-    public function getUrlAttribute() {
-        return route($this->type . '.image.full', [$this->imageable_identifier, $this->id]);
+    public function getThumbnailUrlAttribute() {
+        return route($this->type . '.image.thumbnail', [$this->imageable_identifier, $this->id]);
+    }
+
+    /*
+     * Get preview URL
+     * @return string|false
+     */
+    public function getPreviewUrlAttribute() {
+        return route($this->type . '.image.preview', [$this->imageable_identifier, $this->id]);
     }
 
     /*
      * Get thumbnail URL
      * @return string|false
      */
-    public function getThumbnailAttribute() {
-        return route($this->type . '.image.thumbnail', [$this->imageable_identifier, $this->id]);
+    public function getLargelUrlAttribute() {
+        return route($this->type . '.image.large', [$this->imageable_identifier, $this->id]);
+    }
+
+    /*
+     * Get full URL
+     * @return string|false
+     */
+    public function getFullUrlAttribute() {
+        return route($this->type . '.image.full', [$this->imageable_identifier, $this->id]);
+    }
+
+    /*
+     * Get full URL
+     * @return string|false
+     */
+    public function getUrlAttribute() {
+        return $this->full_url;
     }
 
     /*

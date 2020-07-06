@@ -147,6 +147,42 @@ class Category extends Base
     }
 
     /**
+     * Display records relationship
+     * @param string $type Type
+     */
+    public function displayRecords($type) {
+        switch ($type) {
+            case 'products':
+                return $this->displayProducts();
+
+            case 'article':
+                return $this->displayArticles();
+
+            case 'post':
+            default:
+                return $this->displayPosts();
+        }
+    }
+
+    /**
+     * Display records relationship
+     * @param string $type Type
+     */
+    public function displayRecordsHierarchy($type) {
+        switch ($type) {
+            case 'products':
+                return $this->displayProductsHierarchy();
+
+            case 'article':
+                return $this->displayArticlesHierarchy();
+
+            case 'post':
+            default:
+                return $this->displayPostsHierarchy();
+        }
+    }
+
+    /**
      * Parent relationship
      */
     public function parent() {
@@ -240,6 +276,15 @@ class Category extends Base
      */
     public function isPost() {
         return $this->posts;
+    }
+
+    /**
+     * Check if type
+     * @return boolean
+     */
+    public function isType($type) {
+        $type = \Str::plural($type);
+        return $this->$type;
     }
 
     /**

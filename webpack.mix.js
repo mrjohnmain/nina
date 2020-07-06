@@ -13,6 +13,7 @@ const mix = require('laravel-mix');
 
 mix.sass('resources/assets/sass/app.scss', 'public/css');
 mix.sass('resources/assets/sass/admin.scss', 'public/css');
+mix.sass('resources/assets/sass/frontend.scss', 'public/css');
 mix.sass('resources/assets/sass/checkout.scss', 'public/css');
 mix.sass('resources/assets/sass/calendar.scss', 'public/css');
 
