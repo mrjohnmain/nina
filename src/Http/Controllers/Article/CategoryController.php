@@ -16,9 +16,24 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index(Request $request, $category_references)
     {
+        $references = collect(explode('/', $category_references));
+
+        if($references->isNotEmpty()) {
+            $last_reference = $references->last();
+
+            if(is_numeric($article_reference))
+                $article = Article::find($last_reference);
+            else
+                $article = Article::findByReference($last_reference);
+
+            if($article && $article->can_view) {
+                return redirect()->route('article.category.show', $category_references);
+            }
+        }
+
         $categories = collect([]);
 
-        foreach(explode('/', $category_references) as $category_reference) {
+        foreach($references as $category_reference) {
             if($category = Category::where('reference', $category_reference)->first()) {
                 if(!$category->can_view || !$category->isArticle()) {
                     return redirect()->route('home');
@@ -50,12 +65,16 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function show(Request $request, $category_references, $id)
+    public function show(Request $request, $category_references)
     {
-        if(is_numeric($id))
-            $article = Article::find($id);
+        $references = collect(explode('/', $category_references));
+
+        $article_reference = $references->pop();
+
+        if(is_numeric($article_reference))
+            $article = Article::find($article_reference);
         else
-            $article = Article::findByReference($id);
+            $article = Article::findByReference($article_reference);
 
         if(!$article)
             return redirect()->route('home');
@@ -79,7 +98,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
         $base_category = $categories->last();
 
-        if(!$base_category->activeArticles()->pluck('articles.id')->contains($article->id))
+        if(!$base_category->displayArticles()->pluck('articles.id')->contains($article->id))
             return redirect()->route('home');
 
         $view = view()->exists('article.category.show') ? view('article.category.show') : view('nina::article.category.show');

@@ -29,9 +29,9 @@ class ArticleController extends Controller
     public function show(Request $request, $id)
     {
         if(is_numeric($id))
-            $article = Page::find($id);
+            $article = Article::find($id);
         else
-            $article = Page::findByReference($id);
+            $article = Article::findByReference($id);
 
         if($article) {
             $view = view()->exists('article.show') ? view('article.show') : view('nina::article.show');

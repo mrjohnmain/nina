@@ -12,7 +12,7 @@ use \MrJohnMain\Nina\Models\File;
 trait FileAdmin {
 
     public function index(Request $request, $id) {
-        if($parent = $this->getParent($id)) {
+        if($parent = $this->getRecord($id)) {
             $files = $parent->files->map(function($file) use ($parent) {
                 return ['id' => $file->id, 'name' => $file->name, 'size' => $file->size, 'url' => $file->url];
             });
@@ -63,22 +63,5 @@ trait FileAdmin {
         }
 
         return true;
-    }
-
-    /**
-     * Get parent
-     * @param integer $id ID
-     * @return \MrJohnMain\Nina\Models\Base
-     */
-    protected function getParent($id) {
-        return forward_static_call([$this->getClassName(), 'find'], $id);
-    }
-
-    /**
-     * Generate directory helper class name
-     * @return string
-     */
-    protected function getClassName() {
-        return '\MrJohnMain\Nina\Models\\' . str_replace('Controller', '', ucwords($this->type));
     }
 }

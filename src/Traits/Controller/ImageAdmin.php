@@ -12,7 +12,7 @@ use \MrJohnMain\Nina\Models\Image;
 trait ImageAdmin {
 
     public function index(Request $request, $id) {
-        if($parent = $this->getParent($id)) {
+        if($parent = $this->getRecord($id)) {
             return $this->sendResponse($parent->staticImages->map(function($image) use ($parent) {
                 return ['id' => $image->id, 'name' => $image->name, 'size' => $image->size, 'dataURL' => $image->thumbnail];
             }));
@@ -22,7 +22,7 @@ trait ImageAdmin {
     }
 
     public function media(Request $request, $id) {
-        if($parent = $this->getParent($id)) {
+        if($parent = $this->getRecord($id)) {
             return $this->sendResponse($parent->mediaImages->map(function($image) use ($parent) {
                 return ['id' => $image->id, 'name' => $image->name, 'size' => $image->size, 'dataURL' => $image->thumbnail];
             }));
@@ -120,22 +120,5 @@ trait ImageAdmin {
         }
 
         return true;
-    }
-
-    /**
-     * Get parent
-     * @param integer $id ID
-     * @return \MrJohnMain\Nina\Models\Base
-     */
-    protected function getParent($id) {
-        return forward_static_call([$this->getClassName(), 'find'], $id);
-    }
-
-    /**
-     * Generate directory helper class name
-     * @return string
-     */
-    protected function getClassName() {
-        return '\MrJohnMain\Nina\Models\\' . str_replace('Controller', '', ucwords($this->type));
     }
 }

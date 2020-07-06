@@ -9,13 +9,21 @@
             @foreach($articles as $article)
 
                 <div class="card">
-                    <div class="card-header">{{ $article->name }}</div>
+
+                    <div class="card-header">
+
+                        {!! link_to($article->url, $article->name) !!}
+
+                        @include('nina::common.embed.category', ['type' => 'article'])
+
+                    </div>
 
                     <div class="card-body">
 
                         {!! $article->content_parsed !!}
 
                     </div>
+
                 </div>
 
             @endforeach

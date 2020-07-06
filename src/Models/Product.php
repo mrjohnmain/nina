@@ -87,6 +87,14 @@ class Product extends Base
     }
 
     /*
+     * Check if authorised
+     * @return boolean
+     */
+    public function isAuthorised() {
+        return $this->active || (\Auth::check() && \Auth::user()->isAdmin());
+    }
+
+    /*
      * Save attributes
      * @param \Request $request Request
      */

@@ -2,6 +2,8 @@
 
 namespace MrJohnMain\Nina\Helpers;
 
+use \MrJohnMain\Nina\Models\ProductOptionType;
+
 class Product
 {
     /*
@@ -12,7 +14,7 @@ class Product
 
         $values = [];
 
-        foreach(\MrJohnMain\Nina\Models\ProductOptionType::active()->ordered()->get() as $option_type) {
+        foreach(ProductOptionType::active()->ordered()->get() as $option_type) {
 
             foreach($option_type->values as $value) {
                 $values[$value->id] = $option_type->name . ' - ' . $value->name;

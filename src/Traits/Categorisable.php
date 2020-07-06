@@ -16,7 +16,7 @@ trait Categorisable {
     }
 
     /**
-     * Get the product / category path
+     * Get the record / category path
      * @return \Collection
      */
     public function getPathAttribute() {
@@ -24,6 +24,14 @@ trait Categorisable {
             return $category->path . '/' . $this->reference;
 
         return $this->reference;
+    }
+
+    /**
+     * Get the record / category url
+     * @return \Collection
+     */
+    public function getUrlAttribute() {
+        return $this->type . '/category/' . $this->path;
     }
 
     /*

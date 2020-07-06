@@ -147,8 +147,6 @@ Route::group(['middleware' => ['web']], function() {
             Route::get('category/{references}', 'Article\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.index');
             Route::get('display/{references}', 'Article\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.show');
 
-            Route::get('{article_id}/file/{file_id}', 'Article\FileController@full')->name('article.image.full');
-
             Route::get('{id}/thumbnail', 'ArticleController@thumbnail')->name('article.thumbnail');
 
             Route::get('{article_id}/image/{image_id}/full', 'Article\ImageController@full')->name('article.image.full');

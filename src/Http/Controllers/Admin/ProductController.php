@@ -56,6 +56,7 @@ class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
             $product->saveAttributes($request);
             $product->saveOptions($request);
             $product->saveImages($request);
+            $product->saveFiles($request);
 
             return $this->sendSuccess('The Product has been created');
         }
@@ -109,6 +110,7 @@ class ProductController extends \MrJohnMain\Nina\Http\Controllers\Controller
                 $product->saveAttributes($request);
                 $product->saveOptions($request);
                 $product->saveImages($request);
+                $product->saveFiles($request);
 
                 return $this->sendSuccess('The Product has been updated');
             }

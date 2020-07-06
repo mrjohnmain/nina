@@ -1,0 +1,1 @@
+@include('nina::article.show')

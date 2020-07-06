@@ -14,6 +14,7 @@ class Controller extends BaseController
     use \MrJohnMain\Nina\Traits\Controller\JSON;
 
     protected $active_user;
+    protected $type;
 
     /*
      * Constructor
@@ -26,5 +27,34 @@ class Controller extends BaseController
 
             return $next($request);
         });
+    }
+
+    /**
+     * Get record
+     * @param integer $id ID
+     * @return \MrJohnMain\Nina\Models\Base
+     */
+    protected function getRecord($id) {
+        return forward_static_call([$this->getClassName(), 'find'], $id);
+    }
+
+    /**
+     * Get record by reference
+     * @param integer|string $reference Reference
+     * @return \MrJohnMain\Nina\Models\Base
+     */
+    protected function getRecordByReference($reference) {
+        return forward_static_call([$this->getClassName(), 'findByReference'], $reference);
+    }
+
+    /**
+     * Generate directory helper class name
+     * @return string
+     */
+    protected function getClassName() {
+        if(!$this->type)
+            $this->type = str_replace('Controller', '', get_called_class());
+
+        return '\MrJohnMain\Nina\Models\\' . ucwords($this->type);
     }
 }

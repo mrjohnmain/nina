@@ -14,6 +14,13 @@ trait Referenceable {
      * @return \MrJohnMain\Nina\Models\Base
      */
     public static function findByReference($reference) {
-        return self::where('reference', $reference)->first();
+        if($record = self::where('reference', $reference)->first())
+            return $record;
+
+        //Fallback to normal find
+        if(is_numeric($reference))
+            return self::find($reference);
+
+        return null;
     }
 }
