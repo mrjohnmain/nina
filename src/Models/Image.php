@@ -78,7 +78,7 @@ class Image extends Base {
      * @return string
      */
     public function getCleanFilenameAttribute($value) {
-        return preg_replace('/^([0-9]+\_)+/', '', $this->filename);
+        return preg_replace('/^([0-9]+\-([0-9]+\-)?)+/', '', $this->filename);
     }
 
     /**

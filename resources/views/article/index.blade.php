@@ -3,25 +3,47 @@
 @section('content')
 
 <div class="container">
+
     <div class="row justify-content-center">
+
         <div class="col-md-12">
+
+            @include('nina::common.embed.category', ['type' => 'article'])
 
             @foreach($articles as $article)
 
-                <div class="card">
-                    <div class="card-header">{{ $article->name }}</div>
+                <div class="article-list-container">
 
-                    <div class="card-body">
+                    <div class="card">
 
-                        {!! $article->content_parsed !!}
+                        <div class="card-header">
+
+                            <div class="float-right small">
+
+                                @include('nina::common.embed.category', ['type' => 'article', 'categories' => $article->category_hierarchy])
+
+                            </div>
+
+                            {!! link_to($article->url, $article->name) !!}
+
+                        </div>
+
+                        <div class="card-body">
+
+                            {!! $article->content_parsed !!}
+
+                        </div>
 
                     </div>
+
                 </div>
 
             @endforeach
 
         </div>
+
     </div>
+
 </div>
 
 @endsection

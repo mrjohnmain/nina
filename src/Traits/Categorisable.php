@@ -15,6 +15,13 @@ trait Categorisable {
         return $this->categories()->active();
     }
 
+    /*
+     * Display category relationship
+     */
+    public function getCategoryAttribute() {
+        return $this->displayCategories()->first();
+    }
+
     /**
      * Get the record / category path
      * @return \Collection
@@ -24,6 +31,18 @@ trait Categorisable {
             return $category->path . '/' . $this->reference;
 
         return $this->reference;
+    }
+
+    /**
+     * Get the category hierarchy
+     * @return \Collection
+     */
+    public function getCategoryHierarchyAttribute() {
+        if($category = $this->displayCategories()->first()) {
+            return $category->parents->push($category);
+        }
+
+        return collect([]);
     }
 
     /**

@@ -2,16 +2,26 @@
 
 @section('content')
 
-<div class="container">
-    <div class="row justify-content-center">
+<div class="container article-container">
+
+    <div class="row">
+
         <div class="col-md-12">
+
+            @include('nina::common.embed.category', ['type' => 'article'])
+
+        </div>
+
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-9">
 
             <div class="card">
                 <div class="card-header">{{ $article->name }}</div>
 
                 <div class="card-body">
-
-                    @include('nina::common.embed.category', ['type' => 'article'])
 
                     {!! $article->content_parsed !!}
 
@@ -19,14 +29,19 @@
             </div>
 
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-3">
 
-            @include('nina::common.embed.image', ['parent' => $article])
+            <div class="row">
+                <div class="col-md-12">
+
+                    @include('nina::common.embed.image.carousel', ['parent' => $article])
+
+                </div>
+            </div>
 
         </div>
     </div>
+
     <div class="row">
         <div class="col-md-12">
 
@@ -34,6 +49,7 @@
 
         </div>
     </div>
+
 </div>
 
 @endsection

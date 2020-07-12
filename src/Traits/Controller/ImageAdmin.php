@@ -14,7 +14,7 @@ trait ImageAdmin {
     public function index(Request $request, $id) {
         if($parent = $this->getRecord($id)) {
             return $this->sendResponse($parent->staticImages->map(function($image) use ($parent) {
-                return ['id' => $image->id, 'name' => $image->name, 'size' => $image->size, 'dataURL' => $image->thumbnail];
+                return ['id' => $image->id, 'name' => $image->name, 'size' => $image->size, 'dataURL' => $image->thumbnail_url];
             }));
         }
 
@@ -24,7 +24,7 @@ trait ImageAdmin {
     public function media(Request $request, $id) {
         if($parent = $this->getRecord($id)) {
             return $this->sendResponse($parent->mediaImages->map(function($image) use ($parent) {
-                return ['id' => $image->id, 'name' => $image->name, 'size' => $image->size, 'dataURL' => $image->thumbnail];
+                return ['id' => $image->id, 'name' => $image->name, 'size' => $image->size, 'dataURL' => $image->thumbnail_url];
             }));
         }
 

@@ -1,21 +1,25 @@
-<ul class="category-nav">
+<div class="category-container">
 
-    @foreach($categories as $category)
+    <ul class="category-nav">
 
-        <li>
+        @foreach($categories as $category)
 
-            @if($category->id == $base_category->id)
+            <li>
 
-                {{ $category->name }}
+                @if($category->id == $base_category->id)
 
-            @else
+                    {{ $category->name }}
 
-                {!! link_to_route($type . '.category.index', $category->name, $category->path) !!}
+                @else
 
-            @endif
+                    {!! link_to_route($type . '.category.index', $category->name, $category->path) !!}
 
-        </li>
+                @endif
 
-    @endforeach
+            </li>
 
-</ul>
+        @endforeach
+
+    </ul>
+
+</div>

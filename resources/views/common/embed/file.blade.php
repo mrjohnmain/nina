@@ -1,20 +1,24 @@
 @if($parent->files()->count())
 
-    <div class="card">
+    <div class="file-container">
 
-        <div class="card-header">Files</div>
+        <div class="card">
 
-        <div class="card-body">
+            <div class="card-header">Files</div>
 
-            <ul class="files">
+            <div class="card-body">
 
-                @foreach($parent->files as $file)
+                <ul class="files">
 
-                    <li>{!! link_to_route($parent->type . '.file.show', $file->clean_filename, [$parent->id, $file->id]) !!}</li>
+                    @foreach($parent->files as $file)
 
-                @endforeach
+                        <li>{!! link_to_route($parent->type . '.file.show', $file->clean_filename, [$parent->id, $file->id]) !!}</li>
 
-            </ul>
+                    @endforeach
+
+                </ul>
+
+            </div>
 
         </div>
 

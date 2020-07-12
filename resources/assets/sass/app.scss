@@ -115,6 +115,10 @@ th.narrow, td.narrow {
     margin: 70px -40px -70px 40px;
 }
 
+.card {
+    margin-bottom: 1rem;
+}
+
 .card-header {
     font-size: 1.2em;
     font-weight: bold;
@@ -202,6 +206,10 @@ input.hny {
     left: -1000000px;
 }
 
+.dropdown-menu {
+    top: 90%;
+}
+
 .navbar-nav li:hover > ul.dropdown-menu {
     display: block;
 }
@@ -237,4 +245,12 @@ input.hny {
 .modal-dialog.full-width {
     max-width: none;
     width: 85% !important;
+}
+
+.clear:after {
+    content: ".";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden;
 }
