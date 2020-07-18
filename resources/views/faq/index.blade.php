@@ -5,7 +5,7 @@
     <p>We hope you'll find answers to all key questions here.</p>
     <p>If you still find yourself stuck you can open a {!! link_to_route('help.index', 'Help Ticket', [], ['title' => 'Open Help Ticket']) !!} for further support</p>
 
-    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('faq-index') !!}</p>
+    <p>{!! Text::embed('faq-index') !!}</p>
 
 @endsection
 

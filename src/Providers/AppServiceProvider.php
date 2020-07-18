@@ -116,6 +116,7 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Controller', 'Illuminate\Routing\Controller');
         $loader->alias('Article', \MrJohnMain\Nina\Library\Article::class);
         $loader->alias('Category', \MrJohnMain\Nina\Library\Category::class);
+        $loader->alias('FAQ', \MrJohnMain\Nina\Library\FAQ::class);
         $loader->alias('Information', \MrJohnMain\Nina\Library\Information::class);
         $loader->alias('Menu', \MrJohnMain\Nina\Library\Menu::class);
         $loader->alias('Product', \MrJohnMain\Nina\Library\Product::class);

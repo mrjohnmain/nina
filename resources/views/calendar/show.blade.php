@@ -2,7 +2,7 @@
 
 @section('sidebar-content')
 
-    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('calendar-show') !!}</p>
+    <p>{!! Text::embed('calendar-show') !!}</p>
 
 @endsection
 

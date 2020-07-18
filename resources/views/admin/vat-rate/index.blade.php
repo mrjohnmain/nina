@@ -2,9 +2,9 @@
 
 @section('sidebar-content')
 
-    <p>{!! \MrJohnMain\Nina\Library\Util::sidebar('vat-rate') !!}</p>
+    <p>{!! Util::sidebar('vat-rate') !!}</p>
 
-    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('vat-rate-index') !!}</p>
+    <p>{!! Text::embed('vat-rate-index') !!}</p>
 
 @endsection
 

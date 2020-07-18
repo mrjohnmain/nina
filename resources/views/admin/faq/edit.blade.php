@@ -1,6 +1,6 @@
 {!! Form::open(['route' => ['admin.faq.update', $faq->id], 'method' => 'put', 'class' => 'faq-update ajax-form', 'data-load' => '.faq-list']) !!}
 
-    {!! Form::hidden('id', $faq->id) !!
+    {!! Form::hidden('id', $faq->id) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
@@ -28,8 +28,7 @@
         <div class="form-group">
             <label>
                 {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, $faq->active, ['title' => 'Active']) !!}
-                Active
+                {!! Form::checkbox('active', 1, $faq->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
             </label>
         </div>
 

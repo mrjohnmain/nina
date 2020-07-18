@@ -18,7 +18,9 @@ class HelpController extends Controller
      */
     public function index()
     {
-        return view($this->route_prefix . 'help.index')
+        $view = view()->exists($this->route_prefix . 'help.index') ? view($this->route_prefix . 'help.index') : view('nina::' . $this->route_prefix . 'help.index');
+
+        return view($view)
                     ->with('title', 'My Help Tickets')
                     ->with('help_open', $this->active_user->helpOpen)
                     ->with('help_closed', $this->active_user->helpClosed);
@@ -31,7 +33,9 @@ class HelpController extends Controller
      */
     public function create(Request $request)
     {
-        return view($this->route_prefix . 'help.create')
+        $view = view()->exists($this->route_prefix . 'help.create') ? view($this->route_prefix . 'help.create') : view('nina::' . $this->route_prefix . 'help.create');
+
+        return view($view)
                     ->with('title', 'Create New Ticket');
     }
 
@@ -69,7 +73,9 @@ class HelpController extends Controller
             if(!$help->isAuthorised())
                 abort(403);
 
-            return view($this->route_prefix . 'help.show')
+            $view = view()->exists($this->route_prefix . 'help.show') ? view($this->route_prefix . 'help.show') : view('nina::' . $this->route_prefix . 'help.show');
+
+            return view($view)
                         ->with('title', 'Ticket ' . $help->id . ': ' . $help->name)
                         ->with('help', $help);
         }

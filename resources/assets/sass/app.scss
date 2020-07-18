@@ -206,6 +206,25 @@ input.hny {
     left: -1000000px;
 }
 
+.cookie-consent {
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    background-color: #eee;
+    text-align: center;
+    padding: 0.8em;
+    font-size: 1.2em;
+}
+
+.cookie-consent {
+
+    button {
+        border: 1px solid #676767;
+        border-radius: 5px;
+        margin-left: 1rem;
+    }
+}
+
 .dropdown-menu {
     top: 90%;
 }

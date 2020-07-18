@@ -4,7 +4,7 @@
 
 @section('sidebar-content')
 
-    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('basket-index') !!}</p>
+    <p>{!! Text::embed('basket-index') !!}</p>
 
 @endsection
 

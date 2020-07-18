@@ -1,44 +1,43 @@
 @if($faqs->isNotEmpty())
 
-    <p>Select an FAQ to edit</p>
+    <div class="table-responsive">
+        <table class="table table-bordered admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th class="narrow">Active</th>
+                    <th class="narrow"></th>
+                </tr>
+            </thead>
+            <tfoot>
+                <tr>
+                    <th>Name</th>
+                    <th>Active</th>
+                    <th></th>
+                </tr>
+            </tfoot>
+            <tbody>
 
-    <div class="accordion sortable" id="accordion-faq" data-url="{{ route('admin.faq.sort') }}">
+                @foreach($faqs as $faq)
 
-        @foreach($faqs as $index => $faq)
+                    <tr href="{{ route('admin.faq.edit', [$faq->id]) }}" title="Click to view FAQ" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-wide">
+                        <td>{{ $faq->name }}</td>
+                        <td class="center"><i class="far fa-{{ $faq->active ? 'check-' : '' }}square" title="{{ $faq->active ? 'Active' : 'Inactive' }}"></i></td>
+                        <td>
+                            <a href="{{ route('admin.faq.destroy', [$faq->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Post" data-type="faq" data-load=".faq-list">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
 
-            <div class="card record-container" id="faq_id_{{ $faq->id}}">
+                @endforeach
 
-                <div class="card-header" id="faq-heading-{{ $faq->id }}">
-                    <h4 class="mb-0 clickable hover-collapse">
-                        <div class="float-right">
-                            <i class="far fa-{{ $faq->active ? 'check-' : '' }}square" title="{{ $faq->active ? 'Active' : 'Inactive' }}"></i>
-                        </div>
-                        <a data-toggle="collapse" data-target="#faq-{{ $faq->id }}" aria-expanded="true" aria-controls="faq-{{ $faq->id }}">
-                            {{ $faq->name }}
-                        </a>
-                        <div class="collapse edit-navigation" id="faq-{{ $faq->id }}">
-
-                            {!! link_to_route('admin.faq.edit', 'edit', [$faq->id], ['title' => 'Click to edit FAQ', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
-                            |
-                            {!! link_to_route('admin.faq.destroy', 'delete', [$faq->id], ['class' => 'delete', 'title' => 'Delete FAQ', 'data-type' => 'faq']) !!}
-
-                        </div>
-                    </h4>
-                </div>
-
-                <div id="faq-{{ $faq->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="faq-heading-{{ $faq->id }}" data-parent="#accordion-faq">
-                    <div class="card-body">
-                        {!! nl2br(htmlentities($faq->content)) !!}
-                    </div>
-                </div>
-            </div>
-
-        @endforeach
-
+            </tbody>
+        </table>
     </div>
 
 @else
 
-    <div class="form-text text-muted">There are no FAQs in the system</div>
+    <div class="form-text text-muted">There are no frequently asked questions in the system</div>
 
 @endif

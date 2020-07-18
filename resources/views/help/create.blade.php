@@ -79,6 +79,6 @@
 
     <p>You can also check out the {!! link_to_route('faq.index', 'FAQs', [], ['title' => 'Frequently Asked Questions']) !!} to see if there is an answer to your query there</p>
 
-    <p>{!! \MrJohnMain\Nina\Helpers\Text::embed('help-create') !!}</p>
+    <p>{!! Text::embed('help-create') !!}</p>
 
 @endsection

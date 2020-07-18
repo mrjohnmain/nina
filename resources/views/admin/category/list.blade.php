@@ -7,6 +7,7 @@
                     <th>Name</th>
                     <th>Reference</th>
                     <th>Parents</th>
+                    <th class="narrow">Registered</th>
                     <th class="narrow">Active</th>
                     <th class="narrow"></th>
                 </tr>
@@ -16,8 +17,9 @@
                     <th>Name</th>
                     <th>Reference</th>
                     <th>Parents</th>
+                    <th>Registered</th>
                     <th>Active</th>
-                    <th class="narrow"></th>
+                    <th></th>
                 </tr>
             </tfoot>
             <tbody>
@@ -28,8 +30,8 @@
                         <td>{{ $category->name }}</td>
                         <td>{{ $category->reference }}</td>
                         <td>{{ $category->parents->pluck('name')->implode(' | ') }}</td>
-                        <td class="center"><i class="far fa-{{ $category->active ? 'check-' : '' }}square" title="{{ $category->active ? 'Active' : 'Inactive' }}"></i>
-                        </td>
+                        <td class="center"><i class="far fa-{{ $category->registered ? 'check-' : '' }}square" title="{{ $category->registered ? 'Registered Users' : 'All Users' }}"></i></td>
+                        <td class="center"><i class="far fa-{{ $category->active ? 'check-' : '' }}square" title="{{ $category->active ? 'Active' : 'Inactive' }}"></i></td>
                         <td>
                             <a href="{{ route('admin.category.destroy', [$category->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Post" data-type="category" data-load=".category-list">
                                 <i class="fa fa-trash"></i>
