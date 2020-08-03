@@ -19,7 +19,7 @@ class BasketController extends Controller
         $view = view()->exists('basket.index') ? view('basket.index') : view('nina::basket.index');
 
         return $view->with('title', 'My Basket')
-                    ->with('baskets', $this->active_user->basket);
+                    ->with('basket', $this->active_user->basket);
     }
 
     /**

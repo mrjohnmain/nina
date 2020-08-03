@@ -14,8 +14,9 @@ class CheckoutController extends Controller
      */
     public function index()
     {
-        return view('nina::gallery.index')
-                    ->with('title', 'Gallery')
-                    ->with('designs', \MrJohnMain\Nina\Design::shared()->simplePaginate(15));
+        $view = view()->exists('checkout.index') ? view('checkout.index') : view('nina::checkout.index');
+
+        return $view->with('title', 'Checkout')
+                    ->with('basket', $this->active_user->basket);
     }
 }
