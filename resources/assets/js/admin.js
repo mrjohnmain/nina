@@ -339,10 +339,10 @@ function observeAdmin() {
                 "insertdatetime media nonbreaking save table directionality",
                 "emoticons template paste textpattern"
             ],
-            toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image | code",
+            toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image hr | code",
             image_advtab: true,
             invalid_elements : "script",
-            fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
+            fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
             skin: 'oxide',
             skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
             base_url: '/vendor/mrjohnmain/nina/tinymce/',
@@ -358,10 +358,10 @@ function observeAdmin() {
                 "insertdatetime media nonbreaking save table directionality",
                 "emoticons template paste textpattern"
             ],
-            toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image | code",
+            toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image hr | code",
             image_advtab: true,
             invalid_elements : "script",
-            fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
+            fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
             skin: 'oxide',
             skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
             base_url: '/vendor/mrjohnmain/nina/tinymce/',
@@ -378,11 +378,11 @@ function observeAdmin() {
     $('textarea.editor-minimal').each(function() {
         $(this).tinymce({
             plugins: [
-                "table link anchor code image"
+                "table link anchor code image hr"
             ],
-            toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image" ,
+            toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image hr" ,
             invalid_elements : "script",
-            fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
+            fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
             skin: 'oxide',
             skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
             base_url: '/vendor/mrjohnmain/nina/tinymce/'
@@ -392,11 +392,11 @@ function observeAdmin() {
     $('textarea.editor-minimal-image').each(function() {
         $(this).tinymce({
             plugins: [
-                "table link anchor code image"
+                "table link anchor code image hr"
             ],
-            toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image" ,
+            toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image hr" ,
             invalid_elements : "script",
-            fontsize_formats: "8pt 10pt 12pt 14pt 18pt 24pt 36pt",
+            fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
             skin: 'oxide',
             skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
             base_url: '/vendor/mrjohnmain/nina/tinymce/',

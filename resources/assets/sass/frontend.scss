@@ -6,7 +6,7 @@
         float: left;
         margin-right: 0.5rem;
         padding-right: 0.5rem;
-        border-right: 1px solid $grey;
+        border-right: 1px solid $grey-700;
     }
 
     li:last-child {
@@ -29,7 +29,7 @@ ul.files, ul.images {
 ul.images {
 
     li {
-        border: 1px solid $grey;
+        border: 1px solid $grey-700;
     }
 
 }

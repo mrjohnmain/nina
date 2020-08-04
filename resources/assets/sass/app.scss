@@ -138,7 +138,7 @@ ul.sortable li {
 }
 
 label.btn.toggle-off {
-    color: #ffffff;
+    color: $white;
     background-color: #343a40;
     border-color: #343a40;
 }
@@ -156,7 +156,7 @@ label.btn.toggle-off {
 }
 
 .remote-modal-wide .modal-dialog {
-    min-width: 650px;
+    min-width: 800px;
 }
 
 .left {
@@ -207,13 +207,14 @@ input.hny {
 }
 
 .cookie-consent {
-    position: absolute;
+    position: fixed;
     bottom: 0px;
     width: 100%;
     background-color: #eee;
     text-align: center;
     padding: 0.8em;
     font-size: 1.2em;
+    border-top: 1px solid $grey-700;
 }
 
 .cookie-consent {
