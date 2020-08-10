@@ -19,6 +19,8 @@ class CollatoralObserver
      */
     public function saved(Base $record)
     {
+        $record->categories()->sync(array_filter(request()->category_id) ?: []);
+
         //Hanging off this flag because it should cover our needs - will be dirty if new, or if changed from visible to not
         if($record->isDirty('active')) {
             Cache::record($record);

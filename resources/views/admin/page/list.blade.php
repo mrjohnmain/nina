@@ -8,7 +8,7 @@
                     <th>Reference</th>
                     <th>Edited</th>
                     <th class="narrow">Active</th>
-                    <th class="narrow"></th>
+                    <th class="narrow" data-orderable="false"></th>
                 </tr>
             </thead>
             <tfoot>
@@ -17,7 +17,7 @@
                     <th>Reference</th>
                     <th>Edited</th>
                     <th>Active</th>
-                    <th class="narrow"></th>
+                    <th></th>
                 </tr>
             </tfoot>
             <tbody>

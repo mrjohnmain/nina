@@ -1,47 +1,50 @@
+
 @if($products->isNotEmpty())
 
-    <div class="accordion" id="accordion-product">
+    <div class="table-responsive">
+        <table class="table table-bordered admin-table" data-order="[[ 1, 'asc' ]]" data-page-length="10">
+            <thead>
+                <tr>
+                    <th class="narrow" data-orderable="false"></th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th class="narrow">Active</th>
+                    <th class="narrow" data-orderable="false"></th>
+                </tr>
+            </thead>
+            <tfoot>
+                <tr>
+                    <th></th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Active</th>
+                    <th></th>
+                </tr>
+            </tfoot>
+            <tbody>
 
-        @foreach($products as $index => $product)
+                @foreach($products as $product)
 
-            <div class="card record-container">
-                <div class="card-header" id="product-heading-{{ $product->id }}">
-                    <h4 class="mb-0 clickable">
-                        <a data-toggle="collapse" data-target="#product-{{ $product->id }}" aria-expanded="true" aria-controls="product-{{ $product->id }}">
-                            {{ $product->name }}
-                        </a>
-                    </h4>
-                </div>
+                    <tr href="{!! route('admin.product.edit', $product->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Click to edit VAT Rate">
+                        <td>
+                            {!! Html::image(route('product.thumbnail', $product->id), $product->name . ' Thumbnail', ['class' => 'product-thumbnail']) !!}
+                        </td>
 
-                <div id="product-{{ $product->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="product-heading-{{ $product->id }}" data-parent="#accordion-product">
-                    <div class="card-body">
+                        <td>{{ $product->name }}</td>
+                        <td>{!! $product->categories->pluck('hierarchical_name')->implode('<br />') !!}</td>
+                        <td><i class="far fa-{{ $product->active ? 'check-' : '' }}square" title="{{ $product->active ? 'Active' : 'Inactive' }}"></i>
+                        </td>
+                        <td>
+                            <a href="{{ route('admin.product.destroy', [$product->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Product" data-type="product" data-load=".product-list">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
 
-                        <div class="row">
-                            <div class="col-sm-6">
+                @endforeach
 
-                                {!! Html::image(route('product.thumbnail', $product->id), $product->name . ' Thumbnail', ['class' => 'product-thumbnail']) !!}
-
-                            </div>
-
-                            <div class="col-sm-6">
-
-                                <ul class="list-unstyled">
-
-                                    <li>{!! link_to_route('admin.product.edit', 'Edit', [$product->id], ['title' => 'Click to edit product', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-wide']) !!}</li>
-
-                                    <li>{!! link_to_route('admin.product.destroy', 'Delete', [$product->id], ['class' => 'delete', 'title' => 'Delete product', 'data-type' => 'product']) !!}</li>
-
-                                </ul>
-
-                                <div class="form-text text-muted">Last Saved: {{ $product->updated_at->format('d/m/Y H:i') }}</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        @endforeach
-
+            </tbody>
+        </table>
     </div>
 
 @else

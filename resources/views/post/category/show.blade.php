@@ -1,0 +1,1 @@
+@include('nina::post.show')

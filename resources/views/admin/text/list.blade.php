@@ -7,6 +7,7 @@
                     <th>Name</th>
                     <th>Reference</th>
                     <th class="narrow">Active</th>
+                    <th class="narrow" data-orderable="false"></th>
                 </tr>
             </thead>
             <tfoot>
@@ -14,6 +15,7 @@
                     <th>Name</th>
                     <th>Reference</th>
                     <th>Active</th>
+                    <th></th>
                 </tr>
             </tfoot>
             <tbody>
@@ -24,6 +26,11 @@
                         <td>{{ $text_item->name }}</td>
                         <td>{{ $text_item->reference }}</td>
                         <td class="center"><i class="far fa-{{ $text_item->active ? 'check-' : '' }}square" title="{{ $text_item->active ? 'Active' : 'Inactive' }}"></i>
+                        </td>
+                        <td>
+                            <a href="{{ route('admin.text.destroy', [$text_item->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Text" data-type="text" data-load=".text-list">
+                                <i class="fa fa-trash"></i>
+                            </a>
                         </td>
                     </tr>
 

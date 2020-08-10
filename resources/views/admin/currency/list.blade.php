@@ -7,7 +7,7 @@
                     <th>Name</th>
                     <th>Symbol</th>
                     <th>Exchange Rate</th>
-                    <th class="narrow">Active</th>
+                    <th class="narrow" data-orderable="false">Active</th>
                 </tr>
             </thead>
             <tfoot>

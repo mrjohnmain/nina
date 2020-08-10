@@ -6,7 +6,7 @@
                 <th>Reference</th>
                 <th class="narrow">Highlight</th>
                 <th class="narrow">Active</th>
-                <th class="narrow"></th>
+                <th class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
         <tfoot>

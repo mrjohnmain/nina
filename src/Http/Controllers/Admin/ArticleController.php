@@ -52,7 +52,6 @@ class ArticleController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function store(ArticleRequest $request)
     {
         if($article = Article::create($request->all())) {
-            $article->categories()->sync(array_filter($request->category_id) ?: []);
             $article->saveImages($request);
             $article->saveFiles($request);
 
@@ -104,7 +103,6 @@ class ArticleController extends \MrJohnMain\Nina\Http\Controllers\Controller
         if($article = Article::find($article_id)) {
 
             if($article->update($request->all())) {
-                $article->categories()->sync(array_filter($request->category_id) ?: []);
                 $article->saveImages($request);
                 $article->saveFiles($request);
 

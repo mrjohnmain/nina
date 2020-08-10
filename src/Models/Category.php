@@ -152,7 +152,7 @@ class Category extends Base
      */
     public function displayRecords($type) {
         switch ($type) {
-            case 'products':
+            case 'product':
                 return $this->displayProducts();
 
             case 'article':
@@ -170,7 +170,7 @@ class Category extends Base
      */
     public function displayRecordsHierarchy($type) {
         switch ($type) {
-            case 'products':
+            case 'product':
                 return $this->displayProductsHierarchy();
 
             case 'article':
@@ -292,11 +292,14 @@ class Category extends Base
      * @return boolean
      */
     public function getCanViewAttribute() {
+        if(!$this->registered)
+            return true;
+
         if(\Auth::check()) {
-            return (\Auth::user()->all_categories || \Auth::user()->hasCategory($this));
+            return (\Auth::user()->isAdmin() || \Auth::user()->all_categories || \Auth::user()->hasCategory($this));
         }
 
-        return !$this->registered;
+        return false;
     }
 
     /**
@@ -308,11 +311,11 @@ class Category extends Base
         if($force) {
             switch($type) {
                 case 'product':
-                    return $this->displayProductsHierarchy()->count();
+                    return $this->displayProductsHierarchy()->get()->count();
                 case 'post':
-                    return $this->displayPostsHierarchy()->count();
+                    return $this->displayPostsHierarchy()->get()->count();
                 case 'article':
-                    return $this->displayArticlesHierarchy()->count();
+                    return $this->displayArticlesHierarchy()->get()->count();
             }
 
             return 0;

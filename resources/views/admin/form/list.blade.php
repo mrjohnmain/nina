@@ -9,7 +9,7 @@
                     <th>Responses</th>
                     <th class="narrow">Captcha</th>
                     <th class="narrow">Active</th>
-                    <th class="narrow"></th>
+                    <th class="narrow" data-orderable="false"></th>
                 </tr>
             </thead>
 

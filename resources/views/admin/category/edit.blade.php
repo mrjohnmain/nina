@@ -42,13 +42,13 @@
             <div class="float-right">
                 <label>
                     {!! Form::hidden('post', 0) !!}
-                    {!! Form::checkbox('post', 1, $category->posts, ['title' => 'Posts', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Posts', 'data-off' => 'Posts', 'autocomplete' => 'off']) !!}
+                    {!! Form::checkbox('post', 1, $category->post, ['title' => 'Posts', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Posts', 'data-off' => 'Posts', 'autocomplete' => 'off']) !!}
                 </label>
             </div>
 
             <label>
                 {!! Form::hidden('article', 0) !!}
-                {!! Form::checkbox('article', 1, $category->articles, ['title' => 'Articles', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Articles', 'data-off' => 'Articles', 'autocomplete' => 'off']) !!}
+                {!! Form::checkbox('article', 1, $category->article, ['title' => 'Articles', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Articles', 'data-off' => 'Articles', 'autocomplete' => 'off']) !!}
             </label>
 
         </div>
@@ -57,7 +57,7 @@
 
             <label>
                 {!! Form::hidden('product', 0) !!}
-                {!! Form::checkbox('product', 1, $category->products, ['title' => 'Products', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Products', 'data-off' => 'Products', 'autocomplete' => 'off']) !!}
+                {!! Form::checkbox('product', 1, $category->product, ['title' => 'Products', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Products', 'data-off' => 'Products', 'autocomplete' => 'off']) !!}
             </label>
 
         </div>

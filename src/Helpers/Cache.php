@@ -31,7 +31,6 @@ class Cache
      * @param \MrJohnMain\Nina\Models\Base $record Record
      */
     public static function record($record) {
-
         foreach($record->categories as $category) {
             self::category($category);
         }

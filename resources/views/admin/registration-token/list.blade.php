@@ -8,7 +8,7 @@
                     <th>Code</th>
                     <th>Sent At</th>
                     <th>Expires At</th>
-                    <th class="narrow"></th>
+                    <th class="narrow" data-orderable="false"></th>
                 </tr>
             </thead>
             <tfoot>
@@ -30,7 +30,7 @@
                         <td>{{ $registration_token->created_at->format('d/m/Y H:i') }}</td>
                         <td>{{ $registration_token->expires_at->format('d/m/Y H:i') }}</td>
 
-                        <td class="narrow">
+                        <td>
                             <a href="{{ route('admin.registration-token.resend', [$registration_token->id]) }}" class="resend btn btn-xs btn-danger" title="Resend Registration Token">
                                 <i class="fa fa-redo"></i>
                             </a>

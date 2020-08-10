@@ -5,6 +5,7 @@
                 <th>Key</th>
                 <th>Type</th>
                 <th>Value</th>
+                <th class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
         <tfoot>
@@ -12,6 +13,7 @@
                 <th>Key</th>
                 <th>Type</th>
                 <th>Value</th>
+                <th></th>
             </tr>
         </tfoot>
         <tbody>
@@ -22,6 +24,11 @@
                     <td>{{ $setting->key }}</td>
                     <td>{{ $setting->type }}</td>
                     <td>{{ $setting->value }}</td>
+                    <td>
+                        <a href="{{ route('admin.setting.destroy', [$setting->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Setting" data-type="setting" data-load=".setting-list">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </td>
                 </tr>
 
             @endforeach

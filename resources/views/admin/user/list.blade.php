@@ -7,7 +7,7 @@
                 <th>Email</th>
                 <th class="narrow">Level</th>
                 <th class="narrow">Active</th>
-                <th class="narrow"></th>
+                <th class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
 

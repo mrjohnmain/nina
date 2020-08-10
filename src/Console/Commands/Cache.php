@@ -3,6 +3,7 @@
 namespace MrJohnMain\Nina\Console\Commands;
 
 use Illuminate\Console\Command;
+use MrJohnMain\Nina\Models\Category;
 
 class Cache extends Command
 {
@@ -27,9 +28,9 @@ class Cache extends Command
      */
     public function handle()
     {
-        foreach (\MrJohnMain\Nina\Models\Category::get() as $category) {
+        foreach (Category::get() as $category) {
             \MrJohnMain\Nina\Helpers\Cache::category($category);
-            echo $category->name . "\n";
+            $this->info($category->hierarchical_name);
         }
     }
 }
