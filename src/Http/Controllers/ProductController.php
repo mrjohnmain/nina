@@ -42,7 +42,8 @@ class ProductController extends Controller
             $view = view()->exists('product.show') ? view('product.show') : view('nina::product.show');
 
             return $view->with('title', $product->name)
-                        ->with('product', $product);
+                        ->with('product', $product)
+                        ->with('categories', $product->category_hierarchy);
         }
 
         abort(404);

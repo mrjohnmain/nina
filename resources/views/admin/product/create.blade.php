@@ -38,7 +38,7 @@
 
             <div class="tab-content">
 
-                <div class="tab-pane fade show active" id="product-details" role="tabpanel" aria-labelledby="product-detail-tab">
+                <div class="tab-pane fade show active reference-source-container" id="product-details" role="tabpanel" aria-labelledby="product-detail-tab">
 
                     <div class="row">
 

@@ -15,7 +15,7 @@
 
         <div class="form-group">
 
-            {!! Form::text('name', $category->name, ['placeholder' => 'Name', 'class' => 'form-control reference-source']) !!}
+            {!! Form::text('name', $category->name, ['placeholder' => 'Name', 'class' => 'form-control']) !!}
 
         </div>
 

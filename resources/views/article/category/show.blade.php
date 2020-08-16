@@ -1,1 +1,1 @@
-@include('nina::article.show')
+@include(view()->exists('article.show') ? 'article.show' : 'nina::article.show')

@@ -25,7 +25,7 @@
 
                 @foreach($products as $product)
 
-                    <tr href="{!! route('admin.product.edit', $product->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Click to edit VAT Rate">
+                    <tr href="{!! route('admin.product.edit', $product->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide" title="Click to edit product">
                         <td>
                             {!! Html::image(route('product.thumbnail', $product->id), $product->name . ' Thumbnail', ['class' => 'product-thumbnail']) !!}
                         </td>

@@ -30,9 +30,26 @@ $().ready(function() {
     /*
      * Triggers observers on modals
      */
+    $('.modal').on('shown.bs.modal', function (e) {
+
+        var trigger = $(e.relatedTarget);
+        var dialog = $(trigger.data('target')).find('.modal-dialog');
+
+        if(trigger.data('wide')) {
+            dialog.addClass('full-width');
+        }
+    });
+
+    /*
+     * Triggers observers on modals
+     */
     $('.modal').on('loaded.bs.modal', function () {
         prepareDropzone();
         observeAdmin();
+
+        if($(this).find('.modal-dialog').hasClass('full-width')) {
+            $(this).find('.modal-dialog .full-width-toggle').html('&gt;&lt;');
+        }
 
         $(this).find('.select2-hidden-accessible').select2('destroy');
 
@@ -173,6 +190,38 @@ $().ready(function() {
 
         confirmCallback('Are you sure you wish to remove this category?', function() {
             container.remove();
+            dirty = true;
+        });
+
+        return false;
+    });
+
+    /*
+     * Add product option type value
+     */
+    $('.modal').on('click', '.product-option-type-value-add', function () {
+        var index = $('.product-option-type-value-list .product-option-type-value').length;
+        $.get($(this).data('url') + '?index=' + index, function(response) {
+            $('.product-option-type-value-list').append(response);
+            observeAdmin();
+            dirty = true;
+        });
+
+        return false;
+    });
+
+    /*
+     * Remove product option type value
+     */
+    $('.modal').on('click', '.product-option-type-value-remove', function () {
+        var parent = $(this).parents('form');
+        var container = $(this).parents('.product-option-type-value');
+        var id = $(this).data('id');
+
+        confirmCallback('Are you sure you wish to remove this value?', function() {
+            container.remove();
+            parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_option_type_value_delete[]').addClass('product-option-type-value-delete-' + id).val(id));
+
             dirty = true;
         });
 
@@ -427,14 +476,14 @@ function observeAdmin() {
     });
 
     $('.reference-source').on('change keyup', function() {
-        var form = $(this).parents('form');
+        var container = $(this).parents('.reference-source-container');
 
-        if(form.find('.reference-generate').length) {
-            var reference = $.map($('.reference-source'), function(source) {
+        if(container.find('.reference-generate').length) {
+            var reference = $.map(container.find('.reference-source'), function(source) {
                 return $(source).val();
             }).join('-').toLowerCase().replace(/[^a-z0-9\-]/gi, '-').replace(/\-+/gi, '-').replace(/^\-+|\-+$/g, '');
 
-            form.find('.reference-generate').val(reference);
+            container.find('.reference-generate').val(reference);
         }
     });
 

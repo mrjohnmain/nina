@@ -325,6 +325,7 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::resource('product', Admin\ProductController::class);
                     Route::resource('product-option-type', Admin\ProductOptionTypeController::class);
+                    Route::resource('product-option-type-value', Admin\ProductOptionTypeValueController::class, ['only' => ['create']]);
                     Route::resource('product-attribute-type', Admin\ProductAttributeTypeController::class);
                     Route::resource('product.attribute', Admin\Product\AttributeController::class, ['only' => ['index', 'create', 'edit']]);
                     Route::resource('product.option', Admin\Product\OptionController::class, ['only' => ['index', 'create', 'edit']]);

@@ -11,36 +11,75 @@
     </div>
     <div class="modal-body">
 
-        <div class="form-group">
+        <div class="tab-classic" role="tabpanel">
 
-            {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control reference-source', 'required' => 'required']) !!}
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#product-option-type-details" id="product-option-type-detail-tab" data-toggle="tab" aria-controls="product-option-type-details" aria-selected="true">Details</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#product-option-type-values" id="product-option-type-values-tab" data-toggle="tab" aria-controls="product-option-type-values" aria-selected="true">Values</a>
+                </li>
+            </ul>
 
-        </div>
+            <div class="tab-content">
 
-        <div class="form-group">
+                <div class="tab-pane fade show active reference-source-container" id="product-option-type-details" role="tabpanel" aria-labelledby="product-option-type-detail-tab">
 
-            {!! Form::text('reference', '', ['placeholder' => 'Reference', 'class' => 'form-control reference-generate', 'required' => 'required']) !!}
+                    <div class="form-group">
 
-        </div>
+                        {!! Form::text('name', '', ['placeholder' => 'Name', 'class' => 'form-control reference-source', 'required' => 'required']) !!}
 
-        <div class="form-group">
+                    </div>
 
-            {!! Form::textarea('content', '', ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
+                    <div class="form-group">
 
-        </div>
+                        {!! Form::text('reference', '', ['placeholder' => 'Reference', 'class' => 'form-control reference-generate', 'required' => 'required']) !!}
 
-        <div class="form-group float-right">
-            <label>
-                {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-            </label>
-        </div>
+                    </div>
 
-        <div class="form-group">
-            <label>
-                {!! Form::hidden('highlight', 0) !!}
-                {!! Form::checkbox('highlight', 1, false, ['title' => 'Highlight', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Highlight', 'data-off' => 'Highlight', 'autocomplete' => 'off']) !!}
-            </label>
+                    <div class="form-group">
+
+                        {!! Form::textarea('content', '', ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
+
+                    </div>
+
+                    <div class="form-group float-right">
+                        <label>
+                            {!! Form::hidden('active', 0) !!}
+                            {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            {!! Form::hidden('highlight', 0) !!}
+                            {!! Form::checkbox('highlight', 1, false, ['title' => 'Highlight', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Highlight', 'data-off' => 'Highlight', 'autocomplete' => 'off']) !!}
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="tab-pane fade" id="product-option-type-values" role="tabpanel" aria-labelledby="product-option-type-values-tab">
+
+                    <div class="product-option-type-value-container">
+
+                        <div class="product-option-type-value-list">
+
+                        </div>
+
+                        <div class="float-right margin-top">
+
+                            <button class="btn btn-secondary btn-sm product-option-type-value-add" data-url="{{ route('admin.product-option-type-value.create') }}">Add New Value</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
     </div>

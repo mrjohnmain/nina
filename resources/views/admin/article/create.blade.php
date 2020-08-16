@@ -32,7 +32,7 @@
 
             <div class="tab-content">
 
-                <div class="tab-pane fade show active" id="article-details" role="tabpanel" aria-labelledby="article-detail-tab">
+                <div class="tab-pane fade show active reference-source-container" id="article-details" role="tabpanel" aria-labelledby="article-detail-tab">
 
                     <div class="form-group">
 

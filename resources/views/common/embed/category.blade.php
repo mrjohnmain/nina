@@ -1,12 +1,16 @@
 <div class="category-container">
 
-    <ul class="category-nav">
+    <ul>
+
+        <li>
+            {!! link_to_route('home', 'Home', [], ['title' => 'Home']) !!}
+        </li>
 
         @foreach($categories as $category)
 
             <li>
 
-                @if($category->id == $base_category->id)
+                @if(($base_category ?? false) && $category->id == $base_category->id)
 
                     {{ $category->name }}
 

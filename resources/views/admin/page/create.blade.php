@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.page.store'], 'method' => 'post', 'class' => 'page-update ajax-form', 'data-load' => '.page-list']) !!}
+{!! Form::open(['route' => ['admin.page.store'], 'method' => 'post', 'class' => 'page-update reference-source-container ajax-form', 'data-load' => '.page-list']) !!}
 
     {!! Form::hidden('identifier', $page->identifier) !!}
 

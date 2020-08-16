@@ -4,46 +4,43 @@
 
 @if($products->count())
 
-    <div class="category-navigation">
+    @include('nina::common.embed.category', ['type' => 'product'])
 
-        {!! link_to_route('home', 'Home', [], ['title' => 'Home']) !!}
-
-        @foreach($categories as $category)
-
-            | {!! link_to_route('product.category.show', $category->name, [$category->path], ['title' => $category->name]) !!}
-
-        @endforeach
-
-    </div>
-
-    <div class="product-container">
+    <div class="product-listing-container">
 
         @foreach($products as $index => $product)
 
             <div class="card record-container">
-                <div class="card-header" id="product-heading-{{ $product->id }}">
+                <div class="card-header">
                     <h4 class="mb-0 clickable">
-                        <a data-toggle="collapse" data-target="#product-{{ $product->id }}" aria-expanded="true" aria-controls="product-{{ $product->id }}">
-                            {{ $product->name }}
-                        </a>
+                        {!! link_to_route('product.category.show', $product->name, [$product->path], ['title' => $product->name]) !!}
                     </h4>
                 </div>
+                <div class="card-body">
 
-                <div id="product-{{ $product->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="product-heading-{{ $product->id }}" data-parent="#accordion-product">
-                    <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-6 thumbnail-container">
 
-                        <div class="row">
-                            <div class="col-sm-6">
-
+                            <a href="{{ route('product.category.show', [$product->path]) }}" title="{{ $product->name }}">
                                 {!! Html::image(route('product.thumbnail', $product->id), $product->name . ' Thumbnail', ['class' => 'product-thumbnail']) !!}
+                            </a>
 
-                            </div>
+                        </div>
 
-                            <div class="col-sm-6">
-                        
+                        <div class="col-sm-6">
+                    
+                            <div class="content-container">
+
                                 {!! $product->content_parsed !!}
 
                             </div>
+
+                            @if($product->activeAttributes()->count())
+
+                                @include('nina::common.embed.product.attribute', ['attributes' => $product->activeAttributes])
+
+                            @endif
+
                         </div>
                     </div>
                 </div>

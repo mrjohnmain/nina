@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.calendar.appointment.store', $calendar->id], 'method' => 'post', 'class' => 'calendar-appointment-update ajax-form', 'data-load' => '.calendar-list']) !!}
+{!! Form::open(['route' => ['admin.calendar.appointment.store', $calendar->id], 'method' => 'post', 'class' => 'calendar-appointment-update reference-source-container ajax-form', 'data-load' => '.calendar-list']) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>

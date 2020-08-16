@@ -4,7 +4,7 @@
 
 @if($products->count())
 
-    <div class="category-navigation">
+    <div class="category-container">
 
         {!! link_to_route('home', 'Home', [], ['title' => 'Home']) !!}
 
@@ -16,7 +16,7 @@
 
     </div>
 
-    <div class="product-container">
+    <div class="post-listing-container">
 
         @foreach($products as $index => $product)
 

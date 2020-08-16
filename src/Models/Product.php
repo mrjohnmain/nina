@@ -54,10 +54,17 @@ class Product extends Base
     }
 
     /*
+     * Active attribute relationship
+     */
+    public function activeAttributes() {
+        return $this->attributes()->active();
+    }
+
+    /*
      * Highlighted attribute relationship
      */
     public function highlightedAttributes() {
-        return $this->attributes()->active()->select('product_attributes.*')
+        return $this->activeAttributes()->select('product_attributes.*')
                         ->join('product_attribute_types', 'product_attribute_types.id', '=', 'product_attributes.product_attribute_type_id')
                         ->where('product_attribute_types.highlight', true)
                         ->with('attributeType');
@@ -67,10 +74,27 @@ class Product extends Base
      * Highlighted option relationship
      */
     public function highlightedOptions() {
-        return $this->options()->active()->select('product_options.*')
+        return $this->activeOptions()->select('product_options.*')
                         ->join('product_option_types', 'product_option_types.id', '=', 'product_options.product_option_type_id')
                         ->where('product_option_types.highlight', true)
                         ->with('optionType');
+    }
+
+    /*
+     * Active option relationship
+     */
+    public function activeOptions() {
+        return $this->options()->active();
+    }
+
+    /*
+     * Active option type relationship
+     */
+    public function activeOptionTypes() {
+        return $this->activeOptions()->select('product_option_types.*')
+                                    ->join('product_option_types', 'product_option_types.id', '=', 'product_options.product_option_type_id')
+                                    ->groupBy('product_option_types.id')
+                                    ->orderBy('product_option_types.name', 'asc');
     }
 
     /*

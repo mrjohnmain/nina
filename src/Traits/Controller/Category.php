@@ -102,7 +102,6 @@ trait Category {
 
         return $view->with('title', $record->name)
                     ->with('categories', $categories)
-                    ->with('base_category', $base_category)
                     ->with($this->type, $record);
     }
 

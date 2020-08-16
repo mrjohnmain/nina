@@ -1,3 +1,5 @@
+require('jquery-zoom');
+
 $().ready(function() {
     $('.sidebar-menu').on('click', '.help-close', function() {
         var trigger = $(this);
@@ -17,5 +19,9 @@ $().ready(function() {
         });
 
         return false;
+    });
+
+    $('.zoom').each(function() {
+        $(this).zoom({ url: $(this).data('url') });
     });
 });

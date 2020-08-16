@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.category.store'], 'method' => 'post', 'class' => 'category-update ajax-form', 'data-load' => '.category-list']) !!}
+{!! Form::open(['route' => ['admin.category.store'], 'method' => 'post', 'class' => 'category-update reference-source-container ajax-form', 'data-load' => '.category-list']) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>

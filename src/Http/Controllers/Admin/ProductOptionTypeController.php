@@ -51,6 +51,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
     public function store(ProductOptionTypeRequest $request)
     {
         if($product_option_type = ProductOptionType::create($request->all())) {
+            $product_option_type->saveValues($request);
             return $this->sendSuccess('The Product Option Type has been created');
         }
 
@@ -93,6 +94,7 @@ class ProductOptionTypeController extends \MrJohnMain\Nina\Http\Controllers\Cont
         if($product_option_type = ProductOptionType::find($product_option_type_id)) {
 
             if($product_option_type->update($request->all())) {
+                $product_option_type->saveValues($request);
 
                 return $this->sendSuccess('The Product Option Type has been updated');
             }

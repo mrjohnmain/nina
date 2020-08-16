@@ -37,7 +37,8 @@ class PostController extends Controller
             $view = view()->exists('post.show') ? view('post.show') : view('nina::post.show');
 
             return $view->with('title', $post->name)
-                        ->with('post', $post);
+                        ->with('post', $post)
+                        ->with('categories', $post->category_hierarchy);
         }
 
         abort(404);

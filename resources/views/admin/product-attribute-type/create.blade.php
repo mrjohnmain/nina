@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.product-attribute-type.store'], 'method' => 'post', 'class' => 'product-attribute-type-update ajax-form', 'data-load' => '.product-attribute-type-list']) !!}
+{!! Form::open(['route' => ['admin.product-attribute-type.store'], 'method' => 'post', 'class' => 'product-attribute-type-update reference-source-container ajax-form', 'data-load' => '.product-attribute-type-list']) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>

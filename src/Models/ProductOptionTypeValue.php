@@ -9,7 +9,10 @@ namespace MrJohnMain\Nina\Models;
 class ProductOptionTypeValue extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
+
+    protected $temp_id;
 
     /*
      * Product option relationship
@@ -23,5 +26,19 @@ class ProductOptionTypeValue extends Base
      */
     public function type() {
         return $this->belongsTo(ProductOptionType::class);
+    }
+
+    /**
+     * Get the PK or temp ID
+     * @return integer|string
+     */
+    public function getIdAttribute($value) {
+        if($value)
+            return $value;
+
+        if(!$this->temp_id)
+            $this->temp_id = 'option-type-value' . now()->format('YmdHis') . '-' . rand(0, 999);
+
+        return $this->temp_id;
     }
 }
