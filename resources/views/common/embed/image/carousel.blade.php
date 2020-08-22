@@ -24,7 +24,7 @@
 
             <div class="card-body">
 
-                <ul class="files">
+                <ul class="images">
 
                     @foreach($parent->staticImages as $index => $image)
 

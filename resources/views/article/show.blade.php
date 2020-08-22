@@ -19,7 +19,11 @@
         <div class="col-md-9">
 
             <div class="card">
-                <div class="card-header">{{ $article->name }}</div>
+                <div class="card-header">
+
+                    <h1>{{ $article->name }}</h1>
+
+                </div>
 
                 <div class="card-body">
 

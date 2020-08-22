@@ -3,8 +3,10 @@
 @section('sidebar-actions')
 
     <ul class="list-unstyled">
-        
+
         {!! link_to_route('admin.category.create', 'Add New', [], ['title' => 'Click to create new category', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
+
+        {!! link_to_route('admin.category.resync', 'Resync', [], ['title' => 'Resync category hierarchies', 'class' => 'ajax-link']) !!}
 
     </ul>
 

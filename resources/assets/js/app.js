@@ -225,6 +225,23 @@ $().ready(function() {
     });
 
     /*
+     * Handles ajax link
+     */
+    $(document).on('click', '.ajax-link', function() {
+
+        $.getJSON($(this).attr('href'), function(response) {
+            if(response.success) {
+                successNoticePopup(response.message);
+            }
+            else {
+                errorResponse(response);
+            }
+        });
+
+        return false;
+    });
+
+    /*
      * Handles widget form submission
      */
     $('body').on('submit', '.widget-form', function() {

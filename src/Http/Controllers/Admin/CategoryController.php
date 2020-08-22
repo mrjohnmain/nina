@@ -14,7 +14,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
         return view('nina::admin.category.index')
                     ->with('title', 'Categories')
@@ -26,7 +26,7 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function list()
+    public function list(Request $request)
     {
         return view('nina::admin.category.list')
                     ->with('categories', Category::get());
@@ -132,5 +132,19 @@ class CategoryController extends \MrJohnMain\Nina\Http\Controllers\Controller
         }
 
         abort(404);
+    }
+
+    /**
+     * Resync
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function resync(Request $request)
+    {
+        Category::get()->each(function($category) {
+            \MrJohnMain\Nina\Helpers\Cache::category($category);
+        });
+
+        return $this->sendSuccess('The Categories have been resynced');
     }
 }

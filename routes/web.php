@@ -269,6 +269,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 Route::group(['middleware' => ['component:category']], function() {
 
+                    Route::get('category/resync', 'Admin\CategoryController@resync')->name('category.resync');
                     Route::get('category/list', 'Admin\CategoryController@list')->name('category.list');
                     Route::get('category/sort', 'Admin\CategoryController@sort')->name('category.sort');
                     Route::get('category/select/{type}', 'Admin\CategoryController@select')->name('category.select');

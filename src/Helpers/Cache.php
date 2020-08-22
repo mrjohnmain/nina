@@ -27,7 +27,7 @@ class Cache
     }
 
     /*
-     * Cache categories against
+     * Cache categories against record
      * @param \MrJohnMain\Nina\Models\Base $record Record
      */
     public static function record($record) {
