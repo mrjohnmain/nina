@@ -1,4 +1,4 @@
-@if($parent->staticImages()->count())
+@if($parent->staticImages()->count() > 1)
 
     <div class="image-container">
 
@@ -11,6 +11,8 @@
                     $('.zoom').trigger('zoom.destroy');
                     $('.zoom img').attr('src', $(this).data('preview-url'))
                     $('.zoom').zoom({ url: $(this).data('full-url') });
+
+                    $('a.full-image').attr('href', $(this).data('full-url'));
 
                 });
 

@@ -133,6 +133,12 @@
 
                     <div class="form-group">
 
+                        {!! Form::textarea('abstract', $article->abstract, ['placeholder' => 'Abstract', 'class' => 'form-control abstract']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+
                         {!! Form::textarea('content', $article->content, ['placeholder' => 'Content', 'class' => 'form-control editor-image', 'data-url' => route('admin.article.image.media', $article->identifier)]) !!}
 
                     </div>

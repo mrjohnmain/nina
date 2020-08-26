@@ -18,7 +18,7 @@ class ArticleObserver
      */
     public function saving(Article $article)
     {
-        while(!$article->reference || Article::findByReference($article->reference)) {
+        while(!$article->reference || (!$article->exists && Article::findByReference($article->reference))) {
             $article->reference = substr(md5(mt_rand()), 0, 8);
         }
     }

@@ -53,7 +53,7 @@ class Image
      * @return resource
      */
     public static function thumbnail($image) {
-        return self::render($image, 'scale', ['width' => config('nina.image.dimensions.thumbnail.x'), 'height' => config('nina.image.dimensions.thumbnail.y')]);
+        return self::render($image, 'pad', ['width' => config('nina.image.dimensions.thumbnail.x'), 'height' => config('nina.image.dimensions.thumbnail.y')]);
     }
 
     /*
@@ -62,7 +62,7 @@ class Image
      * @return resource
      */
     public static function preview($image) {
-        return self::render($image, 'scale', ['width' => config('nina.image.dimensions.preview.x'), 'height' => config('nina.image.dimensions.preview.y')]);
+        return self::render($image, 'pad', ['width' => config('nina.image.dimensions.preview.x'), 'height' => config('nina.image.dimensions.preview.y')]);
     }
 
     /*
@@ -71,7 +71,7 @@ class Image
      * @return resource
      */
     public static function large($image) {
-        return self::render($image, 'scale', ['width' => config('nina.image.dimensions.large.x'), 'height' => config('nina.image.dimensions.large.y')]);
+        return self::render($image, 'pad', ['width' => config('nina.image.dimensions.large.x'), 'height' => config('nina.image.dimensions.large.y')]);
     }
 
     /*

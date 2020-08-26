@@ -38,6 +38,12 @@
 
         <div class="form-group">
 
+            {!! Form::textarea('abstract', '', ['placeholder' => 'Abstract', 'class' => 'form-control abstract']) !!}
+
+        </div>
+
+        <div class="form-group">
+
             {!! Form::textarea('content', '', ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.post.image.media', $post->identifier)]) !!}
 
         </div>
