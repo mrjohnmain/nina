@@ -74,6 +74,14 @@ class Image extends Base {
     }
 
     /**
+     * Get the base filename
+     * @return string
+     */
+    public function getBasenameAttribute($value) {
+        return pathinfo($this->filename, PATHINFO_FILENAME);
+    }
+
+    /**
      * Get the clean filename
      * @return string
      */

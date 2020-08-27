@@ -39,7 +39,7 @@ class Image
             $image_renderer = new self($image);
 
             if(method_exists($image_renderer, $operation))
-                return $image_renderer->$operation($arguments, false);
+                return $image_renderer->$operation($arguments);
             else
                 abort(500, 'Invalid image operation - ' . $operation);
         }
@@ -106,212 +106,228 @@ class Image
     /*
      * Passthrough (null operation)
      * @param array $arguments Arguments
-     * @param boolean [$save=false] Save rather than render
+     * @param boolean [$output=true] Output image
      * @param integer [$quality = 85] JPEG quality
-     * @return resource|string
+     * @return resource|boolean
      */
-    public function passthrough($arguments, $save = false, $quality = 85)
+    public function passthrough($arguments, $output = true, $quality = 85)
     {
-        if ($save) {
-            $local_path = config('nina.path.image.convert') . $this->image->filename . '_pass' . '.jpg';
+        $local_path = $this->path('pass') . $this->image->basename . '.jpg';
 
-            \Image::make($this->image->path)->save(public_path($local_path), $quality);
-            return url($local_path);
+        if(!file_exists($local_path)) {
+            \Image::make($this->image->path)->save($local_path, $quality);
         }
 
-        return \Image::make($this->image->path)->response('jpg', $quality);
+        if($output)
+            return $this->output($local_path);
+
+        return true;
     }
 
     /*
      * Resize the image to the longest edge and pad
      * @param array $arguments Arguments
-     * @param boolean [$save=false] Save rather than render
+     * @param boolean [$output=true] Output image
      * @param integer [$quality = 85] JPEG quality
      * @return resource|string
      */
-    public function pad($arguments, $save = false, $quality = 85)
+    public function pad($arguments, $output = true, $quality = 85)
     {
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        if ($save) {
-            $local_path = config('nina.path.image.convert') . $this->image->filename . '_pad_' . $width . '_' . $height . '.jpg';
+        $local_path = $this->path('pad') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
 
+        if(!file_exists($local_path)) {
             \Image::make($this->image->path)->resize($width, $height, function($const) {
                 $const->aspectRatio();
-            })->resizeCanvas($width, $height)->save(public_path($local_path), $quality);
-            return url($local_path);
+            })->resizeCanvas($width, $height)->save($local_path, $quality);
         }
 
-        return \Image::cache(function ($image) use ($width, $height) {
-            $image->make($this->image->path)->resize($width, $height, function($const) {
-                $const->aspectRatio();
-            })->resizeCanvas($width, $height);
-        }, 350, true)->response('jpg', $quality);
+        if($output)
+            return $this->output($local_path);
+
+        return true;
     }
 
     /*
      * Resize the image to the shortest edge and then crop
      * @param array $arguments Arguments
-     * @param boolean [$save=false] Save rather than render
+     * @param boolean [$output=true] Output image
      * @param integer [$quality = 85] JPEG quality
      * @return resource|string
      */
-    public function crop($arguments, $save = false, $quality = 85)
+    public function crop($arguments, $output = true, $quality = 85)
     {
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        if ($save) {
-            $local_path = config('nina.path.image.convert') . $this->image->filename . '_crop_' . $width . '_' . $height . '.jpg';
+        $local_path = $this->path('crop') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
 
-            \Image::make($this->image->path)->fit($width, $height)->save(public_path($local_path), $quality);
-            return url($local_path);
+        if(!file_exists($local_path)) {
+            \Image::make($this->image->path)->fit($width, $height)->save($local_path, $quality);
         }
 
-        return \Image::cache(function ($image) use ($width, $height) {
-            $image->make($this->image->path)->fit($width, $height);
-        }, 350, true)->response('jpg', $quality);
+        if($output)
+            return $this->output($local_path);
+
+        return true;
     }
 
     /*
      * Scale the image
      * @param array $arguments Arguments
-     * @param boolean [$save=false] Save rather than render
+     * @param boolean [$output=true] Output image
      * @param integer [$quality = 85] JPEG quality
      * @return resource|string
      */
-    public function scale($arguments, $save = false, $quality = 85)
+    public function scale($arguments, $output = true, $quality = 85)
     {
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        if ($save) {
-            $local_path = config('nina.path.image.convert') . $this->image->filename . '_scale_' . $width . '_' . $height . '.jpg';
+        $local_path = $this->path('scale') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
 
-            \Image::make($this->image->path)->resize($width, $height)->save(public_path($local_path), $quality);
+        if(!file_exists($local_path)) {
+            \Image::make($this->image->path)->resize($width, $height)->save($local_path, $quality);
             return url($local_path);
         }
 
-        return \Image::cache(function ($image) use ($width, $height) {
-            $image->make($this->image->path)->resize($width, $height);
-        }, 350, true)->response('jpg', $quality);
+        if($output)
+            return $this->output($local_path);
+
+        return true;
     }
 
     /*
      * Reduce image to a specified width while maintaining aspect ratio
      * @param array $arguments Arguments
-     * @param boolean [$save=false] Save rather than render
+     * @param boolean [$output=true] Output image
      * @param integer [$quality = 85] JPEG quality
      * @return resource|string
      */
-    public function width($arguments, $save = false, $quality = 85)
+    public function width($arguments, $output = true, $quality = 85)
     {
         $width = $arguments['width'] ?: 100;
 
-        if ($save) {
-            $local_path = config('nina.path.image.convert') . $this->image->filename . '_width_' . $width . '.jpg';
+        $local_path = $this->path('width') . $this->image->basename . '_' . $width . '.jpg';
 
+        if(!file_exists($local_path)) {
             \Image::make($this->image->path)->resize($width, null, function($const) {
                 $const->aspectRatio();
-            })->save(public_path($local_path), $quality);
-            return url($local_path);
+            })->save($local_path, $quality);
         }
 
-        return \Image::cache(function ($image) use ($width) {
-            $image->make($this->image->path)->resize($width, null, function($const) {
-                $const->aspectRatio();
-            })->resizeCanvas($width, null);
-        }, 350, true)->response('jpg', $quality);
+        if($output)
+            return $this->output($local_path);
+
+        return true;
     }
 
     /*
      * Reduce image to a specified height while maintaining aspect ratio
      * @param array $arguments Arguments
-     * @param boolean [$save=false] Save rather than render
+     * @param boolean [$output=true] Output image
      * @param integer [$quality = 85] JPEG quality
      * @return resource|string
      */
-    public function height($arguments, $save = false, $quality = 85)
+    public function height($arguments, $output = true, $quality = 85)
     {
         $height = $arguments['height'] ?: 100;
 
-        if ($save) {
-            $local_path = config('nina.path.image.convert') . $this->image->filename . '_height_' . $height . '.jpg';
+        $local_path = $this->path('height') . $this->image->basename . '_' . $height . '.jpg';
 
+        if(!file_exists($local_path)) {
             \Image::make($this->image->path)->resize(null, $height, function($const) {
                 $const->aspectRatio();
-            })->save(public_path($local_path), $quality);
-            return url($local_path);
+            })->save($local_path, $quality);
         }
 
-        return \Image::cache(function ($image) use ($height) {
-            $image->make($this->image->path)->resize(null, $height, function($const) {
-                $const->aspectRatio();
-            })->resizeCanvas(null, $height);
-        }, 350, true)->response('jpg', $quality);
+        if($output)
+            return $this->output($local_path);
+
+        return true;
     }
 
     /*
      * Reduce image size to maximum width and height while maintaining aspect ratio
      * @param array $arguments Arguments
-     * @param boolean [$save=false] Save rather than render
+     * @param boolean [$output=true] Output image
      * @param integer [$quality = 85] JPEG quality
      * @return resource|string
      */
-    public function max($arguments, $save = false, $quality = 85)
+    public function max($arguments, $output = true, $quality = 85)
     {
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        if ($save) {
-            $local_path = config('nina.path.image.convert') . $this->image->filename . '_max_' . $width . '_' . $height . '.jpg';
+        $local_path = $this->path('max') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
 
+        if(!file_exists($local_path)) {
             \Image::make($this->image->path)->resize($width, $height, function($const) {
                 $const->aspectRatio();
                 $const->upsize();
-            })->save(public_path($local_path), $quality);
-            return url($local_path);
+            })->save($local_path, $quality);
         }
 
-        return \Image::cache(function ($image) use ($height) {
-            $image->make($this->image->path)->resize($width, $height, function($const) {
-                $const->aspectRatio();
-                $const->upsize();
-            });
-        }, 350, true)->response('jpg', $quality);
+        if($output)
+            return $this->output($local_path);
+
+        return true;
     }
 
     /*
      * Add a watermark overlay to the image
      * @param array $arguments Arguments
-     * @param boolean [$save=false] Save rather than render
+     * @param boolean [$output=true] Output image
      * @param integer [$quality = 85] JPEG quality
      * @return resource
      */
-    public function watermark($arguments, $save = false, $quality = 85)
+    public function watermark($arguments, $output = true, $quality = 85)
     {
         $text = $arguments['text'] ?: 'watermark';
 
-        if ($save) {
-            $local_path = config('nina.path.image.convert') . $this->image->filename . '_watermark.jpg';
+        $local_path = $this->path('watermark') . $this->image->basename . '.jpg';
 
+        if(!file_exists($local_path)) {
             \Image::make($this->image->path)->text($text, 0, 0, function($font) {
                 $font->size(12);
                 $font->color('#eeeeee');
                 $font->align('center');
                 $font->valign('bottom');
-            })->save(public_path($local_path), $quality);
-            return $save_path;
+            })->save($local_path, $quality);
         }
 
-        return \Image::cache(function ($image) use ($watermark_text) {
-            $image->make($this->image->path)->text($watermark_text, 0, 0, function($font) {
-                $font->size(12);
-                $font->color('#eeeeee');
-                $font->align('center');
-                $font->valign('bottom');
-            });
-        }, 350, true)->response('jpg', $quality);
+        if($output)
+            return $this->output($local_path);
+
+        return true;
+    }
+
+    /*
+     * Output the image
+     * @param string $suffix Suffix
+     * @return string
+     */
+    protected function path($suffix)
+    {
+        $path = config('nina.path.image.convert.' . $this->image->type) . DIRECTORY_SEPARATOR . $suffix . DIRECTORY_SEPARATOR;
+        
+        if(!is_dir($path))
+            @mkdir($path, 0775, true);
+
+        return $path;
+    }
+
+    /*
+     * Output the image
+     * @param string $path Path
+     */
+    protected function output($path)
+    {
+        header('Content-Type: image/jpeg');
+        header('Content-Length: ' . filesize($path));
+        readfile($path);
+        exit();
     }
 }
