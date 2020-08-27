@@ -31,7 +31,7 @@
                         <td>{{ $post->reference }}</td>
                         <td>{{ $post->updated_at->format('d/m/Y H:i') }}</td>
                         <td>{{ $post->published_at ? $post->published_at->format('d/m/Y H:i') : '' }}</td>
-                        <td class="center"><i class="far fa-{{ $post->active ? 'check-' : '' }}square" title="{{ $post->active ? 'Active' : 'Inactive' }}"></i>
+                        <td class="center" data-order="{{ $post->active ? 1 : '' }}"><i class="far fa-{{ $post->active ? 'check-' : '' }}square" title="{{ $post->active ? 'Active' : 'Inactive' }}"></i>
                         </td>
                         <td>
                             <a href="{{ route('admin.post.destroy', [$post->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Post" data-type="post" data-load=".post-list">

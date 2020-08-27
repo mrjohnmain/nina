@@ -17,7 +17,7 @@
                 <td>{{ $appointment->name }}</td>
                 <td>{{ $appointment->start_at ? $appointment->start_at->format('d/m/Y H:i') : 'N/A' }}</td>
                 <td>{{ $appointment->end_at ? $appointment->end_at->format('d/m/Y H:i') : 'N/A' }}</td>
-                <td><i class="far fa-{{ $appointment->active ? 'check-' : '' }}square" title="{{ $appointment->active ? 'Active' : 'Inactive' }}"></i></td>
+                <td data-order="{{ $appointment->active ? 1 : '' }}"><i class="far fa-{{ $appointment->active ? 'check-' : '' }}square" title="{{ $appointment->active ? 'Active' : 'Inactive' }}"></i></td>
 
                 <td class="narrow">
                     <a href="{{ route('admin.calendar.appointment.destroy', [$calendar->id, $appointment->id]) }}" class="delete btn btn-xs btn-danger" title="Delete User" data-type="appointment" data-load=".appointment-list">

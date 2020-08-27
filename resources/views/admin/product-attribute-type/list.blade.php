@@ -25,8 +25,8 @@
                 <tr href="{{ route('admin.product-attribute-type.edit', [$product_attribute_type->id]) }}" title="Click to view attribute type" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-wide">
                     <td>{{ $product_attribute_type->name }}</td>
                     <td>{{ $product_attribute_type->reference }}</td>
-                    <td class="center"><i class="far fa-{{ $product_attribute_type->highlight ? 'check-' : '' }}square" title="{{ $product_attribute_type->highlight ? 'Highlighted' : 'Not Highlighted' }}"></i></td>
-                    <td class="center"><i class="far fa-{{ $product_attribute_type->active ? 'check-' : '' }}square" title="{{ $product_attribute_type->active ? 'Active' : 'Inactive' }}"></i>
+                    <td class="center" data-order="{{ $product_attribute_type->highlight ? 1 : '' }}"><i class="far fa-{{ $product_attribute_type->highlight ? 'check-' : '' }}square" title="{{ $product_attribute_type->highlight ? 'Highlighted' : 'Not Highlighted' }}"></i></td>
+                    <td class="center" data-order="{{ $product_attribute_type->active ? 1 : '' }}"><i class="far fa-{{ $product_attribute_type->active ? 'check-' : '' }}square" title="{{ $product_attribute_type->active ? 'Active' : 'Inactive' }}"></i>
                     </td>
                     <td>
                         <a href="{{ route('admin.product-attribute-type.destroy', [$product_attribute_type->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Attribute Type" data-type="post" data-load=".product-attribute-type-list">

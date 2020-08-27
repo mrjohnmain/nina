@@ -2,9 +2,7 @@
 
 namespace MrJohnMain\Nina\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
-
-class Product extends FormRequest
+class Product extends Admin
 {
     /**
      * Determine if the user is authorized to make this request.

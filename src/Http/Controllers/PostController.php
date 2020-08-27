@@ -34,6 +34,8 @@ class PostController extends Controller
             $post = Post::findByReference($id);
 
         if($post) {
+            $post->flagViewed();
+
             $view = view()->exists('post.show') ? view('post.show') : view('nina::post.show');
 
             return $view->with('title', $post->name)

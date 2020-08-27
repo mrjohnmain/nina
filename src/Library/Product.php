@@ -28,6 +28,6 @@ class Product
      * @return string
      */
     public static function popular($limit = 10) {
-        return \MrJohnMain\Nina\Models\Product::featured()->active()->popularity()->limit(10)->get();
+         return \MrJohnMain\Nina\Models\Product::active()->popularity()->limit(10)->get();
     }
 }

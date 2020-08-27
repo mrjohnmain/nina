@@ -27,7 +27,7 @@
                 <td>{{ $user_record->email }}</td>
                 <td>{{ $user_record->text_level }}</td>
 
-                <td class="center"><i class="far fa-{{ $user_record->active ? 'check-' : '' }}square" title="{{ $user_record->active ? 'Active' : 'Inactive' }}"></i></td>
+                <td class="center" data-order="{{ $user_record->active ? 1 : '' }}"><i class="far fa-{{ $user_record->active ? 'check-' : '' }}square" title="{{ $user_record->active ? 'Active' : 'Inactive' }}"></i></td>
 
                 <td class="narrow">
 

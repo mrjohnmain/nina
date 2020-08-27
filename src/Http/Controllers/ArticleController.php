@@ -34,6 +34,8 @@ class ArticleController extends Controller
             $article = Article::findByReference($id);
 
         if($article) {
+            $article->flagViewed();
+
             $view = view()->exists('article.show') ? view('article.show') : view('nina::article.show');
 
             if(!$article->isAuthorised())

@@ -25,7 +25,7 @@
                     <tr href="{!! route('admin.text.edit', $text_item->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide" title="Click to edit Text">
                         <td>{{ $text_item->name }}</td>
                         <td>{{ $text_item->reference }}</td>
-                        <td class="center"><i class="far fa-{{ $text_item->active ? 'check-' : '' }}square" title="{{ $text_item->active ? 'Active' : 'Inactive' }}"></i>
+                        <td class="center" data-order="{{ $text_item->active ? 1 : '' }}"><i class="far fa-{{ $text_item->active ? 'check-' : '' }}square" title="{{ $text_item->active ? 'Active' : 'Inactive' }}"></i>
                         </td>
                         <td>
                             <a href="{{ route('admin.text.destroy', [$text_item->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Text" data-type="text" data-load=".text-list">

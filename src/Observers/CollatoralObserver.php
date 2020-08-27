@@ -19,6 +19,9 @@ class CollatoralObserver
      */
     public function saved(Base $record)
     {
+        if(!request()->admin)
+            return;
+
         $record->categories()->sync(array_filter(request()->category_id) ?: []);
 
         //Hanging off this flag because it should cover our needs - will be dirty if new, or if changed from visible to not

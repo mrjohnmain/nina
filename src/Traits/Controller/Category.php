@@ -98,6 +98,8 @@ trait Category {
         if(!$base_category->displayRecords($this->type)->pluck(\Str::plural($this->type) . '.id')->contains($record->id))
             return redirect()->route('home');
 
+        $record->flagViewed();
+
         $view = view()->exists($this->type . '.category.show') ? view($this->type . '.category.show') : view('nina::' . $this->type . '.category.show');
 
         return $view->with('title', $record->name)

@@ -2,8 +2,6 @@
 
 namespace MrJohnMain\Nina\Models;
 
-use Jenssegers\Agent\Agent;
-
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
@@ -14,6 +12,7 @@ class Product extends Base
     use \MrJohnMain\Nina\Traits\Fileable;
     use \MrJohnMain\Nina\Traits\Imageable;
     use \MrJohnMain\Nina\Traits\Orderable;
+    use \MrJohnMain\Nina\Traits\Collatoral;
     use \MrJohnMain\Nina\Traits\Featurable;
     use \MrJohnMain\Nina\Traits\Contentable;
     use \MrJohnMain\Nina\Traits\Identifiable;
@@ -95,19 +94,6 @@ class Product extends Base
                                     ->join('product_option_types', 'product_option_types.id', '=', 'product_options.product_option_type_id')
                                     ->groupBy('product_option_types.id')
                                     ->orderBy('product_option_types.name', 'asc');
-    }
-
-    /*
-     * Flag view
-     * @return boolean
-     */
-    public function flagViewed() {
-        $agent = new Agent();
-
-        if($agent->isRobot())
-            return false;
-
-        return $this->update(['views' => $this->views + 1]);
     }
 
     /*

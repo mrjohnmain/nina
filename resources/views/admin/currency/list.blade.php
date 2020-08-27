@@ -26,7 +26,7 @@
                         <td>{{ $currency->name }}</td>
                         <td>{{ $currency->symbol }}</td>
                         <td>{{ $currency->exchange_rate }}</td>
-                        <td class="center"><i class="far fa-{{ $currency->active ? 'check-' : '' }}square" title="{{ $currency->active ? 'Active' : 'Inactive' }}"></i>
+                        <td class="center" data-order="{{ $currency->active ? 1 : '' }}"><i class="far fa-{{ $currency->active ? 'check-' : '' }}square" title="{{ $currency->active ? 'Active' : 'Inactive' }}"></i>
                         </td>
                     </tr>
 

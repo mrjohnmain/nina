@@ -37,7 +37,7 @@
 
                             </div>
 
-                            @if($product->activeAttributes()->count())
+                            @if($product->highlightedAttributes()->count())
 
                                 @include('nina::common.embed.product.attribute', ['attributes' => $product->activeAttributes])
 

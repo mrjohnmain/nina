@@ -3,7 +3,7 @@
 <footer class="sticky-footer bg-white">
 <div class="container my-auto">
   <div class="copyright text-center my-auto">
-    <span>&copy; {{ now()->format('Y') }} John Main</span>
+    <span>&copy; {{ now()->format('Y') }} {!! link_to('https://www.firsthouseontheleft.com', 'First House on the Left', ['title' => 'First House on the Left', 'target' => '_BLANK']) !!}</span>
   </div>
 </div>
 </footer>

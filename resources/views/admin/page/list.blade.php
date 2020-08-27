@@ -28,7 +28,7 @@
                         <td>{{ $page->name }}</td>
                         <td>{{ $page->reference }}</td>
                         <td>{{ $page->updated_at->format('d/m/Y H:i') }}</td>
-                        <td class="center"><i class="far fa-{{ $page->active ? 'check-' : '' }}square" title="{{ $page->active ? 'Active' : 'Inactive' }}"></i>
+                        <td class="center" data-order="{{ $page->active ? 1 : '' }}"><i class="far fa-{{ $page->active ? 'check-' : '' }}square" title="{{ $page->active ? 'Active' : 'Inactive' }}"></i>
                         </td>
                         <td>
                             <a href="{{ route('admin.page.destroy', [$page->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Page" data-type="page" data-load=".page-list">

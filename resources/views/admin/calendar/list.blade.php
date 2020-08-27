@@ -15,7 +15,7 @@
 
                 <tr class="record-container" href="{{ route('admin.calendar.edit', [$calendar->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Edit Calendar" data-type="calendar" data-load=".calendar-list">
                     <td>{{ $calendar->name }}</td>
-                    <td class="center"><i class="far fa-{{ $calendar->active ? 'check-' : '' }}square" title="{{ $calendar->active ? 'Active' : 'Inactive' }}"></i></td>
+                    <td class="center" data-order="{{ $calendar->active ? 1 : '' }}"><i class="far fa-{{ $calendar->active ? 'check-' : '' }}square" title="{{ $calendar->active ? 'Active' : 'Inactive' }}"></i></td>
 
                     <td>
                         <a href="{{ route('admin.calendar.destroy', [$calendar->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Calendar" data-type="calendar" data-load=".calendar-list">
