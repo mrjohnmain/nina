@@ -52,7 +52,7 @@
 
                         <div class="form-group">
 
-                            {!! Form::text('api_key', $calendar->api_key, ['placeholder' => 'Google API Key', 'class' => 'form-control']) !!}
+                            {!! Form::text('google_api_key', $calendar->google_api_key, ['placeholder' => 'Google API Key', 'class' => 'form-control']) !!}
 
                         </div>
 
