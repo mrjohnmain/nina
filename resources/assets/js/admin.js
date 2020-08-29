@@ -324,6 +324,18 @@ $().ready(function() {
         }
     });
 
+    /*
+     * Google container visibility
+     */
+    $(document).on('change', '.google-toggle', function() {
+        if($(this).val()) {
+            $('.google-container').show();
+        }
+        else {
+            $('.google-container').hide();
+        }
+    });
+
     $(document).on('submit', '.core-search', function(e) {
         
         $.ajax({

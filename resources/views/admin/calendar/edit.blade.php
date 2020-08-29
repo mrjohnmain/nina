@@ -46,11 +46,45 @@
 
                     </div>
 
-                    <div class="form-group text-right">
-                        <label>
-                            {!! Form::hidden('active', 0) !!}
-                            {!! Form::checkbox('active', 1, $calendar->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-                        </label>
+                    <div class="google-container {{ $calendar->google ? '' : 'hidden' }}">
+
+                        <div class="form-group">
+
+                            {!! Form::text('api_key', $calendar->api_key, ['placeholder' => 'API Key', 'class' => 'form-control']) !!}
+
+                        </div>
+
+                        <div class="form-group">
+
+                            {!! Form::text('google_calendar_id', $calendar->google_calendar_id, ['placeholder' => 'Google Calendar ID', 'class' => 'form-control']) !!}
+
+                        </div>
+
+                        <div class="form-group text-right">
+                            <label>
+                                {!! Form::hidden('google_show_title', 0) !!}
+                                {!! Form::checkbox('google_show_title', 1, $calendar->google_show_title, ['title' => 'Use Event Titles', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Use Event Titles', 'data-off' => 'Use Event Titles', 'autocomplete' => 'off']) !!}
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div class="clear-container">
+
+                        <div class="form-group float-right">
+                            <label>
+                                {!! Form::hidden('active', 0) !!}
+                                {!! Form::checkbox('active', 1, $calendar->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                {!! Form::hidden('google', 0) !!}
+                                {!! Form::checkbox('google', 1, $calendar->google, ['title' => 'Google', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Google', 'data-off' => 'Google', 'autocomplete' => 'off', 'class' => 'google-toggle']) !!}
+                            </label>
+                        </div>
+
                     </div>
 
                     <div class="form-text text-muted text-right">

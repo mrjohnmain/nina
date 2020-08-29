@@ -1,4 +1,24 @@
-@import '~@fullcalendar/core/main.css';
-@import '~@fullcalendar/daygrid/main.css';
-@import '~@fullcalendar/timegrid/main.css';
-@import '~@fullcalendar/list/main.css';
+// Variables
+@import 'variables';
+
+@import '~@fullcalendar/common/main.min.css';
+@import '~@fullcalendar/daygrid/main.min.css';
+@import '~@fullcalendar/timegrid/main.min.css';
+@import '~@fullcalendar/list/main.min.css';
+
+
+.fc {
+
+    .fc-view-harness {
+        background-color: $white;
+    }
+
+    .fc-daygrid-event {
+        background-color: $grey-300;
+    }
+
+    .no-title .fc-event-title {
+        display: none;
+    }
+
+}

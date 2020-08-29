@@ -29,15 +29,19 @@ class CalendarController extends Controller
     public function show(Request $request, $id)
     {
         if(is_numeric($id))
-            $page = Calendar::find($id);
+            $calendar = Calendar::find($id);
         else
-            $page = Calendar::findByReference($id);
+            $calendar = Calendar::findByReference($id);
 
         if($calendar) {
+
             if(!$calendar->active)
                 abort(403);
 
-            $view = view()->exists('calendar.show') ? view('calendar.show') : view('nina::calendar.show');
+            if($calendar->google)
+                $view = view()->exists('calendar.google.show') ? view('calendar.google.show') : view('nina::calendar.google.show');
+            else
+                $view = view()->exists('calendar.show') ? view('calendar.show') : view('nina::calendar.show');
 
             return $view->with('title', $calendar->name)
                         ->with('calendar', $calendar);

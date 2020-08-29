@@ -29,12 +29,47 @@
 
         </div>
 
-        <div class="form-group text-right">
-            <label>
-                {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-            </label>
+        <div class="google-container hidden">
+
+            <div class="form-group">
+
+                {!! Form::text('google_api_key', '', ['placeholder' => 'Google API Key', 'class' => 'form-control']) !!}
+
+            </div>
+
+            <div class="form-group">
+
+                {!! Form::text('google_calendar_id', '', ['placeholder' => 'Google Calendar ID', 'class' => 'form-control']) !!}
+
+            </div>
+
+            <div class="form-group text-right">
+                <label>
+                    {!! Form::hidden('google_show_title', 0) !!}
+                    {!! Form::checkbox('google_show_title', 1, false, ['title' => 'Use Event Titles', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Use Event Titles', 'data-off' => 'Use Event Titles', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
         </div>
+
+        <div class="clear-container">
+
+            <div class="form-group float-right">
+                <label>
+                    {!! Form::hidden('active', 0) !!}
+                    {!! Form::checkbox('active', 1, false, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    {!! Form::hidden('google', 0) !!}
+                    {!! Form::checkbox('google', 1, false, ['title' => 'Google', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Google', 'data-off' => 'Google', 'autocomplete' => 'off', 'class' => 'google-toggle']) !!}
+                </label>
+            </div>
+
+        </div>
+
     </div>
     <div class="modal-footer">
 
