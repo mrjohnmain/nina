@@ -16,7 +16,7 @@ class GoogleCalendarFlags extends Migration
         Schema::table('calendars', function (Blueprint $table) {
             $table->boolean('google')->after('content')->default(false);
             $table->string('google_api_key')->after('google')->nullable();
-            $table->string('google_calendar_id')->after('api_key')->nullable();
+            $table->string('google_calendar_id')->after('google_api_key')->nullable();
             $table->boolean('google_show_title')->after('google_calendar_id')->default(false);
         });
     }

@@ -328,7 +328,7 @@ $().ready(function() {
      * Google container visibility
      */
     $(document).on('change', '.google-toggle', function() {
-        if($(this).val()) {
+        if($(this).is(':checked')) {
             $('.google-container').show();
         }
         else {

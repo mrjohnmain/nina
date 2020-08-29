@@ -31,6 +31,8 @@
 
         <div class="google-container hidden">
 
+            <h4>Google</h4>
+
             <div class="form-group">
 
                 {!! Form::text('google_api_key', '', ['placeholder' => 'Google API Key', 'class' => 'form-control']) !!}

@@ -48,9 +48,11 @@
 
                     <div class="google-container {{ $calendar->google ? '' : 'hidden' }}">
 
+                        <h4>Google</h4>
+
                         <div class="form-group">
 
-                            {!! Form::text('api_key', $calendar->api_key, ['placeholder' => 'API Key', 'class' => 'form-control']) !!}
+                            {!! Form::text('api_key', $calendar->api_key, ['placeholder' => 'Google API Key', 'class' => 'form-control']) !!}
 
                         </div>
 
