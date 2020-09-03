@@ -2,26 +2,53 @@
 
 @section('content')
 
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-12">
+    <div class="post-listing-container">
 
-            @foreach($posts as $post)
+        @if($base_category ?? false)
 
-                <div class="card">
-                    <div class="card-header">{{ $post->name }}</div>
+            <h1>{{ $base_category->name }}</h1>
 
-                    <div class="card-body">
+        @endif
 
-                        {!! $post->content_parsed !!}
+        @include('nina::common.embed.category.navigation', ['type' => 'post'])
 
+        @foreach($posts as $index => $post)
+
+            <div class="card record-container">
+                <div class="card-header">
+                    <h3 class="mb-0 clickable">
+                        {!! link_to_route('post.category.index', $post->name, [$post->path], ['title' => $post->name]) !!}
+                    </h3>
+
+                    @include('nina::common.embed.category.inline', ['parent' => $post])
+
+                </div>
+                <div class="card-body">
+
+                    <div class="row">
+                        <div class="col-sm-2 date-container">
+
+                            <h2>{{ $post->published_at->format('d/m/Y') }}</h2>
+
+                        </div>
+
+                        <div class="col-sm-10">
+
+                            <div class="content-container">
+
+                                {!! $post->abstract_parsed !!}
+
+                            </div>
+
+                            @include('nina::common.embed.tag.inline', ['parent' => $post])
+
+                        </div>
                     </div>
                 </div>
+            </div>
 
-            @endforeach
+        @endforeach
 
-        </div>
     </div>
-</div>
 
 @endsection

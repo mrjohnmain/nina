@@ -27,7 +27,7 @@ trait Category {
         $record = $this->findRecord($record_reference);
 
         if($record && $record->can_view) {
-            return redirect()->route($this->type . '.category.show', $category_references);
+            $references->pop(); //We now know that the last one was the record reference so we can take this off
         }
 
         $categories = collect([]);
@@ -47,6 +47,10 @@ trait Category {
             }
         }
 
+        if($record && $record->can_view) {
+            return $this->showRecord($record, $categories);
+        }
+
         $base_category = $categories->last();
 
         $view = view()->exists($this->type . '.category.index') ? view($this->type . '.category.index') : view('nina::' . $this->type . '.category.index');
@@ -62,41 +66,16 @@ trait Category {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function show(Request $request, $category_references)
+    public function showRecord($record, $categories)
     {
-        $references = collect(explode('/', $category_references));
+        if($categories->isNotEmpty()) {
 
-        if($references->isEmpty())
-            return redirect()->route('home');
+            $base_category = $categories->last();
 
-        $record_reference = $references->pop();
+            if(!$base_category->displayRecords($this->type)->pluck(\Str::plural($this->type) . '.id')->contains($record->id))
+                return redirect()->route('home');
 
-        $record = $this->findRecord($record_reference);
-
-        if(!$record)
-            return redirect()->route('home');
-
-        $categories = collect([]);
-
-        foreach(explode('/', $category_references) as $category_reference) {
-            if($category = \MrJohnMain\Nina\Models\Category::where('reference', $category_reference)->first()) {
-                if(!$category->can_view || !$category->isType($this->type)) {
-                    return redirect()->route('home');
-                }
-
-                if($categories->isEmpty() || $categories->last()->children()->pluck('categories.id')->contains($category->id)) {
-                    $categories->push($category);
-                }
-                else {
-                    return redirect()->route('home');
-                }
-            }
         }
-
-        $base_category = $categories->last();
-
-        if(!$base_category->displayRecords($this->type)->pluck(\Str::plural($this->type) . '.id')->contains($record->id))
-            return redirect()->route('home');
 
         $record->flagViewed();
 

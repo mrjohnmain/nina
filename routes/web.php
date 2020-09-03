@@ -2,6 +2,8 @@
 
 \DB::enableQueryLog();
 
+Route::feeds('feed');
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -38,7 +40,6 @@ Route::group(['middleware' => ['web']], function() {
 
         Route::resource('page', PageController::class)->only(['show']);
 
-
         Route::group(['prefix' => 'page'], function() {
 
             Route::group(['prefix' => 'image'], function() {
@@ -65,7 +66,7 @@ Route::group(['middleware' => ['web']], function() {
         Route::group(['prefix' => 'post'], function() {
 
             Route::get('category/{references}', 'Post\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('post.category.index');
-            Route::get('display/{references}', 'Post\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('post.category.show');
+            Route::get('tag/{name}', 'Post\TagController@show')->name('post.tag.show');
 
             Route::group(['prefix' => 'image'], function() {
 
@@ -108,7 +109,6 @@ Route::group(['middleware' => ['web']], function() {
         Route::group(['prefix' => 'product'], function() {
 
             Route::get('category/{references}', 'Product\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.index');
-            Route::get('display/{references}', 'Product\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.show');
 
             Route::get('{id}/thumbnail', 'ProductController@thumbnail')->name('product.thumbnail');
 
@@ -145,7 +145,7 @@ Route::group(['middleware' => ['web']], function() {
         Route::group(['prefix' => 'article'], function() {
 
             Route::get('category/{references}', 'Article\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.index');
-            Route::get('display/{references}', 'Article\CategoryController@show')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.show');
+            Route::get('tag/{name}', 'Article\TagController@show')->name('article.tag.show');
 
             Route::get('{id}/thumbnail', 'ArticleController@thumbnail')->name('article.thumbnail');
 

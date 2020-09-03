@@ -16,6 +16,16 @@ trait Categorisable {
     }
 
     /*
+     * Visible categories
+     * @return \Collection
+     */
+    public function getVisibleCategoriesAttribute() {
+        return $this->displayCategories->filter(function($category) {
+            return $category->can_view;
+        });
+    }
+
+    /*
      * Display category relationship
      */
     public function getCategoryAttribute() {
@@ -49,7 +59,7 @@ trait Categorisable {
      * Get the record / category url
      * @return \Collection
      */
-    public function getUrlAttribute() {
+    public function getCategoryUrlAttribute() {
         return $this->type . '/category/' . $this->path;
     }
 

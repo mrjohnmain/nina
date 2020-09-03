@@ -8,7 +8,7 @@
 
         <div class="col-md-12">
 
-            @include('nina::common.embed.category', ['type' => 'article'])
+            @include('nina::common.embed.category.navigation', ['type' => 'article'])
 
         </div>
 

@@ -15,4 +15,12 @@ trait Contentable {
     public function getContentParsedAttribute() {
         return \MrJohnMain\Nina\Library\Util::parse($this->content ?: $this->abstract);
     }
+
+    /*
+     * Parsed abstract
+     * @return string
+     */
+    public function getAbstractParsedAttribute() {
+        return \MrJohnMain\Nina\Library\Util::parse($this->abstract ?: $this->content);
+    }
 }

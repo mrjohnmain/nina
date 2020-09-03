@@ -35,4 +35,15 @@ abstract class Base extends \Eloquent {
 
         return \Str::kebab(class_basename(get_called_class()));
     }
+
+    /**
+     * Get the type string
+     * @return string
+     */
+    public function getClassNameAttribute($value) {
+        if($value)
+            return $value;
+
+        return class_basename(get_called_class());
+    }
 }

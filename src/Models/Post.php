@@ -6,10 +6,11 @@ namespace MrJohnMain\Nina\Models;
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
-class Post extends Base
+class Post extends Base implements \Spatie\Feed\Feedable
 {
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Ownable;
+    use \MrJohnMain\Nina\Traits\Feedable;
     use \MrJohnMain\Nina\Traits\Imageable;
     use \MrJohnMain\Nina\Traits\Collatoral;
     use \MrJohnMain\Nina\Traits\Contentable;
@@ -32,6 +33,6 @@ class Post extends Base
      * Tag relationship
      */
     public function tags() {
-        return $this->belongsToMany(Tag::class, 'post_tags');
+        return $this->hasMany(PostTag::class);
     }
 }

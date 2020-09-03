@@ -40,6 +40,10 @@ class AppServiceProvider extends ServiceProvider
         ], 'public');
 
         $this->publishes([
+            $base_dir . '/public/images' => public_path('vendor/mrjohnmain/nina/images'),
+        ], 'public');
+
+        $this->publishes([
             $base_dir . '/public/tinymce' => public_path('vendor/mrjohnmain/nina/tinymce'),
         ], 'public');
 
@@ -80,6 +84,7 @@ class AppServiceProvider extends ServiceProvider
 
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
+        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
 
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
@@ -121,6 +126,7 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Menu', \MrJohnMain\Nina\Library\Menu::class);
         $loader->alias('Product', \MrJohnMain\Nina\Library\Product::class);
         $loader->alias('Setting', \MrJohnMain\Nina\Library\Setting::class);
+        $loader->alias('Tag', \MrJohnMain\Nina\Library\Tag::class);
         $loader->alias('Text', \MrJohnMain\Nina\Library\Text::class);
         $loader->alias('Util', \MrJohnMain\Nina\Library\Util::class);
         $loader->alias('Widget', \MrJohnMain\Nina\Library\Widget::class);

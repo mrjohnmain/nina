@@ -6,10 +6,11 @@ namespace MrJohnMain\Nina\Models;
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
-class Article extends Base
+class Article extends Base implements \Spatie\Feed\Feedable
 {
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Ownable;
+    use \MrJohnMain\Nina\Traits\Feedable;
     use \MrJohnMain\Nina\Traits\Fileable;
     use \MrJohnMain\Nina\Traits\Imageable;
     use \MrJohnMain\Nina\Traits\Collatoral;
@@ -34,6 +35,6 @@ class Article extends Base
      * Tag relationship
      */
     public function tags() {
-        return $this->belongsToMany(Tag::class, 'article_tags');
+        return $this->hasMany(ArticleTag::class);
     }
 }

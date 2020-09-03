@@ -4,7 +4,7 @@
 
 <div class="container product-show-container">
 
-    @include('nina::common.embed.category', ['type' => 'product'])
+    @include('nina::common.embed.category.navigation', ['type' => 'product'])
 
     <div class="card">
 

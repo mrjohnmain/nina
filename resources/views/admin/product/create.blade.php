@@ -80,6 +80,22 @@
 
                     </div>
 
+                    <div class="form-group tag-container">
+
+                        <div class="tag-list">
+
+                            @include('nina::admin.tag.edit', ['tag' => null])
+
+                        </div>
+
+                        <div class="text-right margin-bottom">
+
+                            <button class="btn btn-secondary btn-sm tag-add" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
+
+                        </div>
+
+                    </div>
+
                     <div class="row">
 
                         @if(\MrJohnMain\Nina\Library\Component::use('commerce'))

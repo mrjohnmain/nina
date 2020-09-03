@@ -109,14 +109,14 @@ class Category extends Base
      * Display post relationship
      */
     public function displayPosts() {
-        return $this->posts()->live()->active();
+        return $this->posts()->live();
     }
 
     /**
      * Display hierarchical post relationship
      */
     public function displayPostsHierarchy() {
-        return Post::live()->active()->select('posts.*')
+        return Post::live()->select('posts.*')
                             ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
                             ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id))
                             ->groupBy('posts.id');
@@ -133,14 +133,14 @@ class Category extends Base
      * Display article relationship
      */
     public function displayArticles() {
-        return $this->articles()->live()->active();
+        return $this->articles()->live();
     }
 
     /**
      * Display hierarchical article relationship
      */
     public function displayArticlesHierarchy() {
-        return Article::live()->active()->select('articles.*')
+        return Article::live()->select('articles.*')
                             ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
                             ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id))
                             ->groupBy('articles.id');

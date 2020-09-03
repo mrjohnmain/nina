@@ -6,9 +6,10 @@ namespace MrJohnMain\Nina\Models;
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
-class Product extends Base
+class Product extends Base implements \Spatie\Feed\Feedable
 {
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Feedable;
     use \MrJohnMain\Nina\Traits\Fileable;
     use \MrJohnMain\Nina\Traits\Imageable;
     use \MrJohnMain\Nina\Traits\Orderable;
@@ -50,6 +51,13 @@ class Product extends Base
      */
     public function categories() {
         return $this->belongsToMany(Category::class, 'product_categories')->orderBy('name', 'asc');
+    }
+
+    /*
+     * Tag relationship
+     */
+    public function tags() {
+        return $this->hasMany(ProductTag::class);
     }
 
     /*
@@ -187,5 +195,12 @@ class Product extends Base
                 }
             }
         }
+    }
+    /*
+     * Get feed items
+     * @return \Collection
+     */
+    public function feedItems() {
+        return self::active()->get();
     }
 }

@@ -14,7 +14,7 @@ class Text
      * @return string
      */
     public static function embed($reference) {
-        return \MrJohnMain\Nina\Library\Util::parse(\MrJohnMain\Nina\Models\Text::textFromReference($reference));
+        return Util::parse(\MrJohnMain\Nina\Models\Text::textFromReference($reference));
     }
 
     /*

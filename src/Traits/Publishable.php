@@ -16,7 +16,7 @@ trait Publishable {
      */
     public function scopeLive($query)
     {
-        return $query->where($this->getTable() . '.published_at', '<=', now());
+        return $query->active()->where($this->getTable() . '.published_at', '<=', now());
     }
 
     /**
@@ -27,6 +27,9 @@ trait Publishable {
      */
     public function scopeNotLive($query)
     {
-        return $query->where($this->getTable() . '.published_at', '>', now());
+        return $query->where(function($where) {
+                    return $where->where($this->getTable() . '.published_at', '>', now())
+                                    ->orWhere($this->getTable() . '.active', false);
+                });
     }
 }

@@ -1,7 +1,7 @@
 <div class="card record-container product-container">
     <div class="card-header">
         <h4 class="mb-0 clickable">
-            {!! link_to_route('product.category.show', $product->name, [$product->path], ['title' => $product->name]) !!}
+            {!! link_to_route('product.category.index', $product->name, [$product->path], ['title' => $product->name]) !!}
         </h4>
     </div>
 

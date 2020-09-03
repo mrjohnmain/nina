@@ -133,7 +133,7 @@
 
                     <div class="form-group">
 
-                        {!! Form::textarea('abstract', $article->abstract, ['placeholder' => 'Abstract', 'class' => 'form-control abstract']) !!}
+                        {!! Form::textarea('abstract', $article->abstract, ['placeholder' => 'Abstract', 'class' => 'form-control abstract', 'rows' => 1, 'cols' => null]) !!}
 
                     </div>
 

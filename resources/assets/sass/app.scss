@@ -4,8 +4,12 @@
 // Variables
 @import 'variables';
 
+//Chosen module
+@import 'modules/chosen';
+
 // Bootstrap
 @import '~bootstrap/scss/bootstrap';
+@import '~chosen-js/chosen.min.css';
 @import "~datatables.net-bs4/css/dataTables.bootstrap4.min.css";
 @import "~bootstrap4-toggle/css/bootstrap4-toggle.min.css";
 @import "~bootstrap-datepicker/dist/css/bootstrap-datepicker.standalone.min.css";

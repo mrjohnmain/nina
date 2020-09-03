@@ -10,9 +10,11 @@ require('tinymce/plugins/print');
 require('tinymce/plugins/image');
 require('tinymce/jquery.tinymce');
 
-import Admin from './components/Admin'
+//import Admin from './components/Admin'
 
 $().ready(function() {
+
+    $('select').not('.select-plain, .select-tags').chosen();
 
     $('.hover-collapse').hover(
         function() {
@@ -51,31 +53,8 @@ $().ready(function() {
             $(this).find('.modal-dialog .full-width-toggle').html('&gt;&lt;');
         }
 
-        $(this).find('.select2-hidden-accessible').select2('destroy');
-
-        $(this).find('select').not('.select-plain, .select-tags, .select2-hidden-accessible').select2({
-            dropdownParent: $(this)
-        });
+        $(this).find('select').not('.select-plain, .select-tags').chosen();
     });
-
-    if($('#dashboard').length) {
-
-        new Vue({
-          el: '#dashboard',
-          data: {
-            title: 'This is the Admin Dashboard',
-            totals: [
-              { name: 'Products', count: 2 },
-              { name: 'Categories', count: 5 },
-              { name: 'Users', count: 3  }
-            ]
-          },
-          template: '<Admin />',
-          components: {
-            Admin
-          }
-        });
-    }
 
     /*
      * Toggle full width
@@ -389,7 +368,8 @@ function observeAdmin() {
 
     autosize($('textarea'));
 
-    $('select').select2();
+    $('select').not('.select-plain, .select-tags').chosen();
+
     $('.toggle-switch').bootstrapToggle();
 
     $('textarea.editor').each(function() {

@@ -18,7 +18,7 @@ class ArticleController extends Controller
         $view = view()->exists('article.index') ? view('article.index') : view('nina::article.index');
 
         return $view->with('title', 'Articles')
-                    ->with('articles', Article::live()->active()->orderBy('published_at', 'desc')->simplePaginate(15));
+                    ->with('articles', Article::live()->orderBy('published_at', 'desc')->simplePaginate(15));
     }
 
     /**

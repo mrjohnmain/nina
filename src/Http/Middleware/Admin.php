@@ -25,6 +25,6 @@ class Admin
             return redirect()->route('home');
         }
 
-        return $next($request);
+        return $next($request->merge(['admin' => true]));
     }
 }

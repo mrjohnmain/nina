@@ -8,7 +8,7 @@
 
         <div class="col-md-12">
 
-            @include('nina::common.embed.category', ['type' => 'article'])
+            @include('nina::common.embed.category.navigation', ['type' => 'article'])
 
             @foreach($articles as $article)
 
@@ -20,11 +20,11 @@
 
                             <div class="float-right small">
 
-                                @include('nina::common.embed.category', ['type' => 'article', 'categories' => $article->category_hierarchy])
+                                @include('nina::common.embed.category.navigation', ['type' => 'article', 'categories' => $article->category_hierarchy])
 
                             </div>
 
-                            {!! link_to($article->url, $article->name) !!}
+                            {!! link_to($article->category_url, $article->name) !!}
 
                         </div>
 

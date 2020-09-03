@@ -11,7 +11,7 @@ window.Popper = require('popper.js').default;
 require('./bootstrap');
 require('./vendor/datepicker'); //Only way I can get this to work
 require('jquery-ui-sortable-npm');
-require('select2');
+require('chosen-js');
 require('bootstrap4-toggle');
 
 import moment from 'moment';
