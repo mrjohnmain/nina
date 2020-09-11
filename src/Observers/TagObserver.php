@@ -12,19 +12,27 @@ use MrJohnMain\Nina\Models\Base;
 class TagObserver
 {
     /**
-     * Handle the "saved" event.
+     * Handle the "saving" event.
      *
-     * @param  \MrJohnMain\Nina\Models\Base  $record
+     * @param  \MrJohnMain\Nina\Models\Tag  $tag
      * @return void
      */
-    public function saved(Base $record)
+    public function saving(Tag $tag)
     {
-        $record->tags()->delete();
-
-        if(request()->tag && is_array(request()->tag)) {
-            foreach(request()->tag as $tag) {
-                $record->tags()->create(['name' => $tag]);
-            }
-        }
+        $tag->reference = \Str::kebab($tag->name);
+        $tag->has_live_products = $tag->live_product_count > 0;
+        $tag->has_live_posts = $tag->live_post_count > 0;
+        $tag->has_live_articles = $tag->live_article_count > 0;
+        $tag->has_registered_articles = $tag->registered_article_count > 0;
+    }
+    /**
+     * Handle the "saved" event.
+     *
+     * @param  \MrJohnMain\Nina\Models\Tag  $tag
+     * @return void
+     */
+    public function saved(Tag $tag)
+    {
+        \MrJohnMain\Nina\Jobs\Cache\Tag::dispatch($tag);
     }
 }

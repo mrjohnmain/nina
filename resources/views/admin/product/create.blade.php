@@ -125,17 +125,28 @@
 
                     </div>
 
-                    <div class="form-group float-right">
-                        {!! Form::hidden('active', 0) !!}
+                    <div class="clear">
 
-                        {!! Form::checkbox('active', 1, false, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+                        <div class="form-group float-right">
+                            {!! Form::hidden('featured', 0) !!}
+
+                            {!! Form::checkbox('featured', 1, false, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Featured', 'data-off' => 'Featured']) !!}
+
+                        </div>
+
+                        <div class="form-group">
+                            {!! Form::hidden('registered', 0) !!}
+
+                            {!! Form::checkbox('registered', 1, false, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
+
+                        </div>
 
                     </div>
 
-                    <div class="form-group">
-                        {!! Form::hidden('featured', 0) !!}
+                    <div class="form-group text-right">
+                        {!! Form::hidden('active', 0) !!}
 
-                        {!! Form::checkbox('featured', 1, $product->featured, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Featured', 'data-off' => 'Featured']) !!}
+                        {!! Form::checkbox('active', 1, false, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
 
                     </div>
 

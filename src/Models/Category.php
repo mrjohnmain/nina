@@ -375,4 +375,26 @@ class Category extends Base
     public function visibleHierarchicalDescendantsForType($type = null) {
         return $this->hierarchicalDescendantsForType($type, true);
     }
+
+    /*
+     * Cache
+     */
+    public function cache() {
+        
+        $hierarchical_name = $this->parents->push($this)->pluck('name')->implode(' | ');
+
+        $data = [
+                    'hierarchical_name' => $hierarchical_name,
+                    'product_count' => $this->collatoralCount('product', true),
+                    'post_count' => $this->collatoralCount('post', true),
+                    'article_count' => $this->collatoralCount('article', true)
+                ];
+
+        \DB::table('categories')->where('id', $this->id)->update($data);
+
+        foreach($this->children as $child) {
+            $child->cache();
+        }
+    }
+
 }

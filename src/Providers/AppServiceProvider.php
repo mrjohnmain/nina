@@ -58,7 +58,7 @@ class AppServiceProvider extends ServiceProvider
         $router->aliasMiddleware('author', \MrJohnMain\Nina\Http\Middleware\Author::class);
         $router->aliasMiddleware('admin', \MrJohnMain\Nina\Http\Middleware\Admin::class);
         $router->aliasMiddleware('super', \MrJohnMain\Nina\Http\Middleware\Super::class);
-
+        $router->aliasMiddleware('log', \MrJohnMain\Nina\Http\Middleware\Log::class);
 
         if ($this->app->runningInConsole()) {
             $this->commands([
@@ -80,13 +80,15 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\PostObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ProductObserver::class);
         \MrJohnMain\Nina\Models\RegistrationToken::observe(\MrJohnMain\Nina\Observers\RegistrationTokenObserver::class);
+        \MrJohnMain\Nina\Models\Tag::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
         \MrJohnMain\Nina\Models\User::observe(\MrJohnMain\Nina\Observers\UserObserver::class);
 
-        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
-        \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
-        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
+        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
+        \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
+        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
 
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
+        \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
 
@@ -97,6 +99,7 @@ class AppServiceProvider extends ServiceProvider
 
         \MrJohnMain\Nina\Models\LogAccess::observe(\MrJohnMain\Nina\Observers\IpObserver::class);
         \MrJohnMain\Nina\Models\LogActivity::observe(\MrJohnMain\Nina\Observers\IpObserver::class);
+        \MrJohnMain\Nina\Models\LogView::observe(\MrJohnMain\Nina\Observers\IpObserver::class);
         \MrJohnMain\Nina\Models\Response::observe(\MrJohnMain\Nina\Observers\IpObserver::class);
 
         \MrJohnMain\Nina\Models\LogActivity::observe(\MrJohnMain\Nina\Observers\AgentObserver::class);

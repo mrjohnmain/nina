@@ -90,4 +90,31 @@ trait Categorisable {
 
         return true;
     }
+
+    /*
+     * Check if registered only
+     * @return boolean
+     */
+    public function isRegisteredOnly() {
+        if(!$this->active || $this->registered)
+            return true;
+
+        foreach($this->category_hierarchy as $category) {
+            if($category->registered)
+                return true;
+        }
+
+        return false;
+    }
+
+    /*
+     * Cache
+     */
+    public function cache() {
+        $this->update(['registered_only' => $this->isRegisteredOnly()]);
+
+        foreach($this->categories as $category) {
+            $category->cache();
+        }
+    }
 }

@@ -1,12 +1,16 @@
-@if($categories ?? false && $base_category ?? false)
+@if($categories ?? false)
 
-    <div class="category-container">
+    <div class="category-container category-container-navigation">
 
         <ul>
 
-            <li>
-                {!! link_to_route('home', 'Home', [], ['title' => 'Home']) !!}
-            </li>
+            @if($show_home ?? false)
+
+                <li>
+                    {!! link_to_route('home', 'Home', [], ['title' => 'Home']) !!}
+                </li>
+
+            @endif
 
             @foreach($categories as $category)
 

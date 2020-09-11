@@ -114,4 +114,23 @@ class Util {
         
         return nl2br($text);
     }
+
+    /*
+     * Generate random string
+     * @param integer [$length=10] Length
+     * @return string
+     */
+    public static function randomString($length = 10) {
+        $text_characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $numeric_characters = '0123456789';
+
+        $random_string = '';
+
+        for ($i = 0; $i < $length / 2; $i++) {
+            $random_string .= $text_characters[rand(0, strlen($text_characters) - 1)];
+            $random_string .= $numeric_characters[rand(0, strlen($numeric_characters) - 1)];
+        }
+
+        return $random_string;
+    }
 }

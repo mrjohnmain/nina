@@ -102,6 +102,12 @@ return [
         ]
     ],
 
+    'date-format' => [
+        'product' => 'd/m/Y',
+        'post' => 'd/m/Y',
+        'article' => 'd/m/Y',
+    ],
+
     'registration-token' => [
         'expiry-days' => 7
     ]

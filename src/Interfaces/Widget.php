@@ -2,7 +2,6 @@
 
 namespace MrJohnMain\Nina\Interfaces;
 
-use Illuminate\Http\Request;
 use MrJohnMain\Nina\Models\Base;
 
 /**

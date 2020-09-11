@@ -11,6 +11,29 @@ use Illuminate\Http\Request;
 trait Tag {
 
     /**
+     * Data for tag cloud
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function data(Request $request)
+    {
+        $has_field = 'has_live_' . \Str::plural($this->type);
+        $count_field = 'live_' . \Str::plural($this->type) . '_count';
+
+        $tags = \MrJohnMain\Nina\Models\Tag::where($has_field, true)->get();
+
+        $data = $tags->map(function($tag) {
+            return ['text' => $tag->name, 'weight' => $tag->count_field, 'html' => ['data-url' => route($this->type . '.tag.show', $tag->name)]];
+        });
+
+        $steps = $tags->max(function($tag) {
+            return $tag->count_field;
+        });
+
+        return response()->json(['data' => $data, 'steps' => $steps]);
+    }
+
+    /**
      * Show tag
      *
      * @return \Illuminate\Contracts\Support\Renderable

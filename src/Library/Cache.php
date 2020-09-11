@@ -1,0 +1,59 @@
+<?php
+
+namespace MrJohnMain\Nina\Library;
+
+use \MrJohnMain\Nina\Models\Tag;
+use \MrJohnMain\Nina\Models\Page;
+use \MrJohnMain\Nina\Models\Post;
+use \MrJohnMain\Nina\Models\Article;
+use \MrJohnMain\Nina\Models\Product;
+use \MrJohnMain\Nina\Models\Category;
+
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
+class Cache
+{
+    /*
+     * Recache all categories
+     */
+    public static function categories() {
+
+        Category::cursor()->each(function($category) {
+            $category->cache();
+        });
+    }
+
+    /*
+     * Recache all tags
+     */
+    public static function tags() {
+
+        Tag::cursor()->each(function($tag) {
+            $tag->cache();
+        });
+    }
+
+    /*
+     * Recache all collatoral
+     */
+    public static function collatoral() {
+
+        Article::cursor()->each(function($article) {
+            $article->cache();
+        });
+
+        Page::cursor()->each(function($page) {
+            $page->cache();
+        });
+
+        Post::cursor()->each(function($post) {
+            $post->cache();
+        });
+
+        Product::cursor()->each(function($product) {
+            $product->cache();
+        });
+    }
+}

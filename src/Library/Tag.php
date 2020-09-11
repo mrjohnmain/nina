@@ -18,29 +18,23 @@ class Tag
      * @return string
      */
     public static function displayRecords($type, $tag_name) {
-        switch($type) {
 
-            case 'product':
-                return Product::select('products.*')
-                                    ->active()->live()
-                                    ->join('product_tags', 'products.article_id', '=', 'products.id')
-                                    ->where('product_tags.name', 'LIKE', $tag_name)
-                                    ->simplePaginate(15);
+        if($tag = \MrJohnMain\Nina\Models\Tag::where('reference', \Str::kebab($tag_name))->first()) {
 
-            case 'article':
-                return Article::select('articles.*')
-                                    ->active()->live()
-                                    ->join('article_tags', 'article_tags.article_id', '=', 'articles.id')
-                                    ->where('article_tags.name', 'LIKE', $tag_name)
-                                    ->simplePaginate(15);
+            switch($type) {
 
-            case 'post':
-            default:
-                return Post::select('posts.*')
-                                    ->active()->live()
-                                    ->join('post_tags', 'post_tags.post_id', '=', 'posts.id')
-                                    ->where('post_tags.name', 'LIKE', $tag_name)
-                                    ->simplePaginate(15);
+                case 'product':
+                    return $tag->products()->live()->simplePaginate(15);
+
+                case 'article':
+                    return $tag->articles()->live()->simplePaginate(15);
+
+                case 'post':
+                default:
+                    return $tag->posts()->live()->simplePaginate(15);
+            }
         }
+
+        return false;
     }
 }

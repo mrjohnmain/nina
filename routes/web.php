@@ -16,8 +16,12 @@ Route::feeds('feed');
 */
 
 Route::group(['middleware' => ['web']], function() {
+    
+    Route::group(['middleware' => ['log']], function() {
 
-    Route::get('/', 'HomeController@index')->name('home');
+        Route::get('/', 'HomeController@index')->name('home');
+
+    });
 
     Route::group(['prefix' => 'password', 'as' => 'password.'], function() {
         Route::get('{id}/set', 'Auth\PasswordController@set')->name('set');
@@ -38,7 +42,11 @@ Route::group(['middleware' => ['web']], function() {
 
     Route::group(['middleware' => ['component:page']], function() {
 
-        Route::resource('page', PageController::class)->only(['show']);
+        Route::group(['middleware' => ['log']], function() {
+
+            Route::resource('page', PageController::class)->only(['show']);
+
+        });
 
         Route::group(['prefix' => 'page'], function() {
 
@@ -61,12 +69,26 @@ Route::group(['middleware' => ['web']], function() {
 
     Route::group(['middleware' => ['component:post']], function() {
 
-        Route::resource('post', PostController::class)->only(['index', 'show']);
+        Route::group(['middleware' => ['log']], function() {
+
+            Route::resource('post', PostController::class)->only(['index', 'show']);
+
+        });
 
         Route::group(['prefix' => 'post'], function() {
 
-            Route::get('category/{references}', 'Post\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('post.category.index');
-            Route::get('tag/{name}', 'Post\TagController@show')->name('post.tag.show');
+            Route::group(['middleware' => ['log']], function() {
+
+                Route::get('category/{references}', 'Post\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('post.category.index');
+
+            });
+
+            Route::group(['prefix' => 'tag'], function() {
+
+                Route::get('data', 'Post\TagController@data')->name('post.tag.data');
+                Route::get('{name}', 'Post\TagController@show')->name('post.tag.show');
+
+            });
 
             Route::group(['prefix' => 'image'], function() {
 
@@ -87,8 +109,12 @@ Route::group(['middleware' => ['web']], function() {
 
     Route::group(['middleware' => ['component:calendar']], function() {
 
-        Route::resource('calendar', CalendarController::class)->only(['index', 'show']);
-        Route::resource('calendar.appointment', Calendar\AppointmentController::class)->only(['index', 'show']);
+        Route::group(['middleware' => ['log']], function() {
+
+            Route::resource('calendar', CalendarController::class)->only(['index', 'show']);
+            Route::resource('calendar.appointment', Calendar\AppointmentController::class)->only(['index', 'show']);
+
+        });
 
     });
 
@@ -108,7 +134,14 @@ Route::group(['middleware' => ['web']], function() {
 
         Route::group(['prefix' => 'product'], function() {
 
-            Route::get('category/{references}', 'Product\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.index');
+            Route::group(['middleware' => ['log']], function() {
+
+                Route::get('category/{references}', 'Product\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.index');
+
+                Route::get('tag/data', 'Product\TagController@data')->name('product.tag.data');
+                Route::get('tag/{name}', 'Product\TagController@show')->name('product.tag.show');
+
+            });
 
             Route::get('{id}/thumbnail', 'ProductController@thumbnail')->name('product.thumbnail');
 
@@ -136,7 +169,12 @@ Route::group(['middleware' => ['web']], function() {
             });
         });
 
-        Route::resource('product', ProductController::class)->only(['index', 'show']);
+        Route::group(['middleware' => ['log']], function() {
+
+            Route::resource('product', ProductController::class)->only(['index', 'show']);
+
+        });
+
         Route::resource('product.file', Product\FileController::class)->only(['show']);
     });
 
@@ -144,8 +182,14 @@ Route::group(['middleware' => ['web']], function() {
 
         Route::group(['prefix' => 'article'], function() {
 
-            Route::get('category/{references}', 'Article\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.index');
-            Route::get('tag/{name}', 'Article\TagController@show')->name('article.tag.show');
+            Route::group(['middleware' => ['log']], function() {
+
+                Route::get('category/{references}', 'Article\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.index');
+
+                Route::get('tag/data', 'Article\TagController@data')->name('article.tag.data');
+                Route::get('tag/{name}', 'Article\TagController@show')->name('article.tag.show');
+
+            });
 
             Route::get('{id}/thumbnail', 'ArticleController@thumbnail')->name('article.thumbnail');
 
@@ -168,7 +212,12 @@ Route::group(['middleware' => ['web']], function() {
             });
         });
 
-        Route::resource('article', ArticleController::class)->only(['index', 'show']);
+        Route::group(['middleware' => ['log']], function() {
+
+            Route::resource('article', ArticleController::class)->only(['index', 'show']);
+
+        });
+
         Route::resource('article.file', Article\FileController::class)->only(['show']);
     });
 

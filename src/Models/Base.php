@@ -26,6 +26,14 @@ abstract class Base extends \Eloquent {
     }
 
     /**
+     * URL relationship
+     */
+    public function urls()
+    {
+        return $this->morphMany(Url::class, 'parent');
+    }
+
+    /**
      * Get the type string
      * @return string
      */

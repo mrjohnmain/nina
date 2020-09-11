@@ -1,6 +1,8 @@
 @if($parent->visible_categories->isNotEmpty())
 
-    <div class="category-container">
+    <div class="category-container category-container-inline">
+
+        <ul>
 
             @foreach($parent->visible_categories as $category)
 

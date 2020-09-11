@@ -10,15 +10,15 @@
 
         @endif
 
-        @include('nina::common.embed.category.navigation', ['type' => 'post'])
+        @include('nina::common.embed.category.navigation', ['type' => 'post', 'show_home' => false])
 
         @foreach($posts as $index => $post)
 
             <div class="card record-container">
                 <div class="card-header">
-                    <h3 class="mb-0 clickable">
+                    <h2 class="mb-0 clickable">
                         {!! link_to_route('post.category.index', $post->name, [$post->path], ['title' => $post->name]) !!}
-                    </h3>
+                    </h2>
 
                     @include('nina::common.embed.category.inline', ['parent' => $post])
 
@@ -26,15 +26,16 @@
                 <div class="card-body">
 
                     <div class="row">
-                        <div class="col-sm-2 date-container">
+                        <div class="col-sm-2">
 
-                            <h2>{{ $post->published_at->format('d/m/Y') }}</h2>
+                            <h3 class="publish-date">{{ $post->published_at->format(config('nina.date-format.post')) }}</h3>
+                            <h4 class="author">{{ $post->user->name }}</h4>
 
                         </div>
 
                         <div class="col-sm-10">
 
-                            <div class="content-container">
+                            <div class="content-container abstract-container">
 
                                 {!! $post->abstract_parsed !!}
 
@@ -48,6 +49,8 @@
             </div>
 
         @endforeach
+
+        @include('nina::common.embed.category.all', ['type' => 'post'])
 
     </div>
 

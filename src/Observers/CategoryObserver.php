@@ -30,6 +30,6 @@ class CategoryObserver
      */
     public function saved(Category $category)
     {
-        \MrJohnMain\Nina\Helpers\Cache::category($category);
+        \MrJohnMain\Nina\Jobs\Cache\Category::dispatch($category);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace MrJohnMain\Nina\Observers;
 
+use MrJohnMain\Nina\Models\Tag;
 use MrJohnMain\Nina\Models\Base;
 use MrJohnMain\Nina\Helpers\Cache;
 
@@ -22,11 +23,9 @@ class CollatoralObserver
         if(!request()->admin)
             return;
 
-        $record->categories()->sync(array_filter(request()->category_id) ?: []);
-
         //Hanging off this flag because it should cover our needs - will be dirty if new, or if changed from visible to not
-        if($record->isDirty('active')) {
-            Cache::record($record);
+        if($record->isDirty('active') || $record->isDirty('registered')) {
+            \MrJohnMain\Nina\Jobs\Cache\Collatoral::dispatch($record);
         }
     }
 }

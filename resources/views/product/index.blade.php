@@ -10,7 +10,7 @@
 
         @endif
 
-        @include('nina::common.embed.category.navigation', ['type' => 'product'])
+        @include('nina::common.embed.category.navigation', ['type' => 'product', 'show_home' => true])
 
         @foreach($products as $index => $product)
 

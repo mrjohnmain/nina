@@ -18,6 +18,9 @@ class ProductObserver
      */
     public function saving(Product $product)
     {
+        if(!request()->admin)
+            return;
+
         while(!$product->reference || (!$product->exists && Product::findByReference($product->reference))) {
             $product->reference = substr(md5(mt_rand()), 0, 8);
         }

@@ -12,6 +12,7 @@ require('./bootstrap');
 require('./vendor/datepicker'); //Only way I can get this to work
 require('jquery-ui-sortable-npm');
 require('chosen-js');
+require('jqcloud2');
 require('bootstrap4-toggle');
 
 import moment from 'moment';
@@ -351,6 +352,25 @@ $().ready(function() {
     });
 
     autosize($('textarea'));
+
+    $('.cloud').each(function() {
+        var parent = $(this);
+
+        if($(this).data('url')) {
+            $.getJSON($(this).data('url'), function(response) {
+                var width = parent.data('width') ? parent.data('width') : 200;
+                var height = parent.data('height') ? parent.data('height') : 200;
+                parent.jQCloud(response.data, { width: width, height: height, 'steps': response.steps });
+            });
+        }
+    });
+
+    $(document).on('click', '.jqcloud-word', function() {
+        if($(this).data('url'))
+            window.location = $(this).data('url');
+
+        return false;
+    })
 });
 
 window.confirmCallback = function (message, cb, href) {

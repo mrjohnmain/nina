@@ -1,0 +1,1 @@
+<div class="cloud" data-url="{{ route('post.tag.data') }}" data-width="200" data-height="200"></div>

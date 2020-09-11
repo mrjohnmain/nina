@@ -28,9 +28,8 @@ class Cache extends Command
      */
     public function handle()
     {
-        foreach (Category::get() as $category) {
-            \MrJohnMain\Nina\Helpers\Cache::category($category);
-            $this->info($category->hierarchical_name);
-        }
+        \MrJohnMain\Nina\Library\Cache::categories();
+        \MrJohnMain\Nina\Library\Cache::tags();
+        \MrJohnMain\Nina\Library\Cache::collatoral();
     }
 }

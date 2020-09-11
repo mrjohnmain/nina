@@ -18,6 +18,9 @@ class PostObserver
      */
     public function saving(Post $post)
     {
+        if(!request()->admin)
+            return;
+
         while(!$post->reference || (!$post->exists && Post::findByReference($post->reference))) {
             $post->reference = substr(md5(mt_rand()), 0, 8);
         }

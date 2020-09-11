@@ -1,3 +1,5 @@
+@import '~chosen-js/chosen.min.css';
+
 .chosen-container-single .chosen-single abbr {
   background: url("/vendor/mrjohnmain/nina/images/vendor/chosen-js/chosen-sprite.png") -42px 1px no-repeat;
 }
@@ -36,5 +38,3 @@
     background-image: url("/vendor/mrjohnmain/nina/images/vendor/chosen-js/chosen-sprite@2x.png") !important;
   }
 }
-
-/* @end */

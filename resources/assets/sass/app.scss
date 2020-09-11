@@ -1,85 +1,23 @@
 // Fonts
 @import url('https://fonts.googleapis.com/css?family=Nunito');
 
-// Variables
+// Variables and generic
 @import 'variables';
+@import 'generic';
 
-//Chosen module
+// Modules
 @import 'modules/chosen';
+@import 'modules/jqcloud';
+@import 'modules/pnotify';
 
 // Bootstrap
 @import '~bootstrap/scss/bootstrap';
-@import '~chosen-js/chosen.min.css';
 @import "~datatables.net-bs4/css/dataTables.bootstrap4.min.css";
 @import "~bootstrap4-toggle/css/bootstrap4-toggle.min.css";
+
+//Core libraries
 @import "~bootstrap-datepicker/dist/css/bootstrap-datepicker.standalone.min.css";
 @import '~tempusdominus-bootstrap-4/src/sass/tempusdominus-bootstrap-4-build.scss';
-
-h1 {
-    font-size: 1.8em;
-}
-
-h2 {
-    font-size: 1.6em;
-}
-
-h3 {
-    font-size: 1.4em;
-}
-
-h4 {
-    font-size: 1.2em;
-    font-weight: bold;
-}
-
-h5 {
-    font-size: 1em;
-}
-
-h6 {
-    font-size: 0.8em;
-}
-
-a {
-    cursor: pointer;
-}
-
-a, a:hover, a:visited {
-    color: #000088;
-    font-weight: bold;
-}
-
-a.btn, a.btn:hover, a.btn:visited {
-    color: #ffffff;
-    font-weight: normal;
-}
-
-.btn-group-xs > .btn, .btn-xs {
-  padding: .25rem .4rem;
-  font-size: .875rem;
-  line-height: .5;
-  border-radius: .2rem;
-}
-
-.margin-top {
-    margin-top: 5px;
-}
-
-.margin-bottom {
-    margin-bottom: 5px;
-}
-
-.margin-left {
-    margin-left: 5px;
-}
-
-.margin-right {
-    margin-right: 5px;
-}
-
-.margin {
-    margin: 5px;
-}
 
 th.narrow, td.narrow {
     width: 10px;
@@ -88,6 +26,32 @@ th.narrow, td.narrow {
 
 .clickable, [data-toggle=modal] {
     cursor: pointer;
+}
+
+label.btn.toggle-off {
+    color: $white;
+    background-color: #343a40;
+    border-color: #343a40;
+}
+
+.help-status {
+    float: right;
+    border: 1px solid #333333;
+    padding: 2px 4px;
+    border-radius: 2px;
+    background-color: #ddd;
+}
+
+.tab-content {
+    border: 1px solid #dee2e6;
+}
+
+.remote-modal-wide .modal-dialog {
+    min-width: 800px;
+}
+
+.image-list {
+  margin-bottom: 10px;
 }
 
 .modal-header, .modal-footer {
@@ -128,77 +92,8 @@ th.narrow, td.narrow {
     font-weight: bold;
 }
 
-.ui-pnotify-text ul {
-    padding-left: 5px;
-    list-style: none;
-}
-
 ul.sortable li {
   cursor: grab;
-}
-
-.hidden {
-    display: none;
-}
-
-label.btn.toggle-off {
-    color: $white;
-    background-color: #343a40;
-    border-color: #343a40;
-}
-
-.help-status {
-    float: right;
-    border: 1px solid #333333;
-    padding: 2px 4px;
-    border-radius: 2px;
-    background-color: #ddd;
-}
-
-.tab-content {
-    border: 1px solid #dee2e6;
-}
-
-.remote-modal-wide .modal-dialog {
-    min-width: 800px;
-}
-
-.left {
-    text-align: left;
-}
-
-.right {
-    text-align: right;
-}
-
-.center {
-    text-align: center;
-}
-
-.top {
-    vertical-align: top;
-}
-
-.bottom {
-    vertical-align: bottom;
-}
-
-.middle {
-    vertical-align: middle;
-}
-
-.bottom-align-container {
-    position: relative;
-}
-
-.bottom-align-container > div {
-    position: absolute;
-    bottom: 0px;
-    right: 14px;
-}
-
-.image-list {
-  margin-bottom: 10px;
 }
 
 .modal-toggle {
@@ -269,12 +164,4 @@ input.hny {
 .modal-dialog.full-width {
     max-width: none;
     width: 85% !important;
-}
-
-.clear:after {
-    content: ".";
-    display: block;
-    height: 0;
-    clear: both;
-    visibility: hidden;
 }
