@@ -21,7 +21,7 @@ class Collatoral implements ShouldQueue
      */
     public function __construct(\MrJohnMain\Nina\Models\Base $collatoral)
     {
-        $this->queue = config('nina.queue.cache');
+        $this->queue = config('queue.cache');
         $this->collatoral = $collatoral;
     }
 

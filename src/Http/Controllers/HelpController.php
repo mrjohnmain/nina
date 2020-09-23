@@ -68,7 +68,7 @@ class HelpController extends Controller
     public function show(Request $request, $help_id)
     {
         if($help = Help::find($help_id)) {
-            if(!$help->isAuthorised())
+            if(!$help->authorised)
                 abort(403);
 
             $view = view()->exists($this->route_prefix . 'help.show') ? view($this->route_prefix . 'help.show') : view('nina::' . $this->route_prefix . 'help.show');
@@ -98,7 +98,7 @@ class HelpController extends Controller
     public function update(HelpRequest $request, $help_id)
     {
         if($help = Help::find($help_id)) {
-            if(!$help->isAuthorised())
+            if(!$help->authorised)
                 abort(403);
 
             if($help->update($request->all()))
@@ -118,7 +118,7 @@ class HelpController extends Controller
     public function destroy(Request $request, $help_id)
     {
         if($help = Help::find($help_id)) {
-            if(!$help->isAuthorised())
+            if(!$help->authorised)
                 abort(403);
 
             $help->delete();
@@ -137,7 +137,7 @@ class HelpController extends Controller
     public function download(Request $request, $help_id)
     {
         if($help = Help::find($help_id)) {
-            if(!$help->isAuthorised())
+            if(!$help->authorised)
                 abort(403);
 
             if(!$help->hasFile())
@@ -157,7 +157,7 @@ class HelpController extends Controller
     public function close(Request $request, $help_id)
     {
         if($help = Help::find($help_id)) {
-            if(!$help->isAuthorised())
+            if(!$help->authorised)
                 abort(403);
 
             $help->close();
@@ -176,7 +176,7 @@ class HelpController extends Controller
     public function reopen(Request $request, $help_id)
     {
         if($help = Help::find($help_id)) {
-            if(!$help->isAuthorised())
+            if(!$help->authorised)
                 abort(403);
 
             $help->reopen();

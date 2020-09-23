@@ -82,20 +82,75 @@ class Category extends Base
     }
 
     /**
-     * Display product relationship
+     * Live product relationship
      */
-    public function displayProducts() {
-        return $this->products()->active();
+    public function liveProducts() {
+        return $this->products()->live();
     }
 
     /**
-     * Display hierarchical product relationship
+     * Visible product relationship
      */
-    public function displayProductsHierarchy() {
-        return Product::active()->select('products.*')
+    public function visibleProducts() {
+        return $this->products()->visible();
+    }
+
+    /*
+     * Unregistered product relationship
+     */
+    public function unregisteredProducts() {
+        return $this->products()->unregistered();
+    }
+
+    /*
+     * Registered product relationship
+     */
+    public function registeredProducts() {
+        return $this->products()->registered();
+    }
+
+    /**
+     * Hierarchical product relationship
+     */
+    public function productsHierarchy($group = true) {
+        $query = Product::select('products.*')
                             ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
-                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id))
-                            ->groupBy('products.id');
+                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('products.id') : $query;
+    }
+
+    /**
+     * Live hierarchical product relationship
+     */
+    public function liveProductsHierarchy($group = true) {
+        $query = Product::live()->select('products.*')
+                            ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
+                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('products.id') : $query;
+    }
+
+    /**
+     * Visible hierarchical product relationship
+     */
+    public function visibleProductsHierarchy($group = true) {
+        $query = Product::visible()->select('products.*')
+                            ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
+                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('products.id') : $query;
+    }
+
+    /**
+     * Unregistered hierarchical product relationship
+     */
+    public function unregisteredProductsHierarchy($group = true) {
+        $query = Product::unregistered()->select('products.*')
+                            ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
+                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('products.id') : $query;
     }
 
     /**
@@ -106,20 +161,75 @@ class Category extends Base
     }
 
     /**
-     * Display post relationship
+     * Live post relationship
      */
-    public function displayPosts() {
+    public function livePosts() {
         return $this->posts()->live();
     }
 
     /**
-     * Display hierarchical post relationship
+     * Visible post relationship
      */
-    public function displayPostsHierarchy() {
-        return Post::live()->select('posts.*')
+    public function visiblePosts() {
+        return $this->posts()->visible();
+    }
+
+    /*
+     * Unregistered post relationship
+     */
+    public function unregisteredPosts() {
+        return $this->posts()->unregistered();
+    }
+
+    /*
+     * Registered post relationship
+     */
+    public function registeredPosts() {
+        return $this->posts()->registered();
+    }
+
+    /**
+     * Hierarchical post relationship
+     */
+    public function postsHierarchy($group = true) {
+        $query = Post::select('posts.*')
                             ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
-                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id))
-                            ->groupBy('posts.id');
+                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('posts.id') : $query;
+    }
+
+    /**
+     * Live hierarchical post relationship
+     */
+    public function livePostsHierarchy($group = true) {
+        $query = Post::live()->select('posts.*')
+                            ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
+                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('posts.id') : $query;
+    }
+
+    /**
+     * Visible hierarchical post relationship
+     */
+    public function visiblePostsHierarchy($group = true) {
+        $query = Post::visible()->select('posts.*')
+                            ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
+                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('posts.id') : $query;
+    }
+
+    /**
+     * Unregistered hierarchical post relationship
+     */
+    public function unregisteredPostsHierarchy($group = true) {
+        $query = Post::unregistered()->select('posts.*')
+                            ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
+                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('posts.id') : $query;
     }
 
     /**
@@ -130,37 +240,85 @@ class Category extends Base
     }
 
     /**
-     * Display article relationship
+     * Live article relationship
      */
-    public function displayArticles() {
+    public function liveArticles() {
         return $this->articles()->live();
     }
 
     /**
-     * Display hierarchical article relationship
+     * Visible article relationship
      */
-    public function displayArticlesHierarchy() {
-        return Article::live()->select('articles.*')
+    public function visibleArticles() {
+        return $this->articles()->visible();
+    }
+
+    /**
+     * Unregsistered article relationship
+     */
+    public function unregisteredArticles() {
+        return $this->articles()->unregistered();
+    }
+
+    /**
+     * Hierarchical article relationship
+     */
+    public function articlesHierarchy($group = true) {
+        $query = Article::select('articles.*')
                             ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
-                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id))
-                            ->groupBy('articles.id');
+                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('articles.id') : $query;
+    }
+
+    /**
+     * Live hierarchical article relationship
+     */
+    public function liveArticlesHierarchy($group = true) {
+        $query = Article::live()->select('articles.*')
+                            ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
+                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('articles.id') : $query;
+    }
+
+    /**
+     * Visible hierarchical article relationship
+     */
+    public function visibleArticlesHierarchy($group = true) {
+        $query = Article::visible()->select('articles.*')
+                            ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
+                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('articles.id') : $query;
+    }
+
+    /**
+     * Unregistered hierarchical article relationship
+     */
+    public function unregisteredArticlesHierarchy($group = true) {
+        $query = Article::unregistered()->select('articles.*')
+                            ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
+                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
+        
+        return $group ? $query->groupBy('articles.id') : $query;
     }
 
     /**
      * Display records relationship
      * @param string $type Type
      */
-    public function displayRecords($type) {
+    public function visibleRecords($type) {
         switch ($type) {
             case 'product':
-                return $this->displayProducts();
+                return $this->visibleProducts();
 
             case 'article':
-                return $this->displayArticles();
+                return $this->visibleArticles();
 
             case 'post':
             default:
-                return $this->displayPosts();
+                return $this->visiblePosts();
         }
     }
 
@@ -168,17 +326,94 @@ class Category extends Base
      * Display records relationship
      * @param string $type Type
      */
-    public function displayRecordsHierarchy($type) {
+    public function visibleRecordsHierarchy($type) {
         switch ($type) {
             case 'product':
-                return $this->displayProductsHierarchy();
+                return $this->visibleProductsHierarchy();
 
             case 'article':
-                return $this->displayArticlesHierarchy();
+                return $this->visibleArticlesHierarchy();
 
             case 'post':
             default:
-                return $this->displayPostsHierarchy();
+                return $this->visiblePostsHierarchy();
+        }
+    }
+
+    /**
+     * Display records relationship
+     * @param string $type Type
+     */
+    public function liveRecords($type) {
+        switch ($type) {
+            case 'product':
+                return $this->liveProducts();
+
+            case 'article':
+                return $this->liveArticles();
+
+            case 'post':
+            default:
+                return $this->livePosts();
+        }
+    }
+
+    /**
+     * Display records relationship
+     * @param string $type Type
+     */
+    public function liveRecordsHierarchy($type) {
+        switch ($type) {
+            case 'product':
+                return $this->liveProductsHierarchy();
+
+            case 'article':
+                return $this->liveArticlesHierarchy();
+
+            case 'post':
+            default:
+                return $this->livePostsHierarchy();
+        }
+    }
+    /**
+     * Unregistered records relationship
+     * @param string $type Type
+     */
+    public function unregisteredRecords($type) {
+        if($this->registered || $this->has_registered_parent) 
+            return $this->products()->whereNull('id'); //Effectively just a dummy query that will never produce records
+
+        switch ($type) {
+            case 'product':
+                return $this->unregisteredProducts();
+
+            case 'article':
+                return $this->unregisteredArticles();
+
+            case 'post':
+            default:
+                return $this->unregisteredPosts();
+        }
+    }
+
+    /**
+     * Unregistered records relationship
+     * @param string $type Type
+     */
+    public function unregisteredRecordsHierarchy($type) {
+        if($this->registered || $this->has_registered_parent) 
+            return $this->products()->whereNull('id'); //Effectively just a dummy query that will never produce records
+
+        switch ($type) {
+            case 'product':
+                return $this->unregisteredProductsHierarchy();
+
+            case 'article':
+                return $this->unregisteredArticlesHierarchy();
+
+            case 'post':
+            default:
+                return $this->unregisteredPostsHierarchy();
         }
     }
 
@@ -234,6 +469,19 @@ class Category extends Base
         }
 
         return $hierarchy;
+    }
+
+    /**
+     * Check if has registered parents
+     * @return boolean
+     */
+    public function getHasRegisteredParentAttribute() {
+        foreach($this->parents as $parent) {
+            if($parent->registered)
+                return true;
+        }
+
+        return false;
     }
 
     /**
@@ -303,43 +551,22 @@ class Category extends Base
     }
 
     /**
-     * Count collatoral in this and descendants
-     * @param string [$type=null] Category type
-     * @return integer
-     */
-    public function collatoralCount($type, $force = false) {
-        if($force) {
-            switch($type) {
-                case 'product':
-                    return $this->displayProductsHierarchy()->get()->count();
-                case 'post':
-                    return $this->displayPostsHierarchy()->get()->count();
-                case 'article':
-                    return $this->displayArticlesHierarchy()->get()->count();
-            }
-
-            return 0;
-        }
-
-        switch($type) {
-            case 'product':
-                return $this->product_count;
-            case 'post':
-                return $this->post_count;
-            case 'article':
-                return $this->article_count;
-        }
-
-        return 0;
-    }
-
-    /**
      * Check for collatoral
      * @param string [$type=null] Category type
      * @return boolean
      */
     public function hasCollatoral($type) {
-        return $this->collatoralCount($type) > 0;
+
+        switch($type) {
+            case 'product':
+                return $this->product_count > 0;
+            case 'post':
+                return $this->post_count > 0;
+            case 'article':
+                return $this->article_count > 0;
+        }
+
+        return false;
     }
 
     /**
@@ -380,14 +607,21 @@ class Category extends Base
      * Cache
      */
     public function cache() {
-        
+        $registered = ($this->registered || $this->has_registered_parent);
+
         $hierarchical_name = $this->parents->push($this)->pluck('name')->implode(' | ');
 
         $data = [
                     'hierarchical_name' => $hierarchical_name,
-                    'product_count' => $this->collatoralCount('product', true),
-                    'post_count' => $this->collatoralCount('post', true),
-                    'article_count' => $this->collatoralCount('article', true)
+                    'product_count' => $this->productsHierarchy(false)->count(),
+                    'post_count' => $this->postsHierarchy(false)->count(),
+                    'article_count' => $this->articlesHierarchy(false)->count(),
+                    'unregistered_live_product_count' => $registered ? 0 : $this->unregisteredProductsHierarchy(false)->count(),
+                    'unregistered_live_post_count' => $registered ? 0 : $this->unregisteredPostsHierarchy(false)->count(),
+                    'unregistered_live_article_count' => $registered ? 0 : $this->unregisteredArticlesHierarchy(false)->count(),
+                    'registered_live_product_count' => $this->liveProductsHierarchy(false)->count(),
+                    'registered_live_post_count' => $this->livePostsHierarchy(false)->count(),
+                    'registered_live_article_count' => $this->liveArticlesHierarchy(false)->count(),
                 ];
 
         \DB::table('categories')->where('id', $this->id)->update($data);

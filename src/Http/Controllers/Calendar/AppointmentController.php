@@ -37,7 +37,7 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
             if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
 
-                if(!$appointment->isAuthorised())
+                if(!$appointment->authorised)
                     abort(403);
 
                 $view = view()->exists('calendar.appointment.show') ? view('calendar.appointment.show') : view('nina::calendar.appointment.show');

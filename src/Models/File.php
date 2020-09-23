@@ -166,6 +166,6 @@ class File extends Base {
      * @return boolean
      */
     public function getCanViewAttribute() {
-        return ($this->fileable && $this->fileable->isAuthorised()) || (\Auth::check() && \Auth::user()->isAdmin());
+        return ($this->fileable && $this->fileable->authorised) || (\Auth::check() && \Auth::user()->isAdmin());
     }
 }

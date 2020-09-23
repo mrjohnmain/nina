@@ -21,6 +21,9 @@ class PageController extends Controller
             $page = Page::findByReference($id);
 
         if($page) {
+            if(!$page->authorised)
+                abort(403);
+
             $page->flagViewed();
 
             $view = view()->exists('page.show') ? view('page.show') : view('nina::page.show');

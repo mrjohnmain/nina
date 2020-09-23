@@ -13,11 +13,12 @@ use MrJohnMain\Nina\Models\Product;
 class Tag
 {
     /*
-     * Find and format for embed
-     * @param string $reference Reference
+     * Find visible records
+     * @param string $type Type
+     * @param string $tag_name Tag name
      * @return string
      */
-    public static function displayRecords($type, $tag_name) {
+    public static function visibleRecords($type, $tag_name) {
 
         if($tag = \MrJohnMain\Nina\Models\Tag::where('reference', \Str::kebab($tag_name))->first()) {
 

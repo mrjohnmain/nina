@@ -125,7 +125,7 @@ trait Image {
         if($image->imageable->$field != $id)
             return false;
 
-        return $image->imageable->isAuthorised();
+        return $image->imageable->authorised;
     }
 
     /**

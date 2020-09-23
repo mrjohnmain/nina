@@ -23,6 +23,27 @@ class Tag extends Base
     }
 
     /*
+     * Visible product relationship
+     */
+    public function visibleProducts() {
+        return $this->products()->visible();
+    }
+
+    /*
+     * Unregistered product relationship
+     */
+    public function unregisteredLiveProducts() {
+        return $this->products()->unregistered();
+    }
+
+    /*
+     * Registered product relationship
+     */
+    public function registeredLiveProducts() {
+        return $this->products()->registered();
+    }
+
+    /*
      * Post relationship
      */
     public function posts() {
@@ -34,6 +55,27 @@ class Tag extends Base
      */
     public function livePosts() {
         return $this->posts()->live();
+    }
+
+    /*
+     * Visible post relationship
+     */
+    public function visiblePosts() {
+        return $this->posts()->visible();
+    }
+
+    /*
+     * Unregistered post relationship
+     */
+    public function unregisteredLivePosts() {
+        return $this->posts()->unregistered();
+    }
+
+    /*
+     * Registered post relationship
+     */
+    public function registeredLivePosts() {
+        return $this->posts()->registered();
     }
 
     /*
@@ -51,17 +93,43 @@ class Tag extends Base
     }
 
     /*
+     * Visible article relationship
+     */
+    public function visibleArticles() {
+        return $this->articles()->visible();
+    }
+
+    /*
+     * Unregistered article relationship
+     */
+    public function unregisteredLiveArticles() {
+        return $this->articles()->unregistered();
+    }
+
+    /*
      * Registered article relationship
      */
-    public function registeredArticles() {
-        return $this->articles()->live();
+    public function registeredLiveArticles() {
+        return $this->articles()->registered();
     }
 
     /*
      * Cache
      */
     public function cache() {
+        $data = [
+            'product_count' => $this->products()->count(),
+            'post_count' => $this->posts()->count(),
+            'article_count' => $this->articles()->count(),
+            'unregistered_live_product_count' => $this->unregisteredLiveProducts()->count(),
+            'unregistered_live_post_count' => $this->unregisteredLivePosts()->count(),
+            'unregistered_live_article_count' => $this->unregisteredLiveArticles()->count(),
+            'registered_live_product_count' => $this->registeredLivePosts()->count(),
+            'registered_live_post_count' => $this->registeredLivePosts()->count(),
+            'registered_live_article_count' => $this->registeredLiveArticles()->count(),
+        ];
 
+        \DB::table('tags')->where('id', $this->id)->update($data);
     }
 
     /*

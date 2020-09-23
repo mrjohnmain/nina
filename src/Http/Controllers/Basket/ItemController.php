@@ -15,7 +15,7 @@ class ItemController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
 
-            if(!$basket->isAuthorised())
+            if(!$basket->authorised)
                 abort(403);
 
             return view('nina::basket.basket-item.index')
@@ -36,7 +36,7 @@ class ItemController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
 
-            if(!$basket->isAuthorised())
+            if(!$basket->authorised)
                 abort(403);
 
             $input = [
@@ -62,7 +62,7 @@ class ItemController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
             if($item = $basket->items->where('id', $basket_item_id)->first()) {
 
-                if(!$basket_item->isAuthorised())
+                if(!$basket_item->authorised)
                     abort(403);
 
                 $basket_item->delete();

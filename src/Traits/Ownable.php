@@ -40,12 +40,4 @@ trait Ownable {
     public function isMine() {
         return $this->user_id == \Auth::id();
     }
-
-    /*
-     * Check if authorised
-     * @return boolean
-     */
-    public function isAuthorised() {
-        return \Auth::check() && \Auth::id() == $this->user_id || \Auth::user()->isAdmin();
-    }
 }

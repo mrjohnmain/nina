@@ -37,7 +37,7 @@ trait File {
         if($file->fileable->$field != $id)
             return false;
 
-        return $file->fileable->isAuthorised();
+        return $file->fileable->authorised;
     }
 
     /**

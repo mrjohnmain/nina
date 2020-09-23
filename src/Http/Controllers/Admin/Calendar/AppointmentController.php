@@ -34,7 +34,7 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($calendar = Calendar::find($calendar_id)) {
 
-            if(!$calendar->isAuthorised())
+            if(!$calendar->authorised)
                 abort(403);
 
             return view('nina::admin.calendar.appointment.list')
@@ -53,7 +53,7 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($calendar = Calendar::find($calendar_id)) {
 
-            if(!$calendar->isAuthorised())
+            if(!$calendar->authorised)
                 abort(403);
 
             return view('nina::admin.calendar.appointment.create')
@@ -73,7 +73,7 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($calendar = Calendar::find($calendar_id)) {
 
-            if(!$calendar->isAuthorised())
+            if(!$calendar->authorised)
                 abort(403);
 
             if($appointment = $calendar->appointments()->create($request->all())) {
@@ -106,7 +106,7 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
             if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
 
-                if(!$appointment->isAuthorised())
+                if(!$appointment->authorised)
                     abort(403);
 
                 return view('nina::admin.calendar.appointment.edit')
@@ -131,7 +131,7 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
             if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
 
-                if(!$appointment->isAuthorised())
+                if(!$appointment->authorised)
                     abort(403);
 
                 if($appointment->update($request->all()))
@@ -156,7 +156,7 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
             if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
 
-                if(!$appointment->isAuthorised())
+                if(!$appointment->authorised)
                     abort(403);
 
                 $appointment->delete();

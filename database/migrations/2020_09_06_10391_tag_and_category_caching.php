@@ -20,14 +20,12 @@ class TagAndCategoryCaching extends Migration
             $table->integer('product_count')->default(0);
             $table->integer('post_count')->default(0);
             $table->integer('article_count')->default(0);
-            $table->integer('live_product_count')->default(0);
-            $table->integer('live_post_count')->default(0);
-            $table->integer('live_article_count')->default(0);
-            $table->integer('registered_article_count')->default(0);
-            $table->boolean('has_live_products')->default(false)->index();
-            $table->boolean('has_live_posts')->default(false)->index();
-            $table->boolean('has_live_articles')->default(false)->index();
-            $table->boolean('has_registered_articles')->default(false)->index();
+            $table->integer('unregistered_live_product_count')->default(0)->index(); //live and unregistered
+            $table->integer('unregistered_live_post_count')->default(0)->index(); //live and unregistered
+            $table->integer('unregistered_live_article_count')->default(0)->index(); //live and unregistered
+            $table->integer('registered_live_article_count')->default(0)->index();
+            $table->integer('registered_live_product_count')->default(0)->index();
+            $table->integer('registered_live_post_count')->default(0)->index();
             $table->timestamps();
         });
 
@@ -47,14 +45,12 @@ class TagAndCategoryCaching extends Migration
         });
 
         Schema::table('categories', function (Blueprint $table) {
-            $table->integer('live_product_count')->default(0)->after('article_count');
-            $table->integer('live_post_count')->default(0)->after('live_product_count');
-            $table->integer('live_article_count')->default(0)->after('live_post_count');
-            $table->integer('registered_article_count')->default(0)->after('live_article_count');
-            $table->boolean('has_live_products')->default(false)->after('registered_article_count')->index();
-            $table->boolean('has_live_posts')->default(false)->after('has_live_products')->index();
-            $table->boolean('has_live_articles')->default(false)->after('has_live_posts')->index();
-            $table->boolean('has_registered_articles')->default(false)->after('has_live_articles')->index();
+            $table->integer('unregistered_live_product_count')->default(0)->after('article_count')->index();
+            $table->integer('unregistered_live_post_count')->default(0)->after('unregistered_live_product_count')->index();
+            $table->integer('unregistered_live_article_count')->default(0)->after('lunregistered_ive_post_count')->index();
+            $table->integer('registered_live_product_count')->default(0)->after('unregistered_live_article_count')->index();
+            $table->integer('registered_live_post_count')->default(0)->after('registered_live_product_count')->index();
+            $table->integer('registered_live_article_count')->default(0)->after('registered_live_post_count')->index();
         });
     }
 
@@ -65,6 +61,6 @@ class TagAndCategoryCaching extends Migration
      */
     public function down()
     {
-        Schema::drop('cache_tags');
+        Schema::drop('tags');
     }
 }

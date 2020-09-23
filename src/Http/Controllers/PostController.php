@@ -18,7 +18,7 @@ class PostController extends Controller
         $view = view()->exists('post.index') ? view('post.index') : view('nina::post.index');
 
         return $view->with('title', 'Posts')
-                    ->with('posts', Post::live()->orderBy('published_at', 'desc')->simplePaginate(15));
+                    ->with('posts', Post::visible()->orderBy('published_at', 'desc')->simplePaginate(15));
     }
 
     /**
@@ -34,6 +34,9 @@ class PostController extends Controller
             $post = Post::findByReference($id);
 
         if($post) {
+            if(!$post->authorised)
+                abort(403);
+
             $post->flagViewed();
 
             $view = view()->exists('post.show') ? view('post.show') : view('nina::post.show');

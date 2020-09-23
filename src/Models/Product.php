@@ -109,14 +109,6 @@ class Product extends Base implements Feedable, Collatoral
     }
 
     /*
-     * Check if authorised
-     * @return boolean
-     */
-    public function isAuthorised() {
-        return $this->active || (\Auth::check() && \Auth::user()->isAdmin());
-    }
-
-    /*
      * Save attributes
      * @param \Request $request Request
      */

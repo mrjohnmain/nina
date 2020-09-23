@@ -18,7 +18,7 @@ class ArticleController extends Controller
         $view = view()->exists('article.index') ? view('article.index') : view('nina::article.index');
 
         return $view->with('title', 'Articles')
-                    ->with('articles', Article::live()->orderBy('published_at', 'desc')->simplePaginate(15));
+                    ->with('articles', Article::visible()->orderBy('published_at', 'desc')->simplePaginate(15));
     }
 
     /**
@@ -33,12 +33,12 @@ class ArticleController extends Controller
         else
             $article = Article::findByReference($id);
 
-        if($article) {
+        if($article && $article->visible) {
             $article->flagViewed();
 
             $view = view()->exists('article.show') ? view('article.show') : view('nina::article.show');
 
-            if(!$article->isAuthorised())
+            if(!$article->authorised)
                 abort(403);
             
             return $view->with('title', $article->name)
@@ -55,8 +55,13 @@ class ArticleController extends Controller
      */
     public function thumbnail(Request $request, $id)
     {
-        if($article = Article::find($id)) {
-            if(!$article->isAuthorised())
+        if(is_numeric($id))
+            $article = Article::find($id);
+        else
+            $article = Article::findByReference($id);
+
+        if($article) {
+            if(!$article->authorised)
                 abort(403);
 
             if($image = $article->thumbnailImage()) {

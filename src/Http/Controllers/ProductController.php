@@ -18,7 +18,7 @@ class ProductController extends Controller
         $view = view()->exists('product.index') ? view('product.index') : view('nina::product.index');
 
         return $view->with('title', 'Products')
-                    ->with('products', Product::active()->simplePaginate(15));
+                    ->with('products', Product::visible()->simplePaginate(15));
     }
 
     /**
@@ -34,7 +34,7 @@ class ProductController extends Controller
             $product = Product::findByReference($id);
 
         if($product) {
-            if(!$product->isAuthorised())
+            if(!$product->authorised)
                 abort(403);
 
             $product->flagViewed();
@@ -62,7 +62,7 @@ class ProductController extends Controller
             $product = Product::findByReference($id);
 
         if($product) {
-            if(!$product->isAuthorised())
+            if(!$product->authorised)
                 abort(403);
 
             if($image = $product->thumbnailImage()) {

@@ -58,7 +58,7 @@ trait Category {
         return $view->with('title', $base_category->name)
                     ->with('categories', $categories)
                     ->with('base_category', $base_category)
-                    ->with(\Str::plural($this->type), $base_category->displayRecordsHierarchy($this->type)->simplePaginate(15));
+                    ->with(\Str::plural($this->type), $base_category->visibleRecordsHierarchy($this->type)->simplePaginate(15));
     }
 
     /**
@@ -72,10 +72,13 @@ trait Category {
 
             $base_category = $categories->last();
 
-            if(!$base_category->displayRecords($this->type)->pluck(\Str::plural($this->type) . '.id')->contains($record->id))
+            if(!$base_category->visibleRecords($this->type)->pluck(\Str::plural($this->type) . '.id')->contains($record->id))
                 return redirect()->route('home');
 
         }
+
+        if(!$record->authorised)
+            abort(403);
 
         $record->flagViewed();
 

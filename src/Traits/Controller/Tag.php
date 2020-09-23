@@ -17,10 +17,9 @@ trait Tag {
      */
     public function data(Request $request)
     {
-        $has_field = 'has_live_' . \Str::plural($this->type);
         $count_field = 'live_' . \Str::plural($this->type) . '_count';
 
-        $tags = \MrJohnMain\Nina\Models\Tag::where($has_field, true)->get();
+        $tags = \MrJohnMain\Nina\Models\Tag::where($count_field, '>', 0)->get();
 
         $data = $tags->map(function($tag) {
             return ['text' => $tag->name, 'weight' => $tag->count_field, 'html' => ['data-url' => route($this->type . '.tag.show', $tag->name)]];
@@ -44,6 +43,6 @@ trait Tag {
 
         return $view->with('title', $tag_name)
                     ->with('tag_name', $tag_name)
-                    ->with(\Str::plural($this->type), \MrJohnMain\Nina\Library\Tag::displayRecords($this->type, $tag_name));
+                    ->with(\Str::plural($this->type), \MrJohnMain\Nina\Library\Tag::visibleRecords($this->type, $tag_name));
     }
 }

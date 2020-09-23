@@ -62,7 +62,7 @@ class BasketController extends Controller
     public function show(Request $request, $basket_id)
     {
         if($basket = Basket::find($basket_id)) {
-            if(!$basket->isAuthorised())
+            if(!$basket->authorised)
                 abort(403);
 
             if(\Auth::id() != $basket->user_id && !\Auth::user()->isAdmin())
@@ -87,7 +87,7 @@ class BasketController extends Controller
         ini_set('max_execution_time', 600);
 
         if($basket = Basket::find($basket_id)) {
-            if(!$basket->isAuthorised())
+            if(!$basket->authorised)
                 abort(403);
 
             return response()->json($basket->flatten());
@@ -105,7 +105,7 @@ class BasketController extends Controller
     public function edit(Request $request, $basket_id)
     {
         if($basket = Basket::find($basket_id)) {
-            if(!$basket->isAuthorised())
+            if(!$basket->authorised)
                 abort(403);
 
             return view('nina::basket.edit')
@@ -124,7 +124,7 @@ class BasketController extends Controller
     public function update(BasketRequest $request, $basket_id)
     {
         if($basket = Basket::find($basket_id)) {
-            if(!$basket->isAuthorised())
+            if(!$basket->authorised)
                 abort(403);
 
             if($request->layers) {
@@ -150,7 +150,7 @@ class BasketController extends Controller
     public function destroy(Request $request, $basket_id)
     {
         if($basket = Basket::find($basket_id)) {
-            if(!$basket->isAuthorised())
+            if(!$basket->authorised)
                 abort(403);
 
             $basket->delete();

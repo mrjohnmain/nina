@@ -1,4 +1,4 @@
-@foreach(Page::sequenced()->active()->get() as $page)
+@foreach(Page::sequenced()->visible()->get() as $page)
 
     <li class="nav-item">
         <a class="nav-link" href="{{ route('page.show', $page->reference) }}" title="{{ $page->name }}">{{ $page->name }}</a>

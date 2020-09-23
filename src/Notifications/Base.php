@@ -19,6 +19,7 @@ abstract class Base extends Notification implements ShouldQueue
 
     protected $record;
 
+
     /**
      * Create a new notification instance.
      *
@@ -29,6 +30,8 @@ abstract class Base extends Notification implements ShouldQueue
         $this->record = $record;
 
         $this->user = \Auth::user();
+
+        $this->queue = config('queue.notification');
     }
 
     /**

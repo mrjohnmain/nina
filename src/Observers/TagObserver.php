@@ -20,10 +20,6 @@ class TagObserver
     public function saving(Tag $tag)
     {
         $tag->reference = \Str::kebab($tag->name);
-        $tag->has_live_products = $tag->live_product_count > 0;
-        $tag->has_live_posts = $tag->live_post_count > 0;
-        $tag->has_live_articles = $tag->live_article_count > 0;
-        $tag->has_registered_articles = $tag->registered_article_count > 0;
     }
     /**
      * Handle the "saved" event.

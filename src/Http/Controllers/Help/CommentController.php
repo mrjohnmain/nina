@@ -15,7 +15,7 @@ class CommentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($help = \MrJohnMain\Nina\Models\Help::find($help_id)) {
 
-            if(!$help->isAuthorised())
+            if(!$help->authorised)
                 abort(403);
 
             return view('nina::help.comment.create')
@@ -35,7 +35,7 @@ class CommentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($help = \MrJohnMain\Nina\Models\Help::find($help_id)) {
 
-            if(!$help->isAuthorised())
+            if(!$help->authorised)
                 abort(403);
 
             $input = [
@@ -65,7 +65,7 @@ class CommentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
             if($comment = \MrJohnMain\Nina\Models\HelpComment::find($comment_id)) {
 
-                if(!$comment->isAuthorised())
+                if(!$comment->authorised)
                     abort(403);
 
                 $comment->delete();
@@ -89,7 +89,7 @@ class CommentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
             if($comment = \MrJohnMain\Nina\Models\HelpComment::find($comment_id)) {
 
-                if(!$comment->isAuthorised())
+                if(!$comment->authorised)
                     abort(403);
 
                 if(!$comment->hasFile())
