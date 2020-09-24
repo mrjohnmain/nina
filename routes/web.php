@@ -81,12 +81,18 @@ Route::group(['middleware' => ['web']], function() {
 
                 Route::get('category/{references}', 'Post\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('post.category.index');
 
-            });
+                Route::group(['prefix' => 'tag'], function() {
 
-            Route::group(['prefix' => 'tag'], function() {
+                    Route::get('data', 'Post\TagController@data')->name('post.tag.data');
+                    Route::get('{name}', 'Post\TagController@show')->name('post.tag.show');
 
-                Route::get('data', 'Post\TagController@data')->name('post.tag.data');
-                Route::get('{name}', 'Post\TagController@show')->name('post.tag.show');
+                });
+
+                Route::group(['prefix' => 'publish-date'], function() {
+
+                    Route::get('{name}', 'Post\PublishDateController@show')->name('post.publish-date.show');
+
+                });
 
             });
 
@@ -141,6 +147,12 @@ Route::group(['middleware' => ['web']], function() {
                 Route::get('tag/data', 'Product\TagController@data')->name('product.tag.data');
                 Route::get('tag/{name}', 'Product\TagController@show')->name('product.tag.show');
 
+                Route::group(['prefix' => 'publish-date'], function() {
+
+                    Route::get('{name}', 'Product\PublishDateController@show')->name('product.publish-date.show');
+
+                });
+
             });
 
             Route::get('{id}/thumbnail', 'ProductController@thumbnail')->name('product.thumbnail');
@@ -188,6 +200,12 @@ Route::group(['middleware' => ['web']], function() {
 
                 Route::get('tag/data', 'Article\TagController@data')->name('article.tag.data');
                 Route::get('tag/{name}', 'Article\TagController@show')->name('article.tag.show');
+
+                Route::group(['prefix' => 'publish-date'], function() {
+
+                    Route::get('{name}', 'Article\PublishDateController@show')->name('article.publish-date.show');
+
+                });
 
             });
 

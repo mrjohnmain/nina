@@ -29,7 +29,13 @@
 
                 <div class="col-md-9 col-sm-12 main-section">
 
-                    {!! $post->content_parsed !!}
+                    <div class="content-container">
+
+                        {!! $post->content_parsed !!}
+
+                    </div>
+
+                    @include('nina::common.embed.tag.inline', ['parent' => $post])
 
                 </div>
 
@@ -38,6 +44,10 @@
         </div>
 
     </div>
+
+    @include('nina::common.embed.category.all', ['type' => 'post'])
+
+    @include('nina::common.embed.publish-date.all', ['type' => 'post'])
 
 </div>
 

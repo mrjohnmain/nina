@@ -15,27 +15,22 @@ class Tag
     /*
      * Find visible records
      * @param string $type Type
-     * @param string $tag_name Tag name
-     * @return string
+     * @param \MrJohnMain\Nina\Models\Tag $tag Tag
+     * @return \Collection
      */
-    public static function visibleRecords($type, $tag_name) {
+    public static function visibleRecords($type, $tag) {
 
-        if($tag = \MrJohnMain\Nina\Models\Tag::where('reference', \Str::kebab($tag_name))->first()) {
+        switch($type) {
 
-            switch($type) {
+            case 'product':
+                return $tag->products()->live()->simplePaginate(15);
 
-                case 'product':
-                    return $tag->products()->live()->simplePaginate(15);
+            case 'article':
+                return $tag->articles()->live()->simplePaginate(15);
 
-                case 'article':
-                    return $tag->articles()->live()->simplePaginate(15);
-
-                case 'post':
-                default:
-                    return $tag->posts()->live()->simplePaginate(15);
-            }
+            case 'post':
+            default:
+                return $tag->posts()->live()->simplePaginate(15);
         }
-
-        return false;
     }
 }

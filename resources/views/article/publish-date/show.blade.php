@@ -1,0 +1,1 @@
+@include(view()->exists('article.tag.show') ? 'article.tag.show' : 'nina::article.tag.show')

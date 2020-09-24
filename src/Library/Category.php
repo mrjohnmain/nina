@@ -2,8 +2,8 @@
 
 namespace MrJohnMain\Nina\Library;
 
-use \MrJohnMain\Nina\Models\Article;
 use \MrJohnMain\Nina\Models\Post;
+use \MrJohnMain\Nina\Models\Article;
 use \MrJohnMain\Nina\Models\Product;
 
 /**
@@ -13,11 +13,16 @@ use \MrJohnMain\Nina\Models\Product;
 class Category
 {
     /*
-     * Nested categories for articles
+     * Nested categories for products
      * @return \Collection
      */
-    public static function article() {
-        return \MrJohnMain\Nina\Models\Category::article()->active()->root()->sequenced()->get();
+    public static function product() {
+        $query = \MrJohnMain\Nina\Models\Category::product()->active()->root()->sequenced();
+
+        if(\Auth::check())
+            return $query->where('registered_live_product_count', '>', 0)->get();
+
+        return $query->where('unregistered_live_product_count', '>', 0)->get();
     }
 
     /*
@@ -25,15 +30,25 @@ class Category
      * @return \Collection
      */
     public static function post() {
-        return \MrJohnMain\Nina\Models\Category::post()->active()->root()->sequenced()->get();
+        $query = \MrJohnMain\Nina\Models\Category::post()->active()->root()->sequenced();
+
+        if(\Auth::check())
+            return $query->where('registered_live_post_count', '>', 0)->get();
+
+        return $query->where('unregistered_live_post_count', '>', 0)->get();
     }
 
     /*
-     * Nested categories for products
+     * Nested categories for articles
      * @return \Collection
      */
-    public static function product() {
-        return \MrJohnMain\Nina\Models\Category::product()->active()->root()->sequenced()->get();
+    public static function article() {
+        $query = \MrJohnMain\Nina\Models\Category::article()->active()->root()->sequenced();
+
+        if(\Auth::check())
+            return $query->where('registered_live_article_count', '>', 0)->get();
+
+        return $query->where('unregistered_live_article_count', '>', 0)->get();
     }
 
     /*

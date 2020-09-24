@@ -8,6 +8,7 @@ use \MrJohnMain\Nina\Models\Post;
 use \MrJohnMain\Nina\Models\Article;
 use \MrJohnMain\Nina\Models\Product;
 use \MrJohnMain\Nina\Models\Category;
+use \MrJohnMain\Nina\Models\PublishDate;
 
 /**
  * @package NINA
@@ -32,6 +33,15 @@ class Cache
 
         Tag::cursor()->each(function($tag) {
             $tag->cache();
+        });
+    }
+    /*
+     * Recache all publish dates
+     */
+    public static function publishDates() {
+
+        PublishDate::cursor()->each(function($publish_date) {
+            $publish_date->cache();
         });
     }
 

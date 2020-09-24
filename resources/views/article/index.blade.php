@@ -30,7 +30,7 @@
 
                         <div class="card-body">
 
-                            {!! $article->content_parsed !!}
+                            {!! $article->abstract_parsed !!}
 
                         </div>
 
@@ -39,6 +39,8 @@
                 </div>
 
             @endforeach
+
+            {!! $articles->links() }}
 
         </div>
 

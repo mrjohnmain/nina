@@ -40,4 +40,11 @@ class Article extends Base implements Feedable, Collatoral
     public function tags() {
         return $this->belongsToMany(Tag::class, 'article_tags');
     }
+
+    /*
+     * Publish Date relationship
+     */
+    public function publishDates() {
+        return $this->belongsToMany(PublishDate::class, 'article_publish_dates');
+    }
 }

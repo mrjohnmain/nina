@@ -3,7 +3,6 @@
 namespace MrJohnMain\Nina\Observers;
 
 use MrJohnMain\Nina\Models\Tag;
-use MrJohnMain\Nina\Models\Base;
 
 /**
  * @package NINA

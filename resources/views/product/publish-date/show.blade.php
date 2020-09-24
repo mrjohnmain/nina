@@ -1,0 +1,1 @@
+@include(view()->exists('product.tag.show') ? 'product.tag.show' : 'nina::product.tag.show')

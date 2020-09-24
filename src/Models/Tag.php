@@ -124,9 +124,9 @@ class Tag extends Base
             'unregistered_live_product_count' => $this->unregisteredLiveProducts()->count(),
             'unregistered_live_post_count' => $this->unregisteredLivePosts()->count(),
             'unregistered_live_article_count' => $this->unregisteredLiveArticles()->count(),
-            'registered_live_product_count' => $this->registeredLivePosts()->count(),
-            'registered_live_post_count' => $this->registeredLivePosts()->count(),
-            'registered_live_article_count' => $this->registeredLiveArticles()->count(),
+            'registered_live_product_count' => $this->liveProducts()->count(),
+            'registered_live_post_count' => $this->livePosts()->count(),
+            'registered_live_article_count' => $this->liveArticles()->count(),
         ];
 
         \DB::table('tags')->where('id', $this->id)->update($data);

@@ -79,6 +79,7 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\Order::observe(\MrJohnMain\Nina\Observers\OrderObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\PostObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ProductObserver::class);
+        \MrJohnMain\Nina\Models\PublishDate::observe(\MrJohnMain\Nina\Observers\PublishDateObserver::class);
         \MrJohnMain\Nina\Models\RegistrationToken::observe(\MrJohnMain\Nina\Observers\RegistrationTokenObserver::class);
         \MrJohnMain\Nina\Models\Tag::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
         \MrJohnMain\Nina\Models\User::observe(\MrJohnMain\Nina\Observers\UserObserver::class);
@@ -124,10 +125,12 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Controller', 'Illuminate\Routing\Controller');
         $loader->alias('Article', \MrJohnMain\Nina\Library\Article::class);
         $loader->alias('Category', \MrJohnMain\Nina\Library\Category::class);
+        $loader->alias('Date', \MrJohnMain\Nina\Library\Date::class);
         $loader->alias('FAQ', \MrJohnMain\Nina\Library\FAQ::class);
         $loader->alias('Information', \MrJohnMain\Nina\Library\Information::class);
         $loader->alias('Menu', \MrJohnMain\Nina\Library\Menu::class);
         $loader->alias('Product', \MrJohnMain\Nina\Library\Product::class);
+        $loader->alias('PublishDate', \MrJohnMain\Nina\Library\PublishDate::class);
         $loader->alias('Setting', \MrJohnMain\Nina\Library\Setting::class);
         $loader->alias('Tag', \MrJohnMain\Nina\Library\Tag::class);
         $loader->alias('Text', \MrJohnMain\Nina\Library\Text::class);

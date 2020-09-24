@@ -52,6 +52,8 @@
 
         @endforeach
 
+        {!! $products->links() }}
+
     </div>
 
 @endsection

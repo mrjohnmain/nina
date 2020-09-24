@@ -26,14 +26,14 @@
                 <div class="card-body">
 
                     <div class="row">
-                        <div class="col-sm-2">
+                        <div class="col-sm-2 sub-section">
 
                             <h3 class="publish-date">{{ $post->published_at->format(config('nina.date-format.post')) }}</h3>
                             <h4 class="author">{{ $post->user->name }}</h4>
 
                         </div>
 
-                        <div class="col-sm-10">
+                        <div class="col-sm-10 main-section">
 
                             <div class="content-container abstract-container">
 
@@ -50,7 +50,11 @@
 
         @endforeach
 
+        {!! $posts->links() }}
+
         @include('nina::common.embed.category.all', ['type' => 'post'])
+
+        @include('nina::common.embed.publish-date.all', ['type' => 'post'])
 
     </div>
 

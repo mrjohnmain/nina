@@ -38,4 +38,11 @@ class Post extends Base implements Feedable, Collatoral
     public function tags() {
         return $this->belongsToMany(Tag::class, 'post_tags');
     }
+
+    /*
+     * Publish Date relationship
+     */
+    public function publishDates() {
+        return $this->belongsToMany(PublishDate::class, 'post_publish_dates');
+    }
 }

@@ -2,6 +2,8 @@
 
     <div class="tag-container">
 
+        <ul>
+
             @foreach($parent->tags as $tag)
 
                 <li>

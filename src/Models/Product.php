@@ -25,6 +25,8 @@ class Product extends Base implements Feedable, Collatoral
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
+    protected $dates = ['published_at', 'created_at', 'updated_at'];
+
     /**
      * Scope a query to sort by views
      *
@@ -62,6 +64,13 @@ class Product extends Base implements Feedable, Collatoral
      */
     public function tags() {
         return $this->belongsToMany(Tag::class, 'product_tags');
+    }
+
+    /*
+     * Publish Date relationship
+     */
+    public function publishDates() {
+        return $this->belongsToMany(PublishDate::class, 'product_publish_dates');
     }
 
     /*

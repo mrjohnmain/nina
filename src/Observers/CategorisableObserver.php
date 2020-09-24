@@ -5,6 +5,7 @@ namespace MrJohnMain\Nina\Observers;
 use MrJohnMain\Nina\Models\Tag;
 use MrJohnMain\Nina\Models\Base;
 use MrJohnMain\Nina\Helpers\Cache;
+use MrJohnMain\Nina\Models\PublishDate;
 
 /**
  * @package NINA
@@ -40,6 +41,11 @@ class CategorisableObserver
             $tags->each(function($tag) {
                 \MrJohnMain\Nina\Jobs\Cache\Tag::dispatch($tag);
             });
+        }
+
+        if($record->published_at) {
+            $publish_date = PublishDate::generate($record->published_at);
+            $record->publishDates()->sync([$publish_date->id]);
         }
     }
 }
