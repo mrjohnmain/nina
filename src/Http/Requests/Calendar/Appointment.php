@@ -39,11 +39,11 @@ class Appointment extends FormRequest
     protected function getValidatorInstance()
     {
         if($this->start_at && strpos($this->start_at, '/')) {
-            $this->merge(['start_at' => \Carbon::createFromFormat('d/m/Y', $this->start_at)]);
+            $this->merge(['start_at' => \Carbon::createFromFormat('d/m/Y H:i', $this->start_at)]);
         }
 
         if($this->end_at && strpos($this->end_at, '/')) {
-            $this->merge(['end_at' => \Carbon::createFromFormat('d/m/Y', $this->end_at)]);
+            $this->merge(['end_at' => \Carbon::createFromFormat('d/m/Y H:i', $this->end_at)]);
         }
 
         return parent::getValidatorInstance();

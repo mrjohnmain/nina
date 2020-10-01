@@ -58,7 +58,8 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
             return view('nina::admin.calendar.appointment.edit')
                             ->with('title', 'Create Appointment')
-                            ->with('calendar', $calendar);
+                            ->with('calendar', $calendar)
+                            ->with('appointment', new Appointment());
         }
 
         abort(404);
@@ -104,10 +105,10 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($calendar = Calendar::find($calendar_id)) {
 
-            if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
+            if(!$calendar->authorised)
+                abort(403);
 
-                if(!$appointment->authorised)
-                    abort(403);
+            if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
 
                 return view('nina::admin.calendar.appointment.edit')
                                 ->with('title', 'Editing ' . $calendar->title)
@@ -129,10 +130,10 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($calendar = Calendar::find($calendar_id)) {
 
-            if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
+            if(!$calendar->authorised)
+                abort(403);
 
-                if(!$appointment->authorised)
-                    abort(403);
+            if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
 
                 if($appointment->update($request->all()))
                     return $this->sendSuccess('The Appointment has been updated');
@@ -154,10 +155,10 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($calendar = Calendar::find($calendar_id)) {
 
-            if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
+            if(!$calendar->authorised)
+                abort(403);
 
-                if(!$appointment->authorised)
-                    abort(403);
+            if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
 
                 $appointment->delete();
 

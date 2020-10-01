@@ -65,9 +65,10 @@ class FieldController extends \MrJohnMain\Nina\Http\Controllers\Controller
     public function create(Request $request, $form_id)
     {
         if($form = Form::find($form_id)) {
-            return view('nina::admin.form.field.create')
+            return view('nina::admin.form.field.edit')
                             ->with('title', 'Create Field')
-                            ->with('form', $form);
+                            ->with('form', $form)
+                            ->with('field', new FormField());
         }
 
         abort(404);

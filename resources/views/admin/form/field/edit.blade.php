@@ -20,7 +20,7 @@
 
             <label>Name</label>
 
-            {!! Form::text('name', $field->name, ['placeholder' => 'Name', 'class' => 'form-control' . ($field->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
+            {!! Form::text('name', $field->name, ['placeholder' => 'Name', 'class' => 'form-control ' . ($field->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
         </div>
 
@@ -28,7 +28,7 @@
 
             <label>Reference</label>
 
-            {!! Form::text('reference', $field->reference, ['placeholder' => 'Reference', 'class' => 'form-control' . ($field->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
+            {!! Form::text('reference', $field->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($field->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
         </div>
 
@@ -69,25 +69,19 @@
 
         <div class="row">
 
-            <div class="col-lg-6">
-
-                <div class="form-group">
-                    <label>
-                        {!! Form::hidden('numeric', 0) !!}
-                        {!! Form::checkbox('numeric', 1, $field->numeric, ['title' => 'Numeric', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Numeric', 'data-off' => 'Numeric', 'autocomplete' => 'off']) !!}
-                    </label>
-                </div>
+            <div class="col-lg-6 form-group">
+                <label>
+                    {!! Form::hidden('numeric', 0) !!}
+                    {!! Form::checkbox('numeric', 1, $field->numeric, ['title' => 'Numeric', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Numeric', 'data-off' => 'Numeric', 'autocomplete' => 'off']) !!}
+                </label>
 
             </div>
 
-            <div class="col-lg-6">
-
-                <div class="form-group text-right">
-                    <label>
-                        {!! Form::hidden('active', 0) !!}
-                        {!! Form::checkbox('active', 1, $field->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-                    </label>
-                </div>
+            <div class="col-lg-6 form-group right">
+                <label>
+                    {!! Form::hidden('active', 0) !!}
+                    {!! Form::checkbox('active', 1, $field->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                </label>
 
             </div>
 

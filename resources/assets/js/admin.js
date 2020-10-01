@@ -373,6 +373,8 @@ function observeAdmin() {
 
     autosize($('textarea'));
 
+    $('.admin-table').not('.dataTable').dataTable();
+
     $('select').not('.select-plain, .select-tags, .custom-select').chosen();
     $('select.custom-select').not('.select-plain, .select-tags').chosen({inherit_select_classes: true});
 

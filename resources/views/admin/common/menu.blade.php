@@ -97,7 +97,7 @@
 
                 <!-- Nav Item - Orders -->
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('admin.user.index') }}">
+                    <a class="nav-link" href="{{ route('admin.order.index') }}">
                         <i class="fas fa-fw fa-shopping-cart"></i>
                         <span>Orders</span>
                     </a>

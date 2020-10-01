@@ -7,7 +7,8 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
 
     protected $title;
 
-    protected $default_sort = 'name';
+    protected $default_sort_column = 'name';
+    protected $default_sort_direction = 'asc';
 
     /**
      * Show the record index.
@@ -17,7 +18,7 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
     public function index(Request $request) {
         return view('nina::admin..' . $this->getRouteName() . '.index')
                         ->with('title', \Str::plural($this->getCleanName()))
-                        ->with(\Str::plural($this->getVariableName()), forward_static_call([$this->getClassName(), 'orderBy'], $this->default_sort, 'asc')->get());
+                        ->with(\Str::plural($this->getVariableName()), forward_static_call([$this->getClassName(), 'orderBy'], $this->default_sort_column, $this->default_sort_direction)->get());
     }
 
     /**
@@ -28,7 +29,7 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
     public function list()
     {
         return view('nina::admin.' . $this->getRouteName() . '.list')
-                    ->with(\Str::plural($this->getVariableName()), forward_static_call([$this->getClassName(), 'orderBy'], $this->default_sort, 'asc')->get());
+                    ->with(\Str::plural($this->getVariableName()), forward_static_call([$this->getClassName(), 'orderBy'], $this->default_sort_column, $this->default_sort_direction)->get());
     }
 
     /**

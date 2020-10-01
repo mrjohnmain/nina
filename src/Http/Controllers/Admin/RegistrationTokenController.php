@@ -7,7 +7,7 @@ use MrJohnMain\Nina\Models\RegistrationToken;
 
 class RegistrationTokenController extends Controller
 {
-    protected $default_sort = 'email';
+    protected $default_sort_column = 'email';
 
     /**
      * Resend

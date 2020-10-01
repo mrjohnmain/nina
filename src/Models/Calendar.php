@@ -28,4 +28,12 @@ class Calendar extends Base
     public function activeAppointments() {
         return $this->appointments()->active();
     }
+
+    /*
+     * Check if authorised
+     * @return boolean
+     */
+    public function getAuthorisedAttribute() {
+        return \Auth::check() && (\Auth::id() == $this->user_id || \Auth::user()->isAdmin());
+    }
 }

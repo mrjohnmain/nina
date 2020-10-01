@@ -7,6 +7,9 @@ use MrJohnMain\Nina\Models\Order;
 
 class OrderController extends Controller
 {
+    protected $default_sort_column = 'ordered_at';
+    protected $default_sort_direction = 'desc';
+
     /**
      * Ship the order
      *

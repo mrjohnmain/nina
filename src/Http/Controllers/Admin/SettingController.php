@@ -7,7 +7,7 @@ use MrJohnMain\Nina\Models\Setting;
 
 class SettingController extends Controller
 {
-    protected $default_sort = 'key';
+    protected $default_sort_column = 'key';
 
     /**
      * Update the record

@@ -51,26 +51,31 @@
 
         </div>
 
-        <div class="form-group text-right">
-            <label>
-                {!! Form::hidden('recur_weekly', 0) !!}
-                {!! Form::checkbox('recur_weekly', 1, $appointment->recur_weekly, ['title' => 'Weekly', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Weekly', 'data-off' => 'Weekly', 'autocomplete' => 'off']) !!}
-            </label>
+        <div class="row">
+
+            <div class="col-sm-4 form-group">
+                <label>
+                    {!! Form::hidden('recur_weekly', 0) !!}
+                    {!! Form::checkbox('recur_weekly', 1, $appointment->recur_weekly, ['title' => 'Weekly', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Weekly', 'data-off' => 'Weekly', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
+            <div class="col-sm-4 form-group center">
+                <label>
+                    {!! Form::hidden('recur_monthly', 0) !!}
+                    {!! Form::checkbox('recur_monthly', 1, $appointment->recur_monthly, ['title' => 'Monthly', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Monthly', 'data-off' => 'Monthly', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
+            <div class="col-sm-4 form-group right">
+                <label>
+                    {!! Form::hidden('active', 0) !!}
+                    {!! Form::checkbox('active', 1, $appointment->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                </label>
+            </div>
+
         </div>
 
-        <div class="form-group text-right">
-            <label>
-                {!! Form::hidden('recur_monthly', 0) !!}
-                {!! Form::checkbox('recur_monthly', 1, $appointment->recur_monthly, ['title' => 'Monthly', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Monthly', 'data-off' => 'Monthly', 'autocomplete' => 'off']) !!}
-            </label>
-        </div>
-
-        <div class="form-group text-right">
-            <label>
-                {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, $appointment->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-            </label>
-        </div>
     </div>
     <div class="modal-footer">
 
