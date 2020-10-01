@@ -373,7 +373,8 @@ function observeAdmin() {
 
     autosize($('textarea'));
 
-    $('select').not('.select-plain, .select-tags').chosen({inherit_select_classes: true});
+    $('select').not('.select-plain, .select-tags, .custom-select').chosen();
+    $('select.custom-select').not('.select-plain, .select-tags').chosen({inherit_select_classes: true});
 
     $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
 

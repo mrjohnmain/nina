@@ -34,7 +34,9 @@
 
         <div class="form-group">
 
-            {!! Form::select('type', ['text' => 'Text', 'textarea' => 'Textarea', 'checkbox' => 'Checkbox'], $field->type, ['required' => 'required']) !!}
+            <label>Input Type</label>
+
+            {!! Form::select('type', ['text' => 'Text', 'textarea' => 'Textarea', 'checkbox' => 'Checkbox'], $field->type, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
