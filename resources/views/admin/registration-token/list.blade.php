@@ -30,7 +30,7 @@
                         <td>{{ $registration_token->created_at->format('d/m/Y H:i') }}</td>
                         <td>{{ $registration_token->expires_at->format('d/m/Y H:i') }}</td>
 
-                        <td>
+                        <td class="nobr">
                             <a href="{{ route('admin.registration-token.resend', [$registration_token->id]) }}" class="resend btn btn-xs btn-danger" title="Resend Registration Token">
                                 <i class="fa fa-redo"></i>
                             </a>

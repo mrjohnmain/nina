@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.form.update', $form->id], 'method' => 'put', 'class' => 'form-update ajax-form', 'data-load' => '.form-list']) !!}
+{!! Form::open(['route' => $form->exists ? ['admin.form.update', $form->id] : ['admin.form.store'], 'method' => ($form->exists ? 'put' : 'post'), 'class' => 'form-update ajax-form', 'data-load' => '.form-list']) !!}
 
     {!! Form::hidden('id', $form->id) !!}
 
@@ -24,23 +24,29 @@
                 </li>
             </ul>
 
-            <div class="tab-content">
+            <div class="tab-content reference-source-container">
 
                 <div class="tab-pane fade show active" id="form-edit" role="tabpanel" aria-labelledby="form-edit-tab">
 
                     <div class="form-group">
 
-                        {!! Form::text('name', $form->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+                        <label>Name</label>
+
+                        {!! Form::text('name', $form->name, ['placeholder' => 'Name', 'class' => 'form-control ' . ($form->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
                     </div>
 
                     <div class="form-group">
 
-                        {!! Form::text('reference', $form->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+                        <label>Reference</label>
+
+                        {!! Form::text('reference', $form->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($form->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
                     </div>
 
                     <div class="form-group">
+
+                        <label>Content</label>
 
                         {!! Form::textarea('content', $form->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
 
@@ -97,7 +103,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($form->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

@@ -133,11 +133,11 @@ class RegistrationToken extends Base
     }
 
     /**
-     * Get by code
-     * @param string $code Code
+     * Get by reference
+     * @param string $reference Reference
      * @return \MrJohnMain\Nina\Models\RegistrationToken
      */
-    public static function getByCode($code) {
-        return self::where('code', $code)->first();
+    public static function getByReference($reference) {
+        return self::where('reference', $reference)->first();
     }
 }

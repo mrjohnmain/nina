@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.page.update', $page->id], 'method' => 'put', 'class' => 'page-update ajax-form', 'data-load' => '.page-list']) !!}
+{!! Form::open(['route' => $page->exists ? ['admin.page.update', $page->id] : ['admin.page.store'], 'method' => ($page->exists ? 'put' : 'post'), 'class' => 'page-update ajax-form', 'data-load' => '.page-list']) !!}
 
     {!! Form::hidden('id', $page->id) !!}
 
@@ -11,21 +11,27 @@
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
-    <div class="modal-body">
+    <div class="modal-body reference-source-container">
 
         <div class="form-group">
 
-            {!! Form::text('name', $page->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+            <label>Title</label>
+
+            {!! Form::text('name', $page->name, ['placeholder' => 'Title', 'class' => 'form-control ' . ($page->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::text('reference', $page->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+            <label>Reference</label>
+
+            {!! Form::text('reference', $page->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($page->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
+
+            <label>Content</label>
 
             {!! Form::textarea('content', $page->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.page.image.media', $page->identifier)]) !!}
 
@@ -46,9 +52,14 @@
 
         </div>
 
-        <div class="form-text text-muted text-right">
-            Last updated on {{ $page->updated_at->format('d/m/Y') }}
-        </div>
+        @if($page->exists)
+
+            <div class="form-text text-muted text-right">
+                Last updated on {{ $page->updated_at->format('d/m/Y') }}
+            </div>
+
+        @endif
+
     </div>
     <div class="modal-footer">
 
@@ -56,7 +67,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($page->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

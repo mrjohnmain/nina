@@ -21,6 +21,16 @@ class UserObserver
         if($user->level < 2)
             $user->notifications = false;
     }
+    /**
+     * Handle the order "created" event.
+     *
+     * @param  \MrJohnMain\Nina\Models\User  $user
+     * @return void
+     */
+    public function created(User $user)
+    {
+        $user->notify(new \MrJohnMain\Nina\Notifications\User\Password());
+    }
 
     /**
      * Handle the user "saved" event.
@@ -30,6 +40,8 @@ class UserObserver
      */
     public function saved(User $user)
     {
+        $user->saveAddress(request());
+
         if($user->all_categories) {
             $user->categories()->detach();
         }

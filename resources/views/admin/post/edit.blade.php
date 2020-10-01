@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.post.update', $post->id], 'method' => 'put', 'class' => 'post-update ajax-form', 'data-load' => '.post-list']) !!}
+{!! Form::open(['route' => $post->exists ? ['admin.post.update', $post->id] : ['admin.post.store'], 'method' => ($post->exists ? 'put' : 'post'), 'class' => 'post-update ajax-form', 'data-load' => '.post-list']) !!}
 
     {!! Form::hidden('id', $post->id) !!}
 
@@ -11,32 +11,40 @@
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
-    <div class="modal-body">
+    <div class="modal-body reference-source-container">
 
         <div class="form-group">
 
-            {!! Form::text('name', $post->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+            <label>Title</label>
+
+            {!! Form::text('name', $post->name, ['placeholder' => 'Title', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::text('reference', $post->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+            <label>Reference</label>
+
+            {!! Form::text('reference', $post->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
+
+            <label>Publish Date</label>
 
             <div class="input-group date datepicker">
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                 </div>
-                {!! Form::text('published_at', $post->published_at ? $post->published_at->format('d/m/Y') : '', ['placeholder' => 'Publish Date', 'class' => 'form-control', 'required' => 'required']) !!}
+                {!! Form::text('published_at', $post->published_at ? $post->published_at->format('d/m/Y') : '', ['placeholder' => 'Publish Date', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
             </div>
 
         </div>
 
         <div class="form-group">
+
+            <label>Abstract</label>
 
             {!! Form::textarea('abstract', $post->abstract, ['placeholder' => 'Abstract', 'class' => 'form-control abstract', 'rows' => 1, 'cols' => null]) !!}
 
@@ -44,11 +52,15 @@
 
         <div class="form-group">
 
+            <label>Content</label>
+
             {!! Form::textarea('content', $post->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.post.image.media', $post->identifier)]) !!}
 
         </div>
 
         <div class="form-group category-container">
+
+            <label>Categories</label>
 
             <div class="category-list">
 
@@ -77,6 +89,8 @@
         </div>
 
         <div class="form-group tag-container">
+
+            <label>Tags</label>
 
             <div class="tag-list">
 
@@ -121,9 +135,14 @@
 
         </div>
 
-        <div class="form-text text-muted text-right">
-            Last updated on {{ $post->updated_at->format('d/m/Y') }}
-        </div>
+        @if($post->exists)
+
+            <div class="form-text text-muted text-right">
+                Last updated on {{ $post->updated_at->format('d/m/Y') }}
+            </div>
+
+        @endif
+
     </div>
     <div class="modal-footer">
 
@@ -131,7 +150,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($post->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

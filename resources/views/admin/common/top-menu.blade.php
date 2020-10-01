@@ -67,9 +67,9 @@
                 </a>
                 <!-- Dropdown - Orders -->
                 <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="new-order">
-                    <h6 class="dropdown-header">
+                    <label class="dropdown-header">
                         New Orders
-                    </h6>
+                    </label>
 
                     @foreach(\MrJohnMain\Nina\Models\Order::new()->ordered()->limit(10) as $order)
 
@@ -106,9 +106,9 @@
 
                 <!-- Dropdown - Help -->
                 <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="open-help">
-                    <h6 class="dropdown-header">
+                    <label class="dropdown-header">
                         Help Requests
-                    </h6>
+                    </label>
 
                     @foreach(\MrJohnMain\Nina\Models\Help::open()->ordered()->limit(10) as $help)
 

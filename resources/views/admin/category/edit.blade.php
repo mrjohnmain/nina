@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.category.update', $category->id], 'method' => 'put', 'class' => 'category-update ajax-form', 'data-load' => '.category-list']) !!}
+{!! Form::open(['route' => $category->exists ? ['admin.category.update', $category->id] : ['admin.category.store'], 'method' => ($category->exists ? 'put' : 'post'), 'class' => 'category-update ajax-form', 'data-load' => '.category-list']) !!}
 
     {!! Form::hidden('id', $category->id) !!}
 
@@ -11,27 +11,35 @@
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
-    <div class="modal-body">
+    <div class="modal-body reference-source-container">
 
         <div class="form-group">
 
-            {!! Form::text('name', $category->name, ['placeholder' => 'Name', 'class' => 'form-control']) !!}
+            <label>Name</label>
+
+            {!! Form::text('name', $category->name, ['placeholder' => 'Name', 'class' => 'form-control ' . ($category->exists ? '' : 'reference-source')]) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::text('reference', $category->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+            <label>Reference</label>
+
+            {!! Form::text('reference', $category->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($category->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::textarea('content', $category->content, ['placeholder' => 'Content', 'class' => 'form-control', 'rows' => 1, 'cols' => null]) !!}
+            <label>Content</label>
+
+            {!! Form::textarea('content', $category->content, ['placeholder' => 'Content', 'class' => 'form-control ' . ($category->exists ? '' : 'reference-generate'), 'rows' => 1, 'cols' => null]) !!}
 
         </div>
 
         <div class="form-group">
+
+            <label>Parent</label>
 
             {!! Form::select('parent_id', \MrJohnMain\Nina\Models\Category::orderBy('hierarchical_name', 'asc')->pluck('hierarchical_name', 'id'), $category->parent_id, ['placeholder' => 'Parent', 'class' => 'form-control']) !!}
 
@@ -78,9 +86,14 @@
 
         </div>
 
-        <div class="form-text text-muted text-right">
-            Last updated on {{ $category->updated_at->format('d/m/Y') }}
-        </div>
+        @if($category->exists)
+
+            <div class="form-text text-muted text-right">
+                Last updated on {{ $category->updated_at->format('d/m/Y') }}
+            </div>
+
+        @endif
+
     </div>
     <div class="modal-footer">
 
@@ -88,7 +101,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($category->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

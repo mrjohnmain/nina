@@ -254,3 +254,19 @@
 .list-nested .list-nested {
     padding-left: 1rem;
 }
+
+.chosen-container.custom-select {
+
+    background: none;
+    padding-right: 0;
+
+    .chosen-single {
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+
+    .chosen-drop {
+        left: -1px;
+    }
+}

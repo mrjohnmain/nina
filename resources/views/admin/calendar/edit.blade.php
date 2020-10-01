@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.calendar.update', $calendar->id], 'method' => 'put', 'class' => 'calendar-update ajax-form', 'data-load' => '.calendar-list']) !!}
+{!! Form::open(['route' => $calendar->exists ? ['admin.calendar.update', $calendar->id] : ['admin.calendar.store'], 'method' => ($calendar->exists ? 'put' : 'post'), 'class' => 'calendar-update ajax-form', 'data-load' => '.calendar-list']) !!}
 
     {!! Form::hidden('id', $calendar->id) !!}
 
@@ -26,21 +26,27 @@
 
             <div class="tab-content">
 
-                <div class="tab-pane fade show active" id="calendar-edit" role="tabpanel" aria-labelledby="calendar-edit-tab">
+                <div class="tab-pane fade show active reference-source-container" id="calendar-edit" role="tabpanel" aria-labelledby="calendar-edit-tab">
 
                     <div class="form-group">
 
-                        {!! Form::text('name', $calendar->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+                        <label>Name</label>
+
+                        {!! Form::text('name', $calendar->name, ['placeholder' => 'Name', 'class' => 'form-control ' . ($calendar->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
                     </div>
 
                     <div class="form-group">
 
-                        {!! Form::text('reference', $calendar->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+                        <label>Reference</label>
+
+                        {!! Form::text('reference', $calendar->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($calendar->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
                     </div>
 
                     <div class="form-group">
+
+                        <label>Content</label>
 
                         {!! Form::textarea('content', $calendar->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
 
@@ -122,7 +128,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($calendar->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

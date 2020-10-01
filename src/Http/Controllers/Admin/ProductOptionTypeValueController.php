@@ -2,10 +2,9 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
+use Illuminate\Http\Request;
 use MrJohnMain\Nina\Models\ProductOptionType;
 use MrJohnMain\Nina\Http\Requests\ProductOptionType as ProductOptionTypeRequest;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 
 class ProductOptionTypeValueController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {

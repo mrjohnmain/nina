@@ -1,4 +1,4 @@
-{!! Form::model($product, ['route' => ['admin.product.update', $product->id], 'method' => 'put', 'class' => 'product-update ajax-form', 'data-load' => '.product-list']) !!}
+{!! Form::open(['route' => $product->exists ? ['admin.product.update', $product->id] : ['admin.product.store'], 'method' => ($product->exists ? 'put' : 'post'), 'class' => 'product-update ajax-form', 'data-load' => '.product-list']) !!}
 
     {!! Form::hidden('id', $product->id) !!}
 
@@ -38,61 +38,57 @@
 
             <div class="tab-content">
 
-                <div class="tab-pane fade show active" id="product-details" role="tabpanel" aria-labelledby="product-detail-tab">
+                <div class="tab-pane fade show active reference-source-container" id="product-details" role="tabpanel" aria-labelledby="product-detail-tab">
 
-                    <div class="row">
+                    <div class="form-group">
 
-                        <div class="col-sm-12 form-group">
+                        <label>Name</label>
 
-                            {!! Form::text('name', $product->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
-
-                        </div>
+                        {!! Form::text('name', $product->name, ['placeholder' => 'Name', 'class' => 'form-control ' . ($product->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
                     </div>
 
-                    <div class="row">
+                    <div class="form-group">
 
-                        <div class="col-sm-12 form-group">
+                        <label>Reference</label>
 
-                            {!! Form::text('reference', $product->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
-
-                        </div>
+                        {!! Form::text('reference', $product->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($product->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
                     </div>
 
-                    <div class="row">
+                    <div class="form-group category-container">
 
-                        <div class="col-sm-12 form-group category-container">
+                        <label>Categories</label>
 
-                            <div class="category-list">
+                        <div class="category-list">
 
-                                @if($product->categories()->count())
+                            @if($product->categories()->count())
 
-                                    @foreach($product->categories as $category)
+                                @foreach($product->categories as $category)
 
-                                        @include('nina::admin.category.select', ['category' => $category, 'type' => 'product'])
+                                    @include('nina::admin.category.select', ['category' => $category, 'type' => 'product'])
 
-                                    @endforeach
+                                @endforeach
 
-                                @else
+                            @else
 
-                                    @include('nina::admin.category.select', ['category' => null, 'type' => 'product'])
+                                @include('nina::admin.category.select', ['category' => null, 'type' => 'product'])
 
-                                @endif
+                            @endif
 
-                            </div>
+                        </div>
 
-                            <div class="text-right margin-bottom">
+                        <div class="text-right margin-bottom">
 
-                                <button class="btn btn-secondary btn-sm category-add" data-url="{{ route('admin.category.select', 'product') }}">Add New Category</button>
-
-                            </div>
+                            <button class="btn btn-secondary btn-sm category-add" data-url="{{ route('admin.category.select', 'product') }}">Add New Category</button>
 
                         </div>
 
                     </div>
 
                     <div class="form-group tag-container">
+
+                        <label>Tags</label>
 
                         <div class="tag-list">
 
@@ -149,28 +145,28 @@
 
                     </div>
 
-                    <div class="clear">
+                    <div class="row">
 
-                        <div class="form-group float-right">
+                        <div class="form-group col-sm-4">
                             {!! Form::hidden('featured', 0) !!}
 
                             {!! Form::checkbox('featured', 1, $product->featured, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Featured', 'data-off' => 'Featured']) !!}
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group col-sm-4 center">
                             {!! Form::hidden('registered', 0) !!}
 
                             {!! Form::checkbox('registered', 1, $product->registered, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
 
                         </div>
 
-                    </div>
+                        <div class="form-group col-sm-4 right">
+                            {!! Form::hidden('active', 0) !!}
 
-                    <div class="form-group text-right">
-                        {!! Form::hidden('active', 0) !!}
+                            {!! Form::checkbox('active', 1, $product->active, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
 
-                        {!! Form::checkbox('active', 1, $product->active, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+                        </div>
 
                     </div>
 
@@ -180,11 +176,15 @@
 
                     <div class="form-group">
 
+                        <label>Abstract</label>
+
                         {!! Form::textarea('abstract', $product->abstract, ['placeholder' => 'Abstract', 'class' => 'form-control abstract', 'rows' => 1, 'cols' => null]) !!}
 
                     </div>
 
                     <div class="form-group">
+
+                        <label>Content</label>
 
                         {!! Form::textarea('content', $product->content, ['placeholder' => 'Content', 'class' => 'form-control editor-image', 'data-url' => route('admin.product.image.media', $product->identifier)]) !!}
 
@@ -243,7 +243,7 @@
                 <div class="tab-pane fade" id="product-images" role="tabpanel" aria-labelledby="product-image-tab">
 
                     <div class="dropzone">
-                        <div class="file-input file-input-image" data-url="{{ route('admin.product.image.store', $product->identifier) }}" data-type="product" data-id="{{ $product->identifier }}" data-existing="{{ route('admin.product.image.index', $product->id) }}"></div>
+                        <div class="file-input file-input-image" data-url="{{ route('admin.product.image.store', $product->identifier) }}" data-type="product" data-id="{{ $product->identifier }}" data-existing="{{ $product->exists ? route('admin.product.image.index', $product->id) : '' }}"></div>
                     </div>
 
                 </div>
@@ -251,7 +251,7 @@
                 <div class="tab-pane fade" id="product-files" role="tabpanel" aria-labelledby="product-file-tab">
 
                     <div class="dropzone">
-                        <div class="file-input file-input-file" data-url="{{ route('admin.product.file.store', $product->identifier) }}" data-type="product" data-id="{{ $product->identifier }}" data-existing="{{ route('admin.product.file.index', $product->id) }}"></div>
+                        <div class="file-input file-input-file" data-url="{{ route('admin.product.file.store', $product->identifier) }}" data-type="product" data-id="{{ $product->identifier }}" data-existing="{{ $product->exits ? route('admin.product.file.index', $product->id) : '' }}"></div>
                     </div>
 
                 </div>
@@ -268,7 +268,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Save', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($product->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

@@ -13,7 +13,7 @@ class Setting extends Base {
      * @return boolean
      */
     public function getTextAttribute() {
-        return $this->input_type == 'text';
+        return $this->type == 'text';
     }
 
     /*
@@ -21,7 +21,7 @@ class Setting extends Base {
      * @return boolean
      */
     public function getTextareaAttribute() {
-        return $this->input_type == 'textarea';
+        return $this->type == 'textarea';
     }
 
     /*
@@ -29,7 +29,7 @@ class Setting extends Base {
      * @return boolean
      */
     public function getCheckboxAttribute() {
-        return $this->input_type == 'checkbox';
+        return $this->type == 'checkbox';
     }
 
     /**

@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.setting.update', $setting->id], 'method' => 'put', 'class' => 'setting-update ajax-form', 'data-load' => '.setting-list']) !!}
+{!! Form::open(['route' => $setting->exists ? ['admin.setting.update', $setting->id] : ['admin.setting.store'], 'method' => ($setting->exists ? 'put' : 'post'), 'class' => 'setting-update ajax-form', 'data-load' => '.setting-list']) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
@@ -11,30 +11,59 @@
     </div>
     <div class="modal-body">
 
-        <h3>{{ $setting->key }} </h3>
+        @if($setting->exists)
 
-        <div class="form-group">
+            <h5>{{ $setting->key }} </h5>
 
-            @if($setting->textarea)
+            <div class="form-group">
 
-                {!! Form::textarea('value', $setting->value, ['class' => 'editor-minimal']) !!}
+                @if($setting->textarea)
 
-            @elseif($setting->checkbox)
+                    {!! Form::textarea('value', $setting->value, ['class' => 'editor-minimal']) !!}
 
-                <div class="checkbox">
-                    <label>
-                        {!! Form::hidden('value', false) !!}
-                        {!! Form::checkbox('value', 1, $setting->value) !!}
+                @elseif($setting->checkbox)
+
+                    <div class="checkbox">
+                        <label>
+                            {!! Form::hidden('value', false) !!}
+                            {!! Form::checkbox('value', 1, $setting->value) !!}
+                        </label>
+                    </div>
+
+                @else
+
+                    {!! Form::text('value', $setting->value, ['class' => 'form-control']) !!}
+
+                @endif
+
+            </div>
+
+        @else
+
+            <div class="form-group">
+
+                <label>Key</label>
+
+                {!! Form::text('key', '', ['placeholder' => 'Key', 'class' => 'form-control key', 'required' => 'required']) !!}
+
+            </div>
+
+            <div class="form-group center">
+                <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                    <label class="btn btn-secondary active">
+                        {!! Form::radio('type', 'text', true, ['autocomplete' => 'off']) !!} Text
+                    </label>
+                    <label class="btn btn-secondary">
+                        {!! Form::radio('type', 'textarea', false, ['autocomplete' => 'off']) !!} Rich Text
+                    </label>
+                    <label class="btn btn-secondary">
+                        {!! Form::radio('type', 'checkbox', false, ['autocomplete' => 'off']) !!} Checkbox
                     </label>
                 </div>
+            </div>
 
-            @else
+        @endif
 
-                {!! Form::text('value', $setting->value, ['class' => 'form-control']) !!}
-
-            @endif
-
-        </div>
     </div>
     <div class="modal-footer">
 
@@ -42,7 +71,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($setting->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

@@ -14,8 +14,6 @@ require('tinymce/jquery.tinymce');
 
 $().ready(function() {
 
-    $('select').not('.select-plain, .select-tags').chosen();
-
     $('.hover-collapse').hover(
         function() {
             $(this).find('.collapse').collapse('show');
@@ -52,8 +50,6 @@ $().ready(function() {
         if($(this).find('.modal-dialog').hasClass('full-width')) {
             $(this).find('.modal-dialog .full-width-toggle').html('&gt;&lt;');
         }
-
-        $(this).find('select').not('.select-plain, .select-tags').chosen();
     });
 
     /*
@@ -83,6 +79,15 @@ $().ready(function() {
         });
 
         return false;
+    });
+
+    /*
+     * Delete category
+     */
+    $('.modal').on('click', '.category-delete', function () {
+        confirmCallback('Are you sure you wish to remove this category?', ()=> {
+            $(this).parents('.category-select-container').remove();
+        });
     });
 
     /*
@@ -134,7 +139,7 @@ $().ready(function() {
         var container = $(this).parents('.product-attribute');
         var id = $(this).data('id');
 
-        confirmCallback('Are you sure you wish to remove this attribute?', function() {
+        confirmCallback('Are you sure you wish to remove this attribute?', ()=> {
             container.remove();
             parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_attribute_delete[]').addClass('product-attribute-delete-' + id).val(id));
             dirty = true;
@@ -151,7 +156,7 @@ $().ready(function() {
         var container = $(this).parents('.product-option');
         var id = $(this).data('id');
 
-        confirmCallback('Are you sure you wish to remove this option?', function() {
+        confirmCallback('Are you sure you wish to remove this option?', ()=> {
             container.remove();
             parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_option_delete[]').addClass('product-option-delete-' + id).val(id));
 
@@ -167,7 +172,7 @@ $().ready(function() {
     $('.modal').on('click', '.product-category-remove', function () {
         var container = $(this).parents('.product-category');
 
-        confirmCallback('Are you sure you wish to remove this category?', function() {
+        confirmCallback('Are you sure you wish to remove this category?', ()=> {
             container.remove();
             dirty = true;
         });
@@ -197,7 +202,7 @@ $().ready(function() {
         var container = $(this).parents('.product-option-type-value');
         var id = $(this).data('id');
 
-        confirmCallback('Are you sure you wish to remove this value?', function() {
+        confirmCallback('Are you sure you wish to remove this value?', ()=> {
             container.remove();
             parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_option_type_value_delete[]').addClass('product-option-type-value-delete-' + id).val(id));
 
@@ -368,9 +373,9 @@ function observeAdmin() {
 
     autosize($('textarea'));
 
-    $('select').not('.select-plain, .select-tags').chosen();
+    $('select').not('.select-plain, .select-tags').chosen({inherit_select_classes: true});
 
-    $('.toggle-switch').bootstrapToggle();
+    $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
 
     $('textarea.editor').each(function() {
         $(this).tinymce({

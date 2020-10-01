@@ -32,7 +32,7 @@ class AttributeController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         $product = is_numeric($id) ? \MrJohnMain\Nina\Models\Product::find($id) : null;
 
-        return view('nina::admin.product.attribute.create')
+        return view('nina::admin.product.attribute.edit')
                     ->with('product', $product)
                     ->with('product_attribute', new \MrJohnMain\Nina\Models\ProductAttribute())
                     ->with('index', $request->index ?: 0);

@@ -421,14 +421,14 @@ class Category extends Base
      * Parent relationship
      */
     public function parent() {
-        return $this->belongsTo(\MrJohnMain\Nina\Models\Category::class, 'parent_id');
+        return $this->belongsTo(Category::class, 'parent_id');
     }
 
     /**
      * Child relationship
      */
     public function children() {
-        return $this->hasMany(\MrJohnMain\Nina\Models\Category::class, 'parent_id');
+        return $this->hasMany(Category::class, 'parent_id');
     }
 
     /**

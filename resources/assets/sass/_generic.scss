@@ -119,3 +119,31 @@ ul, ol, dl {
     margin: 0;
     padding: 0;
 }
+
+.strong, .bold {
+    font-weight: bold;
+}
+
+.italic {
+    font-style: italic;
+}
+
+.nobr {
+    white-space: nowrap;
+}
+
+.btn-group-xs > .btn, .btn.btn-xs {
+    padding: 1px 5px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    border-radius: 3px;
+}
+
+.btn-group-toggle {
+
+    .btn-secondary:not(:disabled):not(.disabled):active, .btn-secondary:not(:disabled):not(.disabled).active, .show > .btn-secondary.dropdown-toggle {
+        background-color: $grey-200;
+        color: $black;
+    }
+
+}

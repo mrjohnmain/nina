@@ -32,7 +32,7 @@ class AddressController extends \MrJohnMain\Nina\Http\Controllers\Controller
     {
         if($user = \MrJohnMain\Nina\Models\User::find($id)) {
 
-            return view('nina::admin.user.address.create')
+            return view('nina::admin.user.address.edit')
                         ->with('user', $user)
                         ->with('address', new \MrJohnMain\Nina\Models\Address())
                         ->with('index', $request->index ?: 0);

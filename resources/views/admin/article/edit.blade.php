@@ -1,4 +1,4 @@
-{!! Form::model($article, ['route' => ['admin.article.update', $article->id], 'method' => 'put', 'class' => 'article-update ajax-form', 'data-load' => '.article-list']) !!}
+{!! Form::open(['route' => $article->exists ? ['admin.article.update', $article->id] : ['admin.article.store'], 'method' => ($article->exists ? 'put' : 'post'), 'class' => 'article-update ajax-form', 'data-load' => '.article-list']) !!}
 
     {!! Form::hidden('id', $article->id) !!}
 
@@ -32,32 +32,40 @@
 
             <div class="tab-content">
 
-                <div class="tab-pane fade show active" id="article-details" role="tabpanel" aria-labelledby="article-detail-tab">
+                <div class="tab-pane fade show active reference-source-generate" id="article-details" role="tabpanel" aria-labelledby="article-detail-tab">
 
                     <div class="form-group">
 
-                        {!! Form::text('name', $article->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+                        <label>Title</label>
+
+                        {!! Form::text('name', $article->name, ['placeholder' => 'Title', 'class' => 'form-control ' . ($article->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
                     </div>
 
                     <div class="form-group">
 
-                        {!! Form::text('reference', $article->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+                        <label>Reference</label>
+
+                        {!! Form::text('reference', $article->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($article->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
                     </div>
 
                     <div class="form-group">
+
+                        <label>Publish Date</label>
 
                         <div class="input-group date datepicker">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                             </div>
-                            {!! Form::text('published_at', $article->published_at ? $article->published_at->format('d/m/Y') : '', ['placeholder' => 'Publish Date', 'class' => 'form-control', 'required' => 'required']) !!}
+                            {!! Form::text('published_at', $article->published_at ? $article->published_at->format('d/m/Y') : '', ['placeholder' => 'Publish Date', 'class' => 'form-control ' . ($article->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
                         </div>
 
                     </div>
 
                     <div class="form-group category-container">
+
+                        <label>Categories</label>
 
                         <div class="category-list">
 
@@ -86,6 +94,8 @@
                     </div>
 
                     <div class="form-group tag-container">
+
+                        <label>Tags</label>
 
                         <div class="tag-list">
 
@@ -133,11 +143,15 @@
 
                     <div class="form-group">
 
+                        <label>Abstract</label>
+
                         {!! Form::textarea('abstract', $article->abstract, ['placeholder' => 'Abstract', 'class' => 'form-control abstract', 'rows' => 1, 'cols' => null]) !!}
 
                     </div>
 
                     <div class="form-group">
+
+                        <label>Content</label>
 
                         {!! Form::textarea('content', $article->content, ['placeholder' => 'Content', 'class' => 'form-control editor-image', 'data-url' => route('admin.article.image.media', $article->identifier)]) !!}
 
@@ -148,7 +162,7 @@
                 <div class="tab-pane fade" id="article-images" role="tabpanel" aria-labelledby="article-image-tab">
 
                     <div class="dropzone">
-                        <div class="file-input file-input-image" data-url="{{ route('admin.article.image.store', $article->identifier) }}" data-type="article" data-id="{{ $article->identifier }}" data-existing="{{ route('admin.article.image.index', $article->id) }}"></div>
+                        <div class="file-input file-input-image" data-url="{{ route('admin.article.image.store', $article->identifier) }}" data-type="article" data-id="{{ $article->identifier }}" data-existing="{{ $article->exists ? route('admin.article.image.index', $article->id) : '' }}"></div>
                     </div>
 
                 </div>
@@ -156,7 +170,7 @@
                 <div class="tab-pane fade" id="article-files" role="tabpanel" aria-labelledby="article-file-tab">
 
                     <div class="dropzone">
-                        <div class="file-input file-input-file" data-url="{{ route('admin.article.file.store', $article->identifier) }}" data-type="article" data-id="{{ $article->identifier }}" data-existing="{{ route('admin.article.file.index', $article->id) }}"></div>
+                        <div class="file-input file-input-file" data-url="{{ route('admin.article.file.store', $article->identifier) }}" data-type="article" data-id="{{ $article->identifier }}" data-existing="{{ $article->exists ? route('admin.article.file.index', $article->id) : '' }}"></div>
                     </div>
 
                 </div>
@@ -173,7 +187,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Save', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($article->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

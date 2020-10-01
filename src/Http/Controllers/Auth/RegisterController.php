@@ -52,8 +52,8 @@ class RegisterController extends Controller
     {
         $view = view()->exists('auth.register') ? view('auth.register') : view('nina::auth.register');
 
-        if($request->code) {
-            $registration_token = RegistrationToken::getByCode($request->code);
+        if($request->reference) {
+            $registration_token = RegistrationToken::getByReference($request->reference);
 
             if(!$registration_token)
                 return redirect()->route('home')->withError('Registration code not found');
@@ -83,23 +83,23 @@ class RegisterController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'code' => ['required', 'string', 'max:255'],
+            'reference' => ['required', 'string', 'max:255'],
         ]);
 
         $validator->after(function ($validator) use ($data) {
-            $registration_token = RegistrationToken::getByCode($data['code']);
+            $registration_token = RegistrationToken::getByReference($data['reference']);
 
             if(!$registration_token) {
-                $validator->errors()->add('code', 'Registration code not found');
+                $validator->errors()->add('reference', 'Registration code not found');
             }
             elseif(trim(strtolower($registration_token->email)) != trim(strtolower($data['email']))) {
-                $validator->errors()->add('code', 'The provided email address does not match the invitation');
+                $validator->errors()->add('reference', 'The provided email address does not match the invitation');
             }
             elseif($registration_token->used) {
-                $validator->errors()->add('code', 'That registration code has already been used');
+                $validator->errors()->add('reference', 'That registration code has already been used');
             }
             elseif($registration_token->expired) {
-                $validator->errors()->add('code', 'That registration code has expired');
+                $validator->errors()->add('reference', 'That registration code has expired');
             }
         });
 
@@ -114,7 +114,7 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        if($registration_token = RegistrationToken::getByCode($data['code'])) {
+        if($registration_token = RegistrationToken::getByReference($data['reference'])) {
 
             if($user = $registration_token->redeem($data['name'], $data['password'])) {
                 LogAccess::logSuccess($user, 'register');

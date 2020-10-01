@@ -19,6 +19,8 @@ class ImageableObserver
      */
     public function saved(Base $record)
     {
+        $record->saveImages(request());
+
         foreach(Image::where('type', $record->type)
                             ->where('imageable_identifier', $record->identifier)
                             ->whereNull('imageable_id')

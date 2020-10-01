@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.faq.update', $faq->id], 'method' => 'put', 'class' => 'faq-update ajax-form', 'data-load' => '.faq-list']) !!}
+{!! Form::open(['route' => $faq->exists ? ['admin.faq.update', $faq->id] : ['admin.faq.store'], 'method' => ($faq->exists ? 'put' : 'post'), 'class' => 'faq-update ajax-form', 'data-load' => '.faq-list']) !!}
 
     {!! Form::hidden('id', $faq->id) !!}
 
@@ -15,11 +15,15 @@
 
         <div class="form-group">
 
-            {!! Form::text('name', $faq->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+            <label>Title</label>
+
+            {!! Form::text('name', $faq->name, ['placeholder' => 'Title', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
+
+            <label>Content</label>
 
             {!! Form::textarea('content', $faq->content, ['placeholder' => 'Content', 'class' => 'form-control']) !!}
 
@@ -32,9 +36,14 @@
             </label>
         </div>
 
-        <div class="form-text text-muted text-right">
-            Last updated on {{ $faq->updated_at->format('d/m/Y') }}
-        </div>
+        @if($faq->exists)
+
+            <div class="form-text text-muted text-right">
+                Last updated on {{ $faq->updated_at->format('d/m/Y') }}
+            </div>
+
+        @endif
+
     </div>
     <div class="modal-footer">
 
@@ -42,7 +51,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($faq->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

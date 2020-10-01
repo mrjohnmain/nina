@@ -23,7 +23,25 @@
                 <tr href="{!! route('admin.setting.edit', $setting->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Click to edit setting">
                     <td>{{ $setting->key }}</td>
                     <td>{{ $setting->type }}</td>
-                    <td>{{ $setting->value }}</td>
+                    <td>
+
+                        @switch($setting->type)
+
+                            @case('checkbox')
+
+                                <i class="far fa{{ $setting->value ? '-check' : '' }}-square"></i>
+
+                                @break
+
+                            @case('text')
+                            @case('textarea')
+                            @default
+                        
+                                {{ $setting->value }}
+
+                        @endswitch
+
+                    </td>
                     <td>
                         <a href="{{ route('admin.setting.destroy', [$setting->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Setting" data-type="setting" data-load=".setting-list">
                             <i class="fa fa-trash"></i>

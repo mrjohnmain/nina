@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.product-attribute-type.update', $product_attribute_type->id], 'method' => 'put', 'class' => 'product-attribute-type-update ajax-form', 'data-load' => '.product-attribute-type-list']) !!}
+{!! Form::open(['route' => $product_attribute_type->exists ? ['admin.product-attribute-type.update', $product_attribute_type->id] : ['admin.product-attribute-type.store'], 'method' => ($product_attribute_type->exists ? 'put' : 'post'), 'class' => 'product-attribute-type-update ajax-form', 'data-load' => '.product-attribute-type-list']) !!}
 
     {!! Form::hidden('id', $product_attribute_type->id) !!}
 
@@ -15,17 +15,23 @@
 
         <div class="form-group">
 
+            <label>Name</label>
+
             {!! Form::text('name', $product_attribute_type->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
+            <label>Reference</label>
+
             {!! Form::text('reference', $product_attribute_type->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
+
+            <label>Content</label>
 
             {!! Form::textarea('content', $product_attribute_type->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
 
@@ -52,7 +58,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($product_attribute_type->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

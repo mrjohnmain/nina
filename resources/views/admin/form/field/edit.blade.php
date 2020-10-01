@@ -1,4 +1,12 @@
-{!! Form::open(['route' => ['admin.form.field.update', $form->id, $field->id], 'method' => 'put', 'class' => 'form-field-update ajax-form', 'data-load' => '.field-list']) !!}
+@if($field->exists)
+
+    {!! Form::open(['route' => ['admin.form.field.update', $form->id, $field->id], 'method' => 'put', 'class' => 'form-field-update ajax-form', 'data-load' => '.field-list']) !!}
+
+@else
+
+    {!! Form::open(['route' => ['admin.form.field.store', $form->id], 'method' => 'post', 'class' => 'form-field-update ajax-form', 'data-load' => '.field-list']) !!}
+
+@endif
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
@@ -6,27 +14,33 @@
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
-    <div class="modal-body">
+    <div class="modal-body reference-source-container">
 
         <div class="form-group">
 
-            {!! Form::text('name', $field->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+            <label>Name</label>
+
+            {!! Form::text('name', $field->name, ['placeholder' => 'Name', 'class' => 'form-control' . ($field->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::text('reference', $field->reference, ['placeholder' => 'Reference', 'class' => 'form-control reference-generate', 'required' => 'required']) !!}
+            <label>Reference</label>
+
+            {!! Form::text('reference', $field->reference, ['placeholder' => 'Reference', 'class' => 'form-control' . ($field->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::select('type', ['text' => 'Text', 'textarea' => 'Textarea', 'checkbox' => 'Checkbox'], $field->type, ['placeholder' => 'Input Type', 'class' => 'form-control', 'required' => 'required']) !!}
+            {!! Form::select('type', ['text' => 'Text', 'textarea' => 'Textarea', 'checkbox' => 'Checkbox'], $field->type, ['required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
+
+            <label>Placeholder</label>
 
             {!! Form::text('placeholder', $field->placeholder, ['placeholder' => 'Placeholder', 'class' => 'form-control']) !!}
 
@@ -34,25 +48,18 @@
 
         <div class="row">
 
-            <div class="col-lg-6">
-
-                <div class="form-group">
-                    <label>
-                        {!! Form::hidden('email', 0) !!}
-                        {!! Form::checkbox('email', 1, $field->email, ['title' => 'Email', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Email', 'data-off' => 'Email', 'autocomplete' => 'off']) !!}
-                    </label>
-                </div>
-
+            <div class="col-lg-6 form-group">
+                <label>
+                    {!! Form::hidden('email', 0) !!}
+                    {!! Form::checkbox('email', 1, $field->email, ['title' => 'Email', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Email', 'data-off' => 'Email', 'autocomplete' => 'off']) !!}
+                </label>
             </div>
 
-            <div class="col-lg-6">
-
-                <div class="form-group text-right">
-                    <label>
-                        {!! Form::hidden('required', 0) !!}
-                        {!! Form::checkbox('required', 1, $field->required, ['title' => 'Required', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Required', 'data-off' => 'Required', 'autocomplete' => 'off']) !!}
-                    </label>
-                </div>
+            <div class="col-lg-6 form-group right">
+                <label>
+                    {!! Form::hidden('required', 0) !!}
+                    {!! Form::checkbox('required', 1, $field->required, ['title' => 'Required', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Required', 'data-off' => 'Required', 'autocomplete' => 'off']) !!}
+                </label>
 
             </div>
 
@@ -91,7 +98,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($field->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

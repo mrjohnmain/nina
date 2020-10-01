@@ -2,19 +2,12 @@
 
     {!! Form::hidden('product_attribute_id[]', $product_attribute->id) !!}
 
-    <div class="row">
+    <div class="margin-bottom product-attribute-select-container input-group mb-3">
 
-        <div class="col-sm-12 form-group">
+        {!! Form::select('product_attribute_type_id[' . $product_attribute->id . ']', \MrJohnMain\Nina\Models\ProductAttributeType::active()->ordered()->get()->pluck('name', 'id'), $product_attribute->product_attribute_type_id, ['placeholder' => 'Type', 'class' => 'form-control custom-select', 'required' => 'required']) !!}
 
-            <div class="float-right">
-
-                <button class="btn btn-secondary btn-xs product-attribute-remove" data-id="{{ $product_attribute->id }}">x</button>
-
-            </div>
-
-            <label>Type</label>
-            {!! Form::select('product_attribute_type_id[' . $product_attribute->id . ']', \MrJohnMain\Nina\Models\ProductAttributeType::active()->ordered()->get()->pluck('name', 'id'), $product_attribute->product_attribute_type_id, ['placeholder' => 'Type', 'class' => 'form-control', 'required' => 'required']) !!}
-
+        <div class="input-group-append">
+            <button class="product-attribute-remove btn btn-outline-secondary bg-danger text-white" data-id="{{ $product_attribute->id }}"><i class="fa fa-trash"></i></button>
         </div>
 
     </div>

@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.currency.update', $currency->id], 'method' => 'put', 'class' => 'currency-update ajax-form', 'data-load' => '.currency-list']) !!}
+{!! Form::open(['route' => $currency->exists ? ['admin.currency.update', $currency->id] : ['admin.currency.store'], 'method' => ($currency->exists ? 'put' : 'post'), 'class' => 'currency-update ajax-form', 'data-load' => '.currency-list']) !!}
 
     {!! Form::hidden('id', $currency->id) !!
 
@@ -15,17 +15,23 @@
 
         <div class="form-group">
 
+            <label>Name</label>
+
             {!! Form::text('name', $currency->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
+            <label>Symbol</label>
+
             {!! Form::text('symbol', $currency->symbol, ['placeholder' => 'Symbol', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
+
+            <label>Exchange Rate</label>
 
             {!! Form::number('exchange_rate', $currency->exchange_rate, ['placeholder' => 'Exchange Rate', 'class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
 
@@ -44,7 +50,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($currency->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

@@ -56,7 +56,7 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
             if(!$calendar->authorised)
                 abort(403);
 
-            return view('nina::admin.calendar.appointment.create')
+            return view('nina::admin.calendar.appointment.edit')
                             ->with('title', 'Create Appointment')
                             ->with('calendar', $calendar);
         }

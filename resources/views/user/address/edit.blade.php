@@ -11,7 +11,7 @@
 
     <div class="tab-content">
 
-        <div class="tab-pane fade card show active" id="address-billing" role="tabpanel" aria-labelledby="address-billing-tab">
+        <div class="tab-pane fade show active" id="address-billing" role="tabpanel" aria-labelledby="address-billing-tab">
 
             <div class="card-body">
 

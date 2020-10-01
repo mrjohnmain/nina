@@ -2,19 +2,12 @@
 
     {!! Form::hidden('product_option_id[]', $product_option->id) !!}
 
-    <div class="row">
+    <div class="margin-bottom product-option-select-container input-group mb-3">
 
-        <div class="col-sm-12 form-group">
+        {!! Form::select('product_option_type_value_id[' . $product_option->id . ']', \MrJohnMain\Nina\Helpers\Product::optionTypeValues(), $product_option->product_option_type_value_id, ['placeholder' => 'Select...', 'class' => 'form-control custom-select', 'required' => 'required']) !!}
 
-            <div class="float-right">
-
-                <button class="btn btn-secondary btn-xs product-option-remove" data-id="{{ $product_option->id }}">x</button>
-
-            </div>
-
-            <label>Type</label>
-            {!! Form::select('product_option_type_value_id[' . $product_option->id . ']', \MrJohnMain\Nina\Helpers\Product::optionTypeValues(), $product_option->product_option_type_value_id, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
-
+        <div class="input-group-append">
+            <button class="product-option-remove btn btn-outline-secondary bg-danger text-white" data-id="{{ $product_option->id }}"><i class="fa fa-trash"></i></button>
         </div>
 
     </div>
@@ -57,7 +50,7 @@
         <div class="col-sm-12 form-group">
 
             <div class="dropzone">
-                <div class="file-input file-input-image" data-url="{{ route('admin.product.option.image.store', [$product->id, $product_option->id]) }}" data-type="product-option" data-id="{{ $product_option->id }}" data-existing="{{ route('admin.product.option.image.index', [$product->id, $product_option->id]) }}"></div>
+                <div class="file-input file-input-image" data-url="{{ route('admin.product.option.image.store', [$product->id, $product_option->id]) }}" data-type="product-option" data-id="{{ $product_option->id }}" data-existing="{{ ($product->exists && $product_option->exists) ? route('admin.product.option.image.index', [$product->id, $product_option->id]) : '' }}"></div>
             </div>
 
         </div>

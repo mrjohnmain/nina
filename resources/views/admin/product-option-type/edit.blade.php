@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.product-option-type.update', $product_option_type->id], 'method' => 'put', 'class' => 'product-option-type-update ajax-form', 'data-load' => '.product-option-type-list']) !!}
+{!! Form::open(['route' => $product_option_type->exists ? ['admin.product-option-type.update', $product_option_type->id] : ['admin.product-option-type.store'], 'method' => ($product_option_type->exists ? 'put' : 'post'), 'class' => 'product-option-type-update ajax-form', 'data-load' => '.product-option-type-list']) !!}
 
     {!! Form::hidden('id', $product_option_type->id) !!}
 
@@ -30,17 +30,23 @@
 
                     <div class="form-group">
 
+                        <label>Name</label>
+
                         {!! Form::text('name', $product_option_type->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
                     </div>
 
                     <div class="form-group">
 
+                        <label>Reference</label>
+
                         {!! Form::text('reference', $product_option_type->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
 
                     </div>
 
                     <div class="form-group">
+
+                        <label>Content</label>
 
                         {!! Form::textarea('content', $product_option_type->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
 
@@ -97,7 +103,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($product_option_type->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

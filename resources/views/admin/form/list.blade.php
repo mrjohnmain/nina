@@ -14,8 +14,9 @@
             </thead>
 
             @foreach($forms as $form)
+                
+                <tr href="{!! route('admin.form.edit', $form->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide" title="Click to edit Form">
 
-                <tr class="record-container">
                     <td>{{ $form->name }}</td>
                     <td>{{ $form->responses()->count() }}</td>
                     <td class="center" data-order="{{ $form->captcha ? 1 : '' }}"><i class="far fa-{{ $form->captcha ? 'check-' : '' }}square" title="{{ $form->captcha ? 'Use Captcha' : 'No Captcha' }}"></i></td>
@@ -23,9 +24,6 @@
                     <td class="narrow">
                         <a href="{{ route('admin.form.response.index', [$form->id]) }}" class="btn btn-xs btn-secondary modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Show Responses">
                             <i class="fa fa-reply-all"></i>
-                        </a>
-                        <a href="{{ route('admin.form.edit', [$form->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal-wide" title="Edit Form" data-type="form" data-load=".form-list">
-                            <i class="far fa-edit"></i>
                         </a>
                         <a href="{{ route('admin.form.destroy', [$form->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Form" data-type="form" data-load=".form-list">
                             <i class="fa fa-trash"></i>

@@ -1,4 +1,4 @@
-@if($text->isNotEmpty())
+@if($texts->isNotEmpty())
 
     <div class="table-responsive">
         <table class="table table-bordered admin-table">
@@ -20,7 +20,7 @@
             </tfoot>
             <tbody>
 
-                @foreach($text as $text_item)
+                @foreach($texts as $text_item)
 
                     <tr href="{!! route('admin.text.edit', $text_item->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide" title="Click to edit Text">
                         <td>{{ $text_item->name }}</td>

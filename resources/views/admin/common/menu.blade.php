@@ -185,7 +185,7 @@
                 <div class="bg-light-grey py-2 collapse-inner rounded">
                     {!! link_to_route('admin.product.index', 'Listing', [], ['class' => 'collapse-item active']) !!}
                     <div class="collapse-divider"></div>
-                    <h6 class="collapse-header">Components</h6>
+                    <label class="collapse-header">Components</label>
                     {!! link_to_route('admin.product-option-type.index', 'Option Types', [], ['class' => 'collapse-item']) !!}
                     {!! link_to_route('admin.product-attribute-type.index', 'Attribute Types', [], ['class' => 'collapse-item']) !!}
                 </div>

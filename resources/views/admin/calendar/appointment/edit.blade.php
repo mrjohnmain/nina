@@ -1,4 +1,13 @@
-{!! Form::open(['route' => ['admin.calendar.appointment.update', $calendar->id, $appointment->id], 'method' => 'put', 'class' => 'calendar-appointment-update ajax-form', 'data-load' => '.calendar-list']) !!}
+@if($appointment->exists)
+
+    {!! Form::open(['route' => ['admin.calendar.appointment.update', $calendar->id, $appointment->id], 'method' => 'put', 'class' => 'calendar-appointment-update ajax-form', 'data-load' => '.calendar-list']) !!}
+
+@else
+
+    {!! Form::open(['route' => ['admin.calendar.appointment.store', $calendar->id], 'method' => 'post', 'class' => 'calendar-appointment-update ajax-form', 'data-load' => '.calendar-list']) !!}
+
+
+@endif
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
@@ -69,7 +78,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($appointment->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

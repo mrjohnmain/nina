@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.text.update', $text->id], 'method' => 'put', 'class' => 'text-update ajax-form', 'data-load' => '.text-list']) !!}
+{!! Form::open(['route' => $text->exists ? ['admin.text.update', $text->id] : ['admin.text.store'], 'method' => ($text->exists ? 'put' : 'post'), 'class' => 'text-update ajax-form', 'data-load' => '.text-list']) !!}
 
     {!! Form::hidden('id', $text->id) !!}
 
@@ -11,21 +11,27 @@
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
-    <div class="modal-body">
+    <div class="modal-body reference-source-container">
 
         <div class="form-group">
 
-            {!! Form::text('name', $text->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+            <label>Name</label>
+
+            {!! Form::text('name', $text->name, ['placeholder' => 'Name', 'class' => 'form-control ' . ($text->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::text('reference', $text->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+            <label>Reference</label>
+
+            {!! Form::text('reference', $text->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($text->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
+
+            <label>Content</label>
 
             {!! Form::textarea('content', $text->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal', 'rows' => 1, 'cols' => null]) !!}
 
@@ -38,9 +44,14 @@
             </label>
         </div>
 
-        <div class="form-text text-muted text-right">
-            Last updated on {{ $text->updated_at->format('d/m/Y') }}
-        </div>
+        @if($text->exists)
+
+            <div class="form-text text-muted text-right">
+                Last updated on {{ $text->updated_at->format('d/m/Y') }}
+            </div>
+
+        @endif
+
     </div>
     <div class="modal-footer">
 
@@ -48,7 +59,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($text->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 

@@ -37,7 +37,7 @@ class OptionController extends \MrJohnMain\Nina\Http\Controllers\Controller
             $product->id = $id;
         }
 
-        return view('nina::admin.product.option.create')
+        return view('nina::admin.product.option.edit')
                     ->with('product', $product)
                     ->with('product_option', new \MrJohnMain\Nina\Models\ProductOption())
                     ->with('index', $request->index ?: 0);

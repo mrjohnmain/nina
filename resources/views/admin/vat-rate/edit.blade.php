@@ -1,4 +1,4 @@
-{!! Form::open(['route' => ['admin.vat-rate.update', $vat_rate->id], 'method' => 'put', 'class' => 'vat-rate-update ajax-form', 'data-load' => '.vat-rate-list']) !!}
+{!! Form::open(['route' => $vat_rate->exists ? ['admin.vat-rate.update', $vat_rate->id] : ['admin.vat-rate.store'], 'method' => ($vat_rate->exists ? 'put' : 'post'), 'class' => 'vat-rate-update ajax-form', 'data-load' => '.vat-rate-list']) !!}
 
     {!! Form::hidden('id', $vat_rate->id) !!
 
@@ -15,13 +15,17 @@
 
         <div class="form-group">
 
+            <label>Name</label>
+
             {!! Form::text('name', $vat_rate->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
         <div class="form-group">
 
-            {!! Form::number('value', $vat_rate->value, ['placeholder' => 'Value', 'class' => 'form-control', 'required' => 'required']) !!}
+            <label>Rate</label>
+
+            {!! Form::number('value', $vat_rate->value, ['placeholder' => 'Rate', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
@@ -38,7 +42,7 @@
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
-            {!! Form::submit('Update', ['class' => 'btn btn-md btn-primary']) !!}
+            {!! Form::submit($vat_rate->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 
         </div>
 
