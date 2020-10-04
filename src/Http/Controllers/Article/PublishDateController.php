@@ -1,6 +1,6 @@
 <?php
 
-namespace MrJohnMain\Nina\Http\Controllers\Post;
+namespace MrJohnMain\Nina\Http\Controllers\Article;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;

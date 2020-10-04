@@ -50,7 +50,7 @@
 
         @endforeach
 
-        {!! $posts->links() }}
+        {!! $posts->links() !!}
 
         @include('nina::common.embed.category.all', ['type' => 'post'])
 

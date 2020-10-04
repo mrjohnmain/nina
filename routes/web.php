@@ -290,12 +290,14 @@ Route::group(['middleware' => ['web']], function() {
                 Route::group(['middleware' => ['component:text']], function() {
 
                     Route::get('text/list', 'Admin\TextController@list')->name('text.list');
+                    Route::get('text/data', 'Admin\TextController@data')->name('text.data');
                     Route::resource('text', Admin\TextController::class);
                 });
 
                 Route::group(['middleware' => ['component:page']], function() {
 
                     Route::get('page/list', 'Admin\PageController@list')->name('page.list');
+                    Route::get('page/data', 'Admin\PageController@data')->name('page.data');
                     Route::resource('page', Admin\PageController::class);
 
                     Route::get('page/{id}/image/media', 'Admin\Page\ImageController@media')->name('page.image.media');
@@ -307,6 +309,7 @@ Route::group(['middleware' => ['web']], function() {
                 Route::group(['middleware' => ['component:post']], function() {
 
                     Route::get('post/list', 'Admin\PostController@list')->name('post.list');
+                    Route::get('post/data', 'Admin\PostController@data')->name('post.data');
                     Route::resource('post', Admin\PostController::class);
 
                     Route::get('post/{id}/image/media', 'Admin\Post\ImageController@media')->name('post.image.media');
@@ -318,6 +321,7 @@ Route::group(['middleware' => ['web']], function() {
                 Route::group(['middleware' => ['component:article']], function() {
 
                     Route::get('article/list', 'Admin\ArticleController@list')->name('article.list');
+                    Route::get('article/data', 'Admin\ArticleController@data')->name('article.data');
                     Route::resource('article', Admin\ArticleController::class);
 
                     Route::get('article/{id}/image/media', 'Admin\Article\ImageController@media')->name('article.image.media');
@@ -329,6 +333,7 @@ Route::group(['middleware' => ['web']], function() {
                 Route::group(['middleware' => ['component:faq']], function() {
 
                     Route::get('faq/list', 'Admin\FaqController@list')->name('faq.list');
+                    Route::get('faq/data', 'Admin\FaqController@data')->name('faq.data');
                     Route::post('faq/sort', 'Admin\FaqController@doSort')->name('faq.sort');
                     Route::resource('faq', Admin\FaqController::class);
 
@@ -338,6 +343,7 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('category/resync', 'Admin\CategoryController@resync')->name('category.resync');
                     Route::get('category/list', 'Admin\CategoryController@list')->name('category.list');
+                    Route::get('category/data', 'Admin\CategoryController@data')->name('category.data');
                     Route::get('category/sort', 'Admin\CategoryController@sort')->name('category.sort');
                     Route::get('category/select/{type}', 'Admin\CategoryController@select')->name('category.select');
                     Route::resource('category', Admin\CategoryController::class);
@@ -350,6 +356,7 @@ Route::group(['middleware' => ['web']], function() {
             Route::group(['middleware' => ['admin']], function() {
 
                 Route::get('user/list', 'Admin\UserController@list')->name('user.list');
+                Route::get('user/data', 'Admin\UserController@data')->name('user.data');
                 Route::resource('user', Admin\UserController::class);
 
                 Route::group(['middleware' => ['component:registration']], function() {
@@ -362,6 +369,7 @@ Route::group(['middleware' => ['web']], function() {
                 Route::group(['middleware' => ['component:calendar']], function() {
 
                     Route::get('calendar/list', 'Admin\CalendarController@list')->name('calendar.list');
+                    Route::get('calendar/data', 'Admin\CalendarController@data')->name('calendar.data');
                     Route::resource('calendar', Admin\CalendarController::class);
 
                     Route::get('calendar/{id}/appointment/list', 'Admin\Calendar\AppointmentController@list')->name('calendar.appointment.list');
@@ -372,6 +380,7 @@ Route::group(['middleware' => ['web']], function() {
                 Route::group(['middleware' => ['component:form']], function() {
 
                     Route::get('form/list', 'Admin\FormController@list')->name('form.list');
+                    Route::get('form/data', 'Admin\FormController@data')->name('form.data');
                     Route::resource('form', Admin\FormController::class);
 
                     Route::get('form/{id}/field/list', 'Admin\Form\FieldController@list')->name('form.field.list');
@@ -388,6 +397,8 @@ Route::group(['middleware' => ['web']], function() {
                 Route::group(['middleware' => ['component:product']], function() {
 
                     Route::get('product/list', 'Admin\ProductController@list')->name('product.list');
+                    Route::get('product/data', 'Admin\ProductController@data')->name('product.data');
+
                     Route::get('product-option-type/list', 'Admin\ProductOptionTypeController@list')->name('product-option-type.list');
                     Route::get('product-attribute-type/list', 'Admin\ProductAttributeTypeController@list')->name('product-attribute-type.list');
 
@@ -408,14 +419,18 @@ Route::group(['middleware' => ['web']], function() {
                 Route::group(['middleware' => ['component:commerce']], function() {
 
                     Route::get('vat-rate/list', 'Admin\VatRateController@list')->name('vat-rate.list');
+                    Route::get('vat-rate/data', 'Admin\VatRateController@data')->name('vat-rate.data');
                     Route::resource('vat-rate', Admin\VatRateController::class);
 
                     Route::get('currency/list', 'Admin\CurrencyController@list')->name('currency.list');
+                    Route::get('currency/data', 'Admin\CurrencyController@data')->name('currency.data');
                     Route::resource('currency', Admin\CurrencyController::class);
 
                     Route::get('order/{id}/ship', 'Admin\OrderController@ship')->name('order.ship');
                     Route::get('order/{id}/charge', 'Admin\OrderController@charge')->name('order.charge');
                     Route::get('order/{id}/cancel', 'Admin\OrderController@cancel')->name('order.cancel');
+                    Route::get('order/list', 'Admin\OrderController@list')->name('order.list');
+                    Route::get('order/data', 'Admin\OrderController@data')->name('order.data');
                     Route::get('order/{id}/payment/{payment_id}/refund', 'Admin\OrderController@cancel')->name('order.payment.refund');
                     Route::resource('order', Admin\OrderController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
                     Route::resource('order.payment', Admin\OrderController::class)->only(['index', 'show']);
@@ -423,6 +438,7 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('payment/{id}/charge', 'Admin\PaymentController@charge')->name('payment.charge');
                     Route::get('payment/{id}/refund', 'Admin\PaymentController@charge')->name('payment.refund');
                     Route::get('payment/list', 'Admin\PaymentController@list')->name('payment.list');
+                    Route::get('payment/data', 'Admin\PaymentController@data')->name('payment.data');
                     Route::resource('payment', Admin\PaymentController::class);
 
                 });
@@ -461,6 +477,4 @@ Route::group(['middleware' => ['web']], function() {
     });
 });
 
-
 Auth::routes();
-

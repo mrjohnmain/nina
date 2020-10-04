@@ -52,7 +52,7 @@
 
         @endforeach
 
-        {!! $products->links() }}
+        {!! $products->links() !!}
 
     </div>
 

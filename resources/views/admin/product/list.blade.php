@@ -1,58 +1,104 @@
 
-@if($products->isNotEmpty())
 
-    <div class="table-responsive">
-        <table class="table table-bordered admin-table" data-page-length="10">
-            <thead>
-                <tr>
-                    <th class="narrow"></th>
-                    <th>Name</th>
-                    <th>Category</th>
-                    <th class="narrow">Featured</th>
-                    <th class="narrow">Active</th>
-                    <th class="narrow" data-orderable="false"></th>
-                </tr>
-            </thead>
-            <tfoot>
-                <tr>
-                    <th></th>
-                    <th>Name</th>
-                    <th>Category</th>
-                    <th>Featured</th>
-                    <th>Active</th>
-                    <th></th>
-                </tr>
-            </tfoot>
-            <tbody>
 
-                @foreach($products as $product)
+<script>
 
-                    <tr href="{!! route('admin.product.edit', $product->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide" title="Click to edit product">
-                        <td data-order="{{ $product->name }}">
-                            {!! Html::image(route('product.thumbnail', $product->id), $product->name . ' Thumbnail', ['class' => 'product-thumbnail']) !!}
-                        </td>
+    $().ready(function() {
 
-                        <td>{{ $product->name }}</td>
-                        <td>{!! $product->categories->pluck('hierarchical_name')->implode('<br />') !!}</td>
-                        <td data-order="{{ $product->featured ? 1 : '' }}"><i class="far fa-{{ $product->featured ? 'check-' : '' }}square" title="{{ $product->active ? 'Featured' : 'Not Featured' }}"></i>
-                        </td>
-                        <td data-order="{{ $product->active ? 1 : '' }}"><i class="far fa-{{ $product->active ? 'check-' : '' }}square" title="{{ $product->active ? 'Active' : 'Inactive' }}"></i>
-                        </td>
-                        <td>
-                            <a href="{{ route('admin.product.destroy', [$product->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Product" data-type="product" data-load=".product-list">
-                                <i class="fa fa-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
+        $('.table-products').dataTable({
+            'autoWidth': false,
+            'processing': true,
+            'serverSide': true,
+            'stateSave': true,
+            'columns': [
+                {
+                    'data': 'thumbnail',
+                    'render': function(data, type, full) {
+                        if (type == 'display')  {
+                            return $('<img />').attr('src', data).attr('alt', data.name + ' Thumbnail').addClass('product-thumbnail')[0].outerHTML;
+                        }
 
-                @endforeach
+                        return full.name
+                    }
+                },
+                { 'data': 'name' },
+                {
+                    'data': 'categories',
+                    'render':  function(data, type, full) {
+                        if (type == 'display')  {
+                            return data.join('<br />');
+                        }
 
-            </tbody>
-        </table>
-    </div>
+                        return data.length ? data[0] : '';
+                    }
+                },
+                {
+                    'data': 'featured',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
 
-@else
+                        return data ? '1' : '';
+                    }
+                },
+                {
+                    'data': 'active',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
 
-    <div class="form-text text-muted">There are no products in the system</div>
+                        return data ? '1' : '';
+                    }
+                },
+                { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
+                    var icon = $('<button />').attr('href', '/admin/product/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
-@endif
+                    if(!data.can_delete) {
+                        icon.prop('disabled', true).attr('title', 'This product cannot be deleted');
+                    }
+
+                    return icon[0].outerHTML;
+                }}
+            ],
+            'createdRow': function( row, data, index ) {
+                if(data.can_edit) {
+                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/product/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                }
+            }
+        });
+
+    });
+
+</script>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-products" data-page-length="10" data-ajax="{{ route('admin.product.data') }}">
+        <thead>
+            <tr>
+                <th class="narrow"></th>
+                <th>Name</th>
+                <th>Category</th>
+                <th class="narrow">Featured</th>
+                <th class="narrow">Active</th>
+                <th class="narrow" data-orderable="false"></th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th></th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Featured</th>
+                <th>Active</th>
+                <th></th>
+            </tr>
+        </tfoot>
+        <tbody>
+
+        </tbody>
+    </table>
+</div>

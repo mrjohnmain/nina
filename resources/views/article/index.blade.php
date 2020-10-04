@@ -40,7 +40,7 @@
 
             @endforeach
 
-            {!! $articles->links() }}
+            {!! $articles->links() !!}
 
         </div>
 
