@@ -1,3 +1,5 @@
+{? $product_option_types = \MrJohnMain\Nina\Models\ProductOptionType::all() ?}
+
 <div class="table-responsive">
     <table class="table table-bordered admin-table">
         <thead>

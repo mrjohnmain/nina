@@ -1,4 +1,4 @@
-{!! Form::open(['route' => $product->exists ? ['admin.product.update', $product->id] : ['admin.product.store'], 'method' => ($product->exists ? 'put' : 'post'), 'class' => 'product-update ajax-form', 'data-load' => '.product-list']) !!}
+{!! Form::open(['route' => $product->exists ? ['admin.product.update', $product->id] : ['admin.product.store'], 'method' => ($product->exists ? 'put' : 'post'), 'class' => 'product-update ajax-form']) !!}
 
     {!! Form::hidden('id', $product->id) !!}
 

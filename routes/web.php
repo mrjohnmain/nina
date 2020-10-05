@@ -469,6 +469,7 @@ Route::group(['middleware' => ['web']], function() {
                 Route::resource('setting', Admin\SettingController::class);
 
                 Route::get('information/list', 'Admin\InformationController@list')->name('information.list');
+                Route::get('information/data', 'Admin\InformationController@data')->name('information.data');
                 Route::resource('information', Admin\InformationController::class);
 
             });

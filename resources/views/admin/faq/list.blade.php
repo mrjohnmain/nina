@@ -1,43 +1,64 @@
-@if($faqs->isNotEmpty())
+<script>
 
-    <div class="table-responsive">
-        <table class="table table-bordered admin-table">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th class="narrow">Active</th>
-                    <th class="narrow" data-orderable="false"></th>
-                </tr>
-            </thead>
-            <tfoot>
-                <tr>
-                    <th>Name</th>
-                    <th>Active</th>
-                    <th></th>
-                </tr>
-            </tfoot>
-            <tbody>
+    $().ready(function() {
 
-                @foreach($faqs as $faq)
+        $('.table-faq').dataTable({
+            'autoWidth': false,
+            'processing': true,
+            'serverSide': true,
+            'stateSave': true,
+            'columns': [
+                { 'data': 'name' },
+                {
+                    'data': 'active',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
 
-                    <tr href="{{ route('admin.faq.edit', [$faq->id]) }}" title="Click to view FAQ" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-wide">
-                        <td>{{ $faq->name }}</td>
-                        <td class="center"><i class="far fa-{{ $faq->active ? 'check-' : '' }}square" title="{{ $faq->active ? 'Active' : 'Inactive' }}"></i></td>
-                        <td>
-                            <a href="{{ route('admin.faq.destroy', [$faq->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Post" data-type="faq" data-load=".faq-list">
-                                <i class="fa fa-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
+                        return data ? '1' : '';
+                    }
+                },
+                { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
+                    var icon = $('<button />').attr('href', '/admin/faq/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
-                @endforeach
+                    if(!full.can_delete) {
+                        icon.prop('disabled', true).attr('title', 'This FAQ cannot be deleted');
+                    }
 
-            </tbody>
-        </table>
-    </div>
+                    return icon[0].outerHTML;
+                }}
+            ],
+            'createdRow': function( row, data, index ) {
+                if(data.can_edit) {
+                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/faq/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                }
+            }
+        });
 
-@else
+    });
 
-    <div class="form-text text-muted">There are no frequently asked questions in the system</div>
+</script>
 
-@endif
+<div class="table-responsive">
+    <table class="table table-bordered table-faq" data-page-length="10" data-ajax="{{ route('admin.faq.data') }}">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th class="narrow">Active</th>
+                <th class="narrow" data-orderable="false"></th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th>Name</th>
+                <th>Active</th>
+                <th></th>
+            </tr>
+        </tfoot>
+        <tbody>
+
+        </tbody>
+    </table>
+</div>

@@ -1,4 +1,4 @@
-{!! Form::open(['route' => $page->exists ? ['admin.page.update', $page->id] : ['admin.page.store'], 'method' => ($page->exists ? 'put' : 'post'), 'class' => 'page-update ajax-form', 'data-load' => '.page-list']) !!}
+{!! Form::open(['route' => $page->exists ? ['admin.page.update', $page->id] : ['admin.page.store'], 'method' => ($page->exists ? 'put' : 'post'), 'class' => 'page-update ajax-form']) !!}
 
     {!! Form::hidden('id', $page->id) !!}
 

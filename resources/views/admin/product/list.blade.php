@@ -1,6 +1,3 @@
-
-
-
 <script>
 
     $().ready(function() {
@@ -15,10 +12,10 @@
                     'data': 'thumbnail',
                     'render': function(data, type, full) {
                         if (type == 'display')  {
-                            return $('<img />').attr('src', data).attr('alt', data.name + ' Thumbnail').addClass('product-thumbnail')[0].outerHTML;
+                            return $('<img />').attr('src', data).attr('alt', full.name + ' Thumbnail').addClass('product-thumbnail').addClass(full.name)[0].outerHTML;
                         }
 
-                        return full.name
+                        return full.name;
                     }
                 },
                 { 'data': 'name' },
@@ -57,7 +54,7 @@
                 { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
                     var icon = $('<button />').attr('href', '/admin/product/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
-                    if(!data.can_delete) {
+                    if(!full.can_delete) {
                         icon.prop('disabled', true).attr('title', 'This product cannot be deleted');
                     }
 

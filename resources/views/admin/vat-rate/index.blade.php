@@ -1,13 +1,5 @@
 @extends('nina::layouts.admin')
 
-@section('sidebar-content')
-
-    <p>{!! Util::sidebar('vat-rate') !!}</p>
-
-    <p>{!! Text::embed('vat-rate-index') !!}</p>
-
-@endsection
-
 @section('sidebar-actions')
 
     <ul class="list-unstyled">

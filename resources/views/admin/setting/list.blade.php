@@ -1,3 +1,5 @@
+{? $settings = \MrJohnMain\Nina\Models\Setting::all() ?}
+
 <div class="table-responsive">
     <table class="table table-bordered admin-table">
         <thead>

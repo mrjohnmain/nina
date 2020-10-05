@@ -1,3 +1,5 @@
+{? $registration_tokens = \MrJohnMain\Nina\Models\RegistrationToken::orderBy($default_sort_column, $default_sort_direction)->get() ?}
+
 @if($registration_tokens->isNotEmpty())
 
     <div class="table-responsive">

@@ -37,7 +37,7 @@
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                 </div>
-                {!! Form::text('published_at', $post->published_at ? $post->published_at->format('d/m/Y') : '', ['placeholder' => 'Publish Date', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
+                {!! Form::text('published_at', $post->published_at ? $post->published_at->format('d/m/Y') : now()->format('d/m/Y'), ['placeholder' => 'Publish Date', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
             </div>
 
         </div>

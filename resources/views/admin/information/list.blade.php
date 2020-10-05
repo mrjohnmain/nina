@@ -1,5 +1,49 @@
+<script>
+
+    $().ready(function() {
+
+        $('.table-information').dataTable({
+            'autoWidth': false,
+            'processing': true,
+            'serverSide': true,
+            'stateSave': true,
+            'columns': [
+                { 'data': 'name' },
+                { 'data': 'reference' },
+                {
+                    'data': 'active',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
+
+                        return data ? '1' : '';
+                    }
+                },
+                { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
+                    var icon = $('<button />').attr('href', '/admin/information/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
+
+                    if(!full.can_delete) {
+                        icon.prop('disabled', true).attr('title', 'This information cannot be deleted');
+                    }
+
+                    return icon[0].outerHTML;
+                }}
+            ],
+            'createdRow': function( row, data, index ) {
+                if(data.can_edit) {
+                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/information/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                }
+            }
+        });
+
+    });
+
+</script>
+
 <div class="table-responsive">
-    <table class="table table-bordered admin-table">
+    <table class="table table-bordered table-information" data-page-length="10" data-ajax="{{ route('admin.information.data') }}">
         <thead>
             <tr>
                 <th>Name</th>
@@ -17,22 +61,6 @@
             </tr>
         </tfoot>
         <tbody>
-
-            @foreach($information as $information_item)
-
-                <tr href="{!! route('admin.information.edit', $information_item->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide" title="Click to edit Information">
-                    <td>{{ $information_item->name }}</td>
-                    <td>{{ $information_item->reference }}</td>
-                    <td class="center" data-order="{{ $information_item->active ? 1 : '' }}"><i class="far fa-{{ $information_item->active ? 'check-' : '' }}square" title="{{ $information_item->active ? 'Active' : 'Inactive' }}"></i>
-                    </td>
-                    <td>
-                        <a href="{{ route('admin.information.destroy', [$information_item->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Information" data-type="information" data-load=".information-list">
-                            <i class="fa fa-trash"></i>
-                        </a>
-                    </td>
-                </tr>
-
-            @endforeach
 
         </tbody>
     </table>

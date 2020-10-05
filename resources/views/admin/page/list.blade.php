@@ -1,50 +1,92 @@
-@if($pages->isNotEmpty())
+<script>
 
-    <div class="table-responsive">
-        <table class="table table-bordered admin-table">
-            <thead>
-                <tr>
-                    <th>Title</th>
-                    <th>Reference</th>
-                    <th>Edited</th>
-                    <th class="narrow">Active</th>
-                    <th class="narrow" data-orderable="false"></th>
-                </tr>
-            </thead>
-            <tfoot>
-                <tr>
-                    <th>Title</th>
-                    <th>Reference</th>
-                    <th>Edited</th>
-                    <th>Active</th>
-                    <th></th>
-                </tr>
-            </tfoot>
-            <tbody>
+    $().ready(function() {
 
-                @foreach($pages as $page)
+        $('.table-pages').dataTable({
+            'autoWidth': false,
+            'processing': true,
+            'serverSide': true,
+            'stateSave': true,
+            'columns': [
+                { 'data': 'name' },
+                { 'data': 'reference' },
+                {
+                    'data': 'updated_at',
+                    'render': function(data, type, full) {
+                        if (type == 'display')  {
+                            return moment(data).format('DD/MM/YYYY HH:mm'); ;
+                        }
 
-                    <tr href="{{ route('admin.page.edit', [$page->id]) }}" title="Click to view page" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-wide">
-                        <td>{{ $page->name }}</td>
-                        <td>{{ $page->reference }}</td>
-                        <td>{{ $page->updated_at->format('d/m/Y H:i') }}</td>
-                        <td class="center" data-order="{{ $page->active ? 1 : '' }}"><i class="far fa-{{ $page->active ? 'check-' : '' }}square" title="{{ $page->active ? 'Active' : 'Inactive' }}"></i>
-                        </td>
-                        <td>
-                            <a href="{{ route('admin.page.destroy', [$page->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Page" data-type="page" data-load=".page-list">
-                                <i class="fa fa-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
+                        return data;
+                    }
+                },
+                {
+                    'data': 'registered',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
 
-                @endforeach
+                        return data ? '1' : '';
+                    }
+                },
+                {
+                    'data': 'active',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
 
-            </tbody>
-        </table>
-    </div>
+                        return data ? '1' : '';
+                    }
+                },
+                { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
+                    var icon = $('<button />').attr('href', '/admin/page/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
-@else
+                    if(!full.can_delete) {
+                        icon.prop('disabled', true).attr('title', 'This page cannot be deleted');
+                    }
 
-    <div class="form-text text-muted">There are no pages in the system</div>
+                    return icon[0].outerHTML;
+                }}
+            ],
+            'createdRow': function( row, data, index ) {
+                if(data.can_edit) {
+                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/page/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                }
+            }
+        });
 
-@endif
+    });
+
+</script>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-pages" data-page-length="10" data-ajax="{{ route('admin.page.data') }}">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Reference</th>
+                <th>Edited</th>
+                <th class="narrow">Registered</th>
+                <th class="narrow">Active</th>
+                <th class="narrow" data-orderable="false"></th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th>Title</th>
+                <th>Reference</th>
+                <th>Edited</th>
+                <th>Registered</th>
+                <th>Active</th>
+                <th></th>
+            </tr>
+        </tfoot>
+        <tbody>
+
+        </tbody>
+    </table>
+</div>

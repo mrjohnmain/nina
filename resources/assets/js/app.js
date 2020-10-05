@@ -31,7 +31,7 @@ import PNotifyButtons from 'pnotify/dist/es/PNotifyButtons';
 import PNotifyCallbacks from 'pnotify/dist/es/PNotifyCallbacks';
 import PNotifyConfirm from 'pnotify/dist/es/PNotifyConfirm';
 
-window.Vue = require('vue');
+//window.Vue = require('vue');
 
 PNotify.defaults.width = '360px;';
 PNotify.defaults.styling = 'bootstrap4';
@@ -204,6 +204,11 @@ $().ready(function() {
                     is_clicked = false;
 
                     form.parents('.modal').modal('hide');
+
+                    try {
+                        $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
+                    }
+                    catch(e) {}
 
                     if(form.data('load')) {
                         $.each(form.data('load').split(' '), function(index, selector) {

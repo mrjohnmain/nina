@@ -1,11 +1,5 @@
 @extends('nina::layouts.admin')
 
-@section('sidebar-content')
-
-    <p>{!! \MrJohnMain\Nina\Library\Util::sidebar('payment') !!}</p>
-
-@endsection
-
 @section('content')
 
     <div class="card">

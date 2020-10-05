@@ -1,3 +1,5 @@
+{? $currencies = \MrJohnMain\Nina\Models\Currency::all() ?}
+
 @if($currencies->isNotEmpty())
 
     <div class="table-responsive">

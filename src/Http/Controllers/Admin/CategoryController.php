@@ -8,6 +8,29 @@ use MrJohnMain\Nina\Models\Category;
 class CategoryController extends Controller
 {
     /**
+     * Get query for datatables selection
+     * @return \Collection
+     */
+    protected function query() {
+        return Category::select('categories.*')
+                            ->leftJoin('categories as parent_category', 'parent_category.id', '=', 'categories.parent_id');
+    }
+
+    /**
+     * Get datatables
+     * @return \Collection
+     */
+    public function data(Request $request) {
+        return $this->datatables()
+                        ->addColumn('parent', function($category) {
+                            return $category->parent ? $category->parent->hierarchical_name : '';
+                        })
+                        ->orderColumn('parent', function ($query, $order) {
+                             $query->orderBy('parent_category.hierarchical_name', $order);
+                        })
+                        ->toJson();
+    }
+    /**
      * Display selector
      *
      * @return \Illuminate\Contracts\Support\Renderable

@@ -1,3 +1,5 @@
+{? $users = \MrJohnMain\Nina\Models\User::orderBy($default_sort_column, $default_sort_direction)->get() ?}
+
 <div class="table-responsive">
     <table class="table table-bordered admin-table">
 

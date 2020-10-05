@@ -18,7 +18,7 @@
 
         <div class="card-body">
 
-            <div class="product-list" data-url="{{ route('admin.product.list') }}">
+            <div class="product-list">
 
                 @include('nina::admin.product.list')
 

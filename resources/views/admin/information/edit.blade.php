@@ -1,4 +1,4 @@
-{!! Form::open(['route' => $information->exists ? ['admin.information.update', $information->id] : ['admin.information.store'], 'method' => ($information->exists ? 'put' : 'post'), 'class' => 'information-update ajax-form', 'data-load' => '.information-list']) !!}
+{!! Form::open(['route' => $information->exists ? ['admin.information.update', $information->id] : ['admin.information.store'], 'method' => ($information->exists ? 'put' : 'post'), 'class' => 'information-update ajax-form']) !!}
 
     {!! Form::hidden('id', $information->id) !!}
 

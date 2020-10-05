@@ -1,4 +1,4 @@
-{!! Form::open(['route' => $article->exists ? ['admin.article.update', $article->id] : ['admin.article.store'], 'method' => ($article->exists ? 'put' : 'post'), 'class' => 'article-update ajax-form', 'data-load' => '.article-list']) !!}
+{!! Form::open(['route' => $article->exists ? ['admin.article.update', $article->id] : ['admin.article.store'], 'method' => ($article->exists ? 'put' : 'post'), 'class' => 'article-update ajax-form']) !!}
 
     {!! Form::hidden('id', $article->id) !!}
 
@@ -32,7 +32,7 @@
 
             <div class="tab-content">
 
-                <div class="tab-pane fade show active reference-source-generate" id="article-details" role="tabpanel" aria-labelledby="article-detail-tab">
+                <div class="tab-pane fade show active reference-source-container" id="article-details" role="tabpanel" aria-labelledby="article-detail-tab">
 
                     <div class="form-group">
 
@@ -58,7 +58,7 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                             </div>
-                            {!! Form::text('published_at', $article->published_at ? $article->published_at->format('d/m/Y') : '', ['placeholder' => 'Publish Date', 'class' => 'form-control ' . ($article->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
+                            {!! Form::text('published_at', $article->published_at ? $article->published_at->format('d/m/Y') : now()->format('d/m/Y'), ['placeholder' => 'Publish Date', 'class' => 'form-control ' . ($article->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
                         </div>
 
                     </div>

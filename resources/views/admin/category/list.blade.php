@@ -1,52 +1,83 @@
-@if($categories->isNotEmpty())
+<script>
 
-    <div class="table-responsive">
-        <table class="table table-bordered admin-table">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Reference</th>
-                    <th>Parents</th>
-                    <th class="narrow">Registered</th>
-                    <th class="narrow">Active</th>
-                    <th class="narrow" data-orderable="false"></th>
-                </tr>
-            </thead>
-            <tfoot>
-                <tr>
-                    <th>Name</th>
-                    <th>Reference</th>
-                    <th>Parents</th>
-                    <th>Registered</th>
-                    <th>Active</th>
-                    <th></th>
-                </tr>
-            </tfoot>
-            <tbody>
+    $().ready(function() {
 
-                @foreach($categories as $category)
+        $('.table-categories').dataTable({
+            'autoWidth': false,
+            'processing': true,
+            'serverSide': true,
+            'stateSave': true,
+            'columns': [
+                { 'data': 'name' },
+                { 'data': 'reference' },
+                { 'data': 'parent' },
+                {
+                    'data': 'registered',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
 
-                    <tr href="{{ route('admin.category.edit', [$category->id]) }}" title="Click to view category" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-wide">
-                        <td>{{ $category->name }}</td>
-                        <td>{{ $category->reference }}</td>
-                        <td>{{ $category->parents->pluck('name')->implode(' | ') }}</td>
-                        <td class="center" data-order="{{ $category->registered ? 1 : '' }}"><i class="far fa-{{ $category->registered ? 'check-' : '' }}square" title="{{ $category->registered ? 'Registered Users' : 'All Users' }}"></i></td>
-                        <td class="center" data-order="{{ $category->active ? 1 : '' }}"><i class="far fa-{{ $category->active ? 'check-' : '' }}square" title="{{ $category->active ? 'Active' : 'Inactive' }}"></i></td>
-                        <td>
-                            <a href="{{ route('admin.category.destroy', [$category->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Post" data-type="category" data-load=".category-list">
-                                <i class="fa fa-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
+                        return data ? '1' : '';
+                    }
+                },
+                {
+                    'data': 'active',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
 
-                @endforeach
+                        return data ? '1' : '';
+                    }
+                },
+                { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
+                    var icon = $('<button />').attr('href', '/admin/category/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
-            </tbody>
-        </table>
-    </div>
+                    if(!full.can_delete) {
+                        icon.prop('disabled', true).attr('title', 'This category cannot be deleted');
+                    }
 
-@else
+                    return icon[0].outerHTML;
+                }}
+            ],
+            'createdRow': function( row, data, index ) {
+                if(data.can_edit) {
+                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/category/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                }
+            }
+        });
 
-    <div class="form-text text-muted">There are no categories in the system</div>
+    });
 
-@endif
+</script>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-categories" data-page-length="10" data-ajax="{{ route('admin.category.data') }}">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Reference</th>
+                <th>Parents</th>
+                <th class="narrow">Registered</th>
+                <th class="narrow">Active</th>
+                <th class="narrow" data-orderable="false"></th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th>Name</th>
+                <th>Reference</th>
+                <th>Parents</th>
+                <th>Registered</th>
+                <th>Active</th>
+                <th></th>
+            </tr>
+        </tfoot>
+        <tbody>
+
+        </tbody>
+    </table>
+</div>

@@ -1,3 +1,5 @@
+{? $vat_rates = \MrJohnMain\Nina\Models\VatRate::all() ?}
+
 @if($vat_rates->isNotEmpty())
 
     <div class="table-responsive">

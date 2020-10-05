@@ -1,3 +1,5 @@
+{? $calendars = \MrJohnMain\Nina\Models\Calendar::all() ?}
+
 @if($calendars->isNotEmpty())
 
     <div class="table-responsive">

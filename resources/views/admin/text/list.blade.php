@@ -1,47 +1,67 @@
-@if($texts->isNotEmpty())
+<script>
 
-    <div class="table-responsive">
-        <table class="table table-bordered admin-table">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Reference</th>
-                    <th class="narrow">Active</th>
-                    <th class="narrow" data-orderable="false"></th>
-                </tr>
-            </thead>
-            <tfoot>
-                <tr>
-                    <th>Name</th>
-                    <th>Reference</th>
-                    <th>Active</th>
-                    <th></th>
-                </tr>
-            </tfoot>
-            <tbody>
+    $().ready(function() {
 
-                @foreach($texts as $text_item)
+        $('.table-text').dataTable({
+            'autoWidth': false,
+            'processing': true,
+            'serverSide': true,
+            'stateSave': true,
+            'columns': [
+                { 'data': 'name' },
+                { 'data': 'reference' },
+                {
+                    'data': 'active',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
 
-                    <tr href="{!! route('admin.text.edit', $text_item->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide" title="Click to edit Text">
-                        <td>{{ $text_item->name }}</td>
-                        <td>{{ $text_item->reference }}</td>
-                        <td class="center" data-order="{{ $text_item->active ? 1 : '' }}"><i class="far fa-{{ $text_item->active ? 'check-' : '' }}square" title="{{ $text_item->active ? 'Active' : 'Inactive' }}"></i>
-                        </td>
-                        <td>
-                            <a href="{{ route('admin.text.destroy', [$text_item->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Text" data-type="text" data-load=".text-list">
-                                <i class="fa fa-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
+                        return data ? '1' : '';
+                    }
+                },
+                { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
+                    var icon = $('<button />').attr('href', '/admin/text/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
-                @endforeach
+                    if(!full.can_delete) {
+                        icon.prop('disabled', true).attr('title', 'This text cannot be deleted');
+                    }
 
-            </tbody>
-        </table>
-    </div>
+                    return icon[0].outerHTML;
+                }}
+            ],
+            'createdRow': function( row, data, index ) {
+                if(data.can_edit) {
+                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/text/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                }
+            }
+        });
 
-@else
+    });
 
-    <div class="form-text text-muted">There is no site text in the system</div>
+</script>
 
-@endif
+<div class="table-responsive">
+    <table class="table table-bordered table-text" data-page-length="10" data-ajax="{{ route('admin.text.data') }}">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Reference</th>
+                <th class="narrow">Active</th>
+                <th class="narrow" data-orderable="false"></th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th>Name</th>
+                <th>Reference</th>
+                <th>Active</th>
+                <th></th>
+            </tr>
+        </tfoot>
+        <tbody>
+
+        </tbody>
+    </table>
+</div>

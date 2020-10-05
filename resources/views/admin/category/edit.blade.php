@@ -1,4 +1,4 @@
-{!! Form::open(['route' => $category->exists ? ['admin.category.update', $category->id] : ['admin.category.store'], 'method' => ($category->exists ? 'put' : 'post'), 'class' => 'category-update ajax-form', 'data-load' => '.category-list']) !!}
+{!! Form::open(['route' => $category->exists ? ['admin.category.update', $category->id] : ['admin.category.store'], 'method' => ($category->exists ? 'put' : 'post'), 'class' => 'category-update ajax-form']) !!}
 
     {!! Form::hidden('id', $category->id) !!}
 

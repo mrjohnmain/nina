@@ -1,52 +1,107 @@
-@if($articles->isNotEmpty())
+<script>
 
-    <div class="table-responsive">
-        <table class="table table-bordered admin-table">
-            <thead>
-                <tr>
-                    <th>Title</th>
-                    <th>Reference</th>
-                    <th>Publish</th>
-                    <th class="narrow">Registered</th>
-                    <th class="narrow">Active</th>
-                    <th class="narrow" data-orderable="false"></th>
-                </tr>
-            </thead>
-            <tfoot>
-                <tr>
-                    <th>Title</th>
-                    <th>Reference</th>
-                    <th>Publish</th>
-                    <th>Registered</th>
-                    <th>Active</th>
-                    <th class="narrow"></th>
-                </tr>
-            </tfoot>
-            <tbody>
+    $().ready(function() {
 
-                @foreach($articles as $article)
+        $('.table-articles').dataTable({
+            'autoWidth': false,
+            'processing': true,
+            'serverSide': true,
+            'stateSave': true,
+            'columns': [
+                { 'data': 'name' },
+                { 'data': 'reference' },
+                {
+                    'data': 'updated_at',
+                    'render': function(data, type, full) {
+                        if (type == 'display')  {
+                            return moment(data).format('DD/MM/YYYY HH:mm'); ;
+                        }
 
-                    <tr href="{{ route('admin.article.edit', [$article->id]) }}" title="Click to view article" class="modal-toggle" data-toggle="modal" data-target="#remote-modal-wide">
-                        <td>{{ $article->name }}</td>
-                        <td>{{ $article->reference }}</td>
-                        <td>{{ $article->published_at ? $article->published_at->format('d/m/Y H:i') : 'N/A' }}</td>
-                        <td class="center" data-order="{{ $article->registered ? 1 : '' }}"><i class="far fa-{{ $article->registered ? 'check-' : '' }}square" title="{{ $article->registered ? 'Registered User' : 'Registered User' }}"></i></td>
-                        <td class="center" data-order="{{ $article->active ? 1 : '' }}"><i class="far fa-{{ $article->active ? 'check-' : '' }}square" title="{{ $article->active ? 'Active' : 'Inactive' }}"></i></td>
-                        <td>
-                            <a href="{{ route('admin.article.destroy', [$article->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Article" data-type="article" data-load=".article-list">
-                                <i class="fa fa-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
+                        return data;
+                    }
+                },
+                {
+                    'data': 'published_at',
+                    'render': function(data, type, full) {
+                        if(!data)
+                            return '';
 
-                @endforeach
+                        if (type == 'display')  {
+                            return moment(data).format('DD/MM/YYYY HH:mm'); ;
+                        }
 
-            </tbody>
-        </table>
-    </div>
+                        return data;
+                    }
+                },
+                {
+                    'data': 'registered',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
 
-@else
+                        return data ? '1' : '';
+                    }
+                },
+                {
+                    'data': 'active',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
 
-    <div class="form-text text-muted">There are no articles in the system</div>
+                        return data ? '1' : '';
+                    }
+                },
+                { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
+                    var icon = $('<button />').attr('href', '/admin/article/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
-@endif
+                    if(!full.can_delete) {
+                        icon.prop('disabled', true).attr('title', 'This article cannot be deleted');
+                    }
+
+                    return icon[0].outerHTML;
+                }}
+            ],
+            'createdRow': function( row, data, index ) {
+                if(data.can_edit) {
+                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/article/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                }
+            }
+        });
+
+    });
+
+</script>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-articles" data-ajax="{{ route('admin.article.data') }}">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Reference</th>
+                <th>Edited</th>
+                <th>Published</th>
+                <th class="narrow">Registered</th>
+                <th class="narrow">Active</th>
+                <th class="narrow" data-orderable="false"></th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th>Title</th>
+                <th>Reference</th>
+                <th>Edited</th>
+                <th>Published</th>
+                <th>Registered</th>
+                <th>Active</th>
+                <th class="narrow"></th>
+            </tr>
+        </tfoot>
+        <tbody>
+
+        </tbody>
+    </table>
+</div>

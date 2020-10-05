@@ -1,3 +1,5 @@
+{? $orders = \MrJohnMain\Nina\Models\Order::all() ?}
+
 <div class="table-responsive">
     <table class="table table-bordered admin-table">
         <thead>

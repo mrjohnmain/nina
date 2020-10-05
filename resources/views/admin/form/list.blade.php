@@ -1,3 +1,5 @@
+{? $forms = \MrJohnMain\Nina\Models\Form::all() ?}
+
 @if($forms->isNotEmpty())
 
     <div class="table-responsive">

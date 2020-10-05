@@ -18,7 +18,8 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
     public function index(Request $request) {
         return view('nina::admin..' . $this->getRouteName() . '.index')
                         ->with('title', \Str::plural($this->getCleanName()))
-                        ->with(\Str::plural($this->getVariableName()), forward_static_call([$this->getClassName(), 'orderBy'], $this->default_sort_column, $this->default_sort_direction)->get());
+                        ->with('default_sort_column', $this->default_sort_column)
+                        ->with('default_sort_direction', $this->default_sort_direction);
     }
 
     /**
@@ -29,7 +30,8 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
     public function list()
     {
         return view('nina::admin.' . $this->getRouteName() . '.list')
-                    ->with(\Str::plural($this->getVariableName()), forward_static_call([$this->getClassName(), 'orderBy'], $this->default_sort_column, $this->default_sort_direction)->get());
+                        ->with('default_sort_column', $this->default_sort_column)
+                        ->with('default_sort_direction', $this->default_sort_direction);
     }
 
     /**
@@ -153,11 +155,20 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
     }
 
     /**
+     * Get query for datatables selection
+     * @return \Collection
+     */
+    protected function query() {
+        return forward_static_call([$this->getClassName(), 'query']);
+    }
+
+    /**
      * Get datatables
      * @return \Collection
      */
     protected function datatables() {
-        return datatables()->of($this->getData())
+
+        return datatables()->of($this->query())
                     ->addColumn('can_edit', function($record) {
                         return $this->canEdit($record);
                     })

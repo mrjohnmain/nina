@@ -1,53 +1,94 @@
-@if($posts->isNotEmpty())
+<script>
 
-    <div class="table-responsive">
-        <table class="table table-bordered admin-table">
-            <thead>
-                <tr>
-                    <th>Title</th>
-                    <th>Reference</th>
-                    <th>Edited</th>
-                    <th>Published</th>
-                    <th class="narrow">Active</th>
-                    <th class="narrow" data-orderable="false"></th>
-                </tr>
-            </thead>
-            <tfoot>
-                <tr>
-                    <th>Title</th>
-                    <th>Reference</th>
-                    <th>Edited</th>
-                    <th>Published</th>
-                    <th>Active</th>
-                    <th class="narrow"></th>
-                </tr>
-            </tfoot>
-            <tbody>
+    $().ready(function() {
 
-                @foreach($posts as $post)
+        $('.table-posts').dataTable({
+            'autoWidth': false,
+            'processing': true,
+            'serverSide': true,
+            'stateSave': true,
+            'columns': [
+                { 'data': 'name' },
+                { 'data': 'reference' },
+                {
+                    'data': 'updated_at',
+                    'render': function(data, type, full) {
+                        if (type == 'display')  {
+                            return moment(data).format('DD/MM/YYYY HH:mm'); ;
+                        }
 
-                    <tr href="{{ route('admin.post.edit', [$post->id]) }}" title="Click to view post" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-wide">
-                        <td>{{ $post->name }}</td>
-                        <td>{{ $post->reference }}</td>
-                        <td>{{ $post->updated_at->format('d/m/Y H:i') }}</td>
-                        <td>{{ $post->published_at ? $post->published_at->format('d/m/Y H:i') : '' }}</td>
-                        <td class="center" data-order="{{ $post->active ? 1 : '' }}"><i class="far fa-{{ $post->active ? 'check-' : '' }}square" title="{{ $post->active ? 'Active' : 'Inactive' }}"></i>
-                        </td>
-                        <td>
-                            <a href="{{ route('admin.post.destroy', [$post->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Post" data-type="post" data-load=".post-list">
-                                <i class="fa fa-trash"></i>
-                            </a>
-                        </td>
-                    </tr>
+                        return data;
+                    }
+                },
+                {
+                    'data': 'published_at',
+                    'render': function(data, type, full) {
+                        if(!data)
+                            return '';
 
-                @endforeach
+                        if (type == 'display')  {
+                            return moment(data).format('DD/MM/YYYY HH:mm'); ;
+                        }
 
-            </tbody>
-        </table>
-    </div>
+                        return data;
+                    }
+                },
+                {
+                    'data': 'active',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
 
-@else
+                        return data ? '1' : '';
+                    }
+                },
+                { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
+                    var icon = $('<button />').attr('href', '/admin/post/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
-    <div class="form-text text-muted">There are no posts in the system</div>
+                    if(!full.can_delete) {
+                        icon.prop('disabled', true).attr('title', 'This post cannot be deleted');
+                    }
 
-@endif
+                    return icon[0].outerHTML;
+                }}
+            ],
+            'createdRow': function( row, data, index ) {
+                if(data.can_edit) {
+                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/post/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                }
+            }
+        });
+
+    });
+
+</script>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-posts" data-page-length="10" data-ajax="{{ route('admin.post.data') }}">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Reference</th>
+                <th>Edited</th>
+                <th>Published</th>
+                <th class="narrow">Active</th>
+                <th class="narrow" data-orderable="false"></th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th>Title</th>
+                <th>Reference</th>
+                <th>Edited</th>
+                <th>Published</th>
+                <th>Active</th>
+                <th class="narrow"></th>
+            </tr>
+        </tfoot>
+        <tbody>
+
+        </tbody>
+    </table>
+</div>

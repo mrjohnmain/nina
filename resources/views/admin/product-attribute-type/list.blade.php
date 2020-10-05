@@ -1,3 +1,5 @@
+{? $product_attribute_types = \MrJohnMain\Nina\Models\ProductAttributeType::all() ?}
+
 <div class="table-responsive">
     <table class="table table-bordered admin-table">
         <thead>

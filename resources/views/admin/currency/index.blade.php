@@ -2,14 +2,6 @@
 
 @section('content')
 
-@section('sidebar-content')
-
-    <p>{!! Util::sidebar('currency') !!}</p>
-
-    <p>{!! Text::embed('currency-index') !!}</p>
-
-@endsection
-
 @section('sidebar-actions')
 
     <ul class="list-unstyled">

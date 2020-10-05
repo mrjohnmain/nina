@@ -1,4 +1,4 @@
-{!! Form::open(['route' => $faq->exists ? ['admin.faq.update', $faq->id] : ['admin.faq.store'], 'method' => ($faq->exists ? 'put' : 'post'), 'class' => 'faq-update ajax-form', 'data-load' => '.faq-list']) !!}
+{!! Form::open(['route' => $faq->exists ? ['admin.faq.update', $faq->id] : ['admin.faq.store'], 'method' => ($faq->exists ? 'put' : 'post'), 'class' => 'faq-update ajax-form']) !!}
 
     {!! Form::hidden('id', $faq->id) !!}
 
