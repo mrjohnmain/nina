@@ -94,6 +94,14 @@ class Help extends Base
     }
 
     /*
+     * Check if authorised
+     * @return boolean
+     */
+    public function getAuthorisedAttribute() {
+        return \Auth::check() && (\Auth::id() == $this->user_id || \Auth::user()->isAdmin());
+    }
+
+    /*
      * Close ticket
      */
     public function close() {

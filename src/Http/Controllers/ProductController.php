@@ -34,7 +34,7 @@ class ProductController extends Controller
             $product = Product::findByReference($id);
 
         if($product) {
-            if(!$product->authorised)
+            if(!$product->visible)
                 abort(403);
 
             $product->flagViewed();
@@ -62,7 +62,7 @@ class ProductController extends Controller
             $product = Product::findByReference($id);
 
         if($product) {
-            if(!$product->authorised)
+            if(!$product->visible)
                 abort(403);
 
             if($image = $product->thumbnailImage()) {

@@ -38,7 +38,7 @@ class ArticleController extends Controller
 
             $view = view()->exists('article.show') ? view('article.show') : view('nina::article.show');
 
-            if(!$article->authorised)
+            if(!$article->visible)
                 abort(403);
             
             return $view->with('title', $article->name)
@@ -61,7 +61,7 @@ class ArticleController extends Controller
             $article = Article::findByReference($id);
 
         if($article) {
-            if(!$article->authorised)
+            if(!$article->visible)
                 abort(403);
 
             if($image = $article->thumbnailImage()) {

@@ -22,4 +22,12 @@ class Appointment extends Base
     public function calendar() {
         return $this->belongsTo(Calendar::class);
     }
+
+    /*
+     * Check if authorised
+     * @return boolean
+     */
+    public function getAuthorisedAttribute() {
+        return $this->calendar->authorised;
+    }
 }

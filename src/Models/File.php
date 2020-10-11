@@ -166,6 +166,6 @@ class File extends Base {
      * @return boolean
      */
     public function getVisibleAttribute() {
-        return ($this->fileable && $this->fileable->authorised) || (\Auth::check() && \Auth::user()->isAdmin());
+        return ($this->fileable && $this->fileable->visible) || (\Auth::check() && \Auth::user()->isAuthor());
     }
 }

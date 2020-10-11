@@ -22,7 +22,7 @@ class CollatoralObserver
         if(!request()->admin)
             return;
 
-        if($record->published_at) {
+        if($record->published_at && !$record->isPage()) {
             $publish_date = PublishDate::generate($record->published_at);
             $record->publishDates()->sync([$publish_date->id]);
 

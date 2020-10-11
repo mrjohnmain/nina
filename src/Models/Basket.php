@@ -17,4 +17,12 @@ class Basket extends Base
     public function items() {
         return $this->hasMany(BasketItem::class);
     }
+
+    /*
+     * Check if authorised
+     * @return boolean
+     */
+    public function getAuthorisedAttribute() {
+        return \Auth::check() && ($this->isMine() || \Auth::user()->isAdmin());
+    }
 }

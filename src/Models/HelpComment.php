@@ -19,4 +19,12 @@ class HelpComment extends Base
     public function help() {
         return $this->belongsTo(Help::class);
     }
+
+    /*
+     * Check if authorised
+     * @return boolean
+     */
+    public function getAuthorisedAttribute() {
+        return $this->help->authorised;
+    }
 }

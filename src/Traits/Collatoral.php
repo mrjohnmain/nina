@@ -84,7 +84,7 @@ trait Collatoral {
      */
     public function getVisibleAttribute()
     {
-        return $this->live && (\Auth::check() || !$this->registered);
+        return $this->live && (\Auth::check() || !$this->registered_only);
     }
 
     /*
@@ -92,6 +92,37 @@ trait Collatoral {
      * @return boolean
      */
     public function getAuthorisedAttribute() {
-        return $this->visible || (\Auth::check() && (\Auth::id() == $this->user_id || \Auth::user()->isAdmin()));
+        return $this->visible || (\Auth::check() && ($this->isMine() || \Auth::user()->isAdmin()));
+    }
+
+    /**
+     * Check if article
+     * @return boolean
+     */
+    public function isArticle() {
+        return $this->type == 'article';
+    }
+    /**
+     * Check if page
+     * @return boolean
+     */
+    public function isPage() {
+        return $this->type == 'page';
+    }
+
+    /**
+     * Check if product
+     * @return boolean
+     */
+    public function isProduct() {
+        return $this->type == 'product';
+    }
+
+    /**
+     * Check if post
+     * @return boolean
+     */
+    public function isPost() {
+        return $this->type == 'post';
     }
 }

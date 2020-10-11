@@ -77,7 +77,7 @@ trait Category {
 
         }
 
-        if(!$record->authorised)
+        if(!$record->visible)
             abort(403);
 
         $record->flagViewed();
