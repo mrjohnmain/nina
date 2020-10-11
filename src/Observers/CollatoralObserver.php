@@ -2,9 +2,8 @@
 
 namespace MrJohnMain\Nina\Observers;
 
-use MrJohnMain\Nina\Models\Tag;
 use MrJohnMain\Nina\Models\Base;
-use MrJohnMain\Nina\Helpers\Cache;
+use MrJohnMain\Nina\Models\PublishDate;
 
 /**
  * @package NINA
@@ -23,9 +22,11 @@ class CollatoralObserver
         if(!request()->admin)
             return;
 
-        //Hanging off this flag because it should cover our needs - will be dirty if new, or if changed from visible to not
-        if($record->isDirty('active') || $record->isDirty('registered')) {
-            \MrJohnMain\Nina\Jobs\Cache\Collatoral::dispatch($record);
+        if($record->published_at) {
+            $publish_date = PublishDate::generate($record->published_at);
+            $record->publishDates()->sync([$publish_date->id]);
+
+            \MrJohnMain\Nina\Jobs\Cache\PublishDate::dispatch($publish_date);
         }
     }
 }

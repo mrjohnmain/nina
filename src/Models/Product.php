@@ -206,6 +206,6 @@ class Product extends Base implements Feedable, Collatoral
      * @return \Collection
      */
     public function feedItems() {
-        return self::active()->get();
+        return self::live()->get();
     }
 }

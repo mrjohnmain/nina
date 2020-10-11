@@ -18,6 +18,12 @@ class ProductPublishedAt extends Migration
 
             $table->index(['published_at', 'active']);
         });
+
+        Schema::table('pages', function (Blueprint $table) {
+            $table->timestamp('published_at')->nullable()->after('content');
+
+            $table->index(['published_at', 'active']);
+        });
     }
 
     /**
@@ -28,6 +34,10 @@ class ProductPublishedAt extends Migration
     public function down()
     {
         Schema::table('products', function (Blueprint $table) {
+            $table->dropColumn('published_at');
+        });
+
+        Schema::table('pages', function (Blueprint $table) {
             $table->dropColumn('published_at');
         });
     }

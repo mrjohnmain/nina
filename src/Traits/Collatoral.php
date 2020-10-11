@@ -30,7 +30,7 @@ trait Collatoral {
      */
     public function scopeRegistered($query)
     {
-        return $query->live()->where($this->getTable() . '.registered', true); 
+        return $query->live()->where($this->getTable() . '.registered_only', true); 
     }
 
     /**
@@ -41,7 +41,7 @@ trait Collatoral {
      */
     public function scopeUnregistered($query)
     {
-        return $query->live()->where($this->getTable() . '.registered', false); 
+        return $query->live()->where($this->getTable() . '.registered_only', false); 
     }
 
     /**
@@ -52,10 +52,7 @@ trait Collatoral {
      */
     public function scopeLive($query)
     {
-        if(in_array($this->type, ['article', 'post']))
-            return $query->active()->where($this->getTable() . '.published_at', '<=', now());
-
-        return $query->active();
+        return $query->active()->where($this->getTable() . '.published_at', '<=', now());
     }
 
     /**
@@ -66,16 +63,10 @@ trait Collatoral {
      */
     public function scopeNotLive($query)
     {
-        if(in_array($this->type, ['article', 'post'])) {
-
-            return $query->where(function($where) {
-                        return $where->where($this->getTable() . '.published_at', '>', now())
-                                        ->orWhere($this->getTable() . '.active', false);
-                    });
-        }
-
-        return $query->inactive();
-
+        return $query->where(function($where) {
+                    return $where->where($this->getTable() . '.published_at', '>', now())
+                                    ->orWhere($this->getTable() . '.active', false);
+                });
     }
 
     /**
@@ -84,10 +75,7 @@ trait Collatoral {
      */
     public function getLiveAttribute()
     {
-        if(in_array($this->type, ['article', 'post']))
-            return $this->active && $this->published_at->lte(now());
-
-        return $this->active;
+        return $this->active && $this->published_at->lte(now());
     }
 
     /**
@@ -96,7 +84,7 @@ trait Collatoral {
      */
     public function getVisibleAttribute()
     {
-        return $this->isLive() && !$this->registered;
+        return $this->live && (\Auth::check() || !$this->registered);
     }
 
     /*

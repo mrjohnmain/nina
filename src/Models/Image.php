@@ -114,10 +114,10 @@ class Image extends Base {
     }
 
     /*
-     * Check if can view
+     * Check if visible
      * @return boolean
      */
-    public function getCanViewAttribute() {
+    public function getVisibleAttribute() {
         if($this->media)
             return true;
 
@@ -125,7 +125,7 @@ class Image extends Base {
             return false;
 
         if($this->imageable)
-            return $this->imageable->can_view;
+            return $this->imageable->visible;
 
         return \Auth::check() && \Auth::user()->isAdmin();
     }

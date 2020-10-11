@@ -21,7 +21,7 @@ trait Categorisable {
      */
     public function getVisibleCategoriesAttribute() {
         return $this->displayCategories->filter(function($category) {
-            return $category->can_view;
+            return $category->visible;
         });
     }
 
@@ -73,22 +73,25 @@ trait Categorisable {
     }
 
     /*
-     * Check if can view
+     * Check if visible
      * @return boolean
      */
-    public function getCanViewAttribute() {
-        if(\Auth::check() && \Auth::user()->isAdmin())
-            return true;
+    public function getVisiblettribute() {
+        if(\Auth::check()) {
+            
+            if(\Auth::user()->isAdmin())
+                return true;
 
-        if(!$this->active)
-            return false;
-
-        foreach($this->displayCategories as $category) {
-            if(!$category->can_view)
+            if(!$this->active)
                 return false;
+
+            foreach($this->displayCategories as $category) {
+                if(!$category->visible)
+                    return false;
+            }
         }
 
-        return true;
+        return !$this->registered_only;
     }
 
     /*

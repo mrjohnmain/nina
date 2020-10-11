@@ -79,7 +79,6 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\Order::observe(\MrJohnMain\Nina\Observers\OrderObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\PostObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ProductObserver::class);
-        \MrJohnMain\Nina\Models\PublishDate::observe(\MrJohnMain\Nina\Observers\PublishDateObserver::class);
         \MrJohnMain\Nina\Models\RegistrationToken::observe(\MrJohnMain\Nina\Observers\RegistrationTokenObserver::class);
         \MrJohnMain\Nina\Models\Tag::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
         \MrJohnMain\Nina\Models\User::observe(\MrJohnMain\Nina\Observers\UserObserver::class);
@@ -87,6 +86,10 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
+
+        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\TaggableObserver::class);
+        \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\TaggableObserver::class);
+        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\TaggableObserver::class);
 
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
         \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);

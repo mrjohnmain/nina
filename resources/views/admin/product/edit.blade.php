@@ -56,6 +56,19 @@
 
                     </div>
 
+                    <div class="form-group">
+
+                        <label>Publish Date</label>
+
+                        <div class="input-group date datepicker">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                            </div>
+                            {!! Form::text('published_at', $product->published_at ? $product->published_at->format('d/m/Y') : now()->format('d/m/Y'), ['placeholder' => 'Publish Date', 'class' => 'form-control', 'required' => 'required']) !!}
+                        </div>
+
+                    </div>
+
                     <div class="form-group category-container">
 
                         <label>Categories</label>

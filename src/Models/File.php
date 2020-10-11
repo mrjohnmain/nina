@@ -162,10 +162,10 @@ class File extends Base {
     }
 
     /*
-     * Check if can view
+     * Check if visible
      * @return boolean
      */
-    public function getCanViewAttribute() {
+    public function getVisibleAttribute() {
         return ($this->fileable && $this->fileable->authorised) || (\Auth::check() && \Auth::user()->isAdmin());
     }
 }

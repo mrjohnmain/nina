@@ -48,7 +48,7 @@ trait File {
     protected function getFile($id) {
 
         if($file = \MrJohnMain\Nina\Models\File::find($id)) {
-            if(!$file->can_view)
+            if(!$file->visible)
                 abort(403);
 
             if(!$file->hasFile())

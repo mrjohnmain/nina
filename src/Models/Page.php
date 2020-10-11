@@ -22,25 +22,9 @@ class Page extends Base implements Collatoral
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
-     * Check if can view
-     * @return boolean
-     */
-    public function getCanViewAttribute() {
-        return $this->active || (\Auth::check() && \Auth::user()->isAdmin());
-    }
-
-    /*
-     * Check if registered only
-     * @return boolean
-     */
-    public function isRegisteredOnly() {
-        return (!$this->active || $this->registered);
-    }
-
-    /*
      * Cache
      */
     public function cache() {
-        $this->update(['registered_only' => $this->registered]); //Little bit moot but makes it compatible with other collatoral
+        $this->update(['registered_only' => $this->registered]);
     }
 }

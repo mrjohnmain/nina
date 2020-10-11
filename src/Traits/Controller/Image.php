@@ -136,7 +136,7 @@ trait Image {
     protected function getImage($id) {
 
         if($image = \MrJohnMain\Nina\Models\Image::find($id)) {
-            if(!$image->can_view)
+            if(!$image->visible)
                 abort(403);
 
             if(!$image->hasFile())

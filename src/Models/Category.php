@@ -539,7 +539,7 @@ class Category extends Base
      * Check if we can view
      * @return boolean
      */
-    public function getCanViewAttribute() {
+    public function getVisibleAttribute() {
         if(!$this->registered)
             return true;
 
@@ -582,7 +582,7 @@ class Category extends Base
 
         return $children->map(function($child) use ($type, $visible_only) {
             if($visible_only) {
-                if(!$child->can_view)
+                if(!$child->visible)
                     return false;
 
                 if(!$child->hasCollatoral($type))
