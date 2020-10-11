@@ -47,7 +47,7 @@ class TagAndCategoryCaching extends Migration
         Schema::table('categories', function (Blueprint $table) {
             $table->integer('unregistered_live_product_count')->default(0)->after('article_count')->index();
             $table->integer('unregistered_live_post_count')->default(0)->after('unregistered_live_product_count')->index();
-            $table->integer('unregistered_live_article_count')->default(0)->after('lunregistered_ive_post_count')->index();
+            $table->integer('unregistered_live_article_count')->default(0)->after('unregistered_live_post_count')->index();
             $table->integer('registered_live_product_count')->default(0)->after('unregistered_live_article_count')->index();
             $table->integer('registered_live_post_count')->default(0)->after('registered_live_product_count')->index();
             $table->integer('registered_live_article_count')->default(0)->after('registered_live_post_count')->index();
