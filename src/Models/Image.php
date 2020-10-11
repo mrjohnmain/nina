@@ -125,7 +125,7 @@ class Image extends Base {
             return false;
 
         if($this->imageable)
-            return $this->imageable->visible;
+            return $this->imageable->getVisibleAttribute(); //Shouldn't need to call it like this...
 
         return \Auth::check() && \Auth::user()->isAdmin();
     }

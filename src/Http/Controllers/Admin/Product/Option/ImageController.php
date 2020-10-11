@@ -34,9 +34,6 @@ class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
         if(!$image)
             return response('File not found');
 
-        if(!$image->authorised)
-            return response('Not authorised');
-
         if(!$image->hasFile())
             return response('File not found');
 
