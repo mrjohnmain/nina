@@ -44,7 +44,7 @@ trait Tag {
 
             return $view->with('title', $tag_name)
                         ->with('filter', $tag_name)
-                        ->with(\Str::plural($this->type), \MrJohnMain\Nina\Library\Tag::visibleRecords($this->type, $tag_name));
+                        ->with(\Str::plural($this->type), \MrJohnMain\Nina\Library\Tag::visibleRecords($this->type, $tag));
         }
 
         abort(404);

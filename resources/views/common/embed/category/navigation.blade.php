@@ -1,4 +1,4 @@
-@if($categories ?? false)
+@if(($categories ?? false) && $categories->isNotEmpty())
 
     <div class="category-container category-container-navigation">
 

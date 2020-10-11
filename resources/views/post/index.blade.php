@@ -52,7 +52,7 @@
 
         {!! $posts->links() !!}
 
-        @include('nina::common.embed.category.all', ['type' => 'post'])
+        @include('nina::common.embed.category.all', ['categories' => Category::post()])
 
         @include('nina::common.embed.publish-date.all', ['type' => 'post'])
 

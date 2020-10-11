@@ -1,17 +1,21 @@
-<div class="category-container category-container-all">
+@if(($categories ?? false) && $categories->isNotEmpty())
 
-    <ul>
+    <div class="category-container category-container-all">
 
-        @foreach(Category::{$type}() as $category)
+        <ul>
 
-            <li>
+            @foreach($categories as $category)
 
-                {!! link_to_route($type . '.category.index', $category->name, [$category->path]) !!}
+                <li>
 
-            </li>
+                    {!! link_to_route($type . '.category.index', $category->name, [$category->path]) !!}
 
-        @endforeach
+                </li>
 
-    </ul>
+            @endforeach
 
-</div>
+        </ul>
+
+    </div>
+
+@endif
