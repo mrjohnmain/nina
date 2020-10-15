@@ -39,4 +39,5 @@ return [
     ],
 
     'text.index' => 'Site text is used in specific places throughout the site. It can all be edited here.',
+    'link.index' => 'Links can be internal or external, and are available for listing across your site.',
 ];

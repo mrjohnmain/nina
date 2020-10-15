@@ -18,7 +18,6 @@ mix.sass('resources/assets/sass/checkout.scss', 'public/css');
 mix.sass('resources/assets/sass/calendar.scss', 'public/css');
 
 mix.styles([
-    'node_modules/startbootstrap-sb-admin-2/css/sb-admin-2.min.css',
     "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
     "node_modules/select2/dist/css/select2.min.css",
     'node_modules/pnotify/dist/PNotifyBrightTheme.css',

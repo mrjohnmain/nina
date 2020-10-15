@@ -32,7 +32,7 @@
             ],
             'createdRow': function( row, data, index ) {
                 if(data.can_edit) {
-                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/faq/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                    $(row).attr('data-target', '#remote-modal').attr('data-toggle', 'modal').attr('href', '/admin/faq/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
                 }
             }
         });

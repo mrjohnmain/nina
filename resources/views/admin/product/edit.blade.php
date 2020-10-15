@@ -1,6 +1,7 @@
 {!! Form::open(['route' => $product->exists ? ['admin.product.update', $product->id] : ['admin.product.store'], 'method' => ($product->exists ? 'put' : 'post'), 'class' => 'product-update ajax-form']) !!}
 
-    {!! Form::hidden('id', $product->id) !!}
+    {!! Form::hidden('id', $product->id, ['class' => 'id']) !!}
+    {!! Form::hidden('identifier', $product->identifier, ['class' => 'identifier']) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>

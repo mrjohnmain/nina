@@ -1,6 +1,7 @@
 {!! Form::open(['route' => $form->exists ? ['admin.form.update', $form->id] : ['admin.form.store'], 'method' => ($form->exists ? 'put' : 'post'), 'class' => 'form-update ajax-form', 'data-load' => '.form-list']) !!}
 
-    {!! Form::hidden('id', $form->id) !!}
+    {!! Form::hidden('id', $form->id, ['class' => 'id']) !!}
+    {!! Form::hidden('identifier', $form->identifier, ['class' => 'identifier']) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
@@ -66,29 +67,41 @@
                         </label>
                     </div>
 
-                    <div class="form-text text-muted text-right">
-                        Last updated on {{ $form->updated_at->format('d/m/Y') }}
-                    </div>
+                    @if($form->exists)
+
+                        <div class="form-text text-muted text-right">
+                            Last updated on {{ $form->updated_at->format('d/m/Y') }}
+                        </div>
+
+                    @endif
 
                 </div>
 
                 <div class="tab-pane fade" id="form-fields" role="tabpanel" aria-labelledby="form-field-tab">
 
-                    <div class="field-list" data-url="{{ route('admin.form.field.list', $form->id) }}">
+                    @if($form->exists)
 
-                        @include('nina::admin.form.field.list')
+                        <div class="field-list" data-url="{{ route('admin.form.field.list', $form->id) }}">
 
-                    </div>
+                            @include('nina::admin.form.field.list')
 
-                    <div class="form-text text-muted">
-                        Drag fields to re-order
-                    </div>
+                        </div>
 
-                    <ul class="text-right">
-                        
-                        {!! link_to_route('admin.form.field.create', 'Add New', [$form->id], ['title' => 'Click to create new Field', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-2']) !!}
+                        <div class="form-text text-muted">
+                            Drag fields to re-order
+                        </div>
 
-                    </ul>
+                        <ul class="text-right">
+                            
+                            {!! link_to_route('admin.form.field.create', 'Add New', [$form->id], ['title' => 'Click to create new Field', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-2']) !!}
+
+                        </ul>
+
+                    @else
+
+                        <div class="center form-text text-muted">You must save your new form before you can add fields to it</div>
+
+                    @endif
 
                 </div>
 

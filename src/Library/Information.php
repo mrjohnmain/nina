@@ -16,7 +16,7 @@ class Information
      */
     public static function get($reference, $default = '') {
         if($text = \MrJohnMain\Nina\Models\Information::where('reference', $reference)->where('active', true)->first())
-            return $text->content;
+            return $text->content ?: $default;
 
         return $default;
     }

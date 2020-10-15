@@ -53,6 +53,7 @@ class AppServiceProvider extends ServiceProvider
 
         $router = $this->app['router'];
         $router->pushMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\View::class);
+        $router->pushMiddlewareToGroup('web', \Spatie\CookieConsent\CookieConsentMiddleware::class);
 
         $router->aliasMiddleware('component', \MrJohnMain\Nina\Http\Middleware\Component::class);
         $router->aliasMiddleware('author', \MrJohnMain\Nina\Http\Middleware\Author::class);
@@ -144,6 +145,7 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Widget', \MrJohnMain\Nina\Library\Widget::class);
         
         $loader->alias('Calendar', \MrJohnMain\Nina\Models\Calendar::class);
+        $loader->alias('Link', \MrJohnMain\Nina\Models\Link::class);
         $loader->alias('Page', \MrJohnMain\Nina\Models\Page::class);
         $loader->alias('Post', \MrJohnMain\Nina\Models\Post::class);
 

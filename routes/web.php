@@ -294,6 +294,13 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('text', Admin\TextController::class);
                 });
 
+                Route::group(['middleware' => ['component:link']], function() {
+
+                    Route::get('link/list', 'Admin\LinkController@list')->name('link.list');
+                    Route::get('link/data', 'Admin\LinkController@data')->name('link.data');
+                    Route::resource('link', Admin\LinkController::class);
+                });
+
                 Route::group(['middleware' => ['component:page']], function() {
 
                     Route::get('page/list', 'Admin\PageController@list')->name('page.list');

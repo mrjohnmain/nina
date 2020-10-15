@@ -15,27 +15,35 @@
 
         <tbody class="sortable" data-url="{{ route('admin.form.field.sort', $form->id) }}">
 
-            @foreach($form->fields as $field)
+            @if($form->fields()->count())
 
-                <tr class="record-container sortable-element" id="field_{{ $field->id }}">
-                    <td>{{ $field->name }}</td>
-                    <td>{{ $field->type }}</td>
-                    <td><i class="far fa-{{ $field->required ? 'check-' : '' }}square" title="{{ $field->required ? 'Active' : 'Inactive' }}"></i></td>
-                    <td><i class="far fa-{{ $field->email ? 'check-' : '' }}square" title="{{ $field->email ? 'Email' : 'Not Email' }}"></i></td>
-                    <td><i class="far fa-{{ $field->numeric ? 'check-' : '' }}square" title="{{ $field->numeric ? 'Numeric' : 'Not Numeric' }}"></i></td>
-                    <td><i class="far fa-{{ $field->active ? 'check-' : '' }}square" title="{{ $field->active ? 'Active' : 'Inactive' }}"></i></td>
+                @foreach($form->fields as $field)
 
-                    <td class="narrow">
-                        <a href="{{ route('admin.form.field.edit', [$form->id, $field->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal-2" title="Edit Field" data-type="field" data-load=".field-list">
-                            <i class="far fa-edit"></i>
-                        </a>
-                        <a href="{{ route('admin.form.field.destroy', [$form->id, $field->id]) }}" class="delete btn btn-xs btn-danger" title="Delete User" data-type="field" data-load=".field-list">
-                            <i class="fa fa-trash"></i>
-                        </a>
-                    </td>
-                </tr>
+                    <tr class="record-container sortable-element" id="field_{{ $field->id }}">
+                        <td>{{ $field->name }}</td>
+                        <td>{{ $field->type }}</td>
+                        <td><i class="far fa-{{ $field->required ? 'check-' : '' }}square" title="{{ $field->required ? 'Active' : 'Inactive' }}"></i></td>
+                        <td><i class="far fa-{{ $field->email ? 'check-' : '' }}square" title="{{ $field->email ? 'Email' : 'Not Email' }}"></i></td>
+                        <td><i class="far fa-{{ $field->numeric ? 'check-' : '' }}square" title="{{ $field->numeric ? 'Numeric' : 'Not Numeric' }}"></i></td>
+                        <td><i class="far fa-{{ $field->active ? 'check-' : '' }}square" title="{{ $field->active ? 'Active' : 'Inactive' }}"></i></td>
 
-            @endforeach
+                        <td class="narrow">
+                            <a href="{{ route('admin.form.field.edit', [$form->id, $field->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal-2" title="Edit Field" data-type="field" data-load=".field-list">
+                                <i class="far fa-edit"></i>
+                            </a>
+                            <a href="{{ route('admin.form.field.destroy', [$form->id, $field->id]) }}" class="delete btn btn-xs btn-danger" title="Delete User" data-type="field" data-load=".field-list">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+                @endforeach
+
+            @else
+
+                <div class="center form-text text-muted">No fields have been created</div>
+
+            @endif
 
         </tbody>
 

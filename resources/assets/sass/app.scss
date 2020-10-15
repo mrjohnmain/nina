@@ -88,7 +88,7 @@ label.btn.toggle-off {
 }
 
 .card-header {
-    font-size: 1.2em;
+    font-size: 1.2rem;
     font-weight: bold;
 }
 
@@ -109,18 +109,18 @@ input.hny {
     position: fixed;
     bottom: 0px;
     width: 100%;
-    background-color: #eee;
+    background-color: $grey-100;
     text-align: center;
-    padding: 0.8em;
-    font-size: 1.2em;
+    padding: 0.8rem;
+    font-size: 1rem;
     border-top: 1px solid $grey-700;
 }
 
 .cookie-consent {
 
     button {
-        border: 1px solid #676767;
-        border-radius: 5px;
+        border: 1px solid $grey;
+        border-radius: 0.5rem;
         margin-left: 1rem;
     }
 }
@@ -164,4 +164,8 @@ input.hny {
 .modal-dialog.full-width {
     max-width: none;
     width: 85% !important;
+}
+
+.chosen-fixed .chosen-container {
+    min-width: 100% !important;
 }

@@ -212,7 +212,19 @@
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.faq.index') }}">
                 <i class="fas fa-fw fa-question"></i>
-                <span>FAQ</span>
+                <span>FAQs</span>
+            </a>
+        </li>
+
+    @endif
+
+    @if(\MrJohnMain\Nina\Library\Component::use('link'))
+
+        <!-- Nav Item - FAQ -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.link.index') }}">
+                <i class="fas fa-fw fa-link"></i>
+                <span>Links</span>
             </a>
         </li>
 

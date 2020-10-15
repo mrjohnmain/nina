@@ -9,7 +9,7 @@ namespace MrJohnMain\Nina\Traits;
 trait Identifiable {
 
     /**
-     * Get the PK or temp ID
+     * Get the identifier
      * @return integer|string
      */
     public function getIdentifierAttribute($value) {

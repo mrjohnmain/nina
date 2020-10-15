@@ -19,7 +19,6 @@ class Menu
         if(\Auth::user()->isAdmin())
             $menus[] = ['name' => 'Users', 'url' => route('admin.user.index'), 'icon' => 'fa-users', 'count' => \MrJohnMain\Nina\Models\User::count()];
 
-
         if(\MrJohnMain\Nina\Library\Component::use('registration'))
             $menus[] = ['name' => 'Users', 'url' => route('admin.registration-token.index'), 'icon' => 'fa-users', 'count' => \MrJohnMain\Nina\Models\RegistrationToken::available()->count()];
 
@@ -44,6 +43,8 @@ class Menu
         if(\MrJohnMain\Nina\Library\Component::use('faq'))
             $menus[] = ['name' => 'FAQs', 'url' => route('admin.faq.index'), 'icon' => 'fa-question', 'count' => \MrJohnMain\Nina\Models\Faq::count()];
 
+        if(\MrJohnMain\Nina\Library\Component::use('link'))
+            $menus[] = ['name' => 'Links', 'url' => route('admin.link.index'), 'icon' => 'fa-link', 'count' => \MrJohnMain\Nina\Models\Link::count()];
 
         if(\Auth::user()->isAdmin()) {
 
