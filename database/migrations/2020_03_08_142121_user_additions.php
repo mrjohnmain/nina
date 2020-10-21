@@ -15,7 +15,7 @@ class UserAdditions extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->boolean('author')->default(false)->after('remember_token');
-            $table->boolean('admin')->default(false)->after('admin');
+            $table->boolean('admin')->default(false)->after('author');
             $table->boolean('active')->default(false)->after('admin');
             $table->softDeletes();
         });
