@@ -10,6 +10,7 @@
             'columns': [
                 {
                     'data': 'thumbnail',
+                    'name': 'products.name',
                     'render': function(data, type, full) {
                         if (type == 'display')  {
                             return $('<img />').attr('src', data).attr('alt', full.name + ' Thumbnail').addClass('product-thumbnail').addClass(full.name)[0].outerHTML;
@@ -21,6 +22,7 @@
                 { 'data': 'name' },
                 {
                     'data': 'categories',
+                    'name': 'categories.name',
                     'render':  function(data, type, full) {
                         if (type == 'display')  {
                             return data.join('<br />');

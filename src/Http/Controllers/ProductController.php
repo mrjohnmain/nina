@@ -50,6 +50,78 @@ class ProductController extends Controller
     }
 
     /**
+     * Preview
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function preview(Request $request, $id)
+    {
+        if(is_numeric($id))
+            $product = Product::find($id);
+        else
+            $product = Product::findByReference($id);
+
+        if($product) {
+            if(!$product->visible && !$this->active_user->isAdmin())
+                abort(403);
+
+            if($image = $product->previewImage()) {
+                return $image;
+            }
+        }
+
+        abort(404);
+    }
+
+    /**
+     * Large
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function large(Request $request, $id)
+    {
+        if(is_numeric($id))
+            $product = Product::find($id);
+        else
+            $product = Product::findByReference($id);
+
+        if($product) {
+            if(!$product->visible && !$this->active_user->isAdmin())
+                abort(403);
+
+            if($image = $product->largeImage()) {
+                return $image;
+            }
+        }
+
+        abort(404);
+    }
+
+    /**
+     * Full
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function full(Request $request, $id)
+    {
+        if(is_numeric($id))
+            $product = Product::find($id);
+        else
+            $product = Product::findByReference($id);
+
+        if($product) {
+            if(!$product->visible && !$this->active_user->isAdmin())
+                abort(403);
+
+            if($image = $product->largeImage()) {
+                return $image;
+            }
+        }
+
+        abort(404);
+    }
+
+    /**
      * Thumbnail
      *
      * @return \Illuminate\Contracts\Support\Renderable
@@ -62,7 +134,7 @@ class ProductController extends Controller
             $product = Product::findByReference($id);
 
         if($product) {
-            if(!$product->visible)
+            if(!$product->visible && !$this->active_user->isAdmin())
                 abort(403);
 
             if($image = $product->thumbnailImage()) {

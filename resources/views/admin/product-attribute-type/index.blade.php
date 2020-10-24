@@ -4,7 +4,7 @@
 
     <ul class="list-unstyled">
         
-        {!! link_to_route('admin.product-attribute-type.create', 'Add New', [], ['title' => 'Click to create new attribute type', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-wide']) !!}
+        <li>{!! link_to_route('admin.product-attribute-type.create', 'Add New', [], ['title' => 'Click to create new attribute type', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-wide']) !!}</li>
 
     </ul>
 

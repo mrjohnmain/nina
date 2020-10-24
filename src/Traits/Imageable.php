@@ -75,7 +75,7 @@ trait Imageable {
     public function thumbnailImage() {
         if($image = $this->images()->first())
             return $image->thumbnail();
-        
+
         return false;
     }
 
@@ -86,7 +86,7 @@ trait Imageable {
     public function previewImage() {
         if($image = $this->images()->first())
             return $image->preview();
-        
+
         return false;
     }
 
@@ -97,7 +97,18 @@ trait Imageable {
     public function largeImage() {
         if($image = $this->images()->first())
             return $image->large();
-        
+
+        return false;
+    }
+
+    /*
+     * Full image
+     * @return \Image|false
+     */
+    public function fullImage() {
+        if($image = $this->images()->first())
+            return $image->full();
+
         return false;
     }
 }

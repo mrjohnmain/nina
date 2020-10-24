@@ -61,7 +61,7 @@ class ArticleController extends Controller
             $article = Article::findByReference($id);
 
         if($article) {
-            if(!$article->visible)
+            if(!$article->visible && !$this->active_user->isAdmin())
                 abort(403);
 
             if($image = $article->thumbnailImage()) {

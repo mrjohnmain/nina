@@ -33,7 +33,7 @@
 
             <label>Content</label>
 
-            {!! Form::textarea('content', $category->content, ['placeholder' => 'Content', 'class' => 'form-control ' . ($category->exists ? '' : 'reference-generate'), 'rows' => 1, 'cols' => null]) !!}
+            {!! Form::textarea('content', $category->content, ['placeholder' => 'Content', 'class' => 'form-control', 'rows' => 1, 'cols' => null]) !!}
 
         </div>
 
@@ -82,7 +82,7 @@
 
                 <label>
                     {!! Form::hidden('registered', 0) !!}
-                    {!! Form::checkbox('registered', 1, $category->registered, ['class' => 'registered toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Registered User', 'data-off' => 'Registered User']) !!}
+                    {!! Form::checkbox('registered', 1, $category->registered, ['class' => 'registered toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '160', 'data-height' => '20', 'data-on' => 'Registered User', 'data-off' => 'Registered User']) !!}
                 </label>
 
             </div>

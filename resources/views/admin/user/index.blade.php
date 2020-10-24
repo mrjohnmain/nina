@@ -24,7 +24,7 @@
 
     <ul class="list-unstyled">
         
-        {!! link_to_route('admin.user.create', 'Add New', [], ['title' => 'Click to create new User', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
+        <li>{!! link_to_route('admin.user.create', 'Add New', [], ['title' => 'Click to create new User', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
 
     </ul>
 

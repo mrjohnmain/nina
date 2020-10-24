@@ -11,13 +11,13 @@
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
-    <div class="modal-body">
+    <div class="modal-body reference-source-container">
 
         <div class="form-group">
 
             <label>Name</label>
 
-            {!! Form::text('name', $product_attribute_type->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+            {!! Form::text('name', $product_attribute_type->name, ['placeholder' => 'Name', 'class' => 'form-control ' . ($product_attribute_type->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
         </div>
 
@@ -25,7 +25,7 @@
 
             <label>Reference</label>
 
-            {!! Form::text('reference', $product_attribute_type->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+            {!! Form::text('reference', $product_attribute_type->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($product_attribute_type->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
         </div>
 
@@ -47,7 +47,7 @@
         <div class="form-group">
             <label>
                 {!! Form::hidden('highlight', 0) !!}
-                {!! Form::checkbox('highlight', 1, $product_attribute_type->highlight, ['title' => 'Highlight', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Highlight', 'data-off' => 'Highlight', 'autocomplete' => 'off']) !!}
+                {!! Form::checkbox('highlight', 1, $product_attribute_type->highlight, ['title' => 'Highlight', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Highlight', 'data-off' => 'Highlight', 'autocomplete' => 'off']) !!}
             </label>
         </div>
 

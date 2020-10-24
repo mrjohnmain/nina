@@ -1,37 +1,33 @@
-@foreach($posts as $index => $post)
+<div class="card record-container">
+    <div class="card-header">
+        <h2 class="mb-0 clickable">
+            {!! link_to_route('post.category.index', $post->name, [$post->path], ['title' => $post->name]) !!}
+        </h2>
 
-    <div class="card record-container">
-        <div class="card-header">
-            <h2 class="mb-0 clickable">
-                {!! link_to_route('post.category.index', $post->name, [$post->path], ['title' => $post->name]) !!}
-            </h2>
+        @include('nina::common.embed.category.inline', ['parent' => $post])
 
-            @include('nina::common.embed.category.inline', ['parent' => $post])
+    </div>
+    <div class="card-body">
 
-        </div>
-        <div class="card-body">
+        <div class="row">
+            <div class="col-sm-2 sub-section">
 
-            <div class="row">
-                <div class="col-sm-2 sub-section">
+                <h3 class="publish-date">{{ $post->published_at->format(config('nina.date-format.post')) }}</h3>
+                <h4 class="author">{{ $post->user->name }}</h4>
 
-                    <h3 class="publish-date">{{ $post->published_at->format(config('nina.date-format.post')) }}</h3>
-                    <h4 class="author">{{ $post->user->name }}</h4>
+            </div>
 
-                </div>
+            <div class="col-sm-10 main-section">
 
-                <div class="col-sm-10 main-section">
+                <div class="content-container abstract-container">
 
-                    <div class="content-container abstract-container">
-
-                        {!! $post->abstract_parsed !!}
-
-                    </div>
-
-                    @include('nina::common.embed.tag.inline', ['parent' => $post])
+                    {!! $post->abstract_parsed !!}
 
                 </div>
+
+                @include('nina::common.embed.tag.inline', ['parent' => $post])
+
             </div>
         </div>
     </div>
-
-@endforeach
+</div>

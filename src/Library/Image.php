@@ -53,7 +53,19 @@ class Image
      * @return resource
      */
     public static function thumbnail($image) {
-        return self::render($image, 'pad', ['width' => config('nina.image.dimensions.thumbnail.x'), 'height' => config('nina.image.dimensions.thumbnail.y')]);
+        $width = config('nina.image.dimensions.thumbnail.x');
+        $height = config('nina.image.dimensions.thumbnail.y');
+
+        if($width && $height)
+            return self::render($image, 'pad', ['width' => $width, 'height' => $height]);
+
+        if($width)
+            return self::render($image, 'width', ['width' => $width]);
+
+        if($height)
+            return self::render($image, 'height', ['height' => $height]);
+
+        abort(404);
     }
 
     /*
@@ -62,7 +74,19 @@ class Image
      * @return resource
      */
     public static function preview($image) {
-        return self::render($image, 'pad', ['width' => config('nina.image.dimensions.preview.x'), 'height' => config('nina.image.dimensions.preview.y')]);
+        $width = config('nina.image.dimensions.preview.x');
+        $height = config('nina.image.dimensions.preview.y');
+
+        if($width && $height)
+            return self::render($image, 'pad', ['width' => $width, 'height' => $height]);
+
+        if($width)
+            return self::render($image, 'width', ['width' => $width]);
+
+        if($height)
+            return self::render($image, 'height', ['height' => $height]);
+
+        abort(404);
     }
 
     /*
@@ -71,7 +95,19 @@ class Image
      * @return resource
      */
     public static function large($image) {
-        return self::render($image, 'pad', ['width' => config('nina.image.dimensions.large.x'), 'height' => config('nina.image.dimensions.large.y')]);
+        $width = config('nina.image.dimensions.large.x');
+        $height = config('nina.image.dimensions.large.y');
+
+        if($width && $height)
+            return self::render($image, 'pad', ['width' => $width, 'height' => $height]);
+
+        if($width)
+            return self::render($image, 'width', ['width' => $width]);
+
+        if($height)
+            return self::render($image, 'height', ['height' => $height]);
+
+        abort(404);
     }
 
     /*

@@ -26,14 +26,8 @@ class ProductController extends Controller
                         ->addColumn('thumbnail', function($product) {
                             return route('product.thumbnail', $product->id);
                         })
-                        ->orderColumn('thumbnail', function ($query, $order) {
-                             $query->orderBy('products.name', $order);
-                        })
                         ->addColumn('categories', function($product) {
                             return $product->categories->pluck('hierarchical_name')->all();
-                        })
-                        ->orderColumn('categories', function ($query, $order) {
-                             $query->orderBy('categories.name', $order);
                         })
                         ->toJson();
     }

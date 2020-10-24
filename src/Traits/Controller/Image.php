@@ -117,7 +117,7 @@ trait Image {
     protected function checkParent($id, $image) {
 
         //This should only mean that the parent is new and not saved yet, so we have to say it's ok
-        if(!$image->imageable)
+        if(!$image->imageable || $this->active_user->isAdmin())
             return true;
 
         $field = is_numeric($id) ? 'id' : 'identifier';

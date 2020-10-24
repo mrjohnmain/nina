@@ -24,7 +24,7 @@
 
     <ul class="list-unstyled">
         
-        {!! link_to_route('admin.registration-token.create', 'Add New', [], ['title' => 'Click to create new Registration Token', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}
+        <li>{!! link_to_route('admin.registration-token.create', 'Add New', [], ['title' => 'Click to create new Registration Token', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
 
     </ul>
 

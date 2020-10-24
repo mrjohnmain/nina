@@ -155,6 +155,9 @@ Route::group(['middleware' => ['web']], function() {
 
             });
 
+            Route::get('{id}/full', 'ProductController@full')->name('product.full');
+            Route::get('{id}/large', 'ProductController@large')->name('product.large');
+            Route::get('{id}/preview', 'ProductController@preview')->name('product.preview');
             Route::get('{id}/thumbnail', 'ProductController@thumbnail')->name('product.thumbnail');
 
             Route::get('{product_id}/image/{image_id}/full', 'Product\ImageController@full')->name('product.image.full');

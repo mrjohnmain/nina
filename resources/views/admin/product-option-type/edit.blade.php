@@ -26,13 +26,13 @@
 
             <div class="tab-content">
 
-                <div class="tab-pane fade show active" id="product-option-type-details" role="tabpanel" aria-labelledby="product-option-type-detail-tab">
+                <div class="tab-pane fade show active reference-source-container" id="product-option-type-details" role="tabpanel" aria-labelledby="product-option-type-detail-tab">
 
                     <div class="form-group">
 
                         <label>Name</label>
 
-                        {!! Form::text('name', $product_option_type->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
+                        {!! Form::text('name', $product_option_type->name, ['placeholder' => 'Name', 'class' => 'form-control ' . ($product_option_type->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
                     </div>
 
@@ -40,7 +40,7 @@
 
                         <label>Reference</label>
 
-                        {!! Form::text('reference', $product_option_type->reference, ['placeholder' => 'Reference', 'class' => 'form-control', 'required' => 'required']) !!}
+                        {!! Form::text('reference', $product_option_type->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($product_option_type->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
 
                     </div>
 
@@ -62,7 +62,7 @@
                     <div class="form-group">
                         <label>
                             {!! Form::hidden('highlight', 0) !!}
-                            {!! Form::checkbox('highlight', 1, $product_option_type->highlight, ['title' => 'Highlight', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Highlight', 'data-off' => 'Highlight', 'autocomplete' => 'off']) !!}
+                            {!! Form::checkbox('highlight', 1, $product_option_type->highlight, ['title' => 'Highlight', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Highlight', 'data-off' => 'Highlight', 'autocomplete' => 'off']) !!}
                         </label>
                     </div>
 

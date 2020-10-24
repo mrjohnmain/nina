@@ -12,7 +12,7 @@
 
         @include('nina::common.embed.category.navigation', ['type' => 'post', 'show_home' => false])
 
-        @include('nina::common.embed.post', ['categories' => Category::post()])
+        @include('nina::common.embed.posts', ['categories' => Category::post()])
 
         {!! $posts->links() !!}
 
