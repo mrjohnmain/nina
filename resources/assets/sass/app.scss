@@ -1,10 +1,6 @@
 // Fonts
 @import url('https://fonts.googleapis.com/css?family=Nunito');
 
-// Variables and generic
-@import 'variables';
-@import 'generic';
-
 // Modules
 @import 'modules/chosen';
 @import 'modules/jqcloud';
@@ -18,6 +14,10 @@
 //Core libraries
 @import "~bootstrap-datepicker/dist/css/bootstrap-datepicker.standalone.min.css";
 @import '~tempusdominus-bootstrap-4/src/sass/tempusdominus-bootstrap-4-build.scss';
+
+// Variables and generic
+@import 'variables';
+@import 'generic';
 
 th.narrow, td.narrow {
     width: 10px;
@@ -144,29 +144,29 @@ input.hny {
     margin-top:-6px;
 }
 
-.close, .close:focus, .close:hover, .full-width-toggle {
-    text-shadow: none;
-    opacity: .5;
-    font-size: 22pt;
-    color: #ffffff;
-    font-weight: 300;
-    margin: -1rem -1rem -1rem 0;
-}
+.modal-header {
 
-.full-width-toggle {
-    -webkit-appearance: none;
-    cursor: pointer;
-    background: 0 0;
-    border: 0;
-    line-height: 1;
-    padding: 1rem 0.5rem;
+    .close, .close:focus, .close:hover, .full-width-toggle {
+        text-shadow: none;
+        opacity: .5;
+        font-size: 22pt;
+        color: #ffffff;
+        font-weight: 300;
+        margin: -1rem -1rem -1rem 0;
+    }
+
+    .full-width-toggle {
+        -webkit-appearance: none;
+        cursor: pointer;
+        background: 0 0;
+        border: 0;
+        line-height: 1;
+        padding: 1rem 0.5rem;
+    }
+
 }
 
 .modal-dialog.full-width {
     max-width: none;
     width: 85% !important;
-}
-
-.chosen-fixed .chosen-container {
-    min-width: 100% !important;
 }

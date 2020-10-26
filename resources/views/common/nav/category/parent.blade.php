@@ -1,6 +1,6 @@
 @if($categories && $categories->isNotEmpty())
 
-    <ul class="dropdown-menu bg-dark">
+    <ul class="dropdown-menu">
 
         @foreach($categories as $category)
 

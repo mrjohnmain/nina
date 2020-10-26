@@ -34,7 +34,8 @@
         "spatie/laravel-cookie-consent": "^2.12",
         "spatie/laravel-feed": "^2.7",
         "spatie/laravel-sitemap": "^5.7",
-        "yajra/laravel-datatables-oracle": "^9.11"
+        "yajra/laravel-datatables-oracle": "^9.11",
+        "yajra/laravel-disqus": "^1.2"
     },
     "require-dev": {
         "facade/ignition": "^2.0",

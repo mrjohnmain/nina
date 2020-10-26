@@ -17,7 +17,7 @@ class PostController extends Controller
     {
         $view = view()->exists('post.index') ? view('post.index') : view('nina::post.index');
 
-        return $view->with('title', 'Posts')
+        return $view->with('title', config('nina.sections.post', 'Posts'))
                     ->with('posts', Post::visible()->orderBy('published_at', 'desc')->simplePaginate(15));
     }
 

@@ -19,33 +19,21 @@ class AppServiceProvider extends ServiceProvider
     {
         $base_dir = __DIR__ . '/../..';
 
-        $this->publishes([
-            $base_dir . '/config/nina.php' => config_path('nina.php')
-        ]);
-
         $this->loadRoutesFrom($base_dir . '/routes/web.php');
 
         $this->loadViewsFrom($base_dir . '/resources/views', 'nina');
 
         $this->publishes([
+            $base_dir . '/config/nina.php' => config_path('nina.php')
+        ], 'config');
+
+        $this->publishes([
             $base_dir . '/public/css' => public_path('vendor/mrjohnmain/nina/css'),
-        ], 'public');
-
-        $this->publishes([
             $base_dir . '/public/js' => public_path('vendor/mrjohnmain/nina/js'),
-        ], 'public');
-
-        $this->publishes([
             $base_dir . '/public/webfonts' => public_path('vendor/mrjohnmain/nina/webfonts'),
-        ], 'public');
-
-        $this->publishes([
             $base_dir . '/public/images' => public_path('vendor/mrjohnmain/nina/images'),
-        ], 'public');
-
-        $this->publishes([
             $base_dir . '/public/tinymce' => public_path('vendor/mrjohnmain/nina/tinymce'),
-        ], 'public');
+        ], 'assets');
 
         $this->publishes([
             $base_dir . '/database/migrations/' => database_path('migrations')

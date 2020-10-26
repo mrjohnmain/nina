@@ -17,7 +17,7 @@ class FaqController extends Controller
     {
         $view = view()->exists('faq.index') ? view('faq.index') : view('nina::faq.index');
 
-        return $view->with('title', 'Frequently Asked Questions')
+        return $view->with('title', config('nina.sections.faq', 'Frequently Asked Questions'))
                     ->with('faqs', Faq::active()->sequenced()->get());
     }
 }

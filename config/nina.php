@@ -25,6 +25,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Names of sections
+    |--------------------------------------------------------------------------
+    */
+    'sections' => [
+        'article' => 'Articles',
+        'calendar' => 'Calendars',
+        'faq' => 'Frequently Asked Questions',
+        'help' => 'Help',
+        'post' => 'Posts',
+        'product' => 'Products',
+        'registration' => 'Registration',
+        'link' => 'Links',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Paths for uploaded and generated files
     |--------------------------------------------------------------------------
     */
