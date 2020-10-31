@@ -63,7 +63,7 @@
                     <div class="form-group">
                         <label>
                             {!! Form::hidden('captcha', 0) !!}
-                            {!! Form::checkbox('captcha', 1, $form->captcha, ['title' => 'Use Captcha', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Captcha', 'data-off' => 'Captcha', 'autocomplete' => 'off']) !!}
+                            {!! Form::checkbox('captcha', 1, $form->captcha, ['title' => 'Use Captcha', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Captcha', 'data-off' => 'Captcha', 'autocomplete' => 'off']) !!}
                         </label>
                     </div>
 

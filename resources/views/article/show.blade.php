@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="container article-container">
+<div class="article-container">
 
     <div class="row">
 
@@ -21,7 +21,7 @@
             <div class="card">
                 <div class="card-header">
 
-                    <h1>{{ $article->name }}</h1>
+                    <h2>{{ $article->name }}</h2>
 
                 </div>
 

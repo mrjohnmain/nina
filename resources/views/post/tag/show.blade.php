@@ -10,9 +10,8 @@
 
             <div class="card record-container">
                 <div class="card-header">
-                    <h2 class="mb-0 clickable">
-                        {!! link_to_route('post.category.index', $post->name, [$post->path], ['title' => $post->name]) !!}
-                    </h2>
+
+                    <h2>{!! link_to_route('post.category.index', $post->name, [$post->path], ['title' => $post->name]) !!}</h2>
 
                     @include('nina::common.embed.category.inline', ['parent' => $post])
 
@@ -44,9 +43,31 @@
 
         @endforeach
 
-        @include('nina::common.embed.category.all', ['categories' => Category::post()])
+        <div class="row">
 
-        @include('nina::common.embed.publish-date.all', ['type' => 'post'])
+            <div class="col-md-4 col-sm-12 post-container-navigation">
+
+                {!! $posts->links() !!}
+
+            </div>
+
+            <div class="col-md-4 col-sm-12 post-container-publish-date">
+
+                <h4>Dates</h4>
+
+                @include('nina::common.embed.publish-date.all', ['type' => 'post'])
+
+            </div>
+
+            <div class="col-md-4 col-sm-12 post-container-category">
+
+                <h4>Categories</h4>
+
+                @include('nina::common.embed.category.all', ['categories' => Category::post(), 'type' => 'post'])
+
+            </div>
+
+        </div>
 
     </div>
 

@@ -41,7 +41,7 @@
 
             @else
 
-                <div class="center form-text text-muted">No fields have been created</div>
+                <tr><td colspan="7"><div class="center form-text text-muted">No fields have been created</div></td></tr>
 
             @endif
 

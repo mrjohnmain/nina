@@ -125,7 +125,7 @@ trait Image {
         if($image->imageable->$field != $id)
             return false;
 
-        return $image->imageable->visible;
+        return $image->imageable->is_visible;
     }
 
     /**
@@ -136,7 +136,7 @@ trait Image {
     protected function getImage($id) {
 
         if($image = \MrJohnMain\Nina\Models\Image::find($id)) {
-            if(!$image->visible)
+            if(!$image->is_visible)
                 abort(403);
 
             if(!$image->hasFile())

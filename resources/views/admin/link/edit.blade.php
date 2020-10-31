@@ -44,7 +44,7 @@
 
                 <label>
                     {!! Form::hidden('new_window', 0) !!}
-                    {!! Form::checkbox('new_window', 1, $link->new_window, ['class' => 'new-window toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '140', 'data-height' => '20', 'data-on' => 'New Window', 'data-off' => 'New Window']) !!}
+                    {!! Form::checkbox('new_window', 1, $link->new_window, ['class' => 'new-window toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'New Window', 'data-off' => 'New Window']) !!}
                 </label>
 
             </div>

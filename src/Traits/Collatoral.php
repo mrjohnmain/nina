@@ -82,7 +82,7 @@ trait Collatoral {
      * Check if visible
      * @return booelan
      */
-    public function getVisibleAttribute()
+    public function getIsVisibleAttribute()
     {
         return $this->live && (\Auth::check() || !$this->registered_only);
     }
@@ -92,7 +92,7 @@ trait Collatoral {
      * @return boolean
      */
     public function getAuthorisedAttribute() {
-        return $this->visible || (\Auth::check() && ($this->isMine() || \Auth::user()->isAdmin()));
+        return $this->is_visible || (\Auth::check() && ($this->isMine() || \Auth::user()->isAdmin()));
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace MrJohnMain\Nina\Observers;
 
 use MrJohnMain\Nina\Models\Base;
+use MrJohnMain\Nina\Models\Category;
 
 /**
  * @package NINA
@@ -21,6 +22,15 @@ class CategorisableObserver
         if(!request()->admin)
             return;
 
-        $record->categories()->sync(array_filter(request()->category_id) ?: []);
+        $request_category_ids = array_filter(request()->category_id) ?: [];
+
+        $category_ids = $record->categories()->pluck('categories.id')->merge($request_category_ids);
+
+        $record->categories()->sync($request_category_ids);
+
+        foreach ($category_ids as $category_id) {
+            if($category = Category::find($category_id))
+                \MrJohnMain\Nina\Jobs\Cache\Category::dispatch($category);
+        }
     }
 }

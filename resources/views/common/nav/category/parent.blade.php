@@ -1,6 +1,6 @@
 @if($categories && $categories->isNotEmpty())
 
-    <ul class="dropdown-menu">
+    <ul class="dropdown-menu dropdown-menu-right shadow animated--grow-in">
 
         @foreach($categories as $category)
 
@@ -19,6 +19,12 @@
                 {{ $category->name }}</a>
 
                 @include('nina::common.nav.category.parent', ['categories' => $category->nested, 'type' => $type])
+
+                @if($category->id != $categories->last()->id)
+
+                    <div class="dropdown-divider"></div>
+
+                @endif
 
             </li>
 

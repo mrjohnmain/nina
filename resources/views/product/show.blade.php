@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="container product-show-container">
+<div class="product-show-container">
 
     @include('nina::common.embed.category.navigation', ['type' => 'product', 'show_home' => true])
 
@@ -10,7 +10,7 @@
 
         <div class="card-header">
 
-            <h1>{{ $product->name }}</h1>
+            <h2>{{ $product->name }}</h2>
 
         </div>
 

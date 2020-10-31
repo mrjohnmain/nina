@@ -37,7 +37,7 @@ trait File {
         if($file->fileable->$field != $id)
             return false;
 
-        return $file->fileable->visible;
+        return $file->fileable->is_visible;
     }
 
     /**
@@ -48,7 +48,7 @@ trait File {
     protected function getFile($id) {
 
         if($file = \MrJohnMain\Nina\Models\File::find($id)) {
-            if(!$file->visible)
+            if(!$file->is_visible)
                 abort(403);
 
             if(!$file->hasFile())

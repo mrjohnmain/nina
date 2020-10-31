@@ -165,7 +165,7 @@ class File extends Base {
      * Check if visible
      * @return boolean
      */
-    public function getVisibleAttribute() {
-        return ($this->fileable && $this->fileable->visible) || (\Auth::check() && \Auth::user()->isAuthor());
+    public function getIsVisibleAttribute() {
+        return ($this->fileable && $this->fileable->is_visible) || (\Auth::check() && \Auth::user()->isAuthor());
     }
 }

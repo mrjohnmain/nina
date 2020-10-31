@@ -33,12 +33,12 @@ class ArticleController extends Controller
         else
             $article = Article::findByReference($id);
 
-        if($article && $article->visible) {
+        if($article && $article->is_visible) {
             $article->flagViewed();
 
             $view = view()->exists('article.show') ? view('article.show') : view('nina::article.show');
 
-            if(!$article->visible)
+            if(!$article->is_visible)
                 abort(403);
             
             return $view->with('title', $article->name)
@@ -61,7 +61,7 @@ class ArticleController extends Controller
             $article = Article::findByReference($id);
 
         if($article) {
-            if(!$article->visible && !$this->active_user->isAdmin())
+            if(!$article->is_visible && !$this->active_user->isAdmin())
                 abort(403);
 
             if($image = $article->thumbnailImage()) {

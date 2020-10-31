@@ -21,7 +21,7 @@ trait Categorisable {
      */
     public function getVisibleCategoriesAttribute() {
         return $this->displayCategories->filter(function($category) {
-            return $category->visible;
+            return $category->is_visible;
         });
     }
 
@@ -86,7 +86,7 @@ trait Categorisable {
                 return false;
 
             foreach($this->displayCategories as $category) {
-                if(!$category->visible)
+                if(!$category->is_visible)
                     return false;
             }
         }

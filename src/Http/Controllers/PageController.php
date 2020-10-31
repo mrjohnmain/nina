@@ -21,7 +21,7 @@ class PageController extends Controller
             $page = Page::findByReference($id);
 
         if($page) {
-            if(!$page->visible)
+            if(!$page->is_visible)
                 abort(403);
 
             $page->flagViewed();

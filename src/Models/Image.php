@@ -117,7 +117,7 @@ class Image extends Base {
      * Check if visible
      * @return boolean
      */
-    public function getVisibleAttribute() {
+    public function getIsVisibleAttribute() {
         if($this->media)
             return true;
 
@@ -125,7 +125,7 @@ class Image extends Base {
             return false;
 
         if($this->imageable)
-            return $this->imageable->getVisibleAttribute(); //Shouldn't need to call it like this...
+            return $this->imageable->getIsVisibleAttribute(); //Shouldn't need to call it like this...
 
         return \Auth::check() && \Auth::user()->isAdmin();
     }

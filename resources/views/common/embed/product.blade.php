@@ -7,7 +7,7 @@
     <div class="card-body">
 
         <div class="row">
-            <div class="col-sm-2 thumbnail-container">
+            <div class="col-md-2 col-sm-12 thumbnail-container">
 
                 <a href="{{ $product->category_url }}" title="{{ $product->name }}">
                     {!! Html::image(route('product.thumbnail', $product->id), $product->name . ' Thumbnail', ['class' => 'product-thumbnail']) !!}
@@ -15,7 +15,7 @@
 
             </div>
 
-            <div class="col-sm-10">
+            <div class="col-md-10 col-sm-12">
         
                 <div class="content-container">
 

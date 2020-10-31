@@ -2,22 +2,44 @@
 
 @section('content')
 
-<div class="container">
+    <div class="article-listing-container">
 
-    <div class="row justify-content-center">
+        @if($base_category ?? false)
 
-        <div class="col-md-12">
+            <h1>{{ $base_category->name }}</h1>
 
-            @include('nina::common.embed.category.navigation', ['type' => 'article'])
+        @endif
 
-            @include('nina::common.embed.articles')
+        @include('nina::common.embed.category.navigation', ['type' => 'article', 'show_home' => true])
 
-            {!! $articles->links() !!}
+        @include('nina::common.embed.articles')
+
+        <div class="row">
+
+            <div class="col-md-4 col-sm-12 article-container-navigation">
+
+                {!! $articles->links() !!}
+
+            </div>
+
+            <div class="col-md-4 col-sm-12 article-container-publish-date">
+
+                <h4>Dates</h4>
+
+                @include('nina::common.embed.publish-date.all', ['type' => 'article'])
+
+            </div>
+
+            <div class="col-md-4 col-sm-12 article-container-category">
+
+                <h4>Categories</h4>
+
+                @include('nina::common.embed.category.all', ['categories' => Category::article(), 'type' => 'article'])
+
+            </div>
 
         </div>
 
     </div>
-
-</div>
 
 @endsection

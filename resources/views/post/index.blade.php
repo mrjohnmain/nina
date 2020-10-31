@@ -14,11 +14,31 @@
 
         @include('nina::common.embed.posts', ['categories' => Category::post()])
 
-        {!! $posts->links() !!}
+        <div class="row">
 
-        @include('nina::common.embed.category.all', ['categories' => Category::post()])
+            <div class="col-md-4 col-sm-12 post-container-navigation">
 
-        @include('nina::common.embed.publish-date.all', ['type' => 'post'])
+                {!! $posts->links() !!}
+
+            </div>
+
+            <div class="col-md-4 col-sm-12 post-container-publish-date">
+
+                <h4>Dates</h4>
+
+                @include('nina::common.embed.publish-date.all', ['type' => 'post'])
+
+            </div>
+
+            <div class="col-md-4 col-sm-12 post-container-category">
+
+                <h4>Categories</h4>
+
+                @include('nina::common.embed.category.all', ['categories' => Category::post(), 'type' => 'post'])
+
+            </div>
+
+        </div>
 
     </div>
 

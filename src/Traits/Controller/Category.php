@@ -26,7 +26,7 @@ trait Category {
 
         $record = $this->findRecord($record_reference);
 
-        if($record && $record->visible) {
+        if($record && $record->is_visible) {
             $references->pop(); //We now know that the last one was the record reference so we can take this off
         }
 
@@ -34,7 +34,7 @@ trait Category {
 
         foreach($references as $category_reference) {
             if($category = \MrJohnMain\Nina\Models\Category::where('reference', $category_reference)->first()) {
-                if(!$category->visible || !$category->isType($this->type)) {
+                if(!$category->is_visible || !$category->isType($this->type)) {
                     return redirect()->route('home');
                 }
 
@@ -47,7 +47,7 @@ trait Category {
             }
         }
 
-        if($record && $record->visible) {
+        if($record && $record->is_visible) {
             return $this->showRecord($record, $categories);
         }
 
@@ -77,7 +77,7 @@ trait Category {
 
         }
 
-        if(!$record->visible)
+        if(!$record->is_visible)
             abort(403);
 
         $record->flagViewed();

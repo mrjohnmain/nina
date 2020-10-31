@@ -34,7 +34,7 @@ class ProductController extends Controller
             $product = Product::findByReference($id);
 
         if($product) {
-            if(!$product->visible)
+            if(!$product->is_visible)
                 abort(403);
 
             $product->flagViewed();
@@ -62,7 +62,7 @@ class ProductController extends Controller
             $product = Product::findByReference($id);
 
         if($product) {
-            if(!$product->visible && !$this->active_user->isAdmin())
+            if(!$product->is_visible && !$this->active_user->isAdmin())
                 abort(403);
 
             if($image = $product->previewImage()) {
@@ -86,7 +86,7 @@ class ProductController extends Controller
             $product = Product::findByReference($id);
 
         if($product) {
-            if(!$product->visible && !$this->active_user->isAdmin())
+            if(!$product->is_visible && !$this->active_user->isAdmin())
                 abort(403);
 
             if($image = $product->largeImage()) {
@@ -110,7 +110,7 @@ class ProductController extends Controller
             $product = Product::findByReference($id);
 
         if($product) {
-            if(!$product->visible && !$this->active_user->isAdmin())
+            if(!$product->is_visible && !$this->active_user->isAdmin())
                 abort(403);
 
             if($image = $product->largeImage()) {
@@ -134,7 +134,7 @@ class ProductController extends Controller
             $product = Product::findByReference($id);
 
         if($product) {
-            if(!$product->visible && !$this->active_user->isAdmin())
+            if(!$product->is_visible && !$this->active_user->isAdmin())
                 abort(403);
 
             if($image = $product->thumbnailImage()) {

@@ -34,7 +34,7 @@ class PostController extends Controller
             $post = Post::findByReference($id);
 
         if($post) {
-            if(!$post->visible)
+            if(!$post->is_visible)
                 abort(403);
 
             $post->flagViewed();

@@ -138,7 +138,7 @@ class Category
     public static function visible($type = null) {
 
         return self::root($type)->map(function($category) use ($type) {
-            if(!$category->visible)
+            if(!$category->is_visible)
                 return false;
 
             if(!$category->hasCollatoral($type))
