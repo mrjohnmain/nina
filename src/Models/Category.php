@@ -624,7 +624,7 @@ class Category extends Base
                     'registered_live_article_count' => $this->liveArticlesHierarchy(false)->count(),
                 ];
 
-        static::withoutEvents(function() {
+        static::withoutEvents(function() use ($data) {
             $this->update($data);
         });
 

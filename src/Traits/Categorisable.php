@@ -60,7 +60,7 @@ trait Categorisable {
      * @return \Collection
      */
     public function getCategoryUrlAttribute() {
-        return $this->path;
+        return '/' . $this->type . '/category/' . $this->path;
     }
 
     /*
@@ -73,33 +73,11 @@ trait Categorisable {
     }
 
     /*
-     * Check if visible
-     * @return boolean
-     */
-    public function getVisibleAttribute() {
-        if(\Auth::check()) {
-            
-            if(\Auth::user()->isAdmin())
-                return true;
-
-            if(!$this->active)
-                return false;
-
-            foreach($this->displayCategories as $category) {
-                if(!$category->is_visible)
-                    return false;
-            }
-        }
-
-        return $this->active && !$this->registered_only;
-    }
-
-    /*
      * Check if registered only
      * @return boolean
      */
     public function isRegisteredOnly() {
-        if($this->registered)
+        if(!$this->active || $this->registered)
             return true;
 
         foreach($this->category_hierarchy as $category) {
@@ -114,7 +92,6 @@ trait Categorisable {
      * Cache
      */
     public function cache() {
-
         static::withoutEvents(function() {
             $this->update(['registered_only' => $this->isRegisteredOnly()]);
         });
