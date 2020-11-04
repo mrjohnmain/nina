@@ -49,7 +49,7 @@ class LoginController extends Controller
      */
     public function showLoginForm()
     {
-        return view()->exists('auth.login') ? view('auth.login') : view('nina::auth.login');
+        return view()->exists('auth.login') ? view('auth.login')->with('title', 'Login') : view('nina::auth.login')->with('title', 'Login');
     }
 
     /**

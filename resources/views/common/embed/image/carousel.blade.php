@@ -1,4 +1,4 @@
-@if($parent->staticImages()->count())
+@if($parent->staticImages()->count() > 1)
 
     <div class="image-browse-container">
 
