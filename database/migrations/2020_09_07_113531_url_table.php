@@ -22,7 +22,7 @@ class UrlTable extends Migration
 
         Schema::create('log_urls', function ($table) {
             $table->increments('id')->unsigned();
-            $table->integer('user_id')->unsigned()->index();
+            $table->integer('user_id')->unsigned()->index()->nullable();
             $table->integer('url_id')->unsigned()->index();
             $table->string('ip');
             $table->timestamps();

@@ -15,7 +15,7 @@ class LogTables extends Migration
     {
         Schema::create('log_categories', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('user_id')->unsigned()->index();
+            $table->integer('user_id')->unsigned()->index()->nullable();
             $table->integer('category_id')->unsigned()->index();
             $table->string('ip');
             $table->timestamps();
@@ -26,7 +26,7 @@ class LogTables extends Migration
 
         Schema::create('log_products', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('user_id')->unsigned()->index();
+            $table->integer('user_id')->unsigned()->index()->nullable();
             $table->integer('product_id')->unsigned()->index();
             $table->string('ip');
             $table->timestamps();
@@ -37,7 +37,7 @@ class LogTables extends Migration
 
         Schema::create('log_posts', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('user_id')->unsigned()->index();
+            $table->integer('user_id')->unsigned()->index()->nullable();
             $table->integer('post_id')->unsigned()->index();
             $table->string('ip');
             $table->timestamps();
@@ -48,7 +48,7 @@ class LogTables extends Migration
 
         Schema::create('log_access', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('user_id')->unsigned()->index();
+            $table->integer('user_id')->unsigned()->index()->nullable();
             $table->string('email')->nullable();
             $table->string('activity')->nullable();
             $table->string('message')->nullable();

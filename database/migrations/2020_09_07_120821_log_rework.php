@@ -15,7 +15,7 @@ class LogRework extends Migration
     {
         Schema::create('log_views', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('user_id')->unsigned()->index();
+            $table->integer('user_id')->unsigned()->index()->nullable();
             $table->integer('parent_id')->unsigned();
             $table->string('parent_type');
             $table->string('ip');

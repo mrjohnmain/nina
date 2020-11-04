@@ -19,7 +19,7 @@ class LogAccessUserAgentFields extends Migration
 
         Schema::create('log_activity', function ($table) {
             $table->increments('id');
-            $table->integer('user_id')->unsigned()->index();
+            $table->integer('user_id')->unsigned()->index()->nullable();
             $table->string('path');
             $table->string('ip');
             $table->string('device')->nullable();
