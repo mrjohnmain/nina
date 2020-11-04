@@ -30,6 +30,9 @@
                     <a class="nav-link" href="#product-options" id="product-option-tab" data-toggle="tab" aria-controls="product-options" aria-selected="true">Options</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="#product-related" id="product-related-tab" data-toggle="tab" aria-controls="product-related" aria-selected="true">Related</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="#product-images" id="product-image-tab" data-toggle="tab" aria-controls="product-images" aria-selected="true">Images</a>
                 </li>
                 <li class="nav-item">
@@ -247,6 +250,38 @@
                         <div class="float-right margin-top">
 
                             <button class="btn btn-secondary btn-sm product-option-add" data-url="{{ route('admin.product.option.create', $product->identifier) }}">Add New Option</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="tab-pane fade" id="product-related" role="tabpanel" aria-labelledby="product-related-tab">
+
+                    <div class="form-group related-product-container">
+
+                        <div class="related-product-list">
+
+                            @if($product->related()->count())
+
+                                @foreach($product->related as $related_product)
+
+                                    @include('nina::admin.product.select', ['related_product' => $related_product])
+
+                                @endforeach
+
+                            @else
+
+                                @include('nina::admin.product.select', ['related_product' => null])
+
+                            @endif
+
+                        </div>
+
+                        <div class="text-right margin-bottom">
+
+                            <button class="btn btn-secondary btn-sm related-product-add" data-url="{{ route('admin.product.select') }}">Add Related Product</button>
 
                         </div>
 

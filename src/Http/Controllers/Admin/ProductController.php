@@ -14,7 +14,9 @@ class ProductController extends Controller
     protected function query() {
         return Product::select('products.*')
                             ->leftJoin('product_categories', 'product_categories.product_id', '=', 'products.id')
-                            ->leftJoin('categories', 'product_categories.category_id', '=', 'categories.id');
+                            ->leftJoin('categories', 'product_categories.category_id', '=', 'categories.id')
+                            ->groupBy('products.id')
+                            ->get();
     }
 
     /**
@@ -30,5 +32,16 @@ class ProductController extends Controller
                             return $product->categories->pluck('hierarchical_name')->all();
                         })
                         ->toJson();
+    }
+
+    /**
+     * Display selector
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function select(Request $request)
+    {
+        return view('nina::admin.product.select')
+                    ->with('related_product', null);
     }
 }

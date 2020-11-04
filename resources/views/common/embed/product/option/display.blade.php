@@ -1,17 +1,21 @@
-<div class="product-option-container">
+@if($product->activeOptions()->count())
 
-    <ul>
+    <div class="product-option-container">
 
-        @foreach($options as $option)
+        <ul>
 
-            <li>
+            @foreach($product->activeOptions as $option)
 
-                <label class="name">{{ $option->optionType->name }}</label> {{ $attribute->value->name }}
+                <li>
 
-            </li>
+                    <label class="name">{{ $option->optionType->name }}</label> {{ $attribute->value->name }}
 
-        @endforeach
+                </li>
 
-    </ul>
+            @endforeach
 
-</div>
+        </ul>
+
+    </div>
+
+@endif

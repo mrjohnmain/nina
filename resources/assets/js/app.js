@@ -340,6 +340,9 @@ $().ready(function() {
         var trigger = $(e.relatedTarget);
         var modal = $(this);
 
+        if(!trigger.attr('href'))
+            return;
+
         $(this).find('.modal-content').load(trigger.attr('href'), function() {
             modal.trigger('loaded.bs.modal', []);
         });

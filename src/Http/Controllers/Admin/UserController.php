@@ -26,6 +26,8 @@ class UserController extends Controller
             $input = [
                 'name' => $request->name,
                 'email' => $request->email,
+                'alias' => $request->alias,
+                'role' => $request->role,
                 'level' => $request->level,
                 'active' => $request->active ? true : false,
                 'notifications' => $request->notifications ? true : false,

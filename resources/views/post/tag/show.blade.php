@@ -22,7 +22,7 @@
                         <div class="col-sm-2 sub-section">
 
                             <h3 class="publish-date">{{ $post->published_at->format(config('nina.date-format.post')) }}</h3>
-                            <h4 class="author">{{ $post->user->name }}</h4>
+                            <h4 class="author">{{ $post->user->alias }}</h4>
 
                         </div>
 
@@ -45,12 +45,6 @@
 
         <div class="row">
 
-            <div class="col-md-4 col-sm-12 post-container-navigation">
-
-                {!! $posts->links() !!}
-
-            </div>
-
             <div class="col-md-4 col-sm-12 post-container-publish-date">
 
                 <h4>Dates</h4>
@@ -64,6 +58,12 @@
                 <h4>Categories</h4>
 
                 @include('nina::common.embed.category.all', ['categories' => Category::post(), 'type' => 'post'])
+
+            </div>
+
+            <div class="col-md-4 col-sm-12 post-container-navigation">
+
+                {!! $posts->links() !!}
 
             </div>
 

@@ -1,15 +1,19 @@
-<div class="product-option-type-container">
+@if($product->activeOptionTypes()->count())
 
-    @foreach($product->activeOptionTypes as $option_type)
+    <div class="product-option-type-container">
 
-        <h4>{{ $option_type->name }}</h4>
+        @foreach($product->activeOptionTypes as $option_type)
 
-        <div class="product-option-container">
+            <h4>{{ $option_type->name }}</h4>
 
-            {!! Form::select('product_option_id', $option_type->activeValuesForProduct($product)->pluck('id', 'name'), ['product-option-id']) !!}
+            <div class="product-option-container">
 
-        </div>
+                {!! Form::select('product_option_id', $option_type->activeValuesForProduct($product)->pluck('id', 'name'), ['product-option-id']) !!}
 
-    @endforeach
+            </div>
 
-</div>
+        @endforeach
+
+    </div>
+
+@endif

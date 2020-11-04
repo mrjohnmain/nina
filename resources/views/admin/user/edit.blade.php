@@ -13,20 +13,20 @@
     </div>
     <div class="modal-body">
 
-        <ul class="nav nav-tabs" role="tablist">
-            <li class="nav-item">
-                <a class="nav-link active" href="#user-detail" id="user-detail-tab" data-toggle="tab" aria-controls="user-detail" aria-selected="true">Details</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#user-category" id="user-category-tab" data-toggle="tab" aria-controls="user-category" aria-selected="true">Categories</a>
-            </li>
-        </ul>
+        <div class="tab-classic">
 
-        <div class="tab-content">
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#user-detail" id="user-detail-tab" data-toggle="tab" aria-controls="user-detail" aria-selected="true">Details</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#user-category" id="user-category-tab" data-toggle="tab" aria-controls="user-category" aria-selected="true">Categories</a>
+                </li>
+            </ul>
 
-            <div class="tab-pane fade show active" id="user-detail" role="tabpanel" aria-labelledby="user-detail-tab">
+            <div class="tab-content">
 
-                <div class="card-body">
+                <div class="tab-pane fade show active" id="user-detail" role="tabpanel" aria-labelledby="user-detail-tab">
 
                     <div class="form-group">
 
@@ -41,6 +41,22 @@
                         <label>Email Address</label>
 
                         {!! Form::text('email', $user->email, ['placeholder' => 'Email Address', 'class' => 'form-control required email']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Alias</label>
+
+                        {!! Form::text('alias', $user->getRawOriginal('alias'), ['placeholder' => 'Alias', 'class' => 'form-control', 'required' => 'required']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Role</label>
+
+                        {!! Form::text('role', $user->role, ['placeholder' => 'Role', 'class' => 'form-control', 'required' => 'required']) !!}
 
                     </div>
 
@@ -137,7 +153,7 @@
                         <div class="form-group user-admin-notifications {{ $user->isAdmin() ? '' : 'hidden' }}">
                             <label>
                                 {!! Form::hidden('notifications', 0) !!}
-                                {!! Form::checkbox('notifications', 1, $user->notifications, ['title' => 'Notifications', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Notifications', 'data-off' => 'Notifications', 'autocomplete' => 'off']) !!}
+                                {!! Form::checkbox('notifications', 1, $user->notifications, ['title' => 'Notifications', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '130', 'data-height' => '20', 'data-on' => 'Notifications', 'data-off' => 'Notifications', 'autocomplete' => 'off']) !!}
                             </label>
                         </div>
 
@@ -145,22 +161,22 @@
 
                 </div>
 
-            </div>
+                <div class="tab-pane fade" id="user-category" role="tabpanel" aria-labelledby="user-category-tab">
 
-            <div class="tab-pane fade" id="user-category" role="tabpanel" aria-labelledby="user-category-tab">
+                    <div class="clear-container">
 
-                <div class="card-body clear-container">
+                        <div class="form-group float-right">
+                            <label>
+                                {!! Form::hidden('all_categories', 0) !!}
+                                {!! Form::checkbox('all_categories', 1, $user->all_categories, ['title' => 'All Categories', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'All Categories', 'data-off' => 'All Categories', 'autocomplete' => 'off', 'class' => 'all-categories']) !!}
+                            </label>
+                        </div>
 
-                    <div class="form-group float-right">
-                        <label>
-                            {!! Form::hidden('all_categories', 0) !!}
-                            {!! Form::checkbox('all_categories', 1, $user->all_categories, ['title' => 'All Categories', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'All Categories', 'data-off' => 'All Categories', 'autocomplete' => 'off', 'class' => 'all-categories']) !!}
-                        </label>
-                    </div>
+                        <div class="category-container {{ $user->all_categories ? 'hidden' : '' }}">
 
-                    <div class="category-container {{ $user->all_categories ? 'hidden' : '' }}">
+                            @include('nina::admin.category.select.multi', ['parent' => $user])
 
-                        @include('nina::admin.category.select.multi', ['parent' => $user])
+                        </div>
 
                     </div>
 

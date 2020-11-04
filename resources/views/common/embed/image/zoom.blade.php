@@ -1,6 +1,6 @@
-@if($parent->staticImages()->count() > 1)
+@if($parent->staticImages()->count())
 
-    <div class="image-container">
+    <div class="image-browse-container">
 
         <script type="text/javascript">
 
@@ -20,29 +20,19 @@
 
         </script>
 
-        <div class="card">
+        <ul class="images">
 
-            <div class="card-header">Images</div>
+            @foreach($parent->staticImages as $index => $image)
 
-            <div class="card-body">
+                <li>
+                    <a class="zoom-trigger" data-index="{{ $index }}" data-preview-url="{{ $image->preview_url }}" data-full-url="{{ $image->full_url }}">
+                        {!! Html::image($image->thumbnail_url, $image->clean_filename, ['class' => '']) !!}
+                    </a>
+                </li>
 
-                <ul class="images">
+            @endforeach
 
-                    @foreach($parent->staticImages as $index => $image)
-
-                        <li>
-                            <a class="zoom-trigger" data-index="{{ $index }}" data-preview-url="{{ $image->preview_url }}" data-full-url="{{ $image->full_url }}">
-                                {!! Html::image($image->thumbnail_url, $image->clean_filename, ['class' => '']) !!}
-                            </a>
-                        </li>
-
-                    @endforeach
-
-                </ul>
-
-            </div>
-
-        </div>
+        </ul>
 
     </div>
 

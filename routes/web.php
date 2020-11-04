@@ -408,6 +408,7 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('product/list', 'Admin\ProductController@list')->name('product.list');
                     Route::get('product/data', 'Admin\ProductController@data')->name('product.data');
+                    Route::get('product/select', 'Admin\ProductController@select')->name('product.select');
 
                     Route::get('product-option-type/list', 'Admin\ProductOptionTypeController@list')->name('product-option-type.list');
                     Route::get('product-attribute-type/list', 'Admin\ProductAttributeTypeController@list')->name('product-attribute-type.list');

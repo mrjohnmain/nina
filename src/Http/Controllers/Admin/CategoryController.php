@@ -30,6 +30,7 @@ class CategoryController extends Controller
                         })
                         ->toJson();
     }
+
     /**
      * Display selector
      *

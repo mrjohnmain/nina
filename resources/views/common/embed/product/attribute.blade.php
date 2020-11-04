@@ -1,17 +1,21 @@
-<div class="product-attribute-container">
+@if($product->activeAttributes()->count())
 
-    <ul>
+    <div class="product-attribute-container">
 
-        @foreach($attributes as $attribute)
+        <ul>
 
-            <li>
+            @foreach($product->activeAttributes as $attribute)
 
-                <label class="name">{{ $attribute->attributeType->name }}</label> {{ $attribute->content }}
+                <li>
 
-            </li>
+                    <label class="name">{{ $attribute->attributeType->name }}</label> {{ $attribute->content }}
 
-        @endforeach
+                </li>
 
-    </ul>
+            @endforeach
 
-</div>
+        </ul>
+
+    </div>
+
+@endif

@@ -21,7 +21,7 @@
                 <div class="col-md-2 col-sm-12 sub-section">
                     
                     <h3 class="publish-date">{{ $post->published_at->format(config('nina.date-format.post')) }}</h3>
-                    <h4 class="author">{{ $post->user->name }}</h4> 
+                    <h4 class="author">{{ $post->user->alias }}</h4> 
                     
                     @include('nina::common.embed.tag.cloud', ['parent' => $post])
 
@@ -47,12 +47,7 @@
 
     <div class="row">
 
-        <div class="col-md-4 col-sm-12 post-container-navigation">
-
-
-        </div>
-
-        <div class="col-md-4 col-sm-12 post-container-publish-date">
+        <div class="col-md-6 col-sm-12 post-container-publish-date">
 
             <h4>Dates</h4>
 
@@ -60,7 +55,7 @@
 
         </div>
 
-        <div class="col-md-4 col-sm-12 post-container-category">
+        <div class="col-md-6 col-sm-12 post-container-category">
 
             <h4>Categories</h4>
 

@@ -117,6 +117,77 @@ class Product extends Base implements Feedable, Collatoral
                                     ->orderBy('product_option_types.name', 'asc');
     }
 
+    /**
+     * Related products one way
+     */
+    public function relatedOne() {
+        return $this->belongsToMany(self::class, 'product_related', 'product_one_id', 'product_two_id');
+    }
+
+    /**
+     * Related products other way
+     */
+    public function relatedTwo() {
+        return $this->belongsToMany(self::class, 'product_related', 'product_two_id', 'product_one_id');
+    }
+
+    /**
+     * Related products
+     */
+    public function related() {
+        return $this->relatedOne();
+    }
+
+    /**
+     * Visible related products
+     * @return \Collection
+     */
+    public function visibleRelated() {
+        return $this->related->filter(function($product) {
+            return $product->is_visible;
+        });
+    }
+
+    /**
+     * Relate product
+     * @param \App\MrJohnMain\Nina\Models\Product $product Product
+     * @return boolean
+     */
+    public function relate($product) {
+        return ($this->relatedOne()->attach($product) && $this->relatedTwo()->attach($product));
+    }
+
+    /**
+     * Unrelate product
+     * @param \MrJohnMain\Nina\Models\Product $product Product
+     * @return boolean
+     */
+    public function unrelate($product) {
+        return ($this->relatedOne()->detach($product) && $this->relatedTwo()->detach($product));
+    }
+
+    /**
+     * Save related products
+     * @param \MrJohnMain\Nina\Models\Product $product Product
+     * @return boolean
+     */
+    public function saveRelated($request) {
+
+        $request_related_product_ids = array_filter(request()->related_product_id) ?: [];
+
+        $this->relatedOne()->sync($request_related_product_ids);
+        $this->relatedTwo()->sync($request_related_product_ids);    
+    }
+
+    /**
+     * Check if related
+     * @param \App\Model\Product $product Product
+     * @return boolean
+     */
+    public function isRelated($product) {
+        return $this->related()->where('products.id', $product->id)->count() > 0;
+    }
+
     /*
      * Save attributes
      * @param \Request $request Request

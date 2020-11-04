@@ -33,6 +33,8 @@ trait Viewable {
             'user_id' => \Auth::id()
         ]);
 
-        return $this->update(['views' => $this->views + 1]);
+        return static::withoutEvents(function() {
+            return $this->update(['views' => $this->views + 1]);
+        });
     }
 }

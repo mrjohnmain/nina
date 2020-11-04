@@ -42,20 +42,13 @@
 
                 </div>
 
-
                 <div class="col-md-3 col-sm-12 sub-section">
 
-                    @if($product->activeAttributes()->count())
+                    @include('nina::common.embed.product.attribute')
 
-                        @include('nina::common.embed.product.attribute', ['attributes' => $product->activeAttributes])
+                    @include('nina::common.embed.product.option.display')
 
-                    @endif
-
-                    @if($product->activeOptions()->count())
-
-                        @include('nina::common.embed.product.option.display', ['options' => $product->activeOptions])
-
-                    @endif
+                    @include('nina::common.embed.product.related.thumbnail')
 
                     @include('nina::common.embed.image.zoom', ['parent' => $product])
 

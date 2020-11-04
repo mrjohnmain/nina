@@ -146,6 +146,14 @@ class User extends Authenticatable
     }
 
     /*
+     * Get alias
+     * @return string
+     */
+    public function getAliasAttribute($value) {
+        return $value ?: $this->name;
+    }
+
+    /*
      * Text level
      * @return string
      */

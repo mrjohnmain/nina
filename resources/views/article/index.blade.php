@@ -16,12 +16,6 @@
 
         <div class="row">
 
-            <div class="col-md-4 col-sm-12 article-container-navigation">
-
-                {!! $articles->links() !!}
-
-            </div>
-
             <div class="col-md-4 col-sm-12 article-container-publish-date">
 
                 <h4>Dates</h4>
@@ -35,6 +29,12 @@
                 <h4>Categories</h4>
 
                 @include('nina::common.embed.category.all', ['categories' => Category::article(), 'type' => 'article'])
+
+            </div>
+
+            <div class="col-md-4 col-sm-12 article-container-navigation">
+
+                {!! $articles->links() !!}
 
             </div>
 

@@ -69,6 +69,28 @@ $().ready(function() {
     });
 
     /*
+     * Add related product
+     */
+    $('.modal').on('click', '.related-product-add', function () {
+        $.get($(this).data('url'), function(response) {
+            $('.category-list').append(response);
+            observeAdmin();
+            dirty = true;
+        });
+
+        return false;
+    });
+
+    /*
+     * Delete related product
+     */
+    $('.modal').on('click', '.related-product-delete', function () {
+        confirmCallback('Are you sure you wish to remove this related product?', ()=> {
+            $(this).parents('.related-product-select-container').remove();
+        });
+    });
+
+    /*
      * Add category
      */
     $('.modal').on('click', '.category-add', function () {
@@ -363,6 +385,13 @@ $().ready(function() {
         }, $(this).attr('href'));
 
         return false;
+    });
+
+    // Prevent Bootstrap dialog from blocking tinymce focusin
+    $(document).on('focusin', function(e) {
+        if ($(e.target).closest(".tox-tinymce-aux, .moxman-window, .tam-assetmanager-root").length) {
+            e.stopImmediatePropagation();
+        }
     });
 
     observeAdmin();

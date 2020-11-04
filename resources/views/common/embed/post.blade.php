@@ -13,7 +13,7 @@
             <div class="col-md-2 col-sm-12 sub-section">
 
                 <h3 class="publish-date">{{ $post->published_at->format(config('nina.date-format.post')) }}</h3>
-                <h4 class="author">{{ $post->user->name }}</h4>
+                <h4 class="author">{{ $post->user->alias }}</h4>
 
             </div>
 

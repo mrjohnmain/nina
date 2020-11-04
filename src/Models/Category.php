@@ -624,7 +624,9 @@ class Category extends Base
                     'registered_live_article_count' => $this->liveArticlesHierarchy(false)->count(),
                 ];
 
-        \DB::table('categories')->where('id', $this->id)->update($data);
+        static::withoutEvents(function() {
+            $this->update($data);
+        });
 
         foreach($this->children as $child) {
             $child->cache();

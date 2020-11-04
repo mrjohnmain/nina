@@ -1,6 +1,6 @@
 @if($parent->staticImages()->count())
 
-    <div class="image-container">
+    <div class="image-browse-container">
 
         <script type="text/javascript">
 
@@ -18,74 +18,64 @@
 
         </script>
 
-        <div class="card">
+        <ul class="images">
 
-            <div class="card-header">Images</div>
+            @foreach($parent->staticImages as $index => $image)
 
-            <div class="card-body">
+                <li>
+                    <a class="carousel-trigger" data-index="{{ $index }}">
+                        {!! Html::image($image->thumbnail_url, $image->clean_filename, ['class' => '']) !!}
+                    </a>
+                </li>
 
-                <ul class="images">
+            @endforeach
 
-                    @foreach($parent->staticImages as $index => $image)
+        </ul>
 
-                        <li>
-                            <a class="carousel-trigger" data-index="{{ $index }}">
-                                {!! Html::image($image->thumbnail_url, $image->clean_filename, ['class' => '']) !!}
-                            </a>
-                        </li>
+        <div class="modal fade" id="modal-{{ $parent->identifier }}" role="dialog" aria-hidden="true" data-target-index="1">
 
-                    @endforeach
+            <div class="modal-dialog" role="document">
 
-                </ul>
+                <div class="modal-content">
 
-            </div>
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="generic-label">{{ $parent->name }}</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
 
-            <div class="modal fade" id="modal-{{ $parent->identifier }}" role="dialog" aria-hidden="true" data-target-index="1">
+                        <div id="carousel-{{ $parent->identifier }}" class="carousel slide" data-ride="carousel">
+                            <ol class="carousel-indicators">
 
-                <div class="modal-dialog" role="document">
+                                @foreach($parent->staticImages as $index => $image)
 
-                    <div class="modal-content">
+                                    <li data-target="#carousel-{{ $parent->identifier }}" data-slide-to="{{ $index }}" class="{{ $index == 0 ? 'active' : '' }}"></li>
 
-                        <div class="modal-header">
-                            <h4 class="modal-title" id="generic-label">{{ $parent->name }}</h4>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <div class="modal-body">
+                                @endforeach
 
-                            <div id="carousel-{{ $parent->identifier }}" class="carousel slide" data-ride="carousel">
-                                <ol class="carousel-indicators">
+                            </ol>
+                            <div class="carousel-inner">
 
-                                    @foreach($parent->staticImages as $index => $image)
+                                @foreach($parent->staticImages as $index => $image)
 
-                                        <li data-target="#carousel-{{ $parent->identifier }}" data-slide-to="{{ $index }}" class="{{ $index == 0 ? 'active' : '' }}"></li>
+                                    <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+                                        {!! Html::image(route($parent->type . '.image.height', [$image->imageable_identifier, $image->id, 400]), $image->name, ['class' => 'd-block w-100']) !!}
 
-                                    @endforeach
+                                    </div>
 
-                                </ol>
-                                <div class="carousel-inner">
+                                @endforeach
 
-                                    @foreach($parent->staticImages as $index => $image)
-
-                                        <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
-                                            {!! Html::image(route($parent->type . '.image.height', [$image->imageable_identifier, $image->id, 400]), $image->name, ['class' => 'd-block w-100']) !!}
-
-                                        </div>
-
-                                    @endforeach
-
-                                </div>
-                                <a class="carousel-control-prev" href="#carousel-{{ $parent->identifier }}" role="button" data-slide="prev">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                    <span class="sr-only">Previous</span>
-                                </a>
-                                <a class="carousel-control-next" href="#carousel-{{ $parent->identifier }}" role="button" data-slide="next">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                    <span class="sr-only">Next</span>
-                                </a>
                             </div>
-
+                            <a class="carousel-control-prev" href="#carousel-{{ $parent->identifier }}" role="button" data-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="sr-only">Previous</span>
+                            </a>
+                            <a class="carousel-control-next" href="#carousel-{{ $parent->identifier }}" role="button" data-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="sr-only">Next</span>
+                            </a>
                         </div>
 
                     </div>
