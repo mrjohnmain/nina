@@ -14,31 +14,47 @@
 
         @include('nina::common.embed.articles')
 
-        <div class="row">
+        @if(config('nina.display.article.listing.date') || config('nina.display.article.listing.category') || $articles->hasMorePages())
 
-            <div class="col-md-4 col-sm-12 article-container-publish-date">
+            <div class="row">
 
-                <h4>Dates</h4>
+                @if(config('nina.display.article.listing.date'))
 
-                @include('nina::common.embed.publish-date.all', ['type' => 'article'])
+                    <div class="col-md-4 col-sm-12 article-container-publish-date">
+
+                        <h4>Dates</h4>
+
+                        @include('nina::common.embed.publish-date.all', ['type' => 'article'])
+
+                    </div>
+
+                @endif
+
+                @if(config('nina.display.article.listing.date'))
+
+                    <div class="col-md-4 col-sm-12 article-container-category">
+
+                        <h4>Categories</h4>
+
+                        @include('nina::common.embed.category.all', ['categories' => Category::article(), 'type' => 'article'])
+
+                    </div>
+
+                @endif
+
+                @if($articles->hasMorePages())
+
+                    <div class="col-md-4 col-sm-12 article-container-navigation">
+
+                        {!! $articles->links() !!}
+
+                    </div>
+
+                @endif
 
             </div>
 
-            <div class="col-md-4 col-sm-12 article-container-category">
-
-                <h4>Categories</h4>
-
-                @include('nina::common.embed.category.all', ['categories' => Category::article(), 'type' => 'article'])
-
-            </div>
-
-            <div class="col-md-4 col-sm-12 article-container-navigation">
-
-                {!! $articles->links() !!}
-
-            </div>
-
-        </div>
+        @endif
 
     </div>
 

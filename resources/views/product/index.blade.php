@@ -14,31 +14,47 @@
 
         @include('nina::common.embed.products')
 
-        <div class="row">
+        @if(config('nina.display.product.listing.date') || config('nina.display.product.listing.category') || $products->hasMorePages())
 
-            <div class="col-md-4 col-sm-12 product-container-publish-date">
+            <div class="row">
 
-                <h4>Dates</h4>
+                @if(config('nina.display.product.listing.date'))
 
-                @include('nina::common.embed.publish-date.all', ['type' => 'product'])
+                    <div class="col-md-4 col-sm-12 product-container-publish-date">
+
+                        <h4>Dates</h4>
+
+                        @include('nina::common.embed.publish-date.all', ['type' => 'product'])
+
+                    </div>
+
+                @endif
+
+                @if(config('nina.display.product.listing.category'))
+
+                    <div class="col-md-4 col-sm-12 product-container-category">
+
+                        <h4>Categories</h4>
+
+                        @include('nina::common.embed.category.all', ['categories' => Category::product(), 'type' => 'product'])
+
+                    </div>
+
+                @endif
+
+                @if($products->hasMorePages())
+
+                    <div class="col-md-4 col-sm-12 product-container-navigation">
+
+                        {!! $products->links() !!}
+
+                    </div>
+
+                @endif
 
             </div>
 
-            <div class="col-md-4 col-sm-12 product-container-category">
-
-                <h4>Categories</h4>
-
-                @include('nina::common.embed.category.all', ['categories' => Category::product(), 'type' => 'product'])
-
-            </div>
-
-            <div class="col-md-4 col-sm-12 product-container-navigation">
-
-                {!! $products->links() !!}
-
-            </div>
-
-        </div>
+        @endif
 
     </div>
 

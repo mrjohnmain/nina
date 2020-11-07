@@ -45,25 +45,37 @@
 
     </div>
 
-    <div class="row">
+    @if(config('nina.display.post.show.date') || config('nina.display.post.show.category'))
 
-        <div class="col-md-6 col-sm-12 post-container-publish-date">
+        <div class="row">
 
-            <h4>Dates</h4>
+            @if(config('nina.display.post.show.date'))
 
-            @include('nina::common.embed.publish-date.all', ['type' => 'post'])
+                <div class="col-md-6 col-sm-12 post-container-publish-date">
+
+                    <h4>Dates</h4>
+
+                    @include('nina::common.embed.publish-date.all', ['type' => 'post'])
+
+                </div>
+
+            @endif
+
+            @if(config('nina.display.post.show.category'))
+
+                <div class="col-md-6 col-sm-12 post-container-category">
+
+                    <h4>Categories</h4>
+
+                    @include('nina::common.embed.category.all', ['categories' => Category::post(), 'type' => 'post'])
+
+                </div>
+
+            @endif
 
         </div>
 
-        <div class="col-md-6 col-sm-12 post-container-category">
-
-            <h4>Categories</h4>
-
-            @include('nina::common.embed.category.all', ['categories' => Category::post(), 'type' => 'post'])
-
-        </div>
-
-    </div>
+    @endif
 
 </div>
 

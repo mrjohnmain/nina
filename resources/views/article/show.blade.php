@@ -54,6 +54,38 @@
         </div>
     </div>
 
+    @if(config('nina.display.article.show.date') || config('nina.display.article.article.category'))
+
+        <div class="row">
+
+            @if(config('nina.display.article.show.date'))
+
+                <div class="col-md-6 col-sm-12 article-container-publish-date">
+
+                    <h4>Dates</h4>
+
+                    @include('nina::common.embed.publish-date.all', ['type' => 'article'])
+
+                </div>
+
+            @endif
+
+            @if(config('nina.display.article.show.category'))
+
+                <div class="col-md-6 col-sm-12 article-container-category">
+
+                    <h4>Categories</h4>
+
+                    @include('nina::common.embed.category.all', ['categories' => Category::article(), 'type' => 'article'])
+
+                </div>
+
+            @endif
+
+        </div>
+
+    @endif
+
 </div>
 
 @endsection

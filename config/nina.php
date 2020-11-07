@@ -39,6 +39,46 @@ return [
         'link' => 'Links',
     ],
 
+    'display' => [
+        'product' => [
+            'listing' => [
+                'category' => true,
+                'date' => true,
+                'tag' => true,
+            ],
+            'show' => [
+                'category' => true,
+                'date' => true,
+                'tag' => true,
+            ]
+        ],
+        'article' => [
+            'listing' => [
+                'category' => true,
+                'date' => true,
+                'tag' => true,
+            ],
+            'show' => [
+                'category' => true,
+                'date' => true,
+                'tag' => true,
+            ]
+        ],
+        'post' => [
+            'listing' => [
+                'category' => true,
+                'date' => true,
+                'tag' => true,
+            ],
+            'show' => [
+                'category' => true,
+                'date' => true,
+                'tag' => true,
+            ]
+        ],
+
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Paths for uploaded and generated files

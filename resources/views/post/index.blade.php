@@ -14,31 +14,47 @@
 
         @include('nina::common.embed.posts', ['categories' => Category::post()])
 
-        <div class="row">
+        @if(config('nina.display.post.listing.date') || config('nina.display.post.listing.category') || $posts->hasMorePages())
 
-            <div class="col-md-4 col-sm-12 post-container-publish-date">
+            <div class="row">
 
-                <h4>Dates</h4>
+                @if(config('nina.display.post.listing.date'))
 
-                @include('nina::common.embed.publish-date.all', ['type' => 'post'])
+                    <div class="col-md-4 col-sm-12 post-container-publish-date">
+
+                        <h4>Dates</h4>
+
+                        @include('nina::common.embed.publish-date.all', ['type' => 'post'])
+
+                    </div>
+
+                @endif
+
+                @if(config('nina.display.post.listing.category'))
+
+                    <div class="col-md-4 col-sm-12 post-container-category">
+
+                        <h4>Categories</h4>
+
+                        @include('nina::common.embed.category.all', ['categories' => Category::post(), 'type' => 'post'])
+
+                    </div>
+
+                @endif
+
+                @if($posts->hasMorePages())
+
+                    <div class="col-md-4 col-sm-12 post-container-navigation">
+
+                        {!! $posts->links() !!}
+
+                    </div>
+
+                @endif
 
             </div>
 
-            <div class="col-md-4 col-sm-12 post-container-category">
-
-                <h4>Categories</h4>
-
-                @include('nina::common.embed.category.all', ['categories' => Category::post(), 'type' => 'post'])
-
-            </div>
-
-            <div class="col-md-4 col-sm-12 post-container-navigation">
-
-                {!! $posts->links() !!}
-
-            </div>
-
-        </div>
+        @endif
 
     </div>
 
