@@ -20,11 +20,11 @@ class PasswordController extends Controller
     {
         if($user = User::find($user_id)) {
             if($user->password)
-                return redirect()->route('home')->with('message', 'That account has already been setup');
+                return redirect()->route('login')->with('message', 'That account has already been setup');
 
             $view = view()->exists('auth.passwords.set') ? view('auth.passwords.set') : view('nina::auth.passwords.set');
 
-            return $view->with('user', $user);
+            return $view->with('user', $user)->with('title', 'Set Password');
         }
 
         abort(404);
@@ -47,9 +47,9 @@ class PasswordController extends Controller
 
             $user->update(['password' => Hash::make($request->password)]);
 
-            if(\Auth::login($user)) {
-                return redirect()->route('home')->with('message', 'Password Set Successfully');
-            }
+            \Auth::login($user);
+
+            return redirect()->route('home')->with('message', 'Password Set Successfully');
         }
 
         abort(404);

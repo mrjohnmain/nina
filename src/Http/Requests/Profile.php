@@ -13,7 +13,7 @@ class Profile extends FormRequest
      */
     public function authorize()
     {
-        return true;
+        return \Auth::check();
     }
 
     /**
@@ -23,15 +23,10 @@ class Profile extends FormRequest
      */
     public function rules()
     {
-        $rules = [
+        return [
             'name' => 'required|min:5',
-            'email' => 'required|email|unique:users,email,'.\Auth::id()
+            'email' => 'required|email|unique:users,email,'.\Auth::id(),
+            'password' => 'confirmed|min:8'
         ];
-
-        if(trim($this->password1) && trim($this->password2)) {
-            $rules['password1'] = 'same:password2';
-        }
-
-        return $rules;
     }
 }

@@ -20,14 +20,34 @@
 
         </div>
 
+        <div class="form-group">
+
+            <label>Alias</label>
+
+            {!! Form::text('alias', $user->getRawOriginal('alias'), ['placeholder' => 'Alias', 'class' => 'form-control']) !!}
+
+        </div>
+
+        @if($user->isAuthor())
+
+            <div class="form-group">
+
+                <label>Role</label>
+
+                {!! Form::text('role', $user->role, ['placeholder' => 'Role', 'class' => 'form-control']) !!}
+
+            </div>
+
+        @endif
+
         <div class="password-container collapse" id="password-{{ $user->id }}">
 
             <div class="form-group">
-                {!! Form::password('password1', ['class' => 'form-control password1 ignore password', 'id' => 'password1', 'placeholder' => 'Password']) !!}
+                {!! Form::password('password', ['class' => 'form-control ignore password', 'placeholder' => 'Password']) !!}
             </div>
 
             <div class="form-group">
-                {!! Form::password('password2', ['class' => 'form-control password2 ignore password', 'id' => 'password2', 'placeholder' => 'Repeat Password']) !!}
+                {!! Form::password('password_confirmation', ['class' => 'form-control ignore password', 'placeholder' => 'Repeat Password']) !!}
             </div>
 
         </div>

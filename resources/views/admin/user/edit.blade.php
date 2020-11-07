@@ -48,7 +48,7 @@
 
                         <label>Alias</label>
 
-                        {!! Form::text('alias', $user->getRawOriginal('alias'), ['placeholder' => 'Alias', 'class' => 'form-control', 'required' => 'required']) !!}
+                        {!! Form::text('alias', $user->getRawOriginal('alias'), ['placeholder' => 'Alias', 'class' => 'form-control']) !!}
 
                     </div>
 
@@ -56,7 +56,7 @@
 
                         <label>Role</label>
 
-                        {!! Form::text('role', $user->role, ['placeholder' => 'Role', 'class' => 'form-control', 'required' => 'required']) !!}
+                        {!! Form::text('role', $user->role, ['placeholder' => 'Role', 'class' => 'form-control']) !!}
 
                     </div>
 
@@ -67,25 +67,25 @@
                             <label>Password</label>
 
                             <div class="form-group">
-                                {!! Form::password('password1', ['class' => 'form-control password1 ignore password', 'id' => 'password1', 'placeholder' => 'Password']) !!}
+                                {!! Form::password('password', ['class' => 'form-control password', 'placeholder' => 'Password']) !!}
                             </div>
 
                             <label>Repeat Password</label>
 
                             <div class="form-group">
-                                {!! Form::password('password2', ['class' => 'form-control password2 ignore password', 'id' => 'password2', 'placeholder' => 'Repeat Password']) !!}
+                                {!! Form::password('password_confirmation', ['class' => 'form-control password-confirmation', 'placeholder' => 'Repeat Password']) !!}
                             </div>
 
                         </div>
 
-                    @endif
+                        <div class="text-right margin-top margin-bottom">
+                            <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user->id }}" aria-expanded="true" aria-controls="password-{{ $user->id }}">
+                                <i class="fa fa-key"></i>
+                                Change Password
+                            </button>
+                        </div>
 
-                    <div class="text-right margin-top margin-bottom">
-                        <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user->id }}" aria-expanded="true" aria-controls="password-{{ $user->id }}">
-                            <i class="fa fa-key"></i>
-                            Change Password
-                        </button>
-                    </div>
+                    @endif
 
                     <div class="form-group">
 

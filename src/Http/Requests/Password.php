@@ -13,7 +13,7 @@ class Password extends FormRequest
      */
     public function authorize()
     {
-        return $this->user()->isAdmin();
+        return true;
     }
 
     /**
@@ -25,7 +25,7 @@ class Password extends FormRequest
     {
         return [
             'email' => 'required|email',
-            'password' => 'required|min:5|confirmed'
+            'password' => 'required|min:8|confirmed'
         ];
     }
 }

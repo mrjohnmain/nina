@@ -42,8 +42,8 @@ class ResetPasswordController extends Controller
     {
         $view = view()->exists('auth.passwords.reset') ? view('auth.passwords.reset') : view('nina::auth.passwords.reset');
 
-        return $view->with(
-            ['token' => $token, 'email' => $request->email]
-        );
+        return $view->with('token', $token)
+                        ->with('email', $request->email)
+                        ->with('title', 'Reset Password');
     }
 }

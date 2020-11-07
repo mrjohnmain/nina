@@ -23,19 +23,10 @@ class UserController extends Controller
             if($user->level > \Auth::user()->level)
                 return $this->sendFailure('You cannot edit any user with a higher admin level than yourself');
 
-            $input = [
-                'name' => $request->name,
-                'email' => $request->email,
-                'alias' => $request->alias,
-                'role' => $request->role,
-                'level' => $request->level,
-                'active' => $request->active ? true : false,
-                'notifications' => $request->notifications ? true : false,
-                'all_categories' => $request->all_categories ? true : false,
-            ];
+            $input = $request->all();
 
-            if($request->password1)
-                $input['password'] = \Hash::make($request->password1);
+            if($request->password)
+                $input['password'] = \Hash::make($request->password);
 
             if($user->update($input)) {
                 return $this->sendSuccess('The User has been updated');

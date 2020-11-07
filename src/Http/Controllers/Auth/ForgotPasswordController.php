@@ -27,6 +27,8 @@ class ForgotPasswordController extends Controller
      */
     public function showLinkRequestForm()
     {
-        return view()->exists('auth.passwords.email') ? view('auth.passwords.email') : view('nina::auth.passwords.email');
+        $view = view()->exists('auth.passwords.email') ? view('auth.passwords.email') : view('nina::auth.passwords.email');
+
+        return $view->with('title', 'Password Reset');
     }
 }
