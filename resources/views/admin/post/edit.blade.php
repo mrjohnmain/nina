@@ -14,135 +14,161 @@
     </div>
     <div class="modal-body reference-source-container">
 
-        <div class="form-group">
+        <div class="tab-classic" role="tabpanel">
 
-            <label>Title</label>
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#post-details" id="post-detail-tab" data-toggle="tab" aria-controls="post-details" aria-selected="true">Details</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#post-content" id="post-content-tab" data-toggle="tab" aria-controls="post-content" aria-selected="true">Content</a>
+                </li>
 
-            {!! Form::text('name', $post->name, ['placeholder' => 'Title', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
+            </ul>
 
-        </div>
+            <div class="tab-content">
 
-        <div class="form-group">
+                <div class="tab-pane fade show active reference-source-container" id="post-details" role="tabpanel" aria-labelledby="post-detail-tab">
 
-            <label>Reference</label>
+                    <div class="form-group">
 
-            {!! Form::text('reference', $post->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
+                        <label>Title</label>
 
-        </div>
+                        {!! Form::text('name', $post->name, ['placeholder' => 'Title', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
 
-        <div class="form-group">
+                    </div>
 
-            <label>Publish Date</label>
+                    <div class="form-group">
 
-            <div class="input-group date datepicker">
-                <div class="input-group-prepend">
-                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                        <label>Reference</label>
+
+                        {!! Form::text('reference', $post->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Publish Date</label>
+
+                        <div class="input-group date datepicker">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                            </div>
+                            {!! Form::text('published_at', $post->published_at ? $post->published_at->format('d/m/Y') : now()->format('d/m/Y'), ['placeholder' => 'Publish Date', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
+                        </div>
+
+                    </div>
+
+                    <div class="form-group category-container">
+
+                        <label>Categories</label>
+
+                        <div class="category-list">
+
+                            @if($post->categories()->count())
+
+                                @foreach($post->categories as $category)
+
+                                    @include('nina::admin.category.select', ['category' => $category, 'type' => 'post'])
+
+                                @endforeach
+
+                            @else
+
+                                @include('nina::admin.category.select', ['category' => null, 'type' => 'post'])
+
+                            @endif
+
+                        </div>
+
+                        <div class="text-right margin-bottom">
+
+                            <button class="btn btn-secondary btn-sm category-add" data-url="{{ route('admin.category.select', 'post') }}">Add New Category</button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group tag-container">
+
+                        <label>Tags</label>
+
+                        <div class="tag-list">
+
+                            @if($post->tags()->count())
+
+                                @foreach($post->tags as $tag)
+
+                                    @include('nina::admin.tag.edit', ['tag' => $tag])
+
+                                @endforeach
+
+                            @else
+
+                                @include('nina::admin.tag.edit', ['tag' => null])
+
+                            @endif
+
+                        </div>
+
+                        <div class="text-right margin-bottom">
+
+                            <button class="btn btn-secondary btn-sm tag-add" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="clear">
+
+                        <div class="form-group float-right">
+                            <label>
+                                {!! Form::hidden('active', 0) !!}
+                                {!! Form::checkbox('active', 1, $post->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            {!! Form::hidden('registered', 0) !!}
+
+                            {!! Form::checkbox('registered', 1, $post->registered, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
+                        </div>
+
+                    </div>
+
+                    @if($post->exists)
+
+                        <div class="form-text text-muted text-right">
+                            Last updated on {{ $post->updated_at->format('d/m/Y') }}
+                        </div>
+
+                    @endif
+
                 </div>
-                {!! Form::text('published_at', $post->published_at ? $post->published_at->format('d/m/Y') : now()->format('d/m/Y'), ['placeholder' => 'Publish Date', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
-            </div>
 
-        </div>
+                <div class="tab-pane fade" id="post-content" role="tabpanel" aria-labelledby="post-content-tab">
 
-        <div class="form-group">
+                    <div class="form-group">
 
-            <label>Abstract</label>
+                        <label>Abstract</label>
 
-            {!! Form::textarea('abstract', $post->abstract, ['placeholder' => 'Abstract', 'class' => 'form-control abstract', 'rows' => 1, 'cols' => null]) !!}
+                        {!! Form::textarea('abstract', $post->abstract, ['placeholder' => 'Abstract', 'class' => 'form-control abstract', 'rows' => 1, 'cols' => null]) !!}
 
-        </div>
+                    </div>
 
-        <div class="form-group">
+                    <div class="form-group">
 
-            <label>Content</label>
+                        <label>Content</label>
 
-            {!! Form::textarea('content', $post->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.post.image.media', $post->identifier)]) !!}
+                        {!! Form::textarea('content', $post->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.post.image.media', $post->identifier)]) !!}
 
-        </div>
+                    </div>
 
-        <div class="form-group category-container">
-
-            <label>Categories</label>
-
-            <div class="category-list">
-
-                @if($post->categories()->count())
-
-                    @foreach($post->categories as $category)
-
-                        @include('nina::admin.category.select', ['category' => $category, 'type' => 'post'])
-
-                    @endforeach
-
-                @else
-
-                    @include('nina::admin.category.select', ['category' => null, 'type' => 'post'])
-
-                @endif
-
-            </div>
-
-            <div class="text-right margin-bottom">
-
-                <button class="btn btn-secondary btn-sm category-add" data-url="{{ route('admin.category.select', 'post') }}">Add New Category</button>
+                </div>
 
             </div>
 
         </div>
-
-        <div class="form-group tag-container">
-
-            <label>Tags</label>
-
-            <div class="tag-list">
-
-                @if($post->tags()->count())
-
-                    @foreach($post->tags as $tag)
-
-                        @include('nina::admin.tag.edit', ['tag' => $tag])
-
-                    @endforeach
-
-                @else
-
-                    @include('nina::admin.tag.edit', ['tag' => null])
-
-                @endif
-
-            </div>
-
-            <div class="text-right margin-bottom">
-
-                <button class="btn btn-secondary btn-sm tag-add" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
-
-            </div>
-
-        </div>
-
-        <div class="clear">
-
-            <div class="form-group float-right">
-                <label>
-                    {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, $post->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-                </label>
-            </div>
-
-            <div class="form-group">
-                {!! Form::hidden('registered', 0) !!}
-
-                {!! Form::checkbox('registered', 1, $post->registered, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
-            </div>
-
-        </div>
-
-        @if($post->exists)
-
-            <div class="form-text text-muted text-right">
-                Last updated on {{ $post->updated_at->format('d/m/Y') }}
-            </div>
-
-        @endif
 
     </div>
     <div class="modal-footer">
