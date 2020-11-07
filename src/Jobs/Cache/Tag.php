@@ -21,7 +21,7 @@ class Tag implements ShouldQueue
      */
     public function __construct(\MrJohnMain\Nina\Models\Tag $tag)
     {
-        $this->queue = config('queue.cache');
+        $this->connection = config('queue.cache');
 
         $this->tag = $tag;
     }

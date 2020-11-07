@@ -21,7 +21,7 @@ class Category implements ShouldQueue
      */
     public function __construct(\MrJohnMain\Nina\Models\Category $category)
     {
-        $this->queue = config('queue.cache');
+        $this->connection = config('queue.cache');
         $this->category = $category;
     }
 

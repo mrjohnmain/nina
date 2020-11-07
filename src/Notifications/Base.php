@@ -31,7 +31,7 @@ abstract class Base extends Notification implements ShouldQueue
 
         $this->user = \Auth::user();
 
-        $this->queue = config('queue.notification');
+        $this->connection = config('queue.notification');
     }
 
     /**

@@ -21,7 +21,7 @@ class PublishDate implements ShouldQueue
      */
     public function __construct(\MrJohnMain\Nina\Models\PublishDate $publish_date)
     {
-        $this->queue = config('queue.cache');
+        $this->connection = config('queue.cache');
 
         $this->publish_date = $publish_date;
     }
