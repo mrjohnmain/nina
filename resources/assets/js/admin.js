@@ -1,727 +1,730 @@
+require('./modules/app')
+
 require('dropzone');
 
-var tinymce = require('tinymce/tinymce');
-require('tinymce/themes/silver');
-require('tinymce/plugins/link');
-require('tinymce/plugins/emoticons');
-require('tinymce/plugins/code');
-require('tinymce/plugins/paste');
-require('tinymce/plugins/print');
-require('tinymce/plugins/image');
-require('tinymce/jquery.tinymce');
+window.nina = window.nina || {};
 
-//import Admin from './components/Admin'
+(function ($) {
+    'use strict';
 
-$().ready(function() {
+    window.nina.admin = {
 
-    $('.hover-collapse').hover(
-        function() {
-            $(this).find('.collapse').collapse('show');
-        }, function() {
-            $(this).find('.collapse').collapse('hide');
-        }
-    );
+        observe: function observe() {
+            $('.tab-auto a:first').tab('show');
 
-    $(document).on('keyup', '.key', function(e){ 
-        var replaced = $(this).val().toLowerCase().replace(/[^a-z0-9\-]/, '-').replace(/\-+/, '-');
-        $(this).val(replaced);
-    });
+            autosize($('textarea'));
 
-    /*
-     * Triggers observers on modals
-     */
-    $('.modal').on('shown.bs.modal', function (e) {
+            $('.admin-table').not('.dataTable').dataTable();
 
-        var trigger = $(e.relatedTarget);
-        var dialog = $(trigger.data('target')).find('.modal-dialog');
+            $('select').not('.select-plain, .select-tags, .custom-select').chosen();
+            $('select.custom-select').not('.select-plain, .select-tags').chosen({inherit_select_classes: true});
 
-        if(trigger.data('wide')) {
-            dialog.addClass('full-width');
-        }
-    });
+            $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
 
-    /*
-     * Triggers observers on modals
-     */
-    $('.modal').on('loaded.bs.modal', function () {
-        prepareDropzone();
-        observeAdmin();
-
-        if($(this).find('.modal-dialog').hasClass('full-width')) {
-            $(this).find('.modal-dialog .full-width-toggle').html('&gt;&lt;');
-        }
-    });
-
-    /*
-     * Toggle full width
-     */
-    $('.modal').on('click', '.full-width-toggle', function() {
-        var dialog = $(this).parents('.modal-dialog');
-
-        if(dialog.hasClass('full-width')) {
-            dialog.removeClass('full-width');
-            dialog.find('.full-width-toggle').html('&lt;&gt;');
-        }
-        else {
-            dialog.addClass('full-width');
-            dialog.find('.full-width-toggle').html('&gt;&lt;');
-        }
-    });
-
-    /*
-     * Add related product
-     */
-    $('.modal').on('click', '.related-product-add', function () {
-        $.get($(this).data('url'), function(response) {
-            $('.category-list').append(response);
-            observeAdmin();
-            dirty = true;
-        });
-
-        return false;
-    });
-
-    /*
-     * Delete related product
-     */
-    $('.modal').on('click', '.related-product-delete', function () {
-        confirmCallback('Are you sure you wish to remove this related product?', ()=> {
-            $(this).parents('.related-product-select-container').remove();
-        });
-    });
-
-    /*
-     * Add category
-     */
-    $('.modal').on('click', '.category-add', function () {
-        $.get($(this).data('url'), function(response) {
-            $('.category-list').append(response);
-            observeAdmin();
-            dirty = true;
-        });
-
-        return false;
-    });
-
-    /*
-     * Delete category
-     */
-    $('.modal').on('click', '.category-delete', function () {
-        confirmCallback('Are you sure you wish to remove this category?', ()=> {
-            $(this).parents('.category-select-container').remove();
-        });
-    });
-
-    /*
-     * Add tag
-     */
-    $('.modal').on('click', '.tag-add', function () {
-        $.get($(this).data('url'), function(response) {
-            $('.tag-list').append(response);
-            dirty = true;
-        });
-
-        return false;
-    });
-
-    /*
-     * Add product option
-     */
-    $('.modal').on('click', '.product-attribute-add', function () {
-        var index = $('.product-attribute-list .product-attribute').length;
-        $.get($(this).data('url') + '?index=' + index, function(response) {
-            $('.product-attribute-list').append(response);
-            observeAdmin();
-            dirty = true;
-        });
-
-        return false;
-    });
-
-    /*
-     * Add product option
-     */
-    $('.modal').on('click', '.product-option-add', function () {
-        var index = $('.product-option-list .product-option').length;
-        $.get($(this).data('url') + '?index=' + index, function(response) {
-            $('.product-option-list').append(response);
-            prepareDropzone();
-            observeAdmin();
-            dirty = true;
-        });
-
-        return false;
-    });
-
-    /*
-     * Remove product attribute
-     */
-    $('.modal').on('click', '.product-attribute-remove', function () {
-        var parent = $(this).parents('form');
-        var container = $(this).parents('.product-attribute');
-        var id = $(this).data('id');
-
-        confirmCallback('Are you sure you wish to remove this attribute?', ()=> {
-            container.remove();
-            parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_attribute_delete[]').addClass('product-attribute-delete-' + id).val(id));
-            dirty = true;
-        });
-
-        return false;
-    });
-
-    /*
-     * Remove product option
-     */
-    $('.modal').on('click', '.product-option-remove', function () {
-        var parent = $(this).parents('form');
-        var container = $(this).parents('.product-option');
-        var id = $(this).data('id');
-
-        confirmCallback('Are you sure you wish to remove this option?', ()=> {
-            container.remove();
-            parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_option_delete[]').addClass('product-option-delete-' + id).val(id));
-
-            dirty = true;
-        });
-
-        return false;
-    });
-
-    /*
-     * Remove product category
-     */
-    $('.modal').on('click', '.product-category-remove', function () {
-        var container = $(this).parents('.product-category');
-
-        confirmCallback('Are you sure you wish to remove this category?', ()=> {
-            container.remove();
-            dirty = true;
-        });
-
-        return false;
-    });
-
-    /*
-     * Add product option type value
-     */
-    $('.modal').on('click', '.product-option-type-value-add', function () {
-        var index = $('.product-option-type-value-list .product-option-type-value').length;
-        $.get($(this).data('url') + '?index=' + index, function(response) {
-            $('.product-option-type-value-list').append(response);
-            observeAdmin();
-            dirty = true;
-        });
-
-        return false;
-    });
-
-    /*
-     * Remove product option type value
-     */
-    $('.modal').on('click', '.product-option-type-value-remove', function () {
-        var parent = $(this).parents('form');
-        var container = $(this).parents('.product-option-type-value');
-        var id = $(this).data('id');
-
-        confirmCallback('Are you sure you wish to remove this value?', ()=> {
-            container.remove();
-            parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_option_type_value_delete[]').addClass('product-option-type-value-delete-' + id).val(id));
-
-            dirty = true;
-        });
-
-        return false;
-    });
-
-    $('.admin-table').dataTable();
-
-    $('.search-tabs .nav-tabs li:first a').click();
-
-    /*
-     * Select all checkboxes in this group
-     */
-    $(document).on('click', 'input.select-all', function() {
-        var checked = $(this).is(':checked');
-
-        if($(this).data('select-all-target')) {
-            $.each($(this).parents('.select-all-container').find($(this).data('select-all-target')), function(id, checkbox) {
-                if(!$(checkbox).is(':disabled'))
-                    $(checkbox).prop('checked', checked);
+            $('textarea.editor').each(function() {
+                $(this).tinymce({
+                    plugins: [
+                        "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
+                        "searchreplace wordcount visualblocks visualchars code fullscreen",
+                        "insertdatetime media nonbreaking save table directionality",
+                        "emoticons template paste textpattern"
+                    ],
+                    toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image hr | code",
+                    image_advtab: true,
+                    invalid_elements : "script",
+                    fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
+                    skin: 'oxide',
+                    skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
+                    base_url: '/vendor/mrjohnmain/nina/tinymce/',
+                    height : "480"
+                });
             });
-        }
-        else {
-            $.each($(this).parents('.select-all-container').find('input[type=checkbox]:not(.select-all-ignore)'), function(id, checkbox) {
-                if(!$(checkbox).is(':disabled'))
-                    $(checkbox).prop('checked', checked);
+
+            $('textarea.editor-image').each(function() {
+                $(this).tinymce({
+                    plugins: [
+                        "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
+                        "searchreplace wordcount visualblocks visualchars code fullscreen",
+                        "insertdatetime media nonbreaking save table directionality",
+                        "emoticons template paste textpattern"
+                    ],
+                    toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image hr | code",
+                    image_advtab: true,
+                    invalid_elements : "script",
+                    fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
+                    skin: 'oxide',
+                    skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
+                    base_url: '/vendor/mrjohnmain/nina/tinymce/',
+                    automatic_uploads: true,
+                    images_upload_url: $(this).data('url'),
+                    images_reuse_filename: true,
+                    relative_urls : false,
+                    remove_script_host : false,
+                    convert_urls : true,
+                    height : "480"
+                });
             });
-        }
-    });
 
-    /*
-     * Select all checkboxes in this group
-     */
-    $(document).on('click', 'a.select-all', function() {
-        $.each($(this).parents('.select-all-container').find('input[type=checkbox]:not(.select-all-ignore)'), function(id, checkbox) {
-            if(!$(checkbox).is(':disabled'))
-                $(checkbox).prop('checked', true);
-        });
+            $('textarea.editor-minimal').each(function() {
+                $(this).tinymce({
+                    plugins: [
+                        "table link anchor code image hr"
+                    ],
+                    toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image hr" ,
+                    invalid_elements : "script",
+                    fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
+                    skin: 'oxide',
+                    skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
+                    base_url: '/vendor/mrjohnmain/nina/tinymce/'
+                });
+            });
 
-        return false;
-    });
-    
-    /*
-     * Deselect all checkboxes in this group
-     */
-    $(document).on('click', 'a.deselect-all', function() {
-        $.each($(this).parents('.select-all-container').find('input[type=checkbox]'), function(id, checkbox) {
-            if(!$(checkbox).is(':disabled'))
-                $(checkbox).prop('checked', false);
-        });
+            $('textarea.editor-minimal-image').each(function() {
+                $(this).tinymce({
+                    plugins: [
+                        "table link anchor code image hr"
+                    ],
+                    toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image hr" ,
+                    invalid_elements : "script",
+                    fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
+                    skin: 'oxide',
+                    skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
+                    base_url: '/vendor/mrjohnmain/nina/tinymce/',
+                    automatic_uploads: true,
+                    images_upload_url: $(this).data('url'),
+                    images_reuse_filename: true,
+                    relative_urls : false,
+                    remove_script_host : false,
+                    convert_urls : true,
+                    height : "380"
+                });
+            });
 
-        return false;
-    });
-    
-    /*
-     * Toggle parent categories
-     */
-    $(document).on('change', '.category-select', function() {
-        if($(this).is(':checked')) {
-            if($(this).data('parent-reference')) {
+            $('.datepicker').datepicker({
+                format: 'dd/mm/yyyy',
+                todayHighlight: true,
+                weekStart: 1,
+                autoclose: true,
+                startView: 1,
+            }).on('hide', function(e) {
+                e.stopPropagation();
+            });
 
-                if(isNaN($(this).data('parent-reference'))) {
-                    var ids = $(this).data('parent-reference').split('-');
+            $('.datetimepicker').datetimepicker({
+                format: 'DD/MM/YYYY HH:mm',
+                stepping: 5,
+                useCurrent: false
+            });
 
-                    $.each(ids, function(index, id) {
-                        $('#category-' + id).prop('checked', true);
+            $('.reference-source').on('change keyup', function() {
+                var container = $(this).parents('.reference-source-container');
+
+                if(container.find('.reference-generate').length) {
+                    var reference = $.map(container.find('.reference-source'), function(source) {
+                        return $(source).val();
+                    }).join('-').toLowerCase().replace(/[^a-z0-9\-]/gi, '-').replace(/\-+/gi, '-').replace(/^\-+|\-+$/g, '');
+
+                    container.find('.reference-generate').val(reference);
+                }
+            });
+
+            $('.sortable').sortable({
+                update: function (event, ui) {
+
+                    var data = $(this).sortable('serialize');
+                    $.ajax({
+                        data: data,
+                        type: 'POST',
+                        url: $(this).data('url')
+                    });
+                }
+            });
+        },
+
+        prepareDropzone: function prepareDropzone() {
+            $('.file-input-image').not('.dz-clickable').each(function() {
+                var parent = $(this).parents('form');
+                var id = $(this).data('id');
+                var type = $(this).data('type');
+                var max_files = $(this).attr('data-max-files') || 100;
+                var index = 1;
+                var accepted_files = '.png, .gif, .jpg, .jpeg, .tif, .tiff, .ico';
+                var existing_url = $(this).data('existing');
+
+                $(this).dropzone({
+                    url: $(this).data('url'),
+                    createImageThumbnails: true,
+                    addRemoveLinks: true,
+                    maxFiles: max_files,
+                    acceptedFiles: accepted_files,
+                    dictDefaultMessage: "Drop files here to upload",
+                    dictFallbackMessage: "Your browser does not support drag and drop file uploads",
+                    dictFallbackText: "Please use the simple file uploader below to upload your files",
+                    dictFileTooBig: "File is too big ({{filesize}}MB). Max filesize: {{maxFilesize}}MB",
+                    dictInvalidFileType: "You cannot upload files of this type.",
+                    dictRemoveFileConfirmation: 'Are you sure you wish to remove this file?',
+                    renameFile: function (file) {
+                        return id + '-' + file.name;
+                    },
+                    init: function() {
+                        var dz = this;
+
+                        if(id && existing_url) {
+                            $.getJSON(existing_url, function (response) {
+                                $.each(response.data, function(index, image) {
+                                    image.accepted = true;
+                                    image.preloaded = true;
+
+                                    dz.files.push(image);
+                                    dz.emit('addedfile', image);
+
+                                    dz.createThumbnailFromUrl(
+                                        image,
+                                        dz.options.thumbnailWidth, 
+                                        dz.options.thumbnailHeight,
+                                        dz.options.thumbnailMethod, true, function (thumbnail) {
+                                            dz.emit('thumbnail', image, thumbnail);
+                                        }
+                                    );
+
+                                    dz.emit('complete', image);
+                                });
+                            });
+                        }
+
+                        this.on('sending', function(e) {
+                            window.nina.notification.uploadPopup();
+                            $('input[type=submit]').prop('disabled', true);
+                        });
+                        this.on('complete', function(e) {
+                            $('input[type=submit]').prop('disabled', false);
+                        });
+                        this.on('addedfile', function(file) {
+                            if(file.preloaded) {
+                                $(file.previewElement).data('id', file.id);
+                            }
+                            else {
+                                $(file.previewElement).data('id', id + '-' + file.name);
+                            }
+
+                            $(file.previewElement).data('index', index++);
+                        });
+                        this.on('success', function(file, response) {
+                            window.nina.notification.uploadCompletePopup(file.name);
+                            var filename = id + '-' + file.name;
+                            var reference = $(file.previewElement).data('id');
+                            var image_index = $(file.previewElement).data('index');
+
+                            parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '[' + id + '][]').addClass('image-' + image_index).val(filename));
+                            dirty = true;
+                        });
+                        this.on('removedfile', function(file) {
+                            var reference = $(file.previewElement).data('id');
+                            var image_index = $(file.previewElement).data('index');
+
+                            parent.find('.image-' + image_index).remove();
+                            parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '-delete[' + id + '][]').val(reference));
+                            dirty = true;
+                        });
+                        this.on('error', function(file, response) {
+                            if(response.message)
+                                window.nina.notification.errorNoticePopup(response.message);
+                            else
+                                window.nina.notification.errorNoticePopup(response);
+
+                            this.removeFile(file);
+                        });
+                        this.on('maxfilesexceeded', function(file) {
+                            if(max_files == 1)
+                                window.nina.notification.errorNoticePopup('You may only attach one image');
+                            else
+                                window.nina.notification.errorNoticePopup('You have reached the attachment limit. You may attach up to ' + max_files + ' images');
+                        });
+                    }
+                });
+            });
+
+            $('.file-input-file').not('.dz-clickable').each(function() {
+                var parent = $(this).parents('form');
+                var id = $(this).data('id');
+                var type = $(this).data('type');
+                var max_files = $(this).attr('data-max-files') || 100;
+                var index = 1;
+                var accepted_files = '.doc, .docx, .pdf, .xls, .xlsx, .ppt, .pptx, .txt, .rtf, .zip';
+                var existing_url = $(this).data('existing');
+
+                $(this).dropzone({
+                    url: $(this).data('url'),
+                    createImageThumbnails: true,
+                    addRemoveLinks: true,
+                    maxFiles: max_files,
+                    acceptedFiles: accepted_files,
+                    dictDefaultMessage: "Drop files here to upload",
+                    dictFallbackMessage: "Your browser does not support drag and drop file uploads",
+                    dictFallbackText: "Please use the simple file uploader below to upload your files",
+                    dictFileTooBig: "File is too big ({{filesize}}MB). Max filesize: {{maxFilesize}}MB",
+                    dictInvalidFileType: "You cannot upload files of this type.",
+                    dictRemoveFileConfirmation: 'Are you sure you wish to remove this file?',
+                    renameFile: function (file) {
+                        return id + '-' + file.name;
+                    },
+                    init: function() {
+                        var dz = this;
+
+                        if(id && existing_url) {
+                            $.getJSON(existing_url, function (response) {
+                                $.each(response.data, function(index, file) {
+                                    file.accepted = true;
+                                    file.preloaded = true;
+
+                                    dz.files.push(file);
+                                    dz.emit('addedfile', file);
+
+                                    dz.emit('complete', file);
+                                });
+                            });
+                        }
+
+                        this.on('sending', function(e) {
+                            window.nina.notification.uploadPopup();
+                            $('input[type=submit]').prop('disabled', true);
+                        });
+                        this.on('complete', function(e) {
+                            $('input[type=submit]').prop('disabled', false);
+                        });
+                        this.on('addedfile', function(file) {
+                            if(file.preloaded) {
+                                $(file.previewElement).data('id', file.id);
+                            }
+                            else {
+                                $(file.previewElement).data('id', id + '-' + file.name);
+                            }
+
+                            $(file.previewElement).data('index', index++);
+                        });
+                        this.on('success', function(file, response) {
+                            window.nina.notification.uploadCompletePopup(file.name);
+                            var filename = id + '-' + file.name;
+                            var reference = $(file.previewElement).data('id');
+                            var file_index = $(file.previewElement).data('index');
+
+                            parent.append($('<input />').attr('type', 'hidden').attr('name', 'file-' + type + '[' + id + '][]').addClass('file-' + file_index).val(filename));
+                            dirty = true;
+                        });
+                        this.on('removedfile', function(file) {
+                            var reference = $(file.previewElement).data('id');
+                            var file_index = $(file.previewElement).data('index');
+
+                            parent.find('.file-' + file_index).remove();
+                            parent.append($('<input />').attr('type', 'hidden').attr('name', 'file-' + type + '-delete[' + id + '][]').val(reference));
+                            dirty = true;
+                        });
+                        this.on('error', function(file, response) {
+                            if(response.message)
+                                window.nina.notification.errorNoticePopup(response.message);
+                            else
+                                window.nina.notification.errorNoticePopup(response);
+
+                            this.removeFile(file);
+                        });
+                        this.on('maxfilesexceeded', function(file) {
+                            if(max_files == 1)
+                                window.nina.notification.errorNoticePopup('You may only attach one file');
+                            else
+                                window.nina.notification.errorNoticePopup('You have reached the attachment limit. You may attach up to ' + max_files + ' files');
+                        });
+                    }
+                });
+            });
+        },
+
+        init: function init(row) {
+
+            $('.hover-collapse').hover(
+                function() {
+                    $(this).find('.collapse').collapse('show');
+                }, function() {
+                    $(this).find('.collapse').collapse('hide');
+                }
+            );
+
+            $(document).on('keyup', '.key', function(e){ 
+                var replaced = $(this).val().toLowerCase().replace(/[^a-z0-9\-]/, '-').replace(/\-+/, '-');
+                $(this).val(replaced);
+            });
+
+            /*
+             * Triggers observers on modals
+             */
+            $('.modal').on('shown.bs.modal', function (e) {
+
+                var trigger = $(e.relatedTarget);
+                var dialog = $(trigger.data('target')).find('.modal-dialog');
+
+                if(trigger.data('wide')) {
+                    dialog.addClass('full-width');
+                }
+            });
+
+            /*
+             * Triggers observers on modals
+             */
+            $('.modal').on('loaded.bs.modal', function () {
+                window.nina.admin.prepareDropzone();
+                window.nina.admin.observe();
+
+                if($(this).find('.modal-dialog').hasClass('full-width')) {
+                    $(this).find('.modal-dialog .full-width-toggle').html('&gt;&lt;');
+                }
+            });
+
+            /*
+             * Toggle full width
+             */
+            $('.modal').on('click', '.full-width-toggle', function() {
+                var dialog = $(this).parents('.modal-dialog');
+
+                if(dialog.hasClass('full-width')) {
+                    dialog.removeClass('full-width');
+                    dialog.find('.full-width-toggle').html('&lt;&gt;');
+                }
+                else {
+                    dialog.addClass('full-width');
+                    dialog.find('.full-width-toggle').html('&gt;&lt;');
+                }
+            });
+
+            /*
+             * Add related product
+             */
+            $('.modal').on('click', '.related-product-add', function () {
+                $.get($(this).data('url'), function(response) {
+                    $('.category-list').append(response);
+                    window.nina.admin.observe();
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Delete related product
+             */
+            $('.modal').on('click', '.related-product-delete', function () {
+                window.nina.notification.confirmCallback('Are you sure you wish to remove this related product?', ()=> {
+                    $(this).parents('.related-product-select-container').remove();
+                });
+            });
+
+            /*
+             * Add category
+             */
+            $('.modal').on('click', '.category-add', function () {
+                $.get($(this).data('url'), function(response) {
+                    $('.category-list').append(response);
+                    window.nina.admin.observe();
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Delete category
+             */
+            $('.modal').on('click', '.category-delete', function () {
+                window.nina.notification.confirmCallback('Are you sure you wish to remove this category?', ()=> {
+                    $(this).parents('.category-select-container').remove();
+                });
+            });
+
+            /*
+             * Add tag
+             */
+            $('.modal').on('click', '.tag-add', function () {
+                $.get($(this).data('url'), function(response) {
+                    $('.tag-list').append(response);
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Add product option
+             */
+            $('.modal').on('click', '.product-attribute-add', function () {
+                var index = $('.product-attribute-list .product-attribute').length;
+                $.get($(this).data('url') + '?index=' + index, function(response) {
+                    $('.product-attribute-list').append(response);
+                    window.nina.admin.observe();
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Add product option
+             */
+            $('.modal').on('click', '.product-option-add', function () {
+                var index = $('.product-option-list .product-option').length;
+                $.get($(this).data('url') + '?index=' + index, function(response) {
+                    $('.product-option-list').append(response);
+                    window.nina.admin.prepareDropzone();
+                    window.nina.admin.observe();
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Remove product attribute
+             */
+            $('.modal').on('click', '.product-attribute-remove', function () {
+                var parent = $(this).parents('form');
+                var container = $(this).parents('.product-attribute');
+                var id = $(this).data('id');
+
+                window.nina.notification.confirmCallback('Are you sure you wish to remove this attribute?', ()=> {
+                    container.remove();
+                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_attribute_delete[]').addClass('product-attribute-delete-' + id).val(id));
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Remove product option
+             */
+            $('.modal').on('click', '.product-option-remove', function () {
+                var parent = $(this).parents('form');
+                var container = $(this).parents('.product-option');
+                var id = $(this).data('id');
+
+                window.nina.notification.confirmCallback('Are you sure you wish to remove this option?', ()=> {
+                    container.remove();
+                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_option_delete[]').addClass('product-option-delete-' + id).val(id));
+
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Remove product category
+             */
+            $('.modal').on('click', '.product-category-remove', function () {
+                var container = $(this).parents('.product-category');
+
+                window.nina.notification.confirmCallback('Are you sure you wish to remove this category?', ()=> {
+                    container.remove();
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Add product option type value
+             */
+            $('.modal').on('click', '.product-option-type-value-add', function () {
+                var index = $('.product-option-type-value-list .product-option-type-value').length;
+                $.get($(this).data('url') + '?index=' + index, function(response) {
+                    $('.product-option-type-value-list').append(response);
+                    window.nina.admin.observe();
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Remove product option type value
+             */
+            $('.modal').on('click', '.product-option-type-value-remove', function () {
+                var parent = $(this).parents('form');
+                var container = $(this).parents('.product-option-type-value');
+                var id = $(this).data('id');
+
+                window.nina.notification.confirmCallback('Are you sure you wish to remove this value?', ()=> {
+                    container.remove();
+                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_option_type_value_delete[]').addClass('product-option-type-value-delete-' + id).val(id));
+
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            $('.admin-table').dataTable();
+
+            $('.search-tabs .nav-tabs li:first a').click();
+
+            /*
+             * Select all checkboxes in this group
+             */
+            $(document).on('click', 'input.select-all', function() {
+                var checked = $(this).is(':checked');
+
+                if($(this).data('select-all-target')) {
+                    $.each($(this).parents('.select-all-container').find($(this).data('select-all-target')), function(id, checkbox) {
+                        if(!$(checkbox).is(':disabled'))
+                            $(checkbox).prop('checked', checked);
                     });
                 }
                 else {
-                    $('#category-' + $(this).data('parent-reference')).prop('checked', true);
+                    $.each($(this).parents('.select-all-container').find('input[type=checkbox]:not(.select-all-ignore)'), function(id, checkbox) {
+                        if(!$(checkbox).is(':disabled'))
+                            $(checkbox).prop('checked', checked);
+                    });
                 }
-            }
-        }
-        else {
-            $(this).parents('li:first').find('input[type=checkbox]').prop('checked', false);
-        }
-    });
+            });
 
-    /*
-     * User level logic
-     */
-    $(document).on('change', '.user-level', function() {
-        if(parseInt($(this).val()) > 1) {
-            $('.user-admin-notifications').show();
-        }
-        else {
-            $('.user-admin-notifications').hide();
-        }
-    });
+            /*
+             * Select all checkboxes in this group
+             */
+            $(document).on('click', 'a.select-all', function() {
+                $.each($(this).parents('.select-all-container').find('input[type=checkbox]:not(.select-all-ignore)'), function(id, checkbox) {
+                    if(!$(checkbox).is(':disabled'))
+                        $(checkbox).prop('checked', true);
+                });
 
-    /*
-     * All categories logic
-     */
-    $(document).on('change', '.all-categories', function() {
-        if($(this).is(':checked')) {
-            $('.category-container').slideUp();
-        }
-        else {
-            $('.category-container').slideDown();
-        }
-    });
+                return false;
+            });
+            
+            /*
+             * Deselect all checkboxes in this group
+             */
+            $(document).on('click', 'a.deselect-all', function() {
+                $.each($(this).parents('.select-all-container').find('input[type=checkbox]'), function(id, checkbox) {
+                    if(!$(checkbox).is(':disabled'))
+                        $(checkbox).prop('checked', false);
+                });
 
-    /*
-     * Google container visibility
-     */
-    $(document).on('change', '.google-toggle', function() {
-        if($(this).is(':checked')) {
-            $('.google-container').show();
-        }
-        else {
-            $('.google-container').hide();
-        }
-    });
+                return false;
+            });
+            
+            /*
+             * Toggle parent categories
+             */
+            $(document).on('change', '.category-select', function() {
+                if($(this).is(':checked')) {
+                    if($(this).data('parent-reference')) {
 
-    $(document).on('submit', '.core-search', function(e) {
-        
-        $.ajax({
-            type: 'POST',
-            url: $(this).attr('action'),
-            data: $(this).serialize(),
-            success: function(response, text_response, xhr) {
-                if(xhr.status == 200) {
-                    $('.core-search-container').html(response);
+                        if(isNaN($(this).data('parent-reference'))) {
+                            var ids = $(this).data('parent-reference').split('-');
 
-                    $('.search-tabs .nav-tabs li:first a').click();
-
-                    if($('.search-tabs table').length) {
-                        $('.search-tabs table').dataTable();
+                            $.each(ids, function(index, id) {
+                                $('#category-' + id).prop('checked', true);
+                            });
+                        }
+                        else {
+                            $('#category-' + $(this).data('parent-reference')).prop('checked', true);
+                        }
                     }
                 }
                 else {
-                    errorResponse('Unable to load search results');
+                    $(this).parents('li:first').find('input[type=checkbox]').prop('checked', false);
                 }
-            },
-            error: function(response, text_response, xhr) {
-                errorResponse(response);
-            }
-        });
-
-        return false;
-    });
-
-    $('.core-search').on('click', '.clear', function(e) {
-        $.getJSON($(this).attr('href'), function() {
-            $('.core-search .search-term').val('');
-            $('.core-search-container').empty();
-        })
-
-        return false;
-    });
-
-    $('.registration-token-list').on('click', '.resend', function() {
-        confirmCallback('Are you sure you wish to resend this registration token?', function() {
-            loadAjax($('.registration-token-list'));
-        }, $(this).attr('href'));
-
-        return false;
-    });
-
-    // Prevent Bootstrap dialog from blocking tinymce focusin
-    $(document).on('focusin', function(e) {
-        if ($(e.target).closest(".tox-tinymce-aux, .moxman-window, .tam-assetmanager-root").length) {
-            e.stopImmediatePropagation();
-        }
-    });
-
-    observeAdmin();
-});
-
-function observeAdmin() {
-    $('.tab-auto a:first').tab('show');
-
-    autosize($('textarea'));
-
-    $('.admin-table').not('.dataTable').dataTable();
-
-    $('select').not('.select-plain, .select-tags, .custom-select').chosen();
-    $('select.custom-select').not('.select-plain, .select-tags').chosen({inherit_select_classes: true});
-
-    $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
-
-    $('textarea.editor').each(function() {
-        $(this).tinymce({
-            plugins: [
-                "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
-                "searchreplace wordcount visualblocks visualchars code fullscreen",
-                "insertdatetime media nonbreaking save table directionality",
-                "emoticons template paste textpattern"
-            ],
-            toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image hr | code",
-            image_advtab: true,
-            invalid_elements : "script",
-            fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
-            skin: 'oxide',
-            skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
-            base_url: '/vendor/mrjohnmain/nina/tinymce/',
-            height : "480"
-        });
-    });
-
-    $('textarea.editor-image').each(function() {
-        $(this).tinymce({
-            plugins: [
-                "advlist autolink code lists link image charmap print preview hr anchor pagebreak",
-                "searchreplace wordcount visualblocks visualchars code fullscreen",
-                "insertdatetime media nonbreaking save table directionality",
-                "emoticons template paste textpattern"
-            ],
-            toolbar1: "print preview | undo redo | styleselect fontselect fontsizeselect | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image hr | code",
-            image_advtab: true,
-            invalid_elements : "script",
-            fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
-            skin: 'oxide',
-            skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
-            base_url: '/vendor/mrjohnmain/nina/tinymce/',
-            automatic_uploads: true,
-            images_upload_url: $(this).data('url'),
-            images_reuse_filename: true,
-            relative_urls : false,
-            remove_script_host : false,
-            convert_urls : true,
-            height : "480"
-        });
-    });
-
-    $('textarea.editor-minimal').each(function() {
-        $(this).tinymce({
-            plugins: [
-                "table link anchor code image hr"
-            ],
-            toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image hr" ,
-            invalid_elements : "script",
-            fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
-            skin: 'oxide',
-            skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
-            base_url: '/vendor/mrjohnmain/nina/tinymce/'
-        });
-    });
-
-    $('textarea.editor-minimal-image').each(function() {
-        $(this).tinymce({
-            plugins: [
-                "table link anchor code image hr"
-            ],
-            toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image hr" ,
-            invalid_elements : "script",
-            fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
-            skin: 'oxide',
-            skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
-            base_url: '/vendor/mrjohnmain/nina/tinymce/',
-            automatic_uploads: true,
-            images_upload_url: $(this).data('url'),
-            images_reuse_filename: true,
-            relative_urls : false,
-            remove_script_host : false,
-            convert_urls : true,
-            height : "380"
-        });
-    });
-
-    $('.datepicker').datepicker({
-        format: 'dd/mm/yyyy',
-        todayHighlight: true,
-        weekStart: 1,
-        autoclose: true,
-        startView: 1,
-    }).on('hide', function(e) {
-        e.stopPropagation();
-    });
-
-    $('.datetimepicker').datetimepicker({
-        format: 'DD/MM/YYYY HH:mm',
-        stepping: 5,
-        useCurrent: false
-    });
-
-    $('.reference-source').on('change keyup', function() {
-        var container = $(this).parents('.reference-source-container');
-
-        if(container.find('.reference-generate').length) {
-            var reference = $.map(container.find('.reference-source'), function(source) {
-                return $(source).val();
-            }).join('-').toLowerCase().replace(/[^a-z0-9\-]/gi, '-').replace(/\-+/gi, '-').replace(/^\-+|\-+$/g, '');
-
-            container.find('.reference-generate').val(reference);
-        }
-    });
-
-    $('.sortable').sortable({
-        update: function (event, ui) {
-
-            var data = $(this).sortable('serialize');
-            $.ajax({
-                data: data,
-                type: 'POST',
-                url: $(this).data('url')
             });
+
+            /*
+             * User level logic
+             */
+            $(document).on('change', '.user-level', function() {
+                if(parseInt($(this).val()) > 1) {
+                    $('.user-admin-notifications').show();
+                }
+                else {
+                    $('.user-admin-notifications').hide();
+                }
+            });
+
+            /*
+             * All categories logic
+             */
+            $(document).on('change', '.all-categories', function() {
+                if($(this).is(':checked')) {
+                    $('.category-container').slideUp();
+                }
+                else {
+                    $('.category-container').slideDown();
+                }
+            });
+
+            /*
+             * Google container visibility
+             */
+            $(document).on('change', '.google-toggle', function() {
+                if($(this).is(':checked')) {
+                    $('.google-container').show();
+                }
+                else {
+                    $('.google-container').hide();
+                }
+            });
+
+            $(document).on('submit', '.core-search', function(e) {
+                
+                $.ajax({
+                    type: 'POST',
+                    url: $(this).attr('action'),
+                    data: $(this).serialize(),
+                    success: function(response, text_response, xhr) {
+                        if(xhr.status == 200) {
+                            $('.core-search-container').html(response);
+
+                            $('.search-tabs .nav-tabs li:first a').click();
+
+                            if($('.search-tabs table').length) {
+                                $('.search-tabs table').dataTable();
+                            }
+                        }
+                        else {
+                            window.nina.notification.errorResponse('Unable to load search results');
+                        }
+                    },
+                    error: function(response, text_response, xhr) {
+                        window.nina.notification.errorResponse(response);
+                    }
+                });
+
+                return false;
+            });
+
+            $('.core-search').on('click', '.clear', function(e) {
+                $.getJSON($(this).attr('href'), function() {
+                    $('.core-search .search-term').val('');
+                    $('.core-search-container').empty();
+                })
+
+                return false;
+            });
+
+            $('.registration-token-list').on('click', '.resend', function() {
+                window.nina.notification.confirmCallback('Are you sure you wish to resend this registration token?', function() {
+                    window.nina.app.loadAjax($('.registration-token-list'));
+                }, $(this).attr('href'));
+
+                return false;
+            });
+
+            // Prevent Bootstrap dialog from blocking tinymce focusin
+            $(document).on('focusin', function(e) {
+                if ($(e.target).closest(".tox-tinymce-aux, .moxman-window, .tam-assetmanager-root").length) {
+                    e.stopImmediatePropagation();
+                }
+            });
+
         }
-    });
-}
+    }
 
-window.prepareDropzone = function () {
-    $('.file-input-image').not('.dz-clickable').each(function() {
-        var parent = $(this).parents('form');
-        var id = $(this).data('id');
-        var type = $(this).data('type');
-        var max_files = $(this).attr('data-max-files') || 100;
-        var index = 1;
-        var accepted_files = '.png, .gif, .jpg, .jpeg, .tif, .tiff, .ico';
-        var existing_url = $(this).data('existing');
-
-        $(this).dropzone({
-            url: $(this).data('url'),
-            createImageThumbnails: true,
-            addRemoveLinks: true,
-            maxFiles: max_files,
-            acceptedFiles: accepted_files,
-            dictDefaultMessage: "Drop files here to upload",
-            dictFallbackMessage: "Your browser does not support drag and drop file uploads",
-            dictFallbackText: "Please use the simple file uploader below to upload your files",
-            dictFileTooBig: "File is too big ({{filesize}}MB). Max filesize: {{maxFilesize}}MB",
-            dictInvalidFileType: "You cannot upload files of this type.",
-            dictRemoveFileConfirmation: 'Are you sure you wish to remove this file?',
-            renameFile: function (file) {
-                return id + '-' + file.name;
-            },
-            init: function() {
-                var dz = this;
-
-                if(id && existing_url) {
-                    $.getJSON(existing_url, function (response) {
-                        $.each(response.data, function(index, image) {
-                            image.accepted = true;
-                            image.preloaded = true;
-
-                            dz.files.push(image);
-                            dz.emit('addedfile', image);
-
-                            dz.createThumbnailFromUrl(
-                                image,
-                                dz.options.thumbnailWidth, 
-                                dz.options.thumbnailHeight,
-                                dz.options.thumbnailMethod, true, function (thumbnail) {
-                                    dz.emit('thumbnail', image, thumbnail);
-                                }
-                            );
-
-                            dz.emit('complete', image);
-                        });
-                    });
-                }
-
-                this.on('sending', function(e) {
-                    uploadPopup();
-                    $('input[type=submit]').prop('disabled', true);
-                });
-                this.on('complete', function(e) {
-                    $('input[type=submit]').prop('disabled', false);
-                });
-                this.on('addedfile', function(file) {
-                    if(file.preloaded) {
-                        $(file.previewElement).data('id', file.id);
-                    }
-                    else {
-                        $(file.previewElement).data('id', id + '-' + file.name);
-                    }
-
-                    $(file.previewElement).data('index', index++);
-                });
-                this.on('success', function(file, response) {
-                    uploadCompletePopup(file.name);
-                    var filename = id + '-' + file.name;
-                    var reference = $(file.previewElement).data('id');
-                    var image_index = $(file.previewElement).data('index');
-
-                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '[' + id + '][]').addClass('image-' + image_index).val(filename));
-                    dirty = true;
-                });
-                this.on('removedfile', function(file) {
-                    var reference = $(file.previewElement).data('id');
-                    var image_index = $(file.previewElement).data('index');
-
-                    parent.find('.image-' + image_index).remove();
-                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '-delete[' + id + '][]').val(reference));
-                    dirty = true;
-                });
-                this.on('error', function(file, response) {
-                    if(response.message)
-                        errorNoticePopup(response.message);
-                    else
-                        errorNoticePopup(response);
-
-                    this.removeFile(file);
-                });
-                this.on('maxfilesexceeded', function(file) {
-                    if(max_files == 1)
-                        errorNoticePopup('You may only attach one image');
-                    else
-                        errorNoticePopup('You have reached the attachment limit. You may attach up to ' + max_files + ' images');
-                });
-            }
-        });
+    $(function () {
+        window.nina.admin.init();
     });
 
-    $('.file-input-file').not('.dz-clickable').each(function() {
-        var parent = $(this).parents('form');
-        var id = $(this).data('id');
-        var type = $(this).data('type');
-        var max_files = $(this).attr('data-max-files') || 100;
-        var index = 1;
-        var accepted_files = '.doc, .docx, .pdf, .xls, .xlsx, .ppt, .pptx, .txt, .rtf, .zip';
-        var existing_url = $(this).data('existing');
-
-        $(this).dropzone({
-            url: $(this).data('url'),
-            createImageThumbnails: true,
-            addRemoveLinks: true,
-            maxFiles: max_files,
-            acceptedFiles: accepted_files,
-            dictDefaultMessage: "Drop files here to upload",
-            dictFallbackMessage: "Your browser does not support drag and drop file uploads",
-            dictFallbackText: "Please use the simple file uploader below to upload your files",
-            dictFileTooBig: "File is too big ({{filesize}}MB). Max filesize: {{maxFilesize}}MB",
-            dictInvalidFileType: "You cannot upload files of this type.",
-            dictRemoveFileConfirmation: 'Are you sure you wish to remove this file?',
-            renameFile: function (file) {
-                return id + '-' + file.name;
-            },
-            init: function() {
-                var dz = this;
-
-                if(id && existing_url) {
-                    $.getJSON(existing_url, function (response) {
-                        $.each(response.data, function(index, file) {
-                            file.accepted = true;
-                            file.preloaded = true;
-
-                            dz.files.push(file);
-                            dz.emit('addedfile', file);
-
-                            dz.emit('complete', file);
-                        });
-                    });
-                }
-
-                this.on('sending', function(e) {
-                    uploadPopup();
-                    $('input[type=submit]').prop('disabled', true);
-                });
-                this.on('complete', function(e) {
-                    $('input[type=submit]').prop('disabled', false);
-                });
-                this.on('addedfile', function(file) {
-                    if(file.preloaded) {
-                        $(file.previewElement).data('id', file.id);
-                    }
-                    else {
-                        $(file.previewElement).data('id', id + '-' + file.name);
-                    }
-
-                    $(file.previewElement).data('index', index++);
-                });
-                this.on('success', function(file, response) {
-                    uploadCompletePopup(file.name);
-                    var filename = id + '-' + file.name;
-                    var reference = $(file.previewElement).data('id');
-                    var file_index = $(file.previewElement).data('index');
-
-                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'file-' + type + '[' + id + '][]').addClass('file-' + file_index).val(filename));
-                    dirty = true;
-                });
-                this.on('removedfile', function(file) {
-                    var reference = $(file.previewElement).data('id');
-                    var file_index = $(file.previewElement).data('index');
-
-                    parent.find('.file-' + file_index).remove();
-                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'file-' + type + '-delete[' + id + '][]').val(reference));
-                    dirty = true;
-                });
-                this.on('error', function(file, response) {
-                    if(response.message)
-                        errorNoticePopup(response.message);
-                    else
-                        errorNoticePopup(response);
-
-                    this.removeFile(file);
-                });
-                this.on('maxfilesexceeded', function(file) {
-                    if(max_files == 1)
-                        errorNoticePopup('You may only attach one file');
-                    else
-                        errorNoticePopup('You have reached the attachment limit. You may attach up to ' + max_files + ' files');
-                });
-            }
-        });
-    });
-}
+})(jQuery);

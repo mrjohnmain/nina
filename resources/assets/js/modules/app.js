@@ -1,0 +1,358 @@
+window.Popper = require('popper.js').default;
+window.$ = window.jQuery = require('jquery');
+
+require('bootstrap');
+require('bootstrap4-toggle');
+require('jquery-ui-sortable-npm');
+require('chosen-js');
+
+import moment from 'moment';
+window.moment = moment;
+
+require('tempusdominus-bootstrap-4');
+require('../vendor/datepicker'); 
+
+require('./global')
+require('./notification')
+require('./control')
+
+window.nina = window.nina || {};
+
+(function ($) {
+    'use strict';
+
+    window.nina.app = {
+
+        init: function init() {
+
+            $.postJSON = function(url, data, func, fail) { $.post(url, data, func, 'json').fail(fail); }
+            $.putJSON = function(url, data, func, fail) {
+                $.ajax({
+                   type: 'PUT',
+                   url: url,
+                   data: data,
+                   success: func,
+                   fail: fail
+               });
+            }
+
+            $('.btn').on('click', function (e) {         
+                if ($(this).prop('disabled')) {
+                    e.stopPropagation();
+                    return false;
+                }
+
+                return true;
+            });
+
+            $(window).on('focus', function() {
+                $.getJSON('/ajax/ping', function() {});
+            });
+
+            $(document).ajaxError(function(event, jqxhr, settings, exception) {
+                if(jqxhr.status == 401) {
+                    $('#ajax-login').modal('show');
+                }
+                else if(jqxhr.status == 403) {
+                    window.nina.notification.errorNoticePopup('You do not have the necessary permissions to perform that action');
+                }
+                else if(jqxhr.status >= 500) {
+                    window.nina.notification.errorNoticePopup('An error occurred');
+                }
+            });
+
+            // Send CSRF token with AJAX requests
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            $(document).on('keydown', 'form', function(event) {
+                return event.keyCode != 13 || event.target.localName == 'textarea';
+            });
+
+            /*
+             * Basically this is so that the change listener isn't active until at least one element has been clicked on as a modal launch triggers the change event
+             */
+            $(document).on('click', '.modal input, .modal select, .modal textarea', function(e) {
+                if(!$(e.target).is('.file_import')) {
+                    window.nina.notification.is_clicked = true;
+                }
+            });
+
+            /*
+             * Catch navigation away
+             */
+            $(document).on('change', '.modal input, .modal select, .modal textarea', function(e) {
+                if(window.nina.notification.is_clicked && !$(e.target).is('.file_import')) {
+                    window.nina.notification.dirty = true;
+                }
+            });
+
+
+            $('.modal').not('.login-modal').on('hide.bs.modal', function(e) {
+                //Prevent data picker submits from trying to close parent modals
+                if($(e.target).hasClass('date-box'))
+                    return false;
+
+                if($(this).find('form').length > 0) {
+                    if(window.nina.notification.dirty) {
+                        window.nina.notification.dirtyConfirmation($(this), 'You have unsaved changes. Are you sure you wish to close this dialog?');
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+
+            /*
+             * Resets window.nina.notification.dirty flag
+             */
+            $('.modal').on('shown.bs.modal', function (e) {
+                window.nina.notification.is_clicked = false;
+                window.nina.notification.dirty = false;
+
+                $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
+            });
+
+            /*
+             * Handles ajax form submission
+             */
+            $('body').on('submit', '.ajax-form', function() {
+                var form = $(this);
+
+                $.ajax({
+                    type: $(this).attr('method'),
+                    url: $(this).attr('action'),
+                    data: $(this).serialize(),
+                    success: function(response, text_response, xhr) {
+                        if(xhr.status == 200 || response.success) {
+                            window.nina.notification.successNoticePopup(response.message);
+
+                            window.nina.notification.dirty = false;
+                            window.nina.notification.is_clicked = false;
+
+                            form.parents('.modal').modal('hide');
+
+                            try {
+                                $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
+                            }
+                            catch(e) {}
+
+                            if(form.data('load')) {
+                                $.each(form.data('load').split(' '), function(index, selector) {
+                                    window.nina.app.loadAjax($(selector), function() {
+                                        $('.admin-table').dataTable();
+                                    });
+                                });
+                            }
+                        }
+                        else {
+                            window.nina.notification.errorResponse(response);
+                        }
+                    },
+                    error: function(response, text_response, xhr) {
+                        window.nina.notification.errorResponse(response, text_response, xhr);
+                    }
+                });
+
+                return false;
+            });
+
+            /*
+             * Handles ajax link
+             */
+            $(document).on('click', '.ajax-link', function() {
+
+                $.getJSON($(this).attr('href'), function(response) {
+                    if(response.success) {
+                        window.nina.notification.successNoticePopup(response.message);
+                    }
+                    else {
+                        window.nina.notification.errorResponse(response);
+                    }
+                });
+
+                return false;
+            });
+
+            /*
+             * Handles widget form submission
+             */
+            $('body').on('submit', '.widget-form', function() {
+                var form = $(this);
+                var container = $(this).parents('.widget');
+
+                form.find('input[type=submit]').prop('disabled', true);
+
+                $.ajax({
+                    type: $(this).attr('method'),
+                    url: $(this).attr('action'),
+                    data: $(this).serialize(),
+                    success: function(response, text_response, xhr) {
+                        if(xhr.status == 200 || response.success) {
+                            if(form.data('reset-form')) {
+                                form.trigger('reset');
+                            }
+
+                            if(form.data('hide-form')) {
+                                form.remove();
+                            }
+
+                            if(form.data('hide-modal')) {
+                                form.parents('.modal').modal('hide');
+                            }
+
+                            if(form.data('message-inline')) {
+                                container.append($('<div>').addClass('message').append(response.message));
+                            }
+                            else {
+                                window.nina.notification.successNoticePopup(response.message);
+                            }
+
+                            if(form.data('load')) {
+                                $.each(form.data('load').split(' '), function(index, selector) {
+                                    window.nina.app.loadAjax($(selector), function() {
+                                        $('.admin-table').dataTable();
+                                    });
+                                });
+                            }
+                        }
+                        else {
+                            window.nina.notification.errorResponse(response);
+                        }
+
+                        form.find('input[type=submit]').prop('disabled', false);
+                    },
+                    error: function(response, text_response, xhr) {
+                        window.nina.notification.errorResponse(response, text_response, xhr);
+
+                        form.find('input[type=submit]').prop('disabled', false);
+                    }
+                });
+
+                return false;
+            });
+
+            /*
+             * Handles cancels
+             */
+            $('body').on('click', '.cancel', function() {
+                var trigger = $(this);
+                confirmCallback('Are you sure you wish to cancel this action?', function() {
+                    window.location = trigger.attr('href');
+                });
+
+                return false;
+            });
+
+            /*
+             * Handles deletes
+             */
+            $('body').on('click', '.delete', function() {
+                var trigger = $(this);
+                var url = trigger.attr('href');
+                var type = trigger.data('type') ? trigger.data('type') : 'record';
+                deleteConfirmation(url, 'Are you sure you wish to delete this ' + type + '?', function() {
+                    if(trigger.data('redirect')) {
+                        window.location = trigger.data('redirect');
+                    }
+                    else {
+                        trigger.parents('.record-container').remove();
+                    }
+                });
+
+                return false;
+            });
+
+            $('.remote-modal').on('show.bs.modal', function (e) {
+                var trigger = $(e.relatedTarget);
+                var modal = $(this);
+
+                if(!trigger.attr('href'))
+                    return;
+
+                $(this).find('.modal-content').load(trigger.attr('href'), function() {
+                    modal.trigger('loaded.bs.modal', []);
+                });
+            });
+
+            $('.remote-modal').on('hidden.bs.modal', function () {
+                if($(this).hasClass('remote-modal') && !$(this).hasClass('no-clear')) {
+                    $(this).removeData('bs.modal');
+                    $(this).find('.modal-content').empty();
+                }
+
+                if($('.modal:visible').length > 0) {
+                    $('body').addClass('modal-open');
+                }
+            });
+
+            autosize($('textarea'));
+
+            $('.cloud').each(function() {
+                var parent = $(this);
+
+                if($(this).data('url')) {
+                    $.getJSON($(this).data('url'), function(response) {
+                        var width = parent.data('width') ? parent.data('width') : 200;
+                        var height = parent.data('height') ? parent.data('height') : 200;
+                        parent.jQCloud(response.data, { width: width, height: height, 'steps': response.steps });
+                    });
+                }
+            });
+
+            $(document).on('click', '.jqcloud-word', function() {
+                if($(this).data('url'))
+                    window.location = $(this).data('url');
+
+                return false;
+            });
+
+        },
+
+        loadAjax: function loadAjax(selector, cb) {
+            $.each(selector, function() {
+                var container = $(this);
+
+                if(container.data('url')) {
+                    var url = container.data('url');
+
+                    if(container.data('qs')) {
+                        var joiner = url.indexOf('?') >= 0 ? '&' : '?';
+                        url = url + joiner + container.data('qs');
+                    }
+
+                    if(container.data('anchor')) {
+                        url = url + '#' + container.data('anchor');
+                    }
+
+                    container.load(url, function(response, text_response, xhr) {
+                        if(xhr.status == 200) {
+                            if(typeof cb === 'function') {
+                                cb();
+                            }
+                        }
+                        else {
+                            var json_response = $.parseJSON(response);
+
+                            if(json_response && json_response.message)
+                                window.nina.notification.errorNoticePopup(json_response.message);
+                            else if(json_response && json_response.responseJSON && json_response.responseJSON.message)
+                                window.nina.notification.errorNoticePopup(json_response.responseJSON.message);
+                            else
+                                window.nina.notification.errorNoticePopup('An error occurred');
+                        }
+                    });
+                }
+            });
+        }
+
+    }
+
+    $(function () {
+        window.nina.app.init();
+    });
+
+})(jQuery);

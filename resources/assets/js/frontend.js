@@ -1,28 +1,43 @@
+require('./modules/app')
 require('jquery-zoom');
+require('jqcloud2');
 
-$().ready(function() {
-    $('.sidebar-menu').on('click', '.help-close', function() {
-        var trigger = $(this);
+(function ($) {
+    'use strict';
 
-        confirmCallback('Are you sure you wish to close this ticket?', function() {
-            window.location = trigger.attr('href');
-        });
+    window.nina.frontend = {
 
-        return false;
+        init: function init() {
+
+            $('.sidebar-menu').on('click', '.help-close', function() {
+                var trigger = $(this);
+
+                window.nina.notification.confirmCallback('Are you sure you wish to close this ticket?', function() {
+                    window.location = trigger.attr('href');
+                });
+
+                return false;
+            });
+
+            $('.sidebar-menu').on('click', '.help-reopen', function() {
+                var trigger = $(this);
+
+                window.nina.notification.confirmCallback('Are you sure you wish to reopen this ticket?', function() {
+                    window.location = trigger.attr('href');
+                });
+
+                return false;
+            });
+
+            $('.zoom').each(function() {
+                $(this).zoom({ url: $(this).data('url') });
+            });
+
+        }
+    }
+
+    $(function () {
+        window.nina.frontend.init();
     });
 
-    $('.sidebar-menu').on('click', '.help-reopen', function() {
-        var trigger = $(this);
-
-        confirmCallback('Are you sure you wish to reopen this ticket?', function() {
-            window.location = trigger.attr('href');
-        });
-
-        return false;
-    });
-
-    $('.zoom').each(function() {
-        $(this).zoom({ url: $(this).data('url') });
-    });
-
-});
+})(jQuery);

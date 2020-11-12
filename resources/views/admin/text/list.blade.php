@@ -1,6 +1,6 @@
 <script>
 
-    $().ready(function() {
+    $(function() {
 
         $('.table-text').dataTable({
             'autoWidth': false,
