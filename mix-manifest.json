@@ -1,12 +1,13 @@
 {
     "/public/js/admin.js": "/public/js/admin.js",
-    "/public/js/app.js": "/public/js/app.js",
-    "/public/css/app.css": "/public/css/app.css",
+    "/public/js/calendar.js": "/public/js/calendar.js",
+    "/public/js/checkout.js": "/public/js/checkout.js",
+    "/public/js/frontend.js": "/public/js/frontend.js",
     "/public/css/admin.css": "/public/css/admin.css",
     "/public/css/frontend.css": "/public/css/frontend.css",
     "/public/css/checkout.css": "/public/css/checkout.css",
     "/public/css/calendar.css": "/public/css/calendar.css",
-    "/public/js/calendar.js": "/public/js/calendar.js",
+    "/public/js/tinymce.js": "/public/js/tinymce.js",
     "/public/css/vendor.css": "/public/css/vendor.css",
     "/public/images/vendor/chosen-js/chosen-sprite.png": "/public/images/vendor/chosen-js/chosen-sprite.png",
     "/public/images/vendor/chosen-js/chosen-sprite@2x.png": "/public/images/vendor/chosen-js/chosen-sprite@2x.png"
