@@ -7,8 +7,5 @@
     "/public/css/frontend.css": "/public/css/frontend.css",
     "/public/css/checkout.css": "/public/css/checkout.css",
     "/public/css/calendar.css": "/public/css/calendar.css",
-    "/public/js/tinymce.js": "/public/js/tinymce.js",
-    "/public/css/vendor.css": "/public/css/vendor.css",
-    "/public/images/vendor/chosen-js/chosen-sprite.png": "/public/images/vendor/chosen-js/chosen-sprite.png",
-    "/public/images/vendor/chosen-js/chosen-sprite@2x.png": "/public/images/vendor/chosen-js/chosen-sprite@2x.png"
+    "/public/js/tinymce.js": "/public/js/tinymce.js"
 }

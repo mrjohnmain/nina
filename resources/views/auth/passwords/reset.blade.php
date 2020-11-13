@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="container">
+<div class="auth-container password-reset-container">
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">
@@ -72,7 +72,7 @@
 
                 <div class="card-body">
                     
-                    {!! Text::embed('auth.password-reset') !!}
+                    {!! Text::embed('auth-password-reset') !!}
 
                 </div>
 

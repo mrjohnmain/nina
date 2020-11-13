@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="container">
+<div class="auth-container login-container">
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">
@@ -80,7 +80,7 @@
 
                 <div class="card-body">
                     
-                    {!! Text::embed('auth.login') !!}
+                    {!! Text::embed('auth-login') !!}
 
                 </div>
 

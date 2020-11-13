@@ -63,6 +63,18 @@
 
         @endif
 
+        @if(\MrJohnMain\Nina\Library\Component::use('text'))
+
+            <!-- Nav Item - Site Text -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.text.index') }}">
+                    <i class="fa fa-fw fa-pen"></i>
+                    <span>Site Text</span>
+                </a>
+            </li>
+
+        @endif
+
         @if($user->isSuper())
 
             <!-- Nav Item - Information -->
@@ -184,8 +196,6 @@
             <div id="product" class="collapse" data-parent="#admin-sidebar">
                 <div class="bg-light-grey py-2 collapse-inner rounded">
                     {!! link_to_route('admin.product.index', 'Listing', [], ['class' => 'collapse-item active']) !!}
-                    <div class="collapse-divider"></div>
-                    <label class="collapse-header">Components</label>
                     {!! link_to_route('admin.product-option-type.index', 'Option Types', [], ['class' => 'collapse-item']) !!}
                     {!! link_to_route('admin.product-attribute-type.index', 'Attribute Types', [], ['class' => 'collapse-item']) !!}
                 </div>
@@ -225,18 +235,6 @@
             <a class="nav-link" href="{{ route('admin.link.index') }}">
                 <i class="fas fa-fw fa-link"></i>
                 <span>Links</span>
-            </a>
-        </li>
-
-    @endif
-
-    @if(\MrJohnMain\Nina\Library\Component::use('text'))
-
-        <!-- Nav Item - Site Text -->
-        <li class="nav-item">
-            <a class="nav-link" href="{{ route('admin.text.index') }}">
-                <i class="fa fa-fw fa-pen"></i>
-                <span>Site Text</span>
             </a>
         </li>
 
