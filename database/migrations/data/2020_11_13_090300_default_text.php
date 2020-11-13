@@ -57,7 +57,7 @@ class DefaultText extends Migration
 
         MrJohnMain\Nina\Models\Text::create([
             'name' => 'Auth Verify',
-            'reference' => 'auth-login',
+            'reference' => 'auth-verify',
             'content' => 'Verify your email address',
             'active' => true
         ]);
