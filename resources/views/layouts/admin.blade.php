@@ -19,7 +19,6 @@
 
     <!-- Styles -->
     <link href="{{ asset('vendor/mrjohnmain/nina/css/vendor.css') }}" rel="stylesheet">
-    <link href="{{ asset('vendor/mrjohnmain/nina/css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/mrjohnmain/nina/css/admin.css') }}" rel="stylesheet">
 
     @yield('assets')

@@ -10,7 +10,7 @@
     <title>{{ $title ?? 'Home' }} | {{ config('app.name') }}</title>
 
     <!-- Scripts -->
-    <script src="{{ asset('vendor/mrjohnmain/nina/js/app.js') }}"></script>
+    <script src="{{ asset('vendor/mrjohnmain/nina/js/frontend.js') }}"></script>
     <script src="{{ asset('vendor/mrjohnmain/nina/js/vendor.js') }}"></script>
 
     <!-- Fonts -->
