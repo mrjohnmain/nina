@@ -240,7 +240,7 @@ window.nina = window.nina || {};
              */
             $('body').on('click', '.cancel', function() {
                 var trigger = $(this);
-                confirmCallback('Are you sure you wish to cancel this action?', function() {
+                window.nina.notification.confirmCallback('Are you sure you wish to cancel this action?', function() {
                     window.location = trigger.attr('href');
                 });
 
@@ -254,7 +254,7 @@ window.nina = window.nina || {};
                 var trigger = $(this);
                 var url = trigger.attr('href');
                 var type = trigger.data('type') ? trigger.data('type') : 'record';
-                deleteConfirmation(url, 'Are you sure you wish to delete this ' + type + '?', function() {
+                window.nina.notification.deleteConfirmation(url, 'Are you sure you wish to delete this ' + type + '?', function() {
                     if(trigger.data('redirect')) {
                         window.location = trigger.data('redirect');
                     }
