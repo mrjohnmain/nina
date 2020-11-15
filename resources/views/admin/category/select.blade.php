@@ -1,4 +1,4 @@
-<div class="margin-bottom category-select-container input-group mb-3">
+<div class="mb-3 category-select-container input-group mb-3">
 
     {!! Form::select('category_id[]', \MrJohnMain\Nina\Models\Category::where($type, true)->orderBy('hierarchical_name', 'asc')->pluck('hierarchical_name', 'id'), ($category ? $category->id : null), ['placeholder' => 'Select...', 'class' => 'form-control custom-select']) !!}
 

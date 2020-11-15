@@ -55,16 +55,13 @@ class CreateProductTables extends Migration
 
         Schema::create('images', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('imageable_id')->nullable()->unsigned();
-            $table->string('imageable_type')->nullable();
+            $table->nullableMorphs('imageable')->index();
             $table->string('type');
             $table->string('name')->nullable();
             $table->string('filename')->nullable();
             $table->boolean('active')->default(false);
             $table->timestamps();
             $table->softDeletes();
-
-            $table->index(['imageable_id', 'imageable_type']);
         });
 
         Schema::create('orders', function (Blueprint $table) {

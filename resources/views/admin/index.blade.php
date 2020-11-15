@@ -38,7 +38,7 @@
 
                     {!! Form::close() !!}
 
-                    <div class="core-search-container margin-top">
+                    <div class="core-search-container mt-3">
 
                         @include('nina::admin.search')
 

@@ -2,7 +2,7 @@
 
     {!! Form::hidden('product_attribute_id[]', $product_attribute->id) !!}
 
-    <div class="margin-bottom product-attribute-select-container input-group mb-3">
+    <div class="product-attribute-select-container input-group mb-3">
 
         {!! Form::select('product_attribute_type_id[' . $product_attribute->id . ']', \MrJohnMain\Nina\Models\ProductAttributeType::active()->ordered()->get()->pluck('name', 'id'), $product_attribute->product_attribute_type_id, ['placeholder' => 'Type', 'class' => 'form-control custom-select', 'required' => 'required']) !!}
 

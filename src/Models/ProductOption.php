@@ -10,6 +10,7 @@ class ProductOption extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Imageable;
+    use \MrJohnMain\Nina\Traits\Purchasable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $temp_id;

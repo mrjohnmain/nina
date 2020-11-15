@@ -427,6 +427,12 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('product.file', Admin\Product\FileController::class, ['only' => ['index', 'store']]);
                 });
 
+                Route::group(['middleware' => ['component:purchase']], function() {
+
+                    Route::resource('purchase-url', Admin\PurchaseUrlController::class, ['only' => ['index', 'create', 'edit']]);
+
+                });
+
                 Route::group(['middleware' => ['component:commerce']], function() {
 
                     Route::get('vat-rate/list', 'Admin\VatRateController@list')->name('vat-rate.list');

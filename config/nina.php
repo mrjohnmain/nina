@@ -21,6 +21,7 @@ return [
         'text' => env('COMPONENT_TEXT', false),
         'form' => env('COMPONENT_FORM', false),
         'link' => env('COMPONENT_LINK', false),
+        'purchase' => env('COMPONENT_PURCHASE', false),
     ],
 
     /*

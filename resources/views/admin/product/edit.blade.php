@@ -73,6 +73,8 @@
 
                     </div>
 
+                    <hr />
+
                     <div class="form-group category-container">
 
                         <label>Categories</label>
@@ -95,13 +97,15 @@
 
                         </div>
 
-                        <div class="text-right margin-bottom">
+                        <div class="text-right mb-3">
 
                             <button class="btn btn-secondary btn-sm category-add" data-url="{{ route('admin.category.select', 'product') }}">Add New Category</button>
 
                         </div>
 
                     </div>
+
+                    <hr />
 
                     <div class="form-group tag-container">
 
@@ -125,7 +129,7 @@
 
                         </div>
 
-                        <div class="text-right margin-bottom">
+                        <div class="text-right mb-3">
 
                             <button class="btn btn-secondary btn-sm tag-add" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
 
@@ -133,9 +137,39 @@
 
                     </div>
 
-                    <div class="row">
+                    @if(\MrJohnMain\Nina\Library\Component::use('purchase'))
 
-                        @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
+                        <hr />
+
+                        <label>Purchase URLs</label>
+
+                        <div class="purchase-url-container">
+
+                            <div class="purchase-url-list">
+
+                                @foreach($product->purchaseUrls as $purchase_url)
+
+                                    @include('nina::admin.purchase-url.edit', ['purchase_url' => $purchase_url])
+
+                                @endforeach
+
+                            </div>
+
+                            <div class="text-right mb-3">
+
+                                <button class="btn btn-secondary btn-sm purchase-url-add" data-url="{{ route('admin.purchase-url.create', $product->identifier) }}">Add New Purchase URL</button>
+
+                            </div>
+
+                        </div>
+
+                    @endif
+
+                    @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
+
+                        <hr />
+
+                        <div class="row">
 
                             <div class="col-sm-4 form-group">
                                 <label>Quantity</label>
@@ -158,9 +192,9 @@
                                 </div>
                             </div>
 
-                        @endif
+                        </div>
 
-                    </div>
+                    @endif
 
                     <div class="row">
 
@@ -223,7 +257,7 @@
 
                         </div>
 
-                        <div class="float-right margin-top">
+                        <div class="float-right mt-3">
 
                             <button class="btn btn-secondary btn-sm product-attribute-add" data-url="{{ route('admin.product.attribute.create', $product->identifier) }}">Add New Attribute</button>
 
@@ -247,7 +281,7 @@
 
                         </div>
 
-                        <div class="float-right margin-top">
+                        <div class="float-right mt-3">
 
                             <button class="btn btn-secondary btn-sm product-option-add" data-url="{{ route('admin.product.option.create', $product->identifier) }}">Add New Option</button>
 
@@ -279,7 +313,7 @@
 
                         </div>
 
-                        <div class="text-right margin-bottom">
+                        <div class="text-right mb-3">
 
                             <button class="btn btn-secondary btn-sm related-product-add" data-url="{{ route('admin.product.select') }}">Add Related Product</button>
 
@@ -313,7 +347,7 @@
 
     <div class="modal-footer">
 
-        <div class="text-right margin-top">
+        <div class="text-right mt-3">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

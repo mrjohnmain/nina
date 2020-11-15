@@ -86,7 +86,7 @@
 
                         </div>
 
-                        <div class="text-right margin-bottom">
+                        <div class="text-right mb-3">
 
                             <button class="btn btn-secondary btn-sm category-add" data-url="{{ route('admin.category.select', 'article') }}">Add New Category</button>
 
@@ -116,7 +116,7 @@
 
                         </div>
 
-                        <div class="text-right margin-bottom">
+                        <div class="text-right mb-3">
 
                             <button class="btn btn-secondary btn-sm tag-add" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
 
@@ -184,7 +184,7 @@
 
     <div class="modal-footer">
 
-        <div class="text-right margin-top">
+        <div class="text-right mt-3">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

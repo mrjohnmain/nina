@@ -451,7 +451,21 @@ window.nina = window.nina || {};
             });
 
             /*
-             * Add product option
+             * Add purchase url
+             */
+            $('.modal').on('click', '.purchase-url-add', function () {
+                var index = $('.purchase-url-list .purchase-url').length;
+                $.get($(this).data('url') + '?index=' + index, function(response) {
+                    $('.purchase-url-list').append(response);
+                    window.nina.admin.observe();
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Add product attribute
              */
             $('.modal').on('click', '.product-attribute-add', function () {
                 var index = $('.product-attribute-list .product-attribute').length;
@@ -473,6 +487,23 @@ window.nina = window.nina || {};
                     $('.product-option-list').append(response);
                     window.nina.admin.prepareDropzone();
                     window.nina.admin.observe();
+                    dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Remove purchase URL
+             */
+            $('.modal').on('click', '.purchase-url-remove', function () {
+                var parent = $(this).parents('form');
+                var container = $(this).parents('.purchase-url');
+                var id = $(this).data('id');
+
+                window.nina.notification.confirmCallback('Are you sure you wish to remove this purchase url?', ()=> {
+                    container.remove();
+                    parent.append($('<input />').attr('type', 'hidden').attr('name', 'purchase_url_delete[]').addClass('purchase-url-delete-' + id).val(id));
                     dirty = true;
                 });
 

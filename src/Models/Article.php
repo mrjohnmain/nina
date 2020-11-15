@@ -19,6 +19,7 @@ class Article extends Base implements Feedable, Collatoral
     use \MrJohnMain\Nina\Traits\Imageable;
     use \MrJohnMain\Nina\Traits\Collatoral;
     use \MrJohnMain\Nina\Traits\Contentable;
+    use \MrJohnMain\Nina\Traits\Purchasable;
     use \MrJohnMain\Nina\Traits\Identifiable;
     use \MrJohnMain\Nina\Traits\Categorisable;
     use \MrJohnMain\Nina\Traits\Referenceable;

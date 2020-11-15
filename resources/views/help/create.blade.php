@@ -31,7 +31,7 @@
 
                         </div>
 
-                        <div class="text-right margin-top">
+                        <div class="text-right mt-3">
 
                             {!! Form::submit('Create', ['class' => 'btn btn-md btn-primary']) !!}
 

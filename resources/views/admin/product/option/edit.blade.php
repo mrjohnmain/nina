@@ -2,7 +2,7 @@
 
     {!! Form::hidden('product_option_id[]', $product_option->id) !!}
 
-    <div class="margin-bottom product-option-select-container input-group mb-3">
+    <div class="product-option-select-container input-group mb-3">
 
         {!! Form::select('product_option_type_value_id[' . $product_option->id . ']', \MrJohnMain\Nina\Helpers\Product::optionTypeValues(), $product_option->product_option_type_value_id, ['placeholder' => 'Select...', 'class' => 'form-control custom-select', 'required' => 'required']) !!}
 

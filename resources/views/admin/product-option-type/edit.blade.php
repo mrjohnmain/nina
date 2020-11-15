@@ -82,7 +82,7 @@
 
                         </div>
 
-                        <div class="float-right margin-top">
+                        <div class="float-right mt-3">
 
                             <button class="btn btn-secondary btn-sm product-option-type-value-add" data-url="{{ route('admin.product-option-type-value.create') }}">Add New Value</button>
 

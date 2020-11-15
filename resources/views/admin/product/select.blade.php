@@ -1,4 +1,4 @@
-<div class="margin-bottom related-product-select-container input-group mb-3">
+<div class="mb-3 related-product-select-container input-group mb-3">
 
     {!! Form::select('related_product_id[]', \MrJohnMain\Nina\Models\Product::orderBy('name', 'asc')->pluck('name', 'id'), ($related_product ? $related_product->id : null), ['placeholder' => 'Select...', 'class' => 'form-control custom-select']) !!}
 

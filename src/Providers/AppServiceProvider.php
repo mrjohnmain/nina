@@ -93,6 +93,9 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\FileableObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\FileableObserver::class);
 
+        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\PurchasableObserver::class);
+        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\PurchasableObserver::class);
+
         \MrJohnMain\Nina\Models\LogAccess::observe(\MrJohnMain\Nina\Observers\IpObserver::class);
         \MrJohnMain\Nina\Models\LogActivity::observe(\MrJohnMain\Nina\Observers\IpObserver::class);
         \MrJohnMain\Nina\Models\LogView::observe(\MrJohnMain\Nina\Observers\IpObserver::class);

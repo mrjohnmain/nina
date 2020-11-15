@@ -13,14 +13,14 @@
     .card-header {
 
         a, a:visited, a:active {
-            color: #ffffff;
+            color: $white;
         }
     }
 
 }
 
 .menu-item {
-    margin-bottom: 10px;
+    margin-bottom: 1rem;
 }
 
 %card-header {
@@ -107,9 +107,9 @@
     }
 
     .card-footer {
-        padding: 10px 15px;
+        padding: 1rem 15px;
         background-color: #f5f5f5;
-        border-top: 1px solid #ddd;
+        border-top: 1px solid $grey-300;
         border-bottom-right-radius: 3px;
         border-bottom-left-radius: 3px;
     }
@@ -141,7 +141,7 @@
 }
 
 .tab-classic > .nav-tabs > li > a {
-  background-color: #575757;
+  background-color: $grey-700;
   color: #b7b7b7;
 }
 
@@ -154,14 +154,14 @@
 }
 
 .tab-classic > .nav-tabs > li.active > a {
-  background-color: #ffffff;
+  background-color: $white;
   color: #555;
 }
 
 .tab-classic .tab-content {
-    border: 1px solid #ddd;
-    padding: 10px;
-    background-color: #ffffff;
+    border: 1px solid $grey-300;
+    padding: 1rem;
+    background-color: $white;
 }
 
 .option-container:after, .attribute-container:after, .product-option-type-value-container:after {
@@ -185,7 +185,7 @@
     }
 
     input[type=number] {
-        padding-left: 20px;
+        padding-left: 2rem;
         height: 28px;
     }
 }
@@ -194,8 +194,8 @@
     width: 100%;
     text-align: center;
     border: 1px #676767 dashed;
-    padding: 10px;
-    background-color: #ffffff;
+    padding: 1rem;
+    background-color: $white;
 }
 
 .file-input:empty:before {
@@ -203,8 +203,8 @@
 }
 
 .dropzone {
-    min-height: 20px;
-    padding: 10px;
+    min-height: 2rem;
+    padding: 1rem;
 }
 
 .dropzone .dz-preview .dz-image {
@@ -212,9 +212,9 @@
     height: 100px;
 }
 
-.product-option, .product-attribute {
-    margin-bottom: 12px;
-    border-bottom: 1px solid #333333;
+.product-option, .product-attribute, .purchase-url {
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid $grey-300;
 }
 
 .select2-container {
@@ -234,7 +234,7 @@
 }
 
 .table-responsive .narrow {
-    width: 10px;
+    width: 1rem;
 }
 
 .sortable-element {

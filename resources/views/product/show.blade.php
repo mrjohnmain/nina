@@ -54,6 +54,8 @@
 
                     @include('nina::common.embed.file', ['parent' => $product])
 
+                    @include('nina::common.embed.purchase-url', ['parent' => $product])
+
                 </div>
 
             </div>

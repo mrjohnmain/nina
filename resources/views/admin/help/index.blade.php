@@ -43,7 +43,7 @@
 
                                                 <p>{!! $help->content_parsed !!}</p>
 
-                                                <div class="text-right margin-top">
+                                                <div class="text-right mt-3">
                                                     {{ $help->created_at->format('d/m/Y H:i') }}
                                                     |
 
@@ -72,7 +72,7 @@
 
                         @else
 
-                            <h4 class="margin-top  text-muted">You have no help open tickets to display</h4>
+                            <h4 class="mt-3  text-muted">You have no help open tickets to display</h4>
 
                         @endif
 
@@ -104,7 +104,7 @@
 
                                                 <p>{!! $help->content_parsed !!}</p>
 
-                                                <div class="text-right margin-top">
+                                                <div class="text-right mt-3">
                                                     {{ $help->created_at->format('d/m/Y H:i') }}
                                                     |
 
@@ -131,7 +131,7 @@
 
                         @else
 
-                            <h4 class="margin-top text-muted">You have no completed help tickets to display</h4>
+                            <h4 class="mt-3 text-muted">You have no completed help tickets to display</h4>
 
                         @endif
 

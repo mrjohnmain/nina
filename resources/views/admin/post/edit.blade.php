@@ -81,7 +81,7 @@
 
                         </div>
 
-                        <div class="text-right margin-bottom">
+                        <div class="text-right mb-3">
 
                             <button class="btn btn-secondary btn-sm category-add" data-url="{{ route('admin.category.select', 'post') }}">Add New Category</button>
 
@@ -111,7 +111,7 @@
 
                         </div>
 
-                        <div class="text-right margin-bottom">
+                        <div class="text-right mb-3">
 
                             <button class="btn btn-secondary btn-sm tag-add" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
 

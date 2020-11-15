@@ -78,7 +78,7 @@
 
                         </div>
 
-                        <div class="text-right margin-top margin-bottom">
+                        <div class="text-right mt-3 mb-3">
                             <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user->id }}" aria-expanded="true" aria-controls="password-{{ $user->id }}">
                                 <i class="fa fa-key"></i>
                                 Change Password
@@ -141,7 +141,7 @@
 
                     @include('nina::user.address.edit', ['user_record' => $user])
 
-                    <div class="margin-top clear-container">
+                    <div class="mt-3 clear-container">
 
                         <div class="float-right form-group">
                             <label>
@@ -189,7 +189,7 @@
     </div>
     <div class="modal-footer">
 
-        <div class="text-right margin-top">
+        <div class="text-right mt-3">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 
