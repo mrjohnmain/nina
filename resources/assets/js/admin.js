@@ -216,7 +216,7 @@ window.nina = window.nina || {};
                             var image_index = $(file.previewElement).data('index');
 
                             parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '[' + id + '][]').addClass('image-' + image_index).val(filename));
-                            dirty = true;
+                            window.nina.notification.dirty = true;
                         });
                         this.on('removedfile', function(file) {
                             var reference = $(file.previewElement).data('id');
@@ -224,7 +224,7 @@ window.nina = window.nina || {};
 
                             parent.find('.image-' + image_index).remove();
                             parent.append($('<input />').attr('type', 'hidden').attr('name', 'image-' + type + '-delete[' + id + '][]').val(reference));
-                            dirty = true;
+                            window.nina.notification.dirty = true;
                         });
                         this.on('error', function(file, response) {
                             if(response.message)
@@ -309,7 +309,7 @@ window.nina = window.nina || {};
                             var file_index = $(file.previewElement).data('index');
 
                             parent.append($('<input />').attr('type', 'hidden').attr('name', 'file-' + type + '[' + id + '][]').addClass('file-' + file_index).val(filename));
-                            dirty = true;
+                            window.nina.notification.dirty = true;
                         });
                         this.on('removedfile', function(file) {
                             var reference = $(file.previewElement).data('id');
@@ -317,7 +317,7 @@ window.nina = window.nina || {};
 
                             parent.find('.file-' + file_index).remove();
                             parent.append($('<input />').attr('type', 'hidden').attr('name', 'file-' + type + '-delete[' + id + '][]').val(reference));
-                            dirty = true;
+                            window.nina.notification.dirty = true;
                         });
                         this.on('error', function(file, response) {
                             if(response.message)
@@ -401,7 +401,7 @@ window.nina = window.nina || {};
                 $.get($(this).data('url'), function(response) {
                     $('.category-list').append(response);
                     window.nina.admin.observe();
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;
@@ -423,7 +423,7 @@ window.nina = window.nina || {};
                 $.get($(this).data('url'), function(response) {
                     $('.category-list').append(response);
                     window.nina.admin.observe();
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;
@@ -444,7 +444,7 @@ window.nina = window.nina || {};
             $('.modal').on('click', '.tag-add', function () {
                 $.get($(this).data('url'), function(response) {
                     $('.tag-list').append(response);
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;
@@ -458,7 +458,7 @@ window.nina = window.nina || {};
                 $.get($(this).data('url') + '?index=' + index, function(response) {
                     $('.purchase-url-list').append(response);
                     window.nina.admin.observe();
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;
@@ -472,7 +472,7 @@ window.nina = window.nina || {};
                 $.get($(this).data('url') + '?index=' + index, function(response) {
                     $('.product-attribute-list').append(response);
                     window.nina.admin.observe();
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;
@@ -487,7 +487,7 @@ window.nina = window.nina || {};
                     $('.product-option-list').append(response);
                     window.nina.admin.prepareDropzone();
                     window.nina.admin.observe();
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;
@@ -504,7 +504,7 @@ window.nina = window.nina || {};
                 window.nina.notification.confirmCallback('Are you sure you wish to remove this purchase url?', ()=> {
                     container.remove();
                     parent.append($('<input />').attr('type', 'hidden').attr('name', 'purchase_url_delete[]').addClass('purchase-url-delete-' + id).val(id));
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;
@@ -521,7 +521,7 @@ window.nina = window.nina || {};
                 window.nina.notification.confirmCallback('Are you sure you wish to remove this attribute?', ()=> {
                     container.remove();
                     parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_attribute_delete[]').addClass('product-attribute-delete-' + id).val(id));
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;
@@ -539,7 +539,7 @@ window.nina = window.nina || {};
                     container.remove();
                     parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_option_delete[]').addClass('product-option-delete-' + id).val(id));
 
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;
@@ -553,7 +553,7 @@ window.nina = window.nina || {};
 
                 window.nina.notification.confirmCallback('Are you sure you wish to remove this category?', ()=> {
                     container.remove();
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;
@@ -567,7 +567,7 @@ window.nina = window.nina || {};
                 $.get($(this).data('url') + '?index=' + index, function(response) {
                     $('.product-option-type-value-list').append(response);
                     window.nina.admin.observe();
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;
@@ -585,7 +585,7 @@ window.nina = window.nina || {};
                     container.remove();
                     parent.append($('<input />').attr('type', 'hidden').attr('name', 'product_option_type_value_delete[]').addClass('product-option-type-value-delete-' + id).val(id));
 
-                    dirty = true;
+                    window.nina.notification.dirty = true;
                 });
 
                 return false;

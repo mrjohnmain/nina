@@ -15,7 +15,7 @@ class PurchaseUrls extends Migration
     {
         Schema::create('purchase_urls', function (Blueprint $table) {
             $table->increments('id');
-            $table->morphs('purchasable')->index();
+            $table->morphs('purchasable');
             $table->string('url');
             $table->string('label')->nullable();
             $table->boolean('active')->default(false);

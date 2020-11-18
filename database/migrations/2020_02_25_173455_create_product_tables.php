@@ -55,7 +55,7 @@ class CreateProductTables extends Migration
 
         Schema::create('images', function (Blueprint $table) {
             $table->increments('id');
-            $table->nullableMorphs('imageable')->index();
+            $table->nullableMorphs('imageable');
             $table->string('type');
             $table->string('name')->nullable();
             $table->string('filename')->nullable();

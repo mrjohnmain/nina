@@ -2,6 +2,8 @@ require('./modules/app')
 require('jquery-zoom');
 require('jqcloud2');
 
+window.nina = window.nina || {};
+
 (function ($) {
     'use strict';
 
