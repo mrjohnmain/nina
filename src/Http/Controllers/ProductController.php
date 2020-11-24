@@ -20,7 +20,7 @@ class ProductController extends Controller
         $view = view()->exists('product.index') ? view('product.index') : view('nina::product.index');
 
         return $view->with('title', config('nina.sections.product', 'Products'))
-                    ->with('products', $this->paginate(Product::visible());
+                    ->with('products', $this->paginate(Product::visible()));
     }
 
     /**
