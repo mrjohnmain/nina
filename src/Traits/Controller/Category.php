@@ -10,6 +10,8 @@ use Illuminate\Http\Request;
  */
 trait Category {
 
+    use \MrJohnMain\Nina\Traits\Paginatable;
+
     /**
      * Show category
      *
@@ -58,7 +60,7 @@ trait Category {
         return $view->with('title', $base_category->name)
                     ->with('categories', $categories)
                     ->with('base_category', $base_category)
-                    ->with(\Str::plural($this->type), $base_category->visibleRecordsHierarchy($this->type)->simplePaginate(15));
+                    ->with(\Str::plural($this->type), $this->paginate($base_category->visibleRecordsHierarchy($this->type)));
     }
 
     /**

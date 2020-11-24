@@ -51,6 +51,10 @@ return [
                 'category' => true,
                 'date' => true,
                 'tag' => true,
+            ],
+            'pagination' => [
+                'order' => 'default', //or alphabetical, popularity, date or random
+                'per-page' => 10
             ]
         ],
         'article' => [
@@ -63,6 +67,10 @@ return [
                 'category' => true,
                 'date' => true,
                 'tag' => true,
+            ],
+            'pagination' => [
+                'order' => 'date', //or alphabetical, popularity, default or random
+                'per-page' => 10
             ]
         ],
         'post' => [
@@ -75,6 +83,10 @@ return [
                 'category' => true,
                 'date' => true,
                 'tag' => true,
+            ],
+            'pagination' => [
+                'order' => 'date', //or alphabetical, popularity, default or random
+                'per-page' => 10
             ]
         ],
 

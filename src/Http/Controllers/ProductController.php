@@ -8,6 +8,8 @@ use MrJohnMain\Nina\Models\Product;
 
 class ProductController extends Controller
 {
+    use \MrJohnMain\Nina\Traits\Paginatable;
+
     /**
      * Product index page
      *
@@ -18,7 +20,7 @@ class ProductController extends Controller
         $view = view()->exists('product.index') ? view('product.index') : view('nina::product.index');
 
         return $view->with('title', config('nina.sections.product', 'Products'))
-                    ->with('products', Product::visible()->simplePaginate(15));
+                    ->with('products', $this->paginate(Product::visible());
     }
 
     /**
