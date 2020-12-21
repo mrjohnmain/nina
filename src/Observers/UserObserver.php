@@ -42,6 +42,11 @@ class UserObserver
     {
         $user->saveAddress(request());
 
+        $user->saveParameters(request());
+
+        if(\Auth::user()->isAdmin())
+            $user->savePermissions(request());
+
         if($user->all_categories) {
             $user->categories()->detach();
         }

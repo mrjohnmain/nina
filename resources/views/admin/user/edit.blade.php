@@ -159,6 +159,10 @@
 
                     </div>
 
+                    @include('nina::common.parameter', ['record' => $user])
+
+                    @include('nina::common.permission', ['record' => $user])
+
                 </div>
 
                 <div class="tab-pane fade" id="user-category" role="tabpanel" aria-labelledby="user-category-tab">

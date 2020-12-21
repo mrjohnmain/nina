@@ -51,6 +51,8 @@
 
         </div>
 
+        @include('nina::common.parameter', ['record' => $page])
+
         <div class="clear">
 
             <div class="form-group float-right">

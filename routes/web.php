@@ -475,6 +475,9 @@ Route::group(['middleware' => ['web']], function() {
                     Route::group(['prefix' => 'log', 'as' => 'log.'], function() {
                         Route::get('index', 'Admin\LogController@index')->name('index');
                         Route::get('access', 'Admin\LogController@access')->name('access');
+                        Route::get('activity', 'Admin\LogController@activity')->name('activity');
+                        Route::get('url', 'Admin\LogController@url')->name('url');
+                        Route::get('view', 'Admin\LogController@view')->name('view');
                     });
                 });
 

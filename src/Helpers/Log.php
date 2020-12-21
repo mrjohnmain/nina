@@ -21,21 +21,41 @@ class Log
     }
 
     /*
-     * Get import log
+     * Get activity log
      * @return \Collection
      */
-    public static function import($limit = 10) {
-        return \MrJohnMain\Nina\Models\LogImport::orderBy('id', 'desc')
+    public static function activity($limit = 10) {
+        return \MrJohnMain\Nina\Models\LogActivity::orderBy('id', 'desc')
                         ->limit($limit)
                         ->get();
     }
 
     /*
-     * Get export log
+     * Get url log
      * @return \Collection
      */
-    public static function export($limit = 10) {
-        return \MrJohnMain\Nina\Models\LogExport::orderBy('id', 'desc')
+    public static function url($limit = 10) {
+        return \MrJohnMain\Nina\Models\LogUrl::orderBy('id', 'desc')
+                        ->limit($limit)
+                        ->get();
+    }
+
+    /*
+     * Get category log
+     * @return \Collection
+     */
+    public static function category($limit = 10) {
+        return \MrJohnMain\Nina\Models\LogCategory::orderBy('id', 'desc')
+                        ->limit($limit)
+                        ->get();
+    }
+
+    /*
+     * Get view log
+     * @return \Collection
+     */
+    public static function view($limit = 10) {
+        return \MrJohnMain\Nina\Models\LogView::orderBy('id', 'desc')
                         ->limit($limit)
                         ->get();
     }

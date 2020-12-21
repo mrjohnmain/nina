@@ -20,6 +20,7 @@ class Post extends Base implements Feedable, Collatoral
     use \MrJohnMain\Nina\Traits\Contentable;
     use \MrJohnMain\Nina\Traits\Identifiable;
     use \MrJohnMain\Nina\Traits\Categorisable;
+    use \MrJohnMain\Nina\Traits\Parameterable;
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 

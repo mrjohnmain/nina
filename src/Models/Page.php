@@ -16,6 +16,7 @@ class Page extends Base implements Collatoral
     use \MrJohnMain\Nina\Traits\Collatoral;
     use \MrJohnMain\Nina\Traits\Contentable;
     use \MrJohnMain\Nina\Traits\Identifiable;
+    use \MrJohnMain\Nina\Traits\Parameterable;
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \MrJohnMain\Nina\Traits\Sequenced;
     use \MrJohnMain\Nina\Traits\Imageable;

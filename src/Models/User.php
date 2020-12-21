@@ -17,6 +17,7 @@ class User extends Authenticatable
     use Billable, Notifiable, SoftDeletes;
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Categorisable;
+    use \MrJohnMain\Nina\Traits\Parameterable;
 
     /**
      * The attributes that aren't mass assignable.
@@ -42,6 +43,18 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+
+    public $type = 'user';
+
+    public $class_name = 'User';
+
+    /*
+     * Permission relationship
+     */
+    public function permissions() {
+        return $this->hasMany(Permission::class);
+    }
 
     /*
      * Address relationship
@@ -236,6 +249,34 @@ class User extends Authenticatable
 
         if($request->use_address_billing) {
             $this->addresses()->delivery()->delete();
+        }
+    }
+
+    /*
+     * Check for permission
+     * @param string $key Permission Key
+     * @return boolean
+     */
+    public function hasPermission($key) {
+        if($permission = $this->permissions()->where('key', $key)->first())
+            return $permission->granted;
+
+        return false;
+    }
+
+    /*
+     * Save permissions
+     * @param \Request $request Request
+     */
+    public function savePermissions($request) {
+
+        if($request->permissions && is_array($request->permissions)) {
+            foreach($request->permissions as $key => $granted) {
+                $permission = $this->permissions()->firstOrNew(['key' => $key]);
+
+                $permission->granted = $granted ? true : false;
+                $permission->save();
+            }
         }
     }
 }

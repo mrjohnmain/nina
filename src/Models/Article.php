@@ -22,6 +22,7 @@ class Article extends Base implements Feedable, Collatoral
     use \MrJohnMain\Nina\Traits\Purchasable;
     use \MrJohnMain\Nina\Traits\Identifiable;
     use \MrJohnMain\Nina\Traits\Categorisable;
+    use \MrJohnMain\Nina\Traits\Parameterable;
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \MrJohnMain\Nina\Traits\Permissionable;
     use \Illuminate\Database\Eloquent\SoftDeletes;

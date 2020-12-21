@@ -137,6 +137,8 @@
 
                     </div>
 
+                    @include('nina::common.parameter', ['record' => $product])
+
                     @if(\MrJohnMain\Nina\Library\Component::use('purchase'))
 
                         <hr />

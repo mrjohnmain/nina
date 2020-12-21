@@ -124,6 +124,8 @@
 
                     </div>
 
+                    @include('nina::common.parameter', ['record' => $article])
+
                     <div class="form-group float-right">
                         {!! Form::hidden('active', 0) !!}
 

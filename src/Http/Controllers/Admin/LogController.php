@@ -16,9 +16,7 @@ class LogController extends \MrJohnMain\Nina\Http\Controllers\HelpController
     {
         return view('nina::admin.log.index')
                     ->with('title', 'Logs')
-                    ->with('access_logs', \MrJohnMain\Nina\Helpers\Log::accessByUser())
-                    ->with('import_logs', \MrJohnMain\Nina\Helpers\Log::import())
-                    ->with('export_logs', \MrJohnMain\Nina\Helpers\Log::export());
+                    ->with('access_logs', \MrJohnMain\Nina\Helpers\Log::accessByUser());
     }
 
     /**
@@ -34,25 +32,50 @@ class LogController extends \MrJohnMain\Nina\Http\Controllers\HelpController
     }
 
     /**
-     * Show the import log page
+     * Show the activity log page
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function import()
+    public function activity()
     {
-        return view('nina::admin.log.import')
-                    ->with('title', 'Import Logs')
-                    ->with('logs', \MrJohnMain\Nina\Helpers\Log::import(100));
+        return view('nina::admin.log.activity')
+                    ->with('title', 'Activity Logs')
+                    ->with('logs', \MrJohnMain\Nina\Helpers\Log::activity(100));
     }
+
     /**
-     * Show the export log page
+     * Show the URL log page
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function export()
+    public function url()
     {
-        return view('nina::admin.log.export')
-                    ->with('title', 'Export Logs')
-                    ->with('logs', \MrJohnMain\Nina\Helpers\Log::export(100));
+        return view('nina::admin.log.url')
+                    ->with('title', 'URL Logs')
+                    ->with('logs', \MrJohnMain\Nina\Helpers\Log::url(100));
+    }
+
+    /**
+     * Show the category log page
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function activity()
+    {
+        return view('nina::admin.log.category')
+                    ->with('title', 'Category Logs')
+                    ->with('logs', \MrJohnMain\Nina\Helpers\Log::category(100));
+    }
+
+    /**
+     * Show the view log page
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function view()
+    {
+        return view('nina::admin.log.view')
+                    ->with('title', 'View Logs')
+                    ->with('logs', \MrJohnMain\Nina\Helpers\Log::view(100));
     }
 }
