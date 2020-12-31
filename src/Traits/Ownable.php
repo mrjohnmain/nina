@@ -46,6 +46,6 @@ trait Ownable {
      * @return boolean
      */
     public function isAuthorised() {
-        return \Auth::check() && \Auth::id() == $this->user_id || \Auth::user()->isAdmin();
+        return \Auth::check() && (\Auth::id() == $this->user_id || \Auth::user()->isAdmin());
     }
 }

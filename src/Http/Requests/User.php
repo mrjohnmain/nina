@@ -26,7 +26,7 @@ class User extends FormRequest
         return [
             'name' => 'required|min:5',
             'email' => 'required|email|unique:users,email,' . $this->id,
-            'password' => 'confirmed|min:8'
+            'password' => 'nullable|confirmed|min:8'
         ];
     }
 }

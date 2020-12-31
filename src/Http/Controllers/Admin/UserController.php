@@ -3,7 +3,6 @@
 namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use MrJohnMain\Nina\Models\User;
 use MrJohnMain\Nina\Http\Requests\User as UserRequest;
 
 class UserController extends Controller
@@ -18,7 +17,7 @@ class UserController extends Controller
         $request = resolve($this->getRequestClassName());
         $request->validated();
 
-        if($user = User::find($id)) {
+        if($user = forward_static_call([$this->getClassName(), 'find'], $id)) {
 
             if($user->level > \Auth::user()->level)
                 return $this->sendFailure('You cannot edit any user with a higher admin level than yourself');
@@ -56,5 +55,13 @@ class UserController extends Controller
     protected function canDelete($user)
     {
         return $this->canEdit($user);
+    }
+
+    /**
+     * Generate model class name
+     * @return string
+     */
+    protected function getClassName() {
+        return config('auth.providers.users.model', '\MrJohnMain\Nina\Models\\' . $this->getBaseName());
     }
 }

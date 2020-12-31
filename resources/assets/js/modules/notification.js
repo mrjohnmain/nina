@@ -240,12 +240,21 @@ window.nina = window.nina || {};
         },
 
         errorResponse: function errorResponse(response) {
+            if(response.responseJSON) {
+                if(response.responseJSON.errors) {
+                    var errors = [];
 
-            if(response.message)
-                window.nina.notification.errorNoticePopup(response.message);
-            else if(response.responseJSON && response.responseJSON.message)
-                window.nina.notification.errorNoticePopup(response.responseJSON.message);
-            else if(response.responseText) {
+                    $.each(response.responseJSON.errors, function(index, error_data) {
+                        errors = errors.concat(error_data);
+                    });
+
+                    window.nina.notification.errorNoticePopup(errors);
+                }
+                else if(response.responseJSON.message) {
+                    window.nina.notification.errorNoticePopup(response.responseJSON.message);
+                }
+            }
+            else if(response.responseText){
                 var response_object = JSON.parse(response.responseText)
                 if (response_object instanceof Array) {
                     window.nina.notification.errorNoticePopup(response_object.join());
@@ -257,8 +266,12 @@ window.nina = window.nina || {};
                     window.nina.notification.errorNoticePopup(response_object);
                 }
             }
-            else
+            else if(response.message) {
+                window.nina.notification.errorNoticePopup(response.message);
+            }
+            else {
                 window.nina.notification.errorNoticePopup('An error occurred');
+            }
         },
 
         waitingNoticePopup: function waitingNoticePopup(message, persist) {
@@ -389,41 +402,6 @@ window.nina = window.nina || {};
                     sticker: false
                 }
             });
-        },
-
-        processErrorResponse: function processErrorResponse(response, text_response, xhr) {
-            if(response.message) {
-                window.nina.notification.errorNoticePopup(response.message);
-            }
-            else if(response.responseJSON) {
-                if(response.responseJSON.errors) {
-                    var errors = [];
-
-                    $.each(response.responseJSON.errors, function(index, error_data) {
-                        errors = errors.concat(error_data);
-                    });
-
-                    window.nina.notification.errorNoticePopup(errors);
-                }
-                else if(response.responseJSON.message) {
-                    window.nina.notification.errorNoticePopup(response.responseJSON.message);
-                }
-            }
-            else if(response.responseText){
-                var response_object = JSON.parse(response.responseText)
-                if (response_object instanceof Array) {
-                    window.nina.notification.errorNoticePopup(response_object.join());
-                }
-                else if(response_object instanceof Object) {
-                    window.nina.notification.errorNoticePopup($.map(response_object, function(v) { return v; }));
-                }
-                else {
-                    window.nina.notification.errorNoticePopup(response_object);
-                }
-            }
-            else {
-                window.nina.notification.errorNoticePopup('An error occurred');
-            }
         },
 
         init: function init() {

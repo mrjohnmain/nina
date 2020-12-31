@@ -44,7 +44,7 @@ class UserObserver
 
         $user->saveParameters(request());
 
-        if(\Auth::user()->isAdmin())
+        if(\Auth::check() && \Auth::user()->isAdmin())
             $user->savePermissions(request());
 
         if($user->all_categories) {
