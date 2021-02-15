@@ -773,6 +773,8 @@ window.nina = window.nina || {};
                 }
             });
 
+            window.nina.admin.observe();
+
         }
     }
 

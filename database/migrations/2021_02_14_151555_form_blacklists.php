@@ -20,7 +20,7 @@ class FormBlacklists extends Migration
             $table->timestamps();
         });
 
-        Schema::table('form_responses', function ($table) {
+        Schema::table('responses', function ($table) {
             $table->boolean('blacklist')->default(false)->after('ip');
             $table->index(['id', 'form_id', 'blacklist']);
         });
@@ -35,7 +35,7 @@ class FormBlacklists extends Migration
     {
         Schema::drop('form_blacklists');
 
-        Schema::table('form_responses', function ($table) {
+        Schema::table('responses', function ($table) {
             $table->dropColumn('blacklist');
         });
     }

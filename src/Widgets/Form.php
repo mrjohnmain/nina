@@ -23,7 +23,7 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
 
     /**
      * Process any submission logic
-     * @return \MrJohnMain\Nina\Models\Response|false
+     * @return \MrJohnMain\Nina\Models\FormResponse|false
      */
     public function process() {
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace MrJohnMain\Nina\Http\Requests;
+namespace MrJohnMain\Nina\Http\Requests\Form;
 
 use Illuminate\Foundation\Http\FormRequest;
 

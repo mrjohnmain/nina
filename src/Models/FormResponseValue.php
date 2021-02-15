@@ -6,7 +6,7 @@ namespace MrJohnMain\Nina\Models;
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
-class ResponseValue extends Base
+class FormResponseValue extends Base
 {
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -14,7 +14,7 @@ class ResponseValue extends Base
      * Response relationship
      */
     public function response() {
-        return $this->belongsTo(Response::class);
+        return $this->belongsTo(FormResponse::class);
     }
 
     /*

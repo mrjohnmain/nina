@@ -48,14 +48,14 @@ class Form extends Base
      * Response relationship
      */
     public function responses() {
-        return $this->hasMany(Response::class)->orderBy('id', 'desc')->where('blacklist', false);
+        return $this->hasMany(FormResponse::class)->orderBy('id', 'desc')->where('blacklist', false);
     }
 
     /*
      * Blacklisted response relationship
      */
     public function blacklistedResponses() {
-        return $this->hasMany(Response::class)->orderBy('id', 'desc')->where('blacklist', true);
+        return $this->hasMany(FormResponse::class)->orderBy('id', 'desc')->where('blacklist', true);
     }
 
     /*

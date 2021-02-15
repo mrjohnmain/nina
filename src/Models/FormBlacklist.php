@@ -17,10 +17,10 @@ class FormBlacklist extends Base
 
     /*
      * Test response against this criteria
-     * @param Response $response Response
+     * @param FormResponse $response Response
      * @return boolean
      */
-    public function test(Response $response) {
+    public function test(FormResponse $response) {
 
         if(!$this->pattern)
             return true;

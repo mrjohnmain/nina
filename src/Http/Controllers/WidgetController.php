@@ -3,10 +3,7 @@
 namespace MrJohnMain\Nina\Http\Controllers;
 
 use Illuminate\Http\Request;
-use MrJohnMain\Nina\Models\Form;
 use MrJohnMain\Nina\Library\Widget;
-use MrJohnMain\Nina\Models\Response;
-use Illuminate\Support\Facades\Validator;
 
 class WidgetController extends Controller
 {

@@ -6,7 +6,7 @@ namespace MrJohnMain\Nina\Models;
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
-class Response extends Base
+class FormResponse extends Base
 {
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -21,7 +21,7 @@ class Response extends Base
      * Response value relationship
      */
     public function responseValues() {
-        return $this->hasMany(ResponseValue::class);
+        return $this->hasMany(FormResponseValue::class);
     }
 
     /*
@@ -30,7 +30,7 @@ class Response extends Base
      * @return string
      */
     public function valueFor($field) {
-        if($response_value = $this->responseValues()->where('response_values.form_field_id', $field->id)->first())
+        if($response_value = $this->responseValues()->where('form_response_values.form_field_id', $field->id)->first())
             return $response_value->value;
 
         return '';
