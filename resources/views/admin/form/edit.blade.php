@@ -23,6 +23,9 @@
                 <li class="nav-item">
                     <a class="nav-link" href="#form-fields" id="form-field-tab" data-toggle="tab" aria-controls="form-fields" aria-selected="true">Fields</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#form-blacklists" id="form-blacklist-tab" data-toggle="tab" aria-controls="form-blacklists" aria-selected="true">Blacklist</a>
+                </li>
             </ul>
 
             <div class="tab-content reference-source-container">
@@ -91,17 +94,61 @@
                             Drag fields to re-order
                         </div>
 
-                        <ul class="text-right">
+                        <div class="text-right">
                             
-                            {!! link_to_route('admin.form.field.create', 'Add New', [$form->id], ['title' => 'Click to create new Field', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-2']) !!}
+                            {!! link_to_route('admin.form.field.create', 'Add New', [$form->id], ['title' => 'Click to create new field', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-2']) !!}
 
-                        </ul>
+                        </div>
 
                     @else
 
                         <div class="center form-text text-muted">You must save your new form before you can add fields to it</div>
 
                     @endif
+
+                </div>
+
+                <div class="tab-pane fade" id="form-blacklists" role="tabpanel" aria-labelledby="form-blacklist-tab">
+
+                    <div class="blacklist-list table-responsive">
+    
+                        <table class="table table-bordered">
+
+                            <thead>
+                                <tr>
+                                    <th>Pattern</th>
+                                    <th class="narrow"></th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @if($form->blacklists->isNotEmpty())
+
+                                    @foreach($form->blacklists as $blacklist)
+
+                                        @include('nina::admin.form.blacklist.edit')
+
+                                    @endforeach
+
+                                @else
+
+                                    @include('nina::admin.form.blacklist.edit', ['blacklist' => new \MrJohnMain\Nina\Models\FormBlacklist])
+
+                                @endif
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="text-right mt-2">
+                        
+                        {!! link_to_route('admin.form.blacklist.create', 'Add Another', [$form->id ?: 0], ['title' => 'Click to create add new blacklist', 'class' => 'form-blacklist-add']) !!}
+
+                    </div>
+
 
                 </div>
 

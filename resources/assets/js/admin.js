@@ -591,6 +591,28 @@ window.nina = window.nina || {};
                 return false;
             });
 
+            /*
+             * Add blacklist
+             */
+            $('.modal').on('click', '.form-blacklist-add', function () {
+                $.get($(this).attr('href'), function(response) {
+                    $('.blacklist-list table tbody').append(response)
+                });
+
+                return false;
+            });
+
+            /*
+             * Remove blacklist
+             */
+            $('.modal').on('click', '.form-blacklist-remove', function () {
+                window.nina.notification.confirmCallback('Are you sure you wish to remove this blacklist?', ()=> {
+                    $(this).parents('tr').remove();
+                });
+
+                return false;
+            });            
+
             $('.admin-table').dataTable();
 
             $('.search-tabs .nav-tabs li:first a').click();

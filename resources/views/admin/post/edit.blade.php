@@ -40,6 +40,14 @@
 
                     <div class="form-group">
 
+                        <label>Subtitle</label>
+
+                        {!! Form::text('subtitle', $post->subtitle, ['placeholder' => 'Subtitle', 'class' => 'form-control']) !!}
+
+                    </div>
+
+                    <div class="form-group">
+
                         <label>Reference</label>
 
                         {!! Form::text('reference', $post->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($post->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}

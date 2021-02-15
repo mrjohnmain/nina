@@ -35,4 +35,18 @@ class Response extends Base
 
         return '';
     }
+
+    /*
+     * Check if should blacklist
+     * @return boolean
+     */
+    public function shouldBlacklist() {
+
+        foreach ($this->form->blacklists as $blacklist) {
+            if(!$blacklist->test($this))
+                return true;
+        }
+
+        return false;
+    }
 }

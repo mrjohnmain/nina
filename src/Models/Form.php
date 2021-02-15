@@ -34,13 +34,34 @@ class Form extends Base
      * Active field relationship
      */
     public function requiredFields() {
-        return $this->fields()->active()->required();
+        return $this->activeFields()->required();
+    }
+
+    /*
+     * Text field relationship
+     */
+    public function textFields() {
+        return $this->activeFields()->whereIn('type', ['text', 'textarea']);
     }
 
     /*
      * Response relationship
      */
     public function responses() {
-        return $this->hasMany(Response::class)->orderBy('id', 'desc');
+        return $this->hasMany(Response::class)->orderBy('id', 'desc')->where('blacklist', false);
+    }
+
+    /*
+     * Blacklisted response relationship
+     */
+    public function blacklistedResponses() {
+        return $this->hasMany(Response::class)->orderBy('id', 'desc')->where('blacklist', true);
+    }
+
+    /*
+     * Blacklist relationship
+     */
+    public function blacklists() {
+        return $this->hasMany(FormBlacklist::class);
     }
 }

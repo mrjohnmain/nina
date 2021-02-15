@@ -397,6 +397,8 @@ Route::group(['middleware' => ['web']], function() {
                     Route::any('form/{id}/field/sort', 'Admin\Form\FieldController@sort')->name('form.field.sort');
                     Route::resource('form.field', Admin\Form\FieldController::class);
 
+                    Route::resource('form.blacklist', Admin\Form\BlacklistController::class)->only(['create']);
+
                     Route::get('form/{id}/response/list', 'Admin\Form\ResponseController@list')->name('form.response.list');
                     Route::resource('form.response', Admin\Form\ResponseController::class)->only(['index', 'show', 'destroy']);
 

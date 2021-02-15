@@ -43,11 +43,6 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
         request()->validate($rules->all());
 
         if($response = $this->form->responses()->create([])) {
-
-            foreach (request()->field as $id => $value) {
-                $response->responseValues()->create(['form_field_id' => $id, 'value' => $value]);
-            }
-
             \MrJohnMain\Nina\Helpers\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Widget\Form($response));
 
             return $message;
