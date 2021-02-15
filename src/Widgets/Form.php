@@ -43,7 +43,8 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
         request()->validate($rules->all());
 
         if($response = $this->form->responses()->create([])) {
-            \MrJohnMain\Nina\Helpers\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Widget\Form($response));
+            if(!$response->blacklist)
+                \MrJohnMain\Nina\Helpers\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Widget\Form($response));
 
             return $message;
         }
