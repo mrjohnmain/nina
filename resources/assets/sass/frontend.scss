@@ -112,3 +112,41 @@ ul.images {
     }
 
 }
+
+.gallery-index-container {
+
+}
+
+.gallery-show-container {
+
+    .mosaic { 
+
+        display: flex;
+        flex-flow: row wrap;
+        margin-left: -8px; /* Adjustment for the gutter */
+        width: 100%;
+
+        .tile {
+
+            flex: auto;
+            height: 250px;
+            min-width: 150px;
+            margin: 0 8px 8px 0; /* Some gutter */
+
+        }
+    }
+
+}
+
+.image-show-container {
+
+    text-align: center;
+
+    img {
+
+        max-width: 100%;
+        max-height: auto;
+
+    }
+
+}

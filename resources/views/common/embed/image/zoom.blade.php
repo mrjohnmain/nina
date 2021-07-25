@@ -1,5 +1,25 @@
 @if($parent->staticImages()->count() > 1)
 
+    <div class="main-image-container">
+
+        @if($image = $parent->staticImages()->first())
+
+            <div class="zoom" data-url="{{ $image->full_url }}">
+
+                {!! Html::image(route($image->type . '.image.width', [$parent->id, $image->id, 600]), $image->clean_filename, ['class' => '']) !!}
+
+            </div>
+
+            <p>
+
+                {!! link_to_route($image->type . '.image.full', 'View Full Image', [$parent->id, $image->id], ['class' => 'full-image', 'target' => '_BLANK']) !!}
+
+            </p>
+
+        @endif
+
+    </div>
+
     <div class="image-browse-container">
 
         <script type="text/javascript">

@@ -111,7 +111,7 @@
                 <div class="tab-pane fade" id="form-blacklists" role="tabpanel" aria-labelledby="form-blacklist-tab">
 
                     <div class="blacklist-list table-responsive">
-    
+
                         <table class="table table-bordered">
 
                             <thead>
@@ -145,10 +145,9 @@
 
                     <div class="text-right mt-2">
                         
-                        {!! link_to_route('admin.form.blacklist.create', 'Add Another', [$form->id ?: 0], ['title' => 'Click to create add new blacklist', 'class' => 'form-blacklist-add']) !!}
+                        {!! link_to_route('admin.form.blacklist.create', 'Add Another', [$form->id ?: 0], ['title' => 'Click to add new blacklist', 'class' => 'form-blacklist-add']) !!}
 
                     </div>
-
 
                 </div>
 

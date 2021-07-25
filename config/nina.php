@@ -2,6 +2,8 @@
 
 return [
 
+    'short-name' => env('APP_SHORT_NAME', env('APP_NAME', 'NINA Site')),
+
     /*
     |--------------------------------------------------------------------------
     | Enabled components
@@ -22,6 +24,7 @@ return [
         'form' => env('COMPONENT_FORM', false),
         'link' => env('COMPONENT_LINK', false),
         'purchase' => env('COMPONENT_PURCHASE', false),
+        'gallery' => env('COMPONENT_GALLERY', false),
     ],
 
     /*
@@ -108,6 +111,7 @@ return [
                 'article' => base_path('files/image/upload/article'),
                 'page' => base_path('files/image/upload/page'),
                 'post' => base_path('files/image/upload/post'),
+                'gallery' => base_path('files/image/upload/gallery'),
             ],
             'full' => [
                 'product' => base_path('files/image/product'),
@@ -116,6 +120,7 @@ return [
                 'article' => base_path('files/image/article'),
                 'page' => base_path('files/image/page'),
                 'post' => base_path('files/image/post'),
+                'gallery' => base_path('files/image/gallery'),
             ],
             'archive' => [
                 'product' => base_path('files/image/product/archive'),
@@ -124,6 +129,7 @@ return [
                 'article' => base_path('files/image/archive/article'),
                 'page' => base_path('files/image/archive/page'),
                 'post' => base_path('files/image/archive/post'),
+                'gallery' => base_path('files/image/archive/gallery'),
             ],
             'convert' => [
                 'product' => base_path('files/image/convert/product'),
@@ -132,6 +138,7 @@ return [
                 'article' => base_path('files/image/convert/article'),
                 'page' => base_path('files/image/convert/page'),
                 'post' => base_path('files/image/convert/post'),
+                'gallery' => base_path('files/image/convert/gallery'),
             ]
         ],
         'file' => [

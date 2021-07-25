@@ -63,6 +63,7 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\Category::observe(\MrJohnMain\Nina\Observers\CategoryObserver::class);
         \MrJohnMain\Nina\Models\File::observe(\MrJohnMain\Nina\Observers\FileObserver::class);
         \MrJohnMain\Nina\Models\Form::observe(\MrJohnMain\Nina\Observers\FormObserver::class);
+        \MrJohnMain\Nina\Models\Gallery::observe(\MrJohnMain\Nina\Observers\GalleryObserver::class);
         \MrJohnMain\Nina\Models\FormResponse::observe(\MrJohnMain\Nina\Observers\FormResponseObserver::class);
         \MrJohnMain\Nina\Models\Help::observe(\MrJohnMain\Nina\Observers\HelpObserver::class);
         \MrJohnMain\Nina\Models\HelpComment::observe(\MrJohnMain\Nina\Observers\HelpCommentObserver::class);
@@ -88,6 +89,7 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
 
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
+        \MrJohnMain\Nina\Models\Gallery::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
         \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
@@ -138,6 +140,7 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Widget', \MrJohnMain\Nina\Library\Widget::class);
         
         $loader->alias('Calendar', \MrJohnMain\Nina\Models\Calendar::class);
+        $loader->alias('Gallery', \MrJohnMain\Nina\Models\Gallery::class);
         $loader->alias('Link', \MrJohnMain\Nina\Models\Link::class);
         $loader->alias('Page', \MrJohnMain\Nina\Models\Page::class);
         $loader->alias('Post', \MrJohnMain\Nina\Models\Post::class);

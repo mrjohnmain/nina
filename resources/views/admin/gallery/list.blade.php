@@ -1,0 +1,75 @@
+<script>
+
+    $().ready(function() {
+
+        $('.table-gallery').dataTable({
+            'autoWidth': false,
+            'processing': true,
+            'stateSave': true,
+            'columns': [
+                {
+                    'data': 'thumbnail',
+                    'render': function(data, type, full) {
+                        if (type == 'display')  {
+                            return $('<img />').attr('src', data).attr('alt', full.name + ' Thumbnail').addClass('product-thumbnail').addClass(full.name)[0].outerHTML;
+                        }
+
+                        return full.name;
+                    }
+                },
+                { 'data': 'name' },
+                {
+                    'data': 'active',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
+
+                        return data ? '1' : '';
+                    }
+                },
+                { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
+                    var icon = $('<button />').attr('href', '/admin/gallery/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
+
+                    if(!full.can_delete) {
+                        icon.prop('disabled', true).attr('title', 'This gallery cannot be deleted');
+                    }
+
+                    return icon[0].outerHTML;
+                }}
+            ],
+            'createdRow': function( row, data, index ) {
+                if(data.can_edit) {
+                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/gallery/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                }
+            }
+        });
+
+    });
+
+</script>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-gallery" data-page-length="10" data-ajax="{{ route('admin.gallery.data') }}">
+        <thead>
+            <tr>
+                <th class="narrow"></th>
+                <th>Name</th>
+                <th class="narrow">Active</th>
+                <th class="narrow" data-orderable="false"></th>
+            </tr>
+        </thead>
+        <tfoot>
+            <tr>
+                <th></th>
+                <th>Name</th>
+                <th>Active</th>
+                <th></th>
+            </tr>
+        </tfoot>
+        <tbody>
+
+        </tbody>
+    </table>
+</div>

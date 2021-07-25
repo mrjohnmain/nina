@@ -60,7 +60,7 @@ class LogController extends \MrJohnMain\Nina\Http\Controllers\HelpController
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function activity()
+    public function category()
     {
         return view('nina::admin.log.category')
                     ->with('title', 'Category Logs')

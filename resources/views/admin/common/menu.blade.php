@@ -7,7 +7,7 @@
         <div class="sidebar-brand-icon rotate-n-15">
           <i class="fas fa-fw fa-cog"></i>
         </div>
-        <div class="sidebar-brand-text mx-3">{{ config('app.name') }}</div>
+        <div class="sidebar-brand-text mx-3">{{ config('nina.short-name', config('app.name')) }}</div>
     </a>
 
     <!-- Divider -->
@@ -180,6 +180,18 @@
             <a class="nav-link" href="{{ route('admin.article.index') }}">
                 <i class="fas fa-fw fa-scroll"></i>
                 <span>Articles</span>
+            </a>
+        </li>
+
+    @endif
+
+    @if(\MrJohnMain\Nina\Library\Component::use('gallery'))
+
+        <!-- Nav Item - Site Text -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.gallery.index') }}">
+                <i class="fa fa-fw fa-images"></i>
+                <span>Galleries</span>
             </a>
         </li>
 

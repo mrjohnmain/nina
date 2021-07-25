@@ -21,7 +21,7 @@ class Component {
      * @return boolean
      */
     public static function useContent() {
-        return (self::use('post') || self::use('page') || self::use('article') || self::use('faq') || self::use('text'));
+        return (self::use('post') || self::use('page') || self::use('article') || self::use('faq') || self::use('text') || self::use('gallery'));
     }
 
     /**

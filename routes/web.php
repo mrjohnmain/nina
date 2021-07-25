@@ -40,6 +40,46 @@ Route::group(['middleware' => ['web']], function() {
 
     });
 
+    Route::group(['prefix' => 'image'], function() {
+
+        Route::get('{parent_id}/{image_id}/thumbnail', 'ImageController@thumbnail')->name('image.thumbnail');
+        Route::get('{parent_id}/{image_id}/full', 'ImageController@full')->name('image.full');
+        Route::get('{parent_id}/{image_id}/large', 'ImageController@large')->name('image.large');
+        Route::get('{parent_id}/{image_id}/preview', 'ImageController@preview')->name('image.preview');
+        Route::get('{parent_id}/{image_id}/width/{width}', 'ImageController@width')->name('image.width');
+        Route::get('{parent_id}/{image_id}/height/{height}', 'ImageController@height')->name('image.height');
+        Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'ImageController@scale')->name('image.scale');
+        Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'ImageController@pad')->name('image.pad');
+        Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'ImageController@crop')->name('image.crop');
+
+    });
+
+    Route::group(['middleware' => ['component:gallery']], function() {
+
+        Route::resource('gallery', GalleryController::class)->only(['index', 'show']);
+
+        Route::group(['prefix' => 'gallery'], function() {
+
+            Route::get('{id}/thumbnail', 'GalleryController@thumbnail')->name('gallery.thumbnail');
+
+            Route::group(['prefix' => 'image'], function() {
+
+                Route::get('{parent_id}/{image_id}/thumbnail', 'Gallery\ImageController@thumbnail')->name('gallery.image.thumbnail');
+                Route::get('{parent_id}/{image_id}/full', 'Gallery\ImageController@full')->name('gallery.image.full');
+                Route::get('{parent_id}/{image_id}/large', 'Gallery\ImageController@large')->name('gallery.image.large');
+                Route::get('{parent_id}/{image_id}/preview', 'Gallery\ImageController@preview')->name('gallery.image.preview');
+                Route::get('{parent_id}/{image_id}/width/{width}', 'Gallery\ImageController@width')->name('gallery.image.width');
+                Route::get('{parent_id}/{image_id}/height/{height}', 'Gallery\ImageController@height')->name('gallery.image.height');
+                Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Gallery\ImageController@scale')->name('gallery.image.scale');
+                Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Gallery\ImageController@pad')->name('gallery.image.pad');
+                Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Gallery\ImageController@crop')->name('gallery.image.crop');
+
+            });
+
+        });
+
+    });
+
     Route::group(['middleware' => ['component:page']], function() {
 
         Route::group(['middleware' => ['log']], function() {
@@ -52,6 +92,7 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::group(['prefix' => 'image'], function() {
 
+                Route::get('{parent_id}/{image_id}/thumbnail', 'Page\ImageController@thumbnail')->name('page.image.thumbnail');
                 Route::get('{parent_id}/{image_id}/full', 'Page\ImageController@full')->name('page.image.full');
                 Route::get('{parent_id}/{image_id}/large', 'Page\ImageController@large')->name('page.image.large');
                 Route::get('{parent_id}/{image_id}/preview', 'Page\ImageController@preview')->name('page.image.preview');
@@ -346,6 +387,16 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('faq/data', 'Admin\FaqController@data')->name('faq.data');
                     Route::post('faq/sort', 'Admin\FaqController@doSort')->name('faq.sort');
                     Route::resource('faq', Admin\FaqController::class);
+
+                });
+
+                Route::group(['middleware' => ['component:gallery']], function() {
+
+                    Route::get('gallery/list', 'Admin\GalleryController@list')->name('gallery.list');
+                    Route::get('gallery/data', 'Admin\GalleryController@data')->name('gallery.data');
+
+                    Route::resource('gallery', Admin\GalleryController::class);
+                    Route::resource('gallery.image', Admin\Gallery\ImageController::class, ['only' => ['index', 'store']]);
 
                 });
 

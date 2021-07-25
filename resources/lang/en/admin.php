@@ -14,6 +14,8 @@ return [
 
     'page.index' => 'Custom pages will be full-screen, with the addition of the main page headers and footers, and will be included in your site navigation',
     'post.index' => 'Posts are for classic blog-style content',
+    'gallery.index' => 'Galleries provides a variety of options for browsing images',
+
     'article.index' => 'Articles are like extended posts, with the ability to add images and downloadable files.',
     'category.index' => 'Categories are hierarchical grouping structure for posts, articles and products. They can be used for filtering, and to build navigation menus, sitemaps, and search tools.',
     'form.index' => 'Forms are widgets that allow the site to take input from visitors. The forms can be set up here, and then embedded anywhere in the site. Responses saved in the database, and also emailed to the site\s primary administrator',
