@@ -10,7 +10,7 @@
 
                     <div class="help-status">{{ $help->status }}</div>
 
-                    {{ $title }}
+                    <h1>{{ $title }}</h1>
 
                 </div>
 

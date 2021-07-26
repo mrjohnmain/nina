@@ -10,7 +10,7 @@
 
         <div class="card-header">
 
-            <h2>{{ $product->name }}</h2>
+            <h1>{{ $product->name }}</h1>
 
         </div>
 

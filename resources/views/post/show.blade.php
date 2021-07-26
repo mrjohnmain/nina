@@ -8,7 +8,7 @@
 
         <div class="card-header">
 
-            <h2>{{ $post->name }}</h2>
+            <h1>{{ $post->name }}</h1>
 
             @include('nina::common.embed.category.inline', ['parent' => $post])
 

@@ -8,7 +8,7 @@
 
         <div class="card-header">
 
-            <h2>{{ $gallery->name }}</h2>
+            <h1>{{ $gallery->name }}</h1>
 
         </div>
 
