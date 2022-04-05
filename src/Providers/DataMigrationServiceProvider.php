@@ -2,8 +2,9 @@
 
 namespace MrJohnMain\Nina\Providers;
 
-use MrJohnMain\Nina\Database\Console\Migrations\MigrateDataCommand;
+use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\Migrations\DatabaseMigrationRepository;
+use MrJohnMain\Nina\Database\Console\Migrations\MigrateDataCommand;
 
 /**
  * @package NINA
@@ -35,7 +36,7 @@ class DataMigrationServiceProvider extends \Illuminate\Database\MigrationService
     protected function registerDataCommand()
     {
         $this->app->singleton('command.migrate.data', function ($app) {
-            return new MigrateDataCommand($app['migrator']);
+            return new MigrateDataCommand($app['migrator'], $app[Dispatcher::class]);
         });
     }
 }
