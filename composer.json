@@ -14,7 +14,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^7.2",
+        "php": "^7.2|^8.0",
         "anhskohbo/no-captcha": "^3.2",
         "aws/aws-sdk-php": "^3.138",
         "doctrine/dbal": "^2.10",
