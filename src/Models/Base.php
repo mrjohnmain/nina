@@ -21,7 +21,10 @@ abstract class Base extends \Eloquent {
      */
     public function __construct(array $attributes = []) {
         $this->fillable = \MrJohnMain\Nina\Library\Table::columns($this);
-        unset($this->fillable[0]); //ID will never be fillable
+
+        $id_index = array_search('id', $this->fillable);
+        unset($this->fillable[$id_index]); //ID will never be fillable
+
         parent::__construct($attributes);
     }
 
