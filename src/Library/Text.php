@@ -9,6 +9,14 @@ namespace MrJohnMain\Nina\Library;
 class Text
 {
     /*
+     * Find and format title for embed
+     * @param string $reference Reference
+     * @return string
+     */
+    public static function title($reference) {
+        return Util::parse(\MrJohnMain\Nina\Models\Text::titleFromReference($reference));
+    }
+    /*
      * Find and format for embed
      * @param string $reference Reference
      * @return string

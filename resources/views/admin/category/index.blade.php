@@ -4,9 +4,9 @@
 
     <ul class="list-unstyled">
 
-        <li>{!! link_to_route('admin.category.create', 'Add New', [], ['title' => 'Click to create new category', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
+        <li>{!! link_to_route('admin.category.create', 'Add New', [], ['title' => 'Click to create new category', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
 
-        <li>{!! link_to_route('admin.category.resync', 'Resync', [], ['title' => 'Resync category hierarchies', 'class' => 'ajax-link']) !!}</li>
+        <li>{!! link_to_route('admin.category.resync', 'Resync', [], ['title' => 'Resync category hierarchies', 'class' => 'btn btn-md btn-secondary ajax-link']) !!}</li>
 
     </ul>
 

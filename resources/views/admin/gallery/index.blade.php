@@ -4,7 +4,7 @@
 
     <ul class="list-unstyled">
         
-        <li>{!! link_to_route('admin.gallery.create', 'Add New', [], ['title' => 'Click to create new gallery', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-wide']) !!}</li>
+        <li>{!! link_to_route('admin.gallery.create', 'Add New', [], ['title' => 'Click to create new gallery', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-wide']) !!}</li>
 
     </ul>
 

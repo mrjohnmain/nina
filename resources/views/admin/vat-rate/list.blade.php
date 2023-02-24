@@ -25,7 +25,8 @@
                     <tr href="{!! route('admin.vat-rate.edit', $vat_rate->id) !!}" class="modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Click to edit VAT Rate">
                         <td>{{ $vat_rate->name }}</td>
                         <td>{{ $vat_rate->value }}</td>
-                        <td data-order="{{ $vat_rate->active ? 1 : '' }}"><i class="far fa-{{ $vat_rate->active ? 'check-' : '' }}square" title="{{ $vat_rate->active ? 'Active' : 'Inactive' }}"></i>
+                        <td data-order="{{ $vat_rate->active ? 1 : '' }}">
+                            <i class="far fa-{{ $vat_rate->active ? 'check-' : '' }}square" title="{{ $vat_rate->active ? 'Active' : 'Inactive' }}"></i>
                         </td>
                     </tr>
 

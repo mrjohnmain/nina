@@ -48,4 +48,20 @@ trait Ownable {
     public function isAuthorised() {
         return \Auth::check() && (\Auth::id() == $this->user_id || \Auth::user()->isAdmin());
     }
+
+    /**
+     * Check if can edit
+     * @return boolean
+     */
+    public function getCanEditAttribute() {
+        return $this->isAuthorised();
+    }
+
+    /**
+     * Check if can delete
+     * @return boolean
+     */
+    public function getCanDeleteAttribute() {
+        return \Auth::check() && (\Auth::id() == $this->user_id || \Auth::user()->isSuper());
+    }
 }

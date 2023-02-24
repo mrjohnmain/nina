@@ -20,6 +20,18 @@ class Text extends Base
     protected $table = 'text';
 
     /*
+     * Get title from reference
+     * @param string $reference Reference
+     * @return string
+     */
+    public static function titleFromReference($reference) {
+        if($text = self::where('reference', $reference)->where('active', true)->first())
+            return $text->name;
+
+        return '';
+    }
+
+    /*
      * Get text from reference
      * @param string $reference Reference
      * @return string

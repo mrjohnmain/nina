@@ -5,6 +5,10 @@ require('bootstrap');
 require('bootstrap4-toggle');
 require('jquery-ui-sortable-npm');
 require('chosen-js');
+require('datatables.net');
+require('datatables.net-bs4');
+require('datatables.net-responsive-bs4');
+require('datatables.net-plugins/sorting/natural');
 
 import moment from 'moment';
 window.moment = moment;

@@ -3,6 +3,7 @@
     $().ready(function() {
 
         $('.table-articles').dataTable({
+            'ajax': '{{ route('admin.article.data') }}',
             'autoWidth': false,
             'processing': true,
             'serverSide': true,
@@ -77,7 +78,7 @@
 </script>
 
 <div class="table-responsive">
-    <table class="table table-bordered table-articles" data-ajax="{{ route('admin.article.data') }}">
+    <table class="table table-bordered table-articles">
         <thead>
             <tr>
                 <th>Title</th>

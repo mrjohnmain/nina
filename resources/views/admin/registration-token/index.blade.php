@@ -1,5 +1,15 @@
 @extends('nina::layouts.admin')
 
+@section('sidebar-actions')
+
+    <ul class="list-unstyled">
+        
+        <li>{!! link_to_route('admin.registration-token.create', 'Add New', [], ['title' => 'Click to create new Registration Token', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
+
+    </ul>
+
+@endsection
+
 @section('content')
 
     <div class="card">
@@ -17,15 +27,5 @@
         </div>
 
     </div>
-
-@endsection
-
-@section('sidebar-actions')
-
-    <ul class="list-unstyled">
-        
-        <li>{!! link_to_route('admin.registration-token.create', 'Add New', [], ['title' => 'Click to create new Registration Token', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
-
-    </ul>
 
 @endsection

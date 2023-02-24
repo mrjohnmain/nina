@@ -40,6 +40,6 @@
 
 @else
 
-    <div class="form-text text-muted">There are no FAQs in the system</div>
+    <div class="form-text text-muted">There are no currencies in the system</div>
 
 @endif

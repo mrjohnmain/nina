@@ -34,7 +34,7 @@ a, a:hover, a:visited {
 }
 
 a.btn, a.btn:hover, a.btn:visited {
-    color: $white;
+    color: $white !important;
     font-weight: normal;
 }
 

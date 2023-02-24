@@ -3,10 +3,9 @@
     $().ready(function() {
 
         $('.table-information').dataTable({
+            'ajax': '{{ route('admin.information.data') }}',
             'autoWidth': false,
-            'processing': true,
             'serverSide': true,
-            'stateSave': true,
             'columns': [
                 { 'data': 'name' },
                 { 'data': 'reference' },
@@ -43,7 +42,7 @@
 </script>
 
 <div class="table-responsive">
-    <table class="table table-bordered table-information" data-page-length="10" data-ajax="{{ route('admin.information.data') }}">
+    <table class="table table-bordered table-information" data-page-length="10">
         <thead>
             <tr>
                 <th>Name</th>
