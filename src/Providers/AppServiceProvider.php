@@ -68,6 +68,7 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\Help::observe(\MrJohnMain\Nina\Observers\HelpObserver::class);
         \MrJohnMain\Nina\Models\HelpComment::observe(\MrJohnMain\Nina\Observers\HelpCommentObserver::class);
         \MrJohnMain\Nina\Models\Image::observe(\MrJohnMain\Nina\Observers\ImageObserver::class);
+        \MrJohnMain\Nina\Models\Media::observe(\MrJohnMain\Nina\Observers\MediaObserver::class);
         \MrJohnMain\Nina\Models\Order::observe(\MrJohnMain\Nina\Observers\OrderObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\PostObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ProductObserver::class);
@@ -90,6 +91,7 @@ class AppServiceProvider extends ServiceProvider
 
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
         \MrJohnMain\Nina\Models\Gallery::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
+        \MrJohnMain\Nina\Models\Media::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
         \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
@@ -130,6 +132,7 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Date', \MrJohnMain\Nina\Library\Date::class);
         $loader->alias('FAQ', \MrJohnMain\Nina\Library\FAQ::class);
         $loader->alias('Information', \MrJohnMain\Nina\Library\Information::class);
+        $loader->alias('Media', \MrJohnMain\Nina\Library\Media::class);
         $loader->alias('Menu', \MrJohnMain\Nina\Library\Menu::class);
         $loader->alias('Product', \MrJohnMain\Nina\Library\Product::class);
         $loader->alias('PublishDate', \MrJohnMain\Nina\Library\PublishDate::class);

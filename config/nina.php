@@ -25,6 +25,7 @@ return [
         'link' => env('COMPONENT_LINK', false),
         'purchase' => env('COMPONENT_PURCHASE', false),
         'gallery' => env('COMPONENT_GALLERY', false),
+        'media' => env('COMPONENT_MEDIA', false),
     ],
 
     /*
@@ -112,6 +113,7 @@ return [
                 'page' => base_path('files/image/upload/page'),
                 'post' => base_path('files/image/upload/post'),
                 'gallery' => base_path('files/image/upload/gallery'),
+                'media' => base_path('files/image/upload/media'),
             ],
             'full' => [
                 'product' => base_path('files/image/product'),
@@ -121,6 +123,7 @@ return [
                 'page' => base_path('files/image/page'),
                 'post' => base_path('files/image/post'),
                 'gallery' => base_path('files/image/gallery'),
+                'media' => base_path('files/image/media'),
             ],
             'archive' => [
                 'product' => base_path('files/image/product/archive'),
@@ -130,6 +133,7 @@ return [
                 'page' => base_path('files/image/archive/page'),
                 'post' => base_path('files/image/archive/post'),
                 'gallery' => base_path('files/image/archive/gallery'),
+                'media' => base_path('files/image/archive/media'),
             ],
             'convert' => [
                 'product' => base_path('files/image/convert/product'),
@@ -139,20 +143,24 @@ return [
                 'page' => base_path('files/image/convert/page'),
                 'post' => base_path('files/image/convert/post'),
                 'gallery' => base_path('files/image/convert/gallery'),
+                'media' => base_path('files/image/convert/media'),
             ]
         ],
         'file' => [
             'upload' => [
                 'article' => base_path('files/attachment/upload/article'),
                 'product' => base_path('files/attachment/upload/product'),
+                'media' => base_path('files/attachment/upload/media'),
             ],
             'live' => [
                 'article' => base_path('files/attachment/article'),
                 'product' => base_path('files/attachment/product'),
+                'media' => base_path('files/attachment/media'),
             ],
             'archive' => [
                 'article' => base_path('files/attachment/archive/article'),
                 'product' => base_path('files/attachment/archive/product'),
+                'media' => base_path('files/attachment/archive/media'),
             ],
         ]
     ],

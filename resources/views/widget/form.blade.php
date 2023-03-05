@@ -1,6 +1,12 @@
 <div class="widget">
 
-     {!! NoCaptcha::renderJs() !!}
+    {!! NoCaptcha::renderJs() !!}
+
+    <div class="form-content">
+
+        {!! $form->content !!}
+
+    </div>
 
     {!! Form::open(['route' => ['widget.store', ['form', $form->id]], 'method' => 'post', 'class' => 'form-submit widget-form', 'data-hide-form' => 1, 'data-message-inline' => 1]) !!}
 

@@ -80,6 +80,32 @@ Route::group(['middleware' => ['web']], function() {
 
     });
 
+    Route::group(['middleware' => ['component:media']], function() {
+
+        Route::resource('media', MediaController::class);
+
+        Route::group(['prefix' => 'media'], function() {
+
+            Route::get('{id}/thumbnail', 'MediaController@thumbnail')->name('media.thumbnail');
+
+            Route::group(['prefix' => 'image'], function() {
+
+                Route::get('{parent_id}/{image_id}/thumbnail', 'Media\ImageController@thumbnail')->name('media.image.thumbnail');
+                Route::get('{parent_id}/{image_id}/full', 'Media\ImageController@full')->name('media.image.full');
+                Route::get('{parent_id}/{image_id}/large', 'Media\ImageController@large')->name('media.image.large');
+                Route::get('{parent_id}/{image_id}/preview', 'Media\ImageController@preview')->name('media.image.preview');
+                Route::get('{parent_id}/{image_id}/width/{width}', 'Media\ImageController@width')->name('media.image.width');
+                Route::get('{parent_id}/{image_id}/height/{height}', 'Media\ImageController@height')->name('media.image.height');
+                Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Media\ImageController@scale')->name('media.image.scale');
+                Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Media\ImageController@pad')->name('media.image.pad');
+                Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Media\ImageController@crop')->name('media.image.crop');
+
+            });
+
+        });
+
+    });
+
     Route::group(['middleware' => ['component:page']], function() {
 
         Route::group(['middleware' => ['log']], function() {
@@ -397,6 +423,16 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::resource('gallery', Admin\GalleryController::class);
                     Route::resource('gallery.image', Admin\Gallery\ImageController::class, ['only' => ['index', 'store']]);
+
+                });
+
+                Route::group(['middleware' => ['component:media']], function() {
+
+                    Route::get('media/list', 'Admin\MediaController@list')->name('media.list');
+                    Route::get('media/data', 'Admin\MediaController@data')->name('media.data');
+
+                    Route::resource('media', Admin\MediaController::class);
+                    Route::resource('media.image', Admin\Media\ImageController::class, ['only' => ['index', 'store']]);
 
                 });
 

@@ -3,7 +3,6 @@
 namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use MrJohnMain\Nina\Models\Product;
 
 class GalleryController extends Controller
 {
@@ -13,8 +12,8 @@ class GalleryController extends Controller
      */
     public function data(Request $request) {
         return $this->datatables()
-                        ->addColumn('thumbnail', function($product) {
-                            return route('gallery.thumbnail', $product->id);
+                        ->addColumn('thumbnail', function($gallery) {
+                            return route('gallery.thumbnail', $gallery->id);
                         })
                         ->toJson();
     }

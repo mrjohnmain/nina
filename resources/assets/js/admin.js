@@ -36,7 +36,8 @@ window.nina = window.nina || {};
                     skin: 'oxide',
                     skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
                     base_url: '/vendor/mrjohnmain/nina/tinymce/',
-                    height : "480"
+                    height : "480",
+                    forced_root_block : 'p'
                 });
             });
 
@@ -61,28 +62,31 @@ window.nina = window.nina || {};
                     relative_urls : false,
                     remove_script_host : false,
                     convert_urls : true,
-                    height : "480"
+                    height : "480",
+                    forced_root_block : 'p'
                 });
             });
 
             $('textarea.editor-minimal').each(function() {
                 $(this).tinymce({
                     plugins: [
-                        "table link anchor code image hr"
+                        "table link anchor code image hr lists"
                     ],
                     toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image hr" ,
                     invalid_elements : "script",
                     fontsize_formats: "8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt",
                     skin: 'oxide',
                     skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
-                    base_url: '/vendor/mrjohnmain/nina/tinymce/'
+                    base_url: '/vendor/mrjohnmain/nina/tinymce/',
+                    height : "380",
+                    forced_root_block : 'p'
                 });
             });
 
             $('textarea.editor-minimal-image').each(function() {
                 $(this).tinymce({
                     plugins: [
-                        "table link anchor code image hr"
+                        "table link anchor code image hr lists"
                     ],
                     toolbar: "styleselect | fontsizeselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image hr" ,
                     invalid_elements : "script",
@@ -96,7 +100,8 @@ window.nina = window.nina || {};
                     relative_urls : false,
                     remove_script_host : false,
                     convert_urls : true,
-                    height : "380"
+                    height : "380",
+                    forced_root_block : 'p'
                 });
             });
 
@@ -146,6 +151,7 @@ window.nina = window.nina || {};
                 var parent = $(this).parents('form');
                 var id = $(this).data('id');
                 var type = $(this).data('type');
+                var single = $(this).data('single') ? true : false;
                 var max_files = $(this).attr('data-max-files') || 100;
                 var index = 1;
                 var accepted_files = '.png, .gif, .jpg, .jpeg, .tif, .tiff, .ico';
@@ -200,6 +206,11 @@ window.nina = window.nina || {};
                             $('input[type=submit]').prop('disabled', false);
                         });
                         this.on('addedfile', function(file) {
+
+                            if(single && this.files.length > 1) {
+                                this.removeFile(this.files[0]);
+                            }
+
                             if(file.preloaded) {
                                 $(file.previewElement).data('id', file.id);
                             }
@@ -211,6 +222,7 @@ window.nina = window.nina || {};
                         });
                         this.on('success', function(file, response) {
                             window.nina.notification.uploadCompletePopup(file.name);
+
                             var filename = id + '-' + file.name;
                             var reference = $(file.previewElement).data('id');
                             var image_index = $(file.previewElement).data('index');
@@ -227,18 +239,22 @@ window.nina = window.nina || {};
                             window.nina.notification.dirty = true;
                         });
                         this.on('error', function(file, response) {
-                            if(response.message)
+                            if(response.message) {
                                 window.nina.notification.errorNoticePopup(response.message);
-                            else
+                            }
+                            else {
                                 window.nina.notification.errorNoticePopup(response);
+                            }
 
                             this.removeFile(file);
                         });
                         this.on('maxfilesexceeded', function(file) {
-                            if(max_files == 1)
+                            if(max_files == 1) {
                                 window.nina.notification.errorNoticePopup('You may only attach one image');
-                            else
+                            }
+                            else {
                                 window.nina.notification.errorNoticePopup('You have reached the attachment limit. You may attach up to ' + max_files + ' images');
+                            }
                         });
                     }
                 });

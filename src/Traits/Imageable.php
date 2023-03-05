@@ -111,4 +111,52 @@ trait Imageable {
 
         return false;
     }
+
+    /*
+     * Thumbnail URL
+     * @return string|false
+     */
+    public function thumbnailUrl() {
+        if($image = $this->images()->first()) {
+            return route($this->type . '.image.thumbnail', [$this->identifier, $image->id]);
+        }
+
+        return false;
+    }
+
+    /*
+     * PReview URL
+     * @return string|false
+     */
+    public function previewlUrl() {
+        if($image = $this->images()->first()) {
+            return route($this->type . '.image.preview', [$this->identifier, $image->id]);
+        }
+
+        return false;
+    }
+
+    /*
+     * Large URL
+     * @return string|false
+     */
+    public function largeUrl() {
+        if($image = $this->images()->first()) {
+            return route($this->type . '.image.large', [$this->identifier, $image->id]);
+        }
+
+        return false;
+    }
+
+    /*
+     * Full URL
+     * @return string|false
+     */
+    public function fulllUrl() {
+        if($image = $this->images()->first()) {
+            return route($this->type . '.image.full', [$this->identifier, $image->id]);
+        }
+
+        return false;
+    }
 }

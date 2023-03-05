@@ -10,20 +10,30 @@ class Image
 {
     protected $image;
 
+    protected $base_path;
+
     /*
      * Transform and render
      * @param \MrJohnMain\Nina\Models\Image $image Source image
+     * @param string [$type=null] Type
      * @return resource
      */
-    public function __construct($image) {
+    public function __construct($image, $type = null) {
+
+        if(!$type) {
+            $type = $image->type;
+        }
+
         $this->image = $image;
+        $this->base_path = config('nina.path.image.convert.' . $type);
 
         try {
-            if(!File::pathWritable(config('nina.path.image.convert.' . $image->type)))
-                abort(500, 'Image path is not writable - ' . config('nina.path.image.convert.' . $image->type));
+            if(!File::pathWritable($this->base_path)) {
+                abort(500, 'Image path is not writable - ' . $this->base_path);
+            }
         }
         catch(\Exception $e) {
-            abort(500, 'Image path is not writable - ' . config('nina.path.image.convert.' . $image->type));
+            abort(500, 'Image path is not writable - ' . $this->base_path);
         }
     }
 
@@ -32,16 +42,19 @@ class Image
      * @param \MrJohnMain\Nina\Models\Image $image Source image
      * @param string $operation Operation
      * @param array [$arguments = []] Arguments
+     * @param boolean [$output=true] Output image
      * @return resource
      */
-    public static function render($image, $operation, $arguments = []) {
+    public static function render($image, $operation, $arguments = [], $output = true) {
         if($image->hasFile()) {
             $image_renderer = new self($image);
 
-            if(method_exists($image_renderer, $operation))
-                return $image_renderer->$operation($arguments);
-            else
+            if(method_exists($image_renderer, $operation)) {
+                return $image_renderer->$operation($arguments, $output);
+            }
+            else {
                 abort(500, 'Invalid image operation - ' . $operation);
+            }
         }
 
         abort(500, 'Image not found');
@@ -52,18 +65,21 @@ class Image
      * @param \MrJohnMain\Nina\Models\Image $image Source image
      * @return resource
      */
-    public static function thumbnail($image) {
+    public static function thumbnail($image, $output = true) {
         $width = config('nina.image.dimensions.thumbnail.x');
         $height = config('nina.image.dimensions.thumbnail.y');
 
-        if($width && $height)
+        if($width && $height) {
             return self::render($image, 'pad', ['width' => $width, 'height' => $height]);
+        }
 
-        if($width)
+        if($width) {
             return self::render($image, 'width', ['width' => $width]);
+        }
 
-        if($height)
+        if($height) {
             return self::render($image, 'height', ['height' => $height]);
+        }
 
         abort(404);
     }
@@ -71,20 +87,24 @@ class Image
     /*
      * Render preview
      * @param \MrJohnMain\Nina\Models\Image $image Source image
+     * @param boolean [$output=true] Output image
      * @return resource
      */
-    public static function preview($image) {
+    public static function preview($image, $output = true) {
         $width = config('nina.image.dimensions.preview.x');
         $height = config('nina.image.dimensions.preview.y');
 
-        if($width && $height)
+        if($width && $height) {
             return self::render($image, 'pad', ['width' => $width, 'height' => $height]);
+        }
 
-        if($width)
+        if($width) {
             return self::render($image, 'width', ['width' => $width]);
+        }
 
-        if($height)
+        if($height) {
             return self::render($image, 'height', ['height' => $height]);
+        }
 
         abort(404);
     }
@@ -92,20 +112,24 @@ class Image
     /*
      * Render large
      * @param \MrJohnMain\Nina\Models\Image $image Source image
+     * @param boolean [$output=true] Output image
      * @return resource
      */
-    public static function large($image) {
+    public static function large($image, $output = true) {
         $width = config('nina.image.dimensions.large.x');
         $height = config('nina.image.dimensions.large.y');
 
-        if($width && $height)
+        if($width && $height) {
             return self::render($image, 'pad', ['width' => $width, 'height' => $height]);
+        }
 
-        if($width)
+        if($width) {
             return self::render($image, 'width', ['width' => $width]);
+        }
 
-        if($height)
+        if($height) {
             return self::render($image, 'height', ['height' => $height]);
+        }
 
         abort(404);
     }
@@ -113,9 +137,10 @@ class Image
     /*
      * Render full
      * @param \MrJohnMain\Nina\Models\Image $image Source image
+     * @param boolean [$output=true] Output image
      * @return resource
      */
-    public static function full($image) {
+    public static function full($image, $output = true) {
         return self::render($image, 'passthrough');
     }
 
@@ -130,8 +155,9 @@ class Image
         if($image->hasFile()) {
             $image_renderer = new self($image);
 
-            if(method_exists($image_renderer, $operation))
+            if(method_exists($image_renderer, $operation)) {
                 return $image_renderer->$operation($arguments, true);
+            }
 
             return false;
         }
@@ -154,8 +180,9 @@ class Image
             \Image::make($this->image->path)->save($local_path, $quality);
         }
 
-        if($output)
+        if($output) {
             return $this->output($local_path);
+        }
 
         return true;
     }
@@ -180,8 +207,9 @@ class Image
             })->resizeCanvas($width, $height)->save($local_path, $quality);
         }
 
-        if($output)
+        if($output) {
             return $this->output($local_path);
+        }
 
         return true;
     }
@@ -204,8 +232,9 @@ class Image
             \Image::make($this->image->path)->fit($width, $height)->save($local_path, $quality);
         }
 
-        if($output)
+        if($output) {
             return $this->output($local_path);
+        }
 
         return true;
     }
@@ -229,8 +258,9 @@ class Image
             return url($local_path);
         }
 
-        if($output)
+        if($output) {
             return $this->output($local_path);
+        }
 
         return true;
     }
@@ -254,8 +284,9 @@ class Image
             })->save($local_path, $quality);
         }
 
-        if($output)
+        if($output) {
             return $this->output($local_path);
+        }
 
         return true;
     }
@@ -279,8 +310,9 @@ class Image
             })->save($local_path, $quality);
         }
 
-        if($output)
+        if($output) {
             return $this->output($local_path);
+        }
 
         return true;
     }
@@ -306,8 +338,9 @@ class Image
             })->save($local_path, $quality);
         }
 
-        if($output)
+        if($output) {
             return $this->output($local_path);
+        }
 
         return true;
     }
@@ -334,8 +367,9 @@ class Image
             })->save($local_path, $quality);
         }
 
-        if($output)
+        if($output) {
             return $this->output($local_path);
+        }
 
         return true;
     }
@@ -347,10 +381,11 @@ class Image
      */
     protected function path($suffix)
     {
-        $path = config('nina.path.image.convert.' . $this->image->type) . DIRECTORY_SEPARATOR . $suffix . DIRECTORY_SEPARATOR;
+        $path = $this->base_path . DIRECTORY_SEPARATOR . $suffix . DIRECTORY_SEPARATOR;
         
-        if(!is_dir($path))
+        if(!is_dir($path)) {
             @mkdir($path, 0775, true);
+        }
 
         return $path;
     }

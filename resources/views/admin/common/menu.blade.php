@@ -151,7 +151,7 @@
 
     @if(\MrJohnMain\Nina\Library\Component::use('post'))
 
-        <!-- Nav Item - Page -->
+        <!-- Nav Item - Post -->
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.post.index') }}">
                 <i class="fas fa-fw fa-file"></i>
@@ -175,7 +175,7 @@
 
     @if(\MrJohnMain\Nina\Library\Component::use('article'))
 
-        <!-- Nav Item - Page -->
+        <!-- Nav Item - Article -->
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.article.index') }}">
                 <i class="fas fa-fw fa-scroll"></i>
@@ -185,9 +185,21 @@
 
     @endif
 
+    @if(\MrJohnMain\Nina\Library\Component::use('media'))
+
+        <!-- Nav Item - Media -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('admin.media.index') }}">
+                <i class="fa fa-fw fa-images"></i>
+                <span>Media</span>
+            </a>
+        </li>
+
+    @endif
+
     @if(\MrJohnMain\Nina\Library\Component::use('gallery'))
 
-        <!-- Nav Item - Site Text -->
+        <!-- Nav Item - Gallery -->
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.gallery.index') }}">
                 <i class="fa fa-fw fa-images"></i>
