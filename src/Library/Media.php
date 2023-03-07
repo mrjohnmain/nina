@@ -13,10 +13,15 @@ class Media
         if($reference = $arguments[0]) {
 
             if($media = \MrJohnMain\Nina\Models\Media::findByReference($reference)) {
+                if(\Str::endsWith(strtolower($name), 'embed')) {
+                    $function = str_replace('embed', 'url', \Str::snake($name));
+
+                    return \Html::image($media->image->$function, $media->content);
+                }
 
                 if(\Str::endsWith(strtolower($name), 'url')) {
                     $function = \Str::snake($name);
-                    return $media->$name();
+                    return $media->$function;
                 }
 
                 return Image::$name($media->image);

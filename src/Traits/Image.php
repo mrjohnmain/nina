@@ -205,6 +205,54 @@ trait Image {
     }
 
     /*
+     * Get thumbnail URL
+     * @return string|false
+     */
+    public function getThumbnailWidthUrlAttribute() {
+        return route($this->type . '.image.width', [$this->imageable_identifier, $this->id, 'width' => config('nina.image.dimensions.thumbnail.x')]);
+    }
+
+    /*
+     * Get preview URL
+     * @return string|false
+     */
+    public function getPreviewWidthUrlAttribute() {
+        return route($this->type . '.image.width', [$this->imageable_identifier, $this->id, 'width' => config('nina.image.dimensions.preview.x')]);
+    }
+
+    /*
+     * Get thumbnail URL
+     * @return string|false
+     */
+    public function getLargeWidthUrlAttribute() {
+        return route($this->type . '.image.width', [$this->imageable_identifier, $this->id, 'width' => config('nina.image.dimensions.large.x')]);
+    }
+
+    /*
+     * Get thumbnail URL
+     * @return string|false
+     */
+    public function getThumbnailHeightUrlAttribute() {
+        return route($this->type . '.image.height', [$this->imageable_identifier, $this->id, 'height' => config('nina.image.dimensions.thumbnail.y')]);
+    }
+
+    /*
+     * Get preview URL
+     * @return string|false
+     */
+    public function getPreviewHeightUrlAttribute() {
+        return route($this->type . '.image.height', [$this->imageable_identifier, $this->id, 'height' => config('nina.image.dimensions.preview.y')]);
+    }
+
+    /*
+     * Get thumbnail URL
+     * @return string|false
+     */
+    public function getLargeHeightUrlAttribute() {
+        return route($this->type . '.image.height', [$this->imageable_identifier, $this->id, 'height' => config('nina.image.dimensions.large.y')]);
+    }
+
+    /*
      * Get full URL
      * @return string|false
      */
