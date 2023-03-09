@@ -8,6 +8,7 @@ namespace MrJohnMain\Nina\Models;
  */
 class Information extends Base
 {
+    use \MrJohnMain\Nina\Traits\Contentable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /**

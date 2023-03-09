@@ -155,7 +155,7 @@
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.post.index') }}">
                 <i class="fas fa-fw fa-file"></i>
-                <span>Posts</span>
+                <span>{{ config('nina.sections.post', 'Posts') }}</span>
             </a>
         </li>
 
@@ -167,7 +167,7 @@
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.page.index') }}">
                 <i class="fas fa-fw fa-folder"></i>
-                <span>Pages</span>
+                <span>{{ config('nina.sections.page', 'Pages') }}</span>
             </a>
         </li>
 
@@ -179,7 +179,7 @@
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.article.index') }}">
                 <i class="fas fa-fw fa-scroll"></i>
-                <span>Articles</span>
+                <span>{{ config('nina.sections.article', 'Articles') }}</span>
             </a>
         </li>
 
@@ -191,7 +191,7 @@
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.media.index') }}">
                 <i class="fa fa-fw fa-images"></i>
-                <span>Media</span>
+                <span>{{ config('nina.sections.media', 'Media') }}</span>
             </a>
         </li>
 
@@ -203,7 +203,7 @@
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.gallery.index') }}">
                 <i class="fa fa-fw fa-images"></i>
-                <span>Galleries</span>
+                <span>{{ config('nina.sections.gallery', 'Galleries') }}</span>
             </a>
         </li>
 
@@ -215,7 +215,7 @@
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#product" aria-expanded="true" aria-controls="product">
                 <i class="fas fa-fw fa-shopping-bag"></i>
-                <span>Products</span>
+                <span>{{ config('nina.sections.product', 'Products') }}</span>
             </a>
             <div id="product" class="collapse" data-parent="#admin-sidebar">
                 <div class="bg-light-grey py-2 collapse-inner rounded">
@@ -234,7 +234,7 @@
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.category.index') }}">
                 <i class="fas fa-fw fa-tags"></i>
-                <span>Categories</span>
+                <span>{{ config('nina.sections.category', 'Categories') }}</span>
             </a>
         </li>
 
@@ -246,7 +246,7 @@
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.faq.index') }}">
                 <i class="fas fa-fw fa-question"></i>
-                <span>FAQs</span>
+                <span>{{ config('nina.sections.faq', 'Faqs') }}</span>
             </a>
         </li>
 
@@ -258,7 +258,7 @@
         <li class="nav-item">
             <a class="nav-link" href="{{ route('admin.link.index') }}">
                 <i class="fas fa-fw fa-link"></i>
-                <span>Links</span>
+                <span>{{ config('nina.sections.link', 'Links') }}</span>
             </a>
         </li>
 
@@ -284,7 +284,7 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('admin.calendar.index') }}">
                         <i class="fa fa-fw fa-calendar"></i>
-                        <span>Calendars</span>
+                        <span>{{ config('nina.sections.calendar', 'Calendars') }}</span>
                     </a>
                 </li>
 
@@ -296,7 +296,7 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('admin.form.index') }}">
                         <i class="fas fa-fw fa-edit"></i>
-                        <span>Forms</span>
+                        <span>{{ config('nina.sections.form', 'Forms') }}</span>
                     </a>
                 </li>
 

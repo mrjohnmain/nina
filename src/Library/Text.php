@@ -16,6 +16,7 @@ class Text
     public static function title($reference) {
         return Util::parse(\MrJohnMain\Nina\Models\Text::titleFromReference($reference));
     }
+
     /*
      * Find and format for embed
      * @param string $reference Reference

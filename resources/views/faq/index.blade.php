@@ -33,7 +33,7 @@
 
                                         <div id="faq-{{ $faq->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="faq-heading-{{ $faq->id }}" data-parent="#accordion-faq">
                                             <div class="card-body">
-                                                {!! nl2br(htmlentities($faq->content)) !!}
+                                                {!! $faq->content_parsed !!}
                                             </div>
                                         </div>
                                     </div>

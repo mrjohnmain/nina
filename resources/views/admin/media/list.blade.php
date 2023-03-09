@@ -6,6 +6,8 @@
             'autoWidth': false,
             'processing': true,
             'stateSave': true,
+            'pageLength': 5,
+            'lengthMenu': [5, 10, 20],
             'columns': [
                 {
                     'data': 'thumbnail',
@@ -39,18 +41,44 @@
                     return icon[0].outerHTML;
                 }}
             ],
-            'createdRow': function( row, data, index ) {
-                if(data.can_edit) {
-                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/media/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+            'preDrawCallback': function() {
+                $('.grid').empty();
+            },
+            'rowCallback': function( row, data ) {
+
+                var thumbnail_element = $('<img />').attr('src', data.thumbnail).attr('alt', data.name + ' Thumbnail').addClass('product-thumbnail').addClass(data.name);
+
+                var name_element = $('<h4 />').append(data.name);
+
+                var active_element = data.active ? $('<div/>').addClass('float-left').attr('title', 'Active').append($('<i/>').addClass('far fa-check-square')) : $('<div/>').addClass('float-left').attr('title', 'Inactive').append($('<i/>').addClass('far fa-square'));
+
+                var delete_element = $('<button />').attr('title', 'Delete').attr('href', '/admin/media/' + data.id).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
+
+                if(!data.can_delete) {
+                    delete_element.prop('disabled', true).attr('title', 'This media cannot be deleted');
                 }
+
+                var button_element = $('<div />').addClass('button-container text-right').append(active_element).append(delete_element);
+
+                var container = $('<div />').addClass('col-xl-2 col-lg-3 col-md-4 col-sm-4 center border p-2');
+
+                if(data.can_edit) {
+                    container.attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/media/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                }
+
+                container.append(thumbnail_element).append(name_element).append(button_element);
+
+                $('.grid').append(container);
             }
         });
+
+         $('.table-media').hide();
 
     });
 
 </script>
 
-<div class="table-responsive">
+<div class="table-responsive hidden-container">
     <table class="table table-bordered table-media" data-page-length="10" data-ajax="{{ route('admin.media.data') }}">
         <thead>
             <tr>
@@ -72,4 +100,7 @@
 
         </tbody>
     </table>
+</div>
+
+<div class="grid row">
 </div>

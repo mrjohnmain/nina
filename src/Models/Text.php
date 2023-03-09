@@ -9,6 +9,7 @@ namespace MrJohnMain\Nina\Models;
 class Text extends Base
 {
     use \MrJohnMain\Nina\Traits\Ownable;
+    use \MrJohnMain\Nina\Traits\Contentable;
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 

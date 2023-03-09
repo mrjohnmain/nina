@@ -224,7 +224,14 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
      * @return string
      */
     protected function getCleanName() {
-        return $this->title ?: ucwords(\Str::snake($this->getBaseName(), ' '));
+
+        if($this->title) {
+            return $this->title;
+        }
+
+        $identifier = \Str::kebab($this->getBaseName());
+
+        return config('nina.sections.' . $identifier, ucwords(\Str::snake($this->getBaseName(), ' ')));
     }
 
     /**
