@@ -119,8 +119,8 @@
                 <div class="card-header">Information</div>
 
                 <div class="card-body">
-                    
-                    {!! Text::embed('auth-register') !!}
+
+                    {!! __('nina::sidebar.auth.register') !!}
 
                 </div>
 

@@ -6,8 +6,8 @@
             'autoWidth': false,
             'processing': true,
             'stateSave': true,
-            'pageLength': 5,
-            'lengthMenu': [5, 10, 20],
+            'pageLength': 25,
+            'lengthMenu': [10, 25, 50, 100],
             'columns': [
                 {
                     'data': 'thumbnail',

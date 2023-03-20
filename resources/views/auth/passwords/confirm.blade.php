@@ -54,8 +54,8 @@
                 <div class="card-header">Information</div>
 
                 <div class="card-body">
-                    
-                    {!! Text::embed('auth-password-confirm') !!}
+
+                    {!! __('nina::sidebar.auth.password.confirm') !!}
 
                 </div>
 

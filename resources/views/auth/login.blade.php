@@ -79,8 +79,8 @@
                 <div class="card-header">Information</div>
 
                 <div class="card-body">
-                    
-                    {!! Text::embed('auth-login') !!}
+
+                    {!! __('nina::sidebar.auth.login') !!}
 
                 </div>
 

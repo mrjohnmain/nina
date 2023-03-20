@@ -71,8 +71,8 @@
                 <div class="card-header">Information</div>
 
                 <div class="card-body">
-                    
-                    {!! Text::embed('auth-password-reset') !!}
+
+                    {!! __('nina::sidebar.auth.password.reset') !!}
 
                 </div>
 

@@ -27,7 +27,7 @@ return [
         'register' => 'Register for the system',
         'logout' => 'Logout from the system'
     ],
-    'admin' [
+    'admin' => [
         'post' => [
             'index' => 'Posts',
         ],

@@ -30,8 +30,8 @@
                 <div class="card-header">Information</div>
 
                 <div class="card-body">
-                    
-                    {!! Text::embed('auth-verify') !!}
+
+                    {!! __('nina::sidebar.auth.verify') !!}
 
                 </div>
 

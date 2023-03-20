@@ -26,6 +26,10 @@ class AppServiceProvider extends ServiceProvider
         $this->publishes([
             $base_dir . '/config/nina.php' => config_path('nina.php')
         ], 'config');
+ 
+        $this->publishes([
+            $base_dir . '/resources/lang' => lang_path('vendor/nina'),
+        ], 'lang');
 
         $this->publishes([
             $base_dir . '/public/css' => public_path('vendor/mrjohnmain/nina/css'),

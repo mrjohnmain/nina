@@ -16,7 +16,9 @@ class Media
                 if(\Str::endsWith(strtolower($name), 'embed')) {
                     $function = str_replace('embed', 'url', \Str::snake($name));
 
-                    return \Html::image($media->image->$function, $media->content);
+                    $attributes = isset($arguments[1]) ? $arguments[1] : [];
+
+                    return \Html::image($media->image->$function, $media->content, $attributes);
                 }
 
                 if(\Str::endsWith(strtolower($name), 'url')) {
