@@ -7,7 +7,6 @@ namespace MrJohnMain\Nina\Library;
  */
 class Util {
 
-
     /**
      * Find and parse sidebar text
      * @param string $reference The reference
@@ -17,13 +16,13 @@ class Util {
         return self::parse(__('sidebar.' . $reference));
     }
 
-
     /**
      * Parse the indents, formatting and linebreaks within a piece of text
      * @param string $text The text
+     * @param boolean [$use_br=true]
      * @return string
      */
-    public static function parse($text) {
+    public static function parse($text, $use_br = true) {
     
         $pattern = '/\|\|\|([^\|\n\r$]+)(\n|\r|$)/i';
         $replace = '<ul><li class="indent_three">$1</li></ul>';
@@ -61,6 +60,12 @@ class Util {
 
         $text = preg_replace('/\<\/ul\>\s*(\<br\s?\/\>)?\s*\<ul\>/i', '', $text);
 
+        if($use_br) {
+            return nl2br(self::parseUrl($text));
+        }
+
+        $text = preg_replace('/(\<br\s?\/\>)?/i', '', $text);
+
         return self::parseUrl($text);
     }
 
@@ -72,20 +77,23 @@ class Util {
     public static function formatTelephone($telephone) {
         $telephone = preg_replace('/[^0-9\+]/', '', $telephone);
 
-        if(preg_match('/^\+44[0-9]{9,11}$/', $telephone))
+        if(preg_match('/^\+44[0-9]{9,11}$/', $telephone)) {
             return $telephone;
+        }
 
-        if(preg_match('/^0[0-9]{9,11}$/', $telephone))
+        if(preg_match('/^0[0-9]{9,11}$/', $telephone)) {
             return '+44' . substr($telephone, 1);
+        }
 
-        if(in_array(strlen($telephone), [10, 11]))
+        if(in_array(strlen($telephone), [10, 11])) {
             return '+44' . $telephone;
+        }
 
         return false;
     }
 
     /**
-     * Parse the URLS and linebreaks within a piece of text
+     * Parse the URLs within a piece of text
      * @param string $text The text
      * @param string|false [$link_name=false] The name to insert into the link
      * @param boolean [$target_new=true] Target a new window
@@ -112,7 +120,7 @@ class Util {
             }
         }
         
-        return nl2br($text);
+        return $text;
     }
 
     /*

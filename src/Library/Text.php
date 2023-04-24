@@ -14,7 +14,7 @@ class Text
      * @return string
      */
     public static function title($reference) {
-        return Util::parse(\MrJohnMain\Nina\Models\Text::titleFromReference($reference));
+        return Util::parse(\MrJohnMain\Nina\Models\Text::titleFromReference($reference), false);
     }
 
     /*
@@ -23,7 +23,7 @@ class Text
      * @return string
      */
     public static function embed($reference) {
-        return Util::parse(\MrJohnMain\Nina\Models\Text::textFromReference($reference));
+        return Util::parse(\MrJohnMain\Nina\Models\Text::textFromReference($reference), false);
     }
 
     /*

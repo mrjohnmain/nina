@@ -25,7 +25,7 @@
 
             <label>Content</label>
 
-            {!! Form::textarea('content', $faq->content, ['placeholder' => 'Content', 'class' => 'form-control', 'rows' => 1, 'cols' => null]) !!}
+            {!! Form::textarea('content', $faq->content, ['placeholder' => 'Content', 'class' => 'form-control', 'rows' => 6, 'cols' => null]) !!}
 
         </div>
 
