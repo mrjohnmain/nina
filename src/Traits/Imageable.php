@@ -49,8 +49,9 @@ trait Imageable {
                 else {
                     $path = config('nina.path.image.upload.' . $this->type) . DIRECTORY_SEPARATOR . $id;
 
-                    if(file_exists($path))
+                    if(file_exists($path)) {
                         unlink($path);
+                    }
                 }
             });
         }
@@ -62,8 +63,9 @@ trait Imageable {
                 $image->new_filename = $filename;
                 $image->imageable_identifier = $this->identifier;
 
-                if($image->hasNewFile())
+                if($image->hasNewFile()) {
                     $this->images()->save($image);
+                }
             });
         }
     }
@@ -73,8 +75,9 @@ trait Imageable {
      * @return \Image|false
      */
     public function thumbnailImage() {
-        if($image = $this->images()->first())
+        if($image = $this->images()->first()) {
             return $image->thumbnail();
+        }
 
         return false;
     }
@@ -84,8 +87,9 @@ trait Imageable {
      * @return \Image|false
      */
     public function previewImage() {
-        if($image = $this->images()->first())
+        if($image = $this->images()->first()) {
             return $image->preview();
+        }
 
         return false;
     }
@@ -95,8 +99,9 @@ trait Imageable {
      * @return \Image|false
      */
     public function largeImage() {
-        if($image = $this->images()->first())
+        if($image = $this->images()->first()) {
             return $image->large();
+        }
 
         return false;
     }
@@ -106,8 +111,9 @@ trait Imageable {
      * @return \Image|false
      */
     public function fullImage() {
-        if($image = $this->images()->first())
+        if($image = $this->images()->first()) {
             return $image->full();
+        }
 
         return false;
     }
@@ -159,4 +165,53 @@ trait Imageable {
 
         return false;
     }
+
+    /*
+     * Size
+     * @return array|false
+     */
+    public function getSizeAttribute() {
+        if($image = $this->images()->first()) {
+            return $image->size;
+        }
+
+        return false;
+    }
+
+    /*
+     * Dimensions
+     * @return array|false
+     */
+    public function getDimensionsAttribute() {
+        if($image = $this->images()->first()) {
+            $image->dimensions;
+        }
+
+        return false;
+    }
+
+    /*
+     * Width
+     * @return integer|false
+     */
+    public function getWidthAttribute() {
+        if($image = $this->images()->first()) {
+            return $image->width;
+        }
+
+        return false;
+    }
+
+    /*
+     * Height
+     * @return integer|false
+     */
+    public function getHeightAttribute() {
+        if($image = $this->images()->first()) {
+            return $image->height;
+        }
+
+        return false;
+    }
+
 }

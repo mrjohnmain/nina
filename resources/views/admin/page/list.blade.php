@@ -43,13 +43,17 @@
                     }
                 },
                 { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
-                    var icon = $('<button />').attr('href', '/admin/page/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
+                    var delete_icon = $('<button />').attr('href', '/admin/page/' + data).attr('data-method', 'delete').attr('title', 'Delete this page').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
-                    if(!full.can_delete) {
+                    if(!delete_icon.can_delete) {
                         icon.prop('disabled', true).attr('title', 'This page cannot be deleted');
                     }
 
-                    return icon[0].outerHTML;
+                    var edit_icon = $('<a />').attr('href', '/admin/page/full/' + data).attr('title', 'Full screen editor').addClass('btn btn-xs btn-secondary').append($('<i />').addClass('fa fa-pencil-alt'));
+
+                    var icons = $('<span />').addClass('nobr').append(delete_icon).append('&nbsp;').append(edit_icon);
+
+                    return icons[0].outerHTML;
                 }}
             ],
             'createdRow': function( row, data, index ) {

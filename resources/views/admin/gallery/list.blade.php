@@ -17,7 +17,12 @@
                         return full.name;
                     }
                 },
-                { 'data': 'name' },
+                {
+                    'data': 'name',
+                    'render': function(data, type, full) {
+                        return data + '<br />Displaying as ' + full.display;
+                    }
+                },
                 {
                     'data': 'active',
                     'type': 'icon',

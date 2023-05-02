@@ -34,7 +34,7 @@ trait Image {
      * @return string
      */
     public function getNameAttribute($value) {
-        return $value ?: $this->filename;
+        return $value ?: $this->clean_filename;
     }
 
     /**
@@ -50,7 +50,7 @@ trait Image {
      * @return string
      */
     public function getCleanFilenameAttribute($value) {
-        return preg_replace('/^([0-9]+\-([0-9]+\-)?)+/', '', $this->filename);
+        return preg_replace('/^([0-9]+\-([0-9]+\-)?)+/', '', ($this->filename ?: $this->new_filename));
     }
 
     /**
@@ -265,8 +265,45 @@ trait Image {
      * @return string|false
      */
     public function getSizeAttribute() {
-        if($this->hasFile())
-            return filesize($this->path());
+        if($this->hasFile()) {
+            return round(filesize($this->path()) / 1000) . ' kB';
+        }
+
+        return false;
+    }
+
+    /*
+     * Dimensions
+     * @return array|false
+     */
+    public function getDimensionsAttribute() {
+        if($this->hasFile()) {
+            return getimagesize($this->path());
+        }
+
+        return false;
+    }
+
+    /*
+     * Width
+     * @return integer|false
+     */
+    public function getWidthAttribute() {
+        if($dimensions = $this->dimensions) {
+            return $dimensions[0];
+        }
+
+        return false;
+    }
+
+    /*
+     * Height
+     * @return integer|false
+     */
+    public function getHeightAttribute() {
+        if($dimensions = $this->dimensions) {
+            return $dimensions[1];
+        }
 
         return false;
     }

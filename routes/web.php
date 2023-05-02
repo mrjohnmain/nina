@@ -375,11 +375,16 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('page/list', 'Admin\PageController@list')->name('page.list');
                     Route::get('page/data', 'Admin\PageController@data')->name('page.data');
+                    Route::get('page/full/{id}', 'Admin\PageController@full')->name('page.full');
                     Route::resource('page', Admin\PageController::class);
 
                     Route::get('page/{id}/image/media', 'Admin\Page\ImageController@media')->name('page.image.media');
                     Route::post('page/{id}/image/media', 'Admin\Page\ImageController@storeMedia')->name('page.image.media');
                     Route::resource('page.image', Admin\Page\ImageController::class, ['only' => ['index', 'show', 'store']]);
+
+                    Route::get('page/{id}/media/data', 'Admin\Page\MediaController@data')->name('page.media.data');
+                    Route::get('page/{id}/media/list', 'Admin\Page\MediaController@list')->name('page.media.list');
+                    Route::resource('page.media', Admin\Page\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
 
                 });
 
@@ -387,11 +392,16 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('post/list', 'Admin\PostController@list')->name('post.list');
                     Route::get('post/data', 'Admin\PostController@data')->name('post.data');
+                    Route::get('post/full/{id}', 'Admin\PostController@full')->name('post.full');
                     Route::resource('post', Admin\PostController::class);
 
                     Route::get('post/{id}/image/media', 'Admin\Post\ImageController@media')->name('post.image.media');
                     Route::post('post/{id}/image/media', 'Admin\Post\ImageController@storeMedia')->name('post.image.media');
                     Route::resource('post.image', Admin\Post\ImageController::class, ['only' => ['index', 'show', 'store']]);
+
+                    Route::get('post/{id}/media/data', 'Admin\Post\MediaController@data')->name('post.media.data');
+                    Route::get('post/{id}/media/list', 'Admin\Post\MediaController@list')->name('post.media.list');
+                    Route::resource('post.media', Admin\Post\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
 
                 });
 
@@ -399,12 +409,17 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('article/list', 'Admin\ArticleController@list')->name('article.list');
                     Route::get('article/data', 'Admin\ArticleController@data')->name('article.data');
+                    Route::get('article/full/{id}', 'Admin\ArticleController@full')->name('article.full');
                     Route::resource('article', Admin\ArticleController::class);
 
                     Route::get('article/{id}/image/media', 'Admin\Article\ImageController@media')->name('article.image.media');
                     Route::post('article/{id}/image/media', 'Admin\Article\ImageController@storeMedia')->name('article.image.media');
                     Route::resource('article.image', Admin\Article\ImageController::class, ['only' => ['index', 'store']]);
                     Route::resource('article.file', Admin\Article\FileController::class, ['only' => ['index', 'store']]);
+
+                    Route::get('article/{id}/media/data', 'Admin\Article\MediaController@data')->name('article.media.data');
+                    Route::get('article/{id}/media/list', 'Admin\Article\MediaController@list')->name('article.media.list');
+                    Route::resource('article.media', Admin\Article\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
                 });
 
                 Route::group(['middleware' => ['component:faq']], function() {

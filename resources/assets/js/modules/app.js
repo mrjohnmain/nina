@@ -79,7 +79,7 @@ window.nina = window.nina || {};
             /*
              * Basically this is so that the change listener isn't active until at least one element has been clicked on as a modal launch triggers the change event
              */
-            $(document).on('click', '.modal input, .modal select, .modal textarea', function(e) {
+            $(document).on('click', '.modal input, .modal select, .modal textarea, .full-edit-container input, .full-edit-container select, .full-edit-container textarea', function(e) {
                 if(!$(e.target).is('.file_import')) {
                     window.nina.notification.is_clicked = true;
                 }
@@ -88,7 +88,7 @@ window.nina = window.nina || {};
             /*
              * Catch navigation away
              */
-            $(document).on('change', '.modal input, .modal select, .modal textarea', function(e) {
+            $(document).on('change', '.modal input, .modal select, .modal textarea, .full-edit-container input, .full-edit-container select, .full-edit-container textarea', function(e) {
                 if(window.nina.notification.is_clicked && !$(e.target).is('.file_import')) {
                     window.nina.notification.dirty = true;
                 }

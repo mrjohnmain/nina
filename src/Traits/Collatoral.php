@@ -95,6 +95,15 @@ trait Collatoral {
         return $this->is_visible || (\Auth::check() && ($this->isMine() || \Auth::user()->isAdmin()));
     }
 
+    /*
+     * Check if has media
+     * @param \MrJohnMain\Nina\Models\Media
+     * @return boolean
+     */
+    public function hasMedia($media) {
+        return $this->media()->pluck('media.id')->contains($media->id);
+    }
+
     /**
      * Check if article
      * @return boolean

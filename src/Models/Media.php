@@ -31,4 +31,28 @@ class Media extends Base {
     {
         return $this->images()->first();
     }
+
+    /**
+     * Create from image
+     * @param Image $image Image
+     * @return Media
+     */
+    public static function createFromImage(Image $image)
+    {
+        $name = pathinfo($image->clean_filename, PATHINFO_FILENAME);
+
+        $media = new self;
+        $media->name = $name;
+        $media->reference = \Str::kebab($name);
+
+        $i = 1;
+
+        while(!$media->reference || Media::findByReference($media->reference)) {
+            $media->reference = \Str::kebab($name) . '-' . $i++;
+        }
+
+        $media->save();
+
+        return $media;
+    }
 }

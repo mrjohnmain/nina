@@ -25,6 +25,12 @@
 
                 </div>
 
+                <div class="image-container">
+
+                    @include('nina::common.embed.media', ['media' => $post->media()->first()])
+
+                </div>
+
                 @include('nina::common.embed.tag.inline', ['parent' => $post])
 
             </div>

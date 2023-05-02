@@ -89,6 +89,24 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
     }
 
     /**
+     * Full edit action
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function full(Request $request, $id) {
+        if($record = forward_static_call([$this->getClassName(), 'find'], $id)) {
+            if(!$this->canEdit($record))
+                abort(403);
+
+            return view('nina::admin.' . $this->getRouteName() . '.full')
+                        ->with($this->getVariableName(), $record)
+                        ->with('title', 'Update ' . $this->getCleanName());
+        }
+
+        abort(404);
+    }
+
+    /**
      * Store action
      *
      * @return \Illuminate\Contracts\Support\Renderable
@@ -193,76 +211,5 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
      */
     protected function canDelete(\MrJohnMain\Nina\Models\Base $record) {
         return true;
-    }
-
-    /**
-     * Get base name
-     * @return string
-     */
-    protected function getBaseName() {
-        return str_replace('Controller', '', class_basename(get_called_class()));
-    }
-
-    /**
-     * Generate model class name
-     * @return string
-     */
-    protected function getClassName() {
-        return '\MrJohnMain\Nina\Models\\' . $this->getBaseName();
-    }
-
-    /**
-     * Generate request class name
-     * @return string
-     */
-    protected function getRequestClassName() {
-        return '\MrJohnMain\Nina\Http\Requests\\' . $this->getBaseName();
-    }
-
-    /**
-     * Get clean name
-     * @return string
-     */
-    protected function getCleanName() {
-
-        if($this->title) {
-            return $this->title;
-        }
-
-        $identifier = \Str::kebab($this->getBaseName());
-
-        return config('nina.sections.' . $identifier, ucwords(\Str::snake($this->getBaseName(), ' ')));
-    }
-
-    /**
-     * Generate route name
-     * @return string
-     */
-    protected function getRouteName() {
-        return \Str::kebab($this->getBaseName());
-    }
-
-    /**
-     * Generate variable name
-     * @return string
-     */
-    protected function getVariableName() {
-        return \Str::snake($this->getBaseName());
-    }
-
-    /**
-     * Generate table name
-     * @return string
-     */
-    protected function getTableName() {
-        return \Str::snake(\Str::plural($this->getBaseName()));
-    }
-
-    /**
-     * Generate foreign key name
-     * @return string
-     */
-    protected function getForeignKeyName() {
-        return \Str::snake($this->getBaseName()) . '_id';
     }
 }

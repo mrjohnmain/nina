@@ -5,7 +5,17 @@
 @import '~startbootstrap-sb-admin-2/css/sb-admin-2.min.css';
 
 .edit-navigation {
-  font-size: 0.8em;
+    font-size: 0.8em;
+}
+
+footer.sticky-footer {
+
+    .copyright {
+
+        font-size: 1.1rem;
+
+    }
+
 }
 
 .admin-menu {
@@ -19,6 +29,12 @@
 
 }
 
+.full-edit-container {
+
+    min-height: 100%;
+
+}
+
 .menu-item {
     margin-bottom: 1rem;
 }
@@ -28,6 +44,7 @@
 }
 
 .card {
+
     .card-header.bg-red {
         @extend %card-header;
         border-color: $red;
@@ -113,6 +130,7 @@
         border-bottom-right-radius: 3px;
         border-bottom-left-radius: 3px;
     }
+
 }
 
 .text-primary, .text-primary a {
@@ -272,4 +290,88 @@
     .chosen-drop {
         left: -1px;
     }
+}
+
+.media-container {
+
+    .media-thumbnail-container {
+
+        float: left;
+
+        .media-thumbnail {
+
+            width: 10rem;
+            height: 10rem;
+            border: 1px solid $grey-400;
+            text-align: center;
+            margin-right: 1rem;
+            position: relative;
+
+            &.highlight {
+
+                border: 2px solid $blue;
+
+            }
+
+            .button-container {
+
+                position: absolute;
+                right: 5px;
+                top: 5px;
+
+                .media-thumbnail-select {
+
+                    .fa-check-square {
+
+                        display: none;
+
+                    }
+
+                    &.selected {
+
+                        .fa-check-square {
+
+                            display: inline;
+
+                        }
+
+                        .fa-square {
+
+                            display: none;
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+            img {
+
+                width: 100%;
+
+            }
+
+            h4 {
+
+                position: relative;
+                bottom: 3rem;
+                text-shadow: 0 0 3px #fff;
+                font-weight: 700;
+
+            }
+
+        }
+
+    }
+
+    &:after {
+        content: ".";
+        display: block;
+        height: 0;
+        clear: both;
+        visibility: hidden;
+    }
+
 }

@@ -16,8 +16,8 @@ window.nina = window.nina || {};
 
             $('.admin-table').not('.dataTable').dataTable();
 
-            $('select').not('.select-plain, .select-tags, .custom-select').chosen();
-            $('select.custom-select').not('.select-plain, .select-tags').chosen({inherit_select_classes: true});
+            $('select').not('.select-plain, .select-tags, .custom-select').chosen('destroy').chosen();
+            $('select.custom-select').not('.select-plain, .select-tags').chosen('destroy').chosen({inherit_select_classes: true});
 
             $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
 
@@ -36,7 +36,7 @@ window.nina = window.nina || {};
                     skin: 'oxide',
                     skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
                     base_url: '/vendor/mrjohnmain/nina/tinymce/',
-                    height : "480",
+                    height : "1000",
                     forced_root_block : 'p'
                 });
             });
@@ -62,7 +62,7 @@ window.nina = window.nina || {};
                     relative_urls : false,
                     remove_script_host : false,
                     convert_urls : true,
-                    height : "480",
+                    height : "1000",
                     forced_root_block : 'p'
                 });
             });
@@ -380,6 +380,9 @@ window.nina = window.nina || {};
                 if(trigger.data('wide')) {
                     dialog.addClass('full-width');
                 }
+
+                $('select').not('.select-plain, .select-tags, .custom-select').chosen('destroy').chosen();
+
             });
 
             /*
@@ -627,7 +630,36 @@ window.nina = window.nina || {};
                 });
 
                 return false;
-            });            
+            });
+
+            $('.modal').on('click', '.media-thumbnail', function(e) {
+
+                $('.media-thumbnail.highlight').removeClass('highlight');
+                $(this).addClass('highlight');
+
+                $('.media-detail').data('url', $(this).attr('href'));
+                window.nina.app.loadAjax($('.media-detail'));
+                return false;
+
+            });
+
+            $('.modal').on('click', '.media-thumbnail-select', function(e) {
+
+                if($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+
+                    $('.media-embed .media-id-' + $(this).data('id')).remove();
+                }
+                else {
+                    $(this).addClass('selected');
+
+                    var input = $('<input />').attr('type', 'hidden').attr('name', 'media_id[]').addClass('media-id-' + $(this).data('id')).val($(this).data('id'));
+                    $('.media-embed').append(input);
+                }
+
+                return false;
+
+            });
 
             $('.admin-table').dataTable();
 

@@ -28,5 +28,6 @@ class CollatoralObserver
 
             \MrJohnMain\Nina\Jobs\Cache\PublishDate::dispatch($publish_date);
         }
+
     }
 }

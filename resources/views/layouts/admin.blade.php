@@ -39,25 +39,31 @@
 
                 @include('nina::admin.common.top-menu')
 
+                @yield('prefix')
+
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
 
                     <div class="row justify-content-center">
-                        <div class="col-md-8">
+
+                        <div class="col-md-10">
 
                             @yield('content')
 
                         </div>
 
-                        <div class="col-md-4">
+                        <div class="col-md-2">
 
                             @include('nina::admin.common.sidebar')
 
                         </div>
+
                     </div>
 
                 </div>
                 <!-- /.container-fluid -->
+
+                @yield('postfix')
 
             </div>
 

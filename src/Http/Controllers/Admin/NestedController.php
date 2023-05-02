@@ -16,8 +16,8 @@ class NestedController extends \MrJohnMain\Nina\Http\Controllers\Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index(Request $request, $id) {
-        if($record = forward_static_call([$this->getClassName(), 'find'], $id)) {
+    public function index(Request $request, $parent_id) {
+        if($record = forward_static_call([$this->getClassName(), 'find'], $parent_id)) {
 
             return view('nina::admin..' . $this->getRouteName() . '.index')
                             ->with('title', \Str::plural($this->getCleanName()))
@@ -32,7 +32,7 @@ class NestedController extends \MrJohnMain\Nina\Http\Controllers\Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function list()
+    public function list(Request $request, $parent_id)
     {
         return view('nina::admin.' . $this->getRouteName() . '.list')
                     ->with(\Str::plural($this->getVariableName()), forward_static_call([$this->getClassName(), 'orderBy'], 'name', 'asc')->get());
@@ -43,7 +43,7 @@ class NestedController extends \MrJohnMain\Nina\Http\Controllers\Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function data(Request $request) {
+    public function data(Request $request, $parent_id) {
         return $this->datatables()->toJson();
     }
 
@@ -52,7 +52,7 @@ class NestedController extends \MrJohnMain\Nina\Http\Controllers\Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function show(Request $request, $id) {
+    public function show(Request $request, $parent_id, $id) {
         if($record = forward_static_call([$this->getClassName(), 'find'], $id)) {
             return view('nina::admin.' . $this->getRouteName() . '.show')
                     ->with('record', $record)
@@ -67,7 +67,7 @@ class NestedController extends \MrJohnMain\Nina\Http\Controllers\Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function create(Request $request) {
+    public function create(Request $request, $parent_id) {
         $class = $this->getClassName();
         return view('nina::admin.' . $this->getRouteName() . '.edit')
                         ->with($this->getVariableName(), with(new $class()))
@@ -79,7 +79,7 @@ class NestedController extends \MrJohnMain\Nina\Http\Controllers\Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function edit(Request $request, $id) {
+    public function edit(Request $request, $parent_id, $id) {
         if($record = forward_static_call([$this->getClassName(), 'find'], $id)) {
             if(!$this->canEdit($record))
                 abort(403);
@@ -97,7 +97,7 @@ class NestedController extends \MrJohnMain\Nina\Http\Controllers\Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function store(Request $request) {
+    public function store(Request $request, $parent_id) {
         $request = resolve($this->request_class);
         $request->validated();
 
@@ -120,7 +120,7 @@ class NestedController extends \MrJohnMain\Nina\Http\Controllers\Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function update(Request $request, $id) {
+    public function update(Request $request, $parent_id, $id) {
         $request = resolve($this->request_class);
         $request->validated();
 
@@ -150,7 +150,7 @@ class NestedController extends \MrJohnMain\Nina\Http\Controllers\Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function destroy(Request $request, $id) {
+    public function destroy(Request $request, $parent_id, $id) {
         if($record = forward_static_call([$this->getClassName(), 'find'], $id)) {
 
             if(!$this->canDelete($record))
@@ -202,22 +202,6 @@ class NestedController extends \MrJohnMain\Nina\Http\Controllers\Controller {
      */
     protected function canDelete(\MrJohnMain\Nina\Models\Base $record) {
         return true;
-    }
-
-    /**
-     * Get base name
-     * @return string
-     */
-    protected function getBaseName() {
-        return str_replace('Controller', '', class_basename(get_called_class()));
-    }
-
-    /**
-     * Generate model class name
-     * @return string
-     */
-    protected function getClassName() {
-        return '\MrJohnMain\Nina\Models\\' . $this->getBaseName();
     }
 
     /**

@@ -5,8 +5,8 @@
         $('.table-media').dataTable({
             'autoWidth': false,
             'processing': true,
-            'stateSave': true,
             'pageLength': 25,
+            'dom': '',
             'lengthMenu': [10, 25, 50, 100],
             'columns': [
                 {
@@ -42,7 +42,7 @@
                 }}
             ],
             'preDrawCallback': function() {
-                $('.grid').empty();
+                $('.table-media-grid').empty();
             },
             'rowCallback': function( row, data ) {
 
@@ -50,7 +50,7 @@
 
                 var name_element = $('<h4 />').append(data.name);
 
-                var active_element = data.active ? $('<div/>').addClass('float-left').attr('title', 'Active').append($('<i/>').addClass('far fa-check-square')) : $('<div/>').addClass('float-left').attr('title', 'Inactive').append($('<i/>').addClass('far fa-square'));
+                var active_element = data.active ? $('<div/>').addClass('float-left').attr('title', 'Active').append($('<i/>').addClass('far fa-check-square')) : $('<div/>').addClass('float-left').attr('title', 'Inactive').append($('<i/>').addClass('fa fa-square'));
 
                 var delete_element = $('<button />').attr('title', 'Delete').attr('href', '/admin/media/' + data.id).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
@@ -60,15 +60,20 @@
 
                 var button_element = $('<div />').addClass('button-container text-right').append(active_element).append(delete_element);
 
-                var container = $('<div />').addClass('col-xl-2 col-lg-3 col-md-4 col-sm-4 center border p-2');
+                var thumbnail = $('<div />').addClass('media-thumbnail');
+
+                var container = $('<div />').addClass('media-thumbnail-container');
 
                 if(data.can_edit) {
                     container.attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/media/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
                 }
 
-                container.append(thumbnail_element).append(name_element).append(button_element);
+                thumbnail.append(button_element).append(thumbnail_element).append(name_element);
 
-                $('.grid').append(container);
+                container.append(thumbnail);
+
+                $('.table-media-grid').append(container);
+
             }
         });
 
@@ -78,29 +83,33 @@
 
 </script>
 
-<div class="table-responsive hidden-container">
-    <table class="table table-bordered table-media" data-page-length="10" data-ajax="{{ route('admin.media.data') }}">
-        <thead>
-            <tr>
-                <th class="narrow"></th>
-                <th>Name</th>
-                <th class="narrow">Active</th>
-                <th class="narrow" data-orderable="false"></th>
-            </tr>
-        </thead>
-        <tfoot>
-            <tr>
-                <th></th>
-                <th>Name</th>
-                <th>Active</th>
-                <th></th>
-            </tr>
-        </tfoot>
-        <tbody>
+<div class="media-container">
 
-        </tbody>
-    </table>
-</div>
+    <div class="table-responsive hidden-container">
+        <table class="table table-bordered table-media" data-page-length="10" data-ajax="{{ route('admin.media.data') }}">
+            <thead>
+                <tr>
+                    <th class="narrow"></th>
+                    <th>Name</th>
+                    <th class="narrow">Active</th>
+                    <th class="narrow" data-orderable="false"></th>
+                </tr>
+            </thead>
+            <tfoot>
+                <tr>
+                    <th></th>
+                    <th>Name</th>
+                    <th>Active</th>
+                    <th></th>
+                </tr>
+            </tfoot>
+            <tbody>
 
-<div class="grid row">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-media-grid grid">
+    </div>
+
 </div>

@@ -56,12 +56,63 @@ class Controller extends BaseController
     }
 
     /**
+     * Get clean name
+     * @return string
+     */
+    protected function getCleanName() {
+
+        if($this->title) {
+            return $this->title;
+        }
+
+        $identifier = \Str::kebab($this->getBaseName());
+
+        return config('nina.sections.' . $identifier, ucwords(\Str::snake($this->getBaseName(), ' ')));
+    }
+
+    /**
+     * Generate route name
+     * @return string
+     */
+    protected function getRouteName() {
+        return \Str::kebab($this->getBaseName());
+    }
+
+    /**
+     * Generate variable name
+     * @return string
+     */
+    protected function getVariableName() {
+        return \Str::snake($this->getBaseName());
+    }
+
+    /**
+     * Generate table name
+     * @return string
+     */
+    protected function getTableName() {
+        return \Str::snake(\Str::plural($this->getBaseName()));
+    }
+
+    /**
+     * Generate foreign key name
+     * @return string
+     */
+    protected function getForeignKeyName() {
+        return \Str::snake($this->getBaseName()) . '_id';
+    }
+
+    /**
      * Get record
      * @param integer $id ID
      * @return \MrJohnMain\Nina\Models\Base
      */
     protected function getRecord($id) {
-        return forward_static_call([$this->getClassName(), 'find'], $id);
+        if(is_numeric($id)) {
+            return forward_static_call([$this->getClassName(), 'find'], $id);
+        }
+        
+        return $this->getRecordByIdentifier($id);
     }
 
     /**
@@ -74,13 +125,49 @@ class Controller extends BaseController
     }
 
     /**
-     * Generate directory helper class name
+     * Get record by identifier
+     * @param integer|string $identifier identifier
+     * @return \MrJohnMain\Nina\Models\Base
+     */
+    protected function getRecordByIdentifier($identifier) {
+        return forward_static_call([$this->getClassName(), 'findByIdentifier'], $identifier);
+    }
+
+    /**
+     * Get base name
+     * @return string
+     */
+    protected function getBaseName() {
+
+        if(!$this->type) {
+
+            $class = get_called_class();
+
+            $index = strrpos($class, '\\');
+
+            if($index !== false) {
+                $class = \Str::substr($class, $index + 1);
+            }
+
+            $this->type = str_replace('Controller', '', $class);
+        }
+
+        return ucwords($this->type);
+    }
+
+    /**
+     * Generate model class name
      * @return string
      */
     protected function getClassName() {
-        if(!$this->type)
-            $this->type = str_replace('Controller', '', get_called_class());
+        return '\MrJohnMain\Nina\Models\\' . $this->getBaseName();
+    }
 
-        return '\MrJohnMain\Nina\Models\\' . ucwords($this->type);
+    /**
+     * Generate request class name
+     * @return string
+     */
+    protected function getRequestClassName() {
+        return '\MrJohnMain\Nina\Http\Requests\\' . $this->getBaseName();
     }
 }

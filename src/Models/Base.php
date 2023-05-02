@@ -41,8 +41,9 @@ abstract class Base extends \Eloquent {
      * @return string
      */
     public function getTypeAttribute($value) {
-        if($value)
+        if($value) {
             return $value;
+        }
 
         return \Str::kebab(class_basename(get_called_class()));
     }
@@ -52,9 +53,42 @@ abstract class Base extends \Eloquent {
      * @return string
      */
     public function getClassNameAttribute($value) {
-        if($value)
+        if($value) {
             return $value;
+        }
 
         return class_basename(get_called_class());
+    }
+
+    /**
+     * Parsed created date
+     * @return string
+     */
+    public function getCreatedAtFormattedAttribute($value) {
+        return $this->created_at->format('d/m/Y H:i');
+    }
+
+    /**
+     * Parsed updated date
+     * @return string
+     */
+    public function getUpdatedAtFormattedAttribute($value) {
+        return $this->updated_at->format('d/m/Y H:i');
+    }
+
+    /**
+     * Parsed created date
+     * @return string
+     */
+    public function getCreatedAtDateFormattedAttribute($value) {
+        return $this->created_at->format('d/m/Y');
+    }
+
+    /**
+     * Parsed updated date
+     * @return string
+     */
+    public function getUpdatedAtDateFormattedAttribute($value) {
+        return $this->updated_at->format('d/m/Y');
     }
 }

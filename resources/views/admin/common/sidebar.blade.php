@@ -1,5 +1,5 @@
 <div class="card sidebar-menu">
-    <div class="card-header">Information / Actions</div>
+    <div class="card-header ">Info / Actions</div>
 
     <div class="card-body">
 
