@@ -97,9 +97,9 @@
     <div class="table-media-grid grid">
     </div>
 
-    <div class="text-right">
+    <div class="text-right mt-1">
 
-        {!! link_to_route('admin.' . $record->type . '.media.index', 'Add / Edit Media', [$record->id], ['class' => 'btn btn-sm btn-secondary modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-wide', 'title' => 'Add / edit media']) !!}
+        {!! link_to_route('admin.' . $record->type . '.media.index', 'Add / Edit Media', [$record->identifier], ['class' => 'btn btn-sm btn-secondary modal-toggle', 'data-toggle' => 'modal', 'data-wide' => 'true', 'data-full-width' => 'true', 'data-sub-modal' => 'true', 'title' => 'Add / edit media']) !!}
 
     </div>
 

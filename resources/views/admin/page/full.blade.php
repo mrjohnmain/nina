@@ -17,12 +17,14 @@
 
     @include('nina::common.parameter', ['record' => $page])
 
-    <div class="form-group text-right">
+    <hr />
+
+    <div class="form-group text-center">
         {!! Form::hidden('active', 0) !!}
         {!! Form::checkbox('active', 1, $page->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
     </div>
 
-    <div class="form-group text-right">
+    <div class="form-group text-center">
         {!! Form::hidden('registered', 0) !!}
 
         {!! Form::checkbox('registered', 1, $page->registered, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
@@ -30,7 +32,7 @@
 
     <hr />
 
-    <div class="form-group">
+    <div class="form-group text-right">
 
         {!! link_to_route('admin.page.index', 'Cancel', [], ['class' => 'btn btn-md btn-secondary', 'title' => 'Cancel your edit']) !!}
 
@@ -40,7 +42,7 @@
 
     @if($page->exists)
 
-        <div class="form-text text-muted text-right">
+        <div class="mt-2 form-text text-muted text-right">
             Last updated on {{ $page->updated_at_date_formatted }}
         </div>
 
@@ -50,7 +52,7 @@
 
 @section('prefix')
 
-    {!! Form::open(['route' => $page->exists ? ['admin.page.update', $page->id] : ['admin.page.store'], 'method' => ($page->exists ? 'put' : 'post'), 'class' => 'page-update ajax-form']) !!}
+    {!! Form::open(['route' => $page->exists ? ['admin.page.update', $page->id] : ['admin.page.store'], 'method' => ($page->exists ? 'put' : 'post'), 'class' => 'page-update']) !!}
 
     {!! Form::hidden('id', $page->id, ['class' => 'id']) !!}
     {!! Form::hidden('identifier', $page->identifier, ['class' => 'identifier']) !!}
@@ -65,46 +67,52 @@
 
 @section('content')
 
-    <div class="card">
+    <div class="card full-edit-container">
 
-        <div class="reference-source-container">
+        <div class="card-header">{{ $title }}</div>
 
-            <div class="form-group">
+        <div class="card-body">
 
-                <label>Title</label>
+            <div class="reference-source-container">
 
-                {!! Form::text('name', $page->name, ['placeholder' => 'Title', 'class' => 'form-control ' . ($page->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
+                <div class="form-group">
+
+                    <label>Title</label>
+
+                    {!! Form::text('name', $page->name, ['placeholder' => 'Title', 'class' => 'form-control ' . ($page->exists ? '' : 'reference-source'), 'required' => 'required']) !!}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Subtitle</label>
+
+                    {!! Form::text('subtitle', $page->subtitle, ['placeholder' => 'Subtitle', 'class' => 'form-control']) !!}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Reference</label>
+
+                    {!! Form::text('reference', $page->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($page->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Content</label>
+
+                    {!! Form::textarea('content', $page->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.page.image.media', $page->identifier)]) !!}
+
+                </div>
+
+                @include('nina::admin.media.embed.applied', ['record' => $page])
 
             </div>
-
-            <div class="form-group">
-
-                <label>Subtitle</label>
-
-                {!! Form::text('subtitle', $page->subtitle, ['placeholder' => 'Subtitle', 'class' => 'form-control']) !!}
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Reference</label>
-
-                {!! Form::text('reference', $page->reference, ['placeholder' => 'Reference', 'class' => 'form-control ' . ($page->exists ? '' : 'reference-generate'), 'required' => 'required']) !!}
-
-            </div>
-
-            <div class="form-group">
-
-                <label>Content</label>
-
-                {!! Form::textarea('content', $page->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.page.image.media', $page->identifier)]) !!}
-
-            </div>
-
-            include('nina::admin.media.embed.applied', ['record' => $page])
 
         </div>
 
-    {!! Form::close() !!}
+    </div>
 
 @endsection

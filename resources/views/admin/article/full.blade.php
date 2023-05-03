@@ -15,12 +15,14 @@
 
     </div>
 
-    <div class="form-group text-right">
+    <hr />
+
+    <div class="form-group text-center">
         {!! Form::hidden('active', 0) !!}
         {!! Form::checkbox('active', 1, $article->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
     </div>
 
-    <div class="form-group text-right">
+    <div class="form-group text-center">
         {!! Form::hidden('registered', 0) !!}
 
         {!! Form::checkbox('registered', 1, $article->registered, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
@@ -28,7 +30,7 @@
 
     <hr />
 
-    <div class="form-group">
+    <div class="form-group text-right">
 
         {!! link_to_route('admin.article.index', 'Cancel', [], ['class' => 'btn btn-md btn-secondary', 'title' => 'Cancel your edit']) !!}
 
@@ -38,8 +40,8 @@
 
     @if($article->exists)
 
-        <div class="form-text text-muted text-right">
-            Last updated on {{ $article->updated_at->format('d/m/Y') }}
+        <div class="mt-2 form-text text-muted text-right">
+            Last updated on {{ $article->updated_at_date_formatted }}
         </div>
 
     @endif
@@ -48,7 +50,7 @@
 
 @section('prefix')
 
-    {!! Form::open(['route' => $article->exists ? ['admin.article.update', $article->id] : ['admin.article.store'], 'method' => ($article->exists ? 'put' : 'post'), 'class' => 'article-update ajax-form']) !!}
+    {!! Form::open(['route' => $article->exists ? ['admin.article.update', $article->id] : ['admin.article.store'], 'method' => ($article->exists ? 'put' : 'post'), 'class' => 'article-update']) !!}
 
     {!! Form::hidden('id', $article->id, ['class' => 'id']) !!}
     {!! Form::hidden('identifier', $article->identifier, ['class' => 'identifier']) !!}

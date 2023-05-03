@@ -15,22 +15,25 @@ class ImageLinkTables extends Migration
     {
         Schema::create('post_media', function ($table) {
             $table->increments('id');
-            $table->unsignedInteger('post_id')->index();
+            $table->unsignedInteger('post_id')->index()->nullable();
             $table->unsignedInteger('media_id')->index();
+            $table->string('identifier')->nullable()->index();
             $table->string('size')->default('full');
         });
 
         Schema::create('page_media', function ($table) {
             $table->increments('id');
-            $table->unsignedInteger('page_id')->index();
+            $table->unsignedInteger('page_id')->index()->nullable();
             $table->unsignedInteger('media_id')->index();
+            $table->string('identifier')->nullable()->index();
             $table->string('size')->default('full');
         });
 
         Schema::create('article_media', function ($table) {
             $table->increments('id');
-            $table->unsignedInteger('article_id')->index();
+            $table->unsignedInteger('article_id')->index()->nullable();
             $table->unsignedInteger('media_id')->index();
+            $table->string('identifier')->nullable()->index();
             $table->string('size')->default('full');
         });
     }

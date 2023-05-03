@@ -27,6 +27,8 @@ window.nina = window.nina || {};
 
     window.nina.app = {
 
+        data_target_index: 1,
+
         init: function init() {
 
             $.postJSON = function(url, data, func, fail) { $.post(url, data, func, 'json').fail(fail); }
@@ -94,11 +96,16 @@ window.nina = window.nina || {};
                 }
             });
 
-
             $('.modal').not('.login-modal').on('hide.bs.modal', function(e) {
                 //Prevent data picker submits from trying to close parent modals
-                if($(e.target).hasClass('date-box'))
+                if($(e.target).hasClass('date-box')) {
                     return false;
+                }
+
+                //Sub-modals don't interfere with validation on parent
+                if($(this).data('sub-modal')) {
+                    return true;
+                }
 
                 if($(this).find('form').length > 0) {
                     if(window.nina.notification.dirty) {
@@ -110,14 +117,109 @@ window.nina = window.nina || {};
                 return true;
             });
 
+            $(document).on('click', '.modal-toggle', function(e) {
+
+                //Prevents actions triggered by things under the trigger
+                e.preventDefault();
+                e.stopPropagation();
+
+                var target_prefix = $(this).data('wide') ? '#remote-modal-wide' : '#remote-modal';
+
+                for(var i = 1; i <= 3; i++) {
+                    var target = target_prefix + '-' + i;
+
+                    if(!$(target).hasClass('show')) {
+                        $(target).attr('href', $(this).attr('href'));
+                        $(target).data('full-width', $(this).data('full-width'));
+                        $(target).data('sub-modal', $(this).data('sub-modal'));
+                        $(target).modal('show');
+
+                        return false;
+                    }
+                }
+
+                return false;
+            });
+
+            /*
+             * Handles navigation on non-link elements
+             */
+            $(document).on('click', '.navigate', function() {
+                window.location = $(this).attr('href');
+            });
+
+            $('.remote-modal').on('show.bs.modal', function (e) {
+                var modal = $(this);
+
+                if(!$(this).attr('href'))
+                    return;
+
+                $(this).find('.modal-content').load($(this).attr('href'), function() {
+                    modal.trigger('loaded.bs.modal', []);
+                });
+            });
+
+            $('.remote-modal').on('hidden.bs.modal', function () {
+                if($(this).hasClass('remote-modal') && !$(this).hasClass('no-clear')) {
+                    $(this).removeData('bs.modal');
+                    $(this).find('.modal-content').empty();
+                }
+
+                if($('.modal:visible').length > 0) {
+                    $('body').addClass('modal-open');
+                }
+            });
+
             /*
              * Resets window.nina.notification.dirty flag
              */
             $('.modal').on('shown.bs.modal', function (e) {
-                window.nina.notification.is_clicked = false;
-                window.nina.notification.dirty = false;
+
+                if(!$(this).data('sub-modal')) {
+                    window.nina.notification.is_clicked = false;
+                    window.nina.notification.dirty = false;
+                }
 
                 $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
+
+                $('.tab-auto a:first').tab('show');
+
+                var dialog = $(this).find('.modal-dialog');
+
+                if($(this).data('full-width')) {
+                    dialog.addClass('full-width');
+                    dialog.find('.full-width-toggle').html('&gt;&lt;');
+                }
+                else {
+                    dialog.removeClass('full-width');
+                    dialog.find('.full-width-toggle').html('&lt;&gt;');
+                }
+            });
+
+            /*
+             * Triggers observers on modals
+             */
+            $('.modal').on('loaded.bs.modal', function () {
+
+                if($(this).find('.modal-dialog').hasClass('full-width')) {
+                    $(this).find('.modal-dialog .full-width-toggle').html('&gt;&lt;');
+                }
+            });
+
+            /*
+             * Toggle full width
+             */
+            $('.modal').on('click', '.full-width-toggle', function() {
+                var dialog = $(this).parents('.modal-dialog');
+
+                if(dialog.hasClass('full-width')) {
+                    dialog.removeClass('full-width');
+                    dialog.find('.full-width-toggle').html('&lt;&gt;');
+                }
+                else {
+                    dialog.addClass('full-width');
+                    dialog.find('.full-width-toggle').html('&gt;&lt;');
+                }
             });
 
             /*
@@ -125,6 +227,7 @@ window.nina = window.nina || {};
              */
             $('body').on('submit', '.ajax-form', function() {
                 var form = $(this);
+                var modal = $(this).parents('.modal');
 
                 $.ajax({
                     type: $(this).attr('method'),
@@ -134,10 +237,14 @@ window.nina = window.nina || {};
                         if(xhr.status == 200 || response.success) {
                             window.nina.notification.successNoticePopup(response.message);
 
-                            window.nina.notification.dirty = false;
-                            window.nina.notification.is_clicked = false;
+                            if(!modal.data('sub-modal')) {
 
-                            form.parents('.modal').modal('hide');
+                                window.nina.notification.dirty = false;
+                                window.nina.notification.is_clicked = false;
+
+                            }
+
+                            modal.modal('hide');
 
                             try {
                                 $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
@@ -268,29 +375,6 @@ window.nina = window.nina || {};
                 });
 
                 return false;
-            });
-
-            $('.remote-modal').on('show.bs.modal', function (e) {
-                var trigger = $(e.relatedTarget);
-                var modal = $(this);
-
-                if(!trigger.attr('href'))
-                    return;
-
-                $(this).find('.modal-content').load(trigger.attr('href'), function() {
-                    modal.trigger('loaded.bs.modal', []);
-                });
-            });
-
-            $('.remote-modal').on('hidden.bs.modal', function () {
-                if($(this).hasClass('remote-modal') && !$(this).hasClass('no-clear')) {
-                    $(this).removeData('bs.modal');
-                    $(this).find('.modal-content').empty();
-                }
-
-                if($('.modal:visible').length > 0) {
-                    $('body').addClass('modal-open');
-                }
             });
 
             autosize($('textarea'));

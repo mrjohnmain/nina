@@ -65,9 +65,12 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
      */
     public function create(Request $request) {
         $class = $this->getClassName();
-        return view('nina::admin.' . $this->getRouteName() . '.edit')
+
+        $view = $request->ajax() ? 'edit' : 'full';
+
+        return view('nina::admin.' . $this->getRouteName() . '.' . $view)
                         ->with($this->getVariableName(), with(new $class()))
-                        ->with('title', 'New ' . $this->getCleanName());
+                        ->with('title', 'New ' . \Str::singular($this->getCleanName()));
     }
 
     /**
@@ -77,15 +80,31 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
      */
     public function edit(Request $request, $id) {
         if($record = forward_static_call([$this->getClassName(), 'find'], $id)) {
-            if(!$this->canEdit($record))
+            if(!$this->canEdit($record)) {
                 abort(403);
+            }
 
-            return view('nina::admin.' . $this->getRouteName() . '.edit')
+            $view = $request->ajax() ? 'edit' : 'full';
+
+            return view('nina::admin.' . $this->getRouteName() . '.' . $view)
                         ->with($this->getVariableName(), $record)
-                        ->with('title', 'Update ' . $this->getCleanName());
+                        ->with('title', 'Update ' . \Str::singular($this->getCleanName()));
         }
 
         abort(404);
+    }
+
+    /**
+     * Full create action
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function fullCreate(Request $request) {
+            $class = $this->getClassName();
+
+            return view('nina::admin.' . $this->getRouteName() . '.full')
+                        ->with($this->getVariableName(), with(new $class()))
+                        ->with('title', 'New ' . \Str::singular($this->getCleanName()));
     }
 
     /**
@@ -93,14 +112,15 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function full(Request $request, $id) {
+    public function fullEdit(Request $request, $id) {
         if($record = forward_static_call([$this->getClassName(), 'find'], $id)) {
-            if(!$this->canEdit($record))
+            if(!$this->canEdit($record)) {
                 abort(403);
+            }
 
             return view('nina::admin.' . $this->getRouteName() . '.full')
                         ->with($this->getVariableName(), $record)
-                        ->with('title', 'Update ' . $this->getCleanName());
+                        ->with('title', 'Update ' . \Str::singular($this->getCleanName()));
         }
 
         abort(404);
@@ -116,7 +136,13 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
         $request->validated();
 
         if($record = forward_static_call([$this->getClassName(), 'create'], $request->all())) {
-            return $this->sendSuccess(\Str::singular($this->getCleanName()) . ' created');
+
+            if($request->ajax()) {
+                return $this->sendSuccess(\Str::singular($this->getCleanName()) . ' created');
+            }
+
+            return redirect()->route('admin.' . $this->getRouteName() . '.index')
+                                        ->with('message', \Str::singular($this->getCleanName()) . ' created');
         }
 
         abort(403);
@@ -132,11 +158,19 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
         $request->validated();
 
         if($record = forward_static_call([$this->getClassName(), 'find'], $id)) {
-            if(!$this->canEdit($record))
+
+            if(!$this->canEdit($record)) {
                 abort(403);
+            }
 
             if($record->update($request->all())) {
-                return $this->sendSuccess(\Str::singular($this->getCleanName()) . ' updated');
+
+                if($request->ajax()) {
+                    return $this->sendSuccess(\Str::singular($this->getCleanName()) . ' updated');
+                }
+
+                return redirect()->route('admin.' . $this->getRouteName() . '.index')
+                                            ->with('message', \Str::singular($this->getCleanName()) . ' updated');
             }
 
             abort(403);
@@ -153,8 +187,9 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
     public function destroy(Request $request, $id) {
         if($record = forward_static_call([$this->getClassName(), 'find'], $id)) {
 
-            if(!$this->canDelete($record))
+            if(!$this->canDelete($record)) {
                 abort(403);
+            }
 
             $record->delete();
 

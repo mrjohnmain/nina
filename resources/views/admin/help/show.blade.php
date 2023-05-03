@@ -73,7 +73,7 @@
 
         @if($help->open)
 
-            <li>{!! link_to_route('admin.help.comment.create', 'Add Reply', [$help->id], ['title' => 'Click to add a reply to this ticket', 'class' => 'modal-toggle', 'data-target' => '#remote-modal', 'data-toggle' => 'modal']) !!}</li>
+            <li>{!! link_to_route('admin.help.comment.create', 'Add Reply', [$help->id], ['title' => 'Click to add a reply to this ticket', 'class' => 'modal-toggle', 'data-toggle' => 'modal']) !!}</li>
 
             <li>{!! link_to_route('admin.help.close', 'Close Ticket', [$help->id], ['title' => 'Click to close this ticket', 'class' => 'help-close']) !!}</li>
 

@@ -375,7 +375,8 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('page/list', 'Admin\PageController@list')->name('page.list');
                     Route::get('page/data', 'Admin\PageController@data')->name('page.data');
-                    Route::get('page/full/{id}', 'Admin\PageController@full')->name('page.full');
+                    Route::get('page/full', 'Admin\PageController@fullCreate')->name('page.full.create');
+                    Route::get('page/full/{id}', 'Admin\PageController@fullEdit')->name('page.full.edit');
                     Route::resource('page', Admin\PageController::class);
 
                     Route::get('page/{id}/image/media', 'Admin\Page\ImageController@media')->name('page.image.media');
@@ -392,7 +393,8 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('post/list', 'Admin\PostController@list')->name('post.list');
                     Route::get('post/data', 'Admin\PostController@data')->name('post.data');
-                    Route::get('post/full/{id}', 'Admin\PostController@full')->name('post.full');
+                    Route::get('post/full', 'Admin\PostController@fullCreate')->name('post.full.create');
+                    Route::get('post/full/{id}', 'Admin\PostController@fullEdit')->name('post.full.edit');
                     Route::resource('post', Admin\PostController::class);
 
                     Route::get('post/{id}/image/media', 'Admin\Post\ImageController@media')->name('post.image.media');
@@ -409,7 +411,8 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('article/list', 'Admin\ArticleController@list')->name('article.list');
                     Route::get('article/data', 'Admin\ArticleController@data')->name('article.data');
-                    Route::get('article/full/{id}', 'Admin\ArticleController@full')->name('article.full');
+                    Route::get('article/full', 'Admin\ArticleController@fullCreate')->name('article.full.create');
+                    Route::get('article/full/{id}', 'Admin\ArticleController@fullEdit')->name('article.full.edit');
                     Route::resource('article', Admin\ArticleController::class);
 
                     Route::get('article/{id}/image/media', 'Admin\Article\ImageController@media')->name('article.image.media');

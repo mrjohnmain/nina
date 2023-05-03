@@ -28,7 +28,7 @@
 
                 <tr>
                     <td>
-                        {!! link_to_route('admin.order.show', $order->charged_at ? $order->charged_at->format('d/m/Y H:i') : $order->created_at->format('d/m/Y H:i') , [$order->id], ['title' => 'Click to view order', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-wide']) !!}
+                        {!! link_to_route('admin.order.show', $order->charged_at ? $order->charged_at->format('d/m/Y H:i') : $order->created_at->format('d/m/Y H:i') , [$order->id], ['title' => 'Click to view order', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-wide' => 'true']) !!}
                     </td>
                     <td>{{ $order->reference }}</td>
                     <td>{{ $order->user ? $order->user->name : 'N/A' }}</td>

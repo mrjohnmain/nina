@@ -88,6 +88,10 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\TaggableObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\TaggableObserver::class);
 
+        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
+        \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
+        \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
+
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
         \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);

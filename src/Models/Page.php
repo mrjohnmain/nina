@@ -35,6 +35,6 @@ class Page extends Base implements Collatoral
      * Media relationship
      */
     public function media() {
-        return $this->belongsToMany(Media::class, 'page_media');
+        return $this->belongsToMany(Media::class, 'page_media')->withPivot(['identifier', 'size']);
     }
 }

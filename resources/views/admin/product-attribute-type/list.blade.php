@@ -24,7 +24,7 @@
 
             @foreach($product_attribute_types as $product_attribute_type)
 
-                <tr href="{{ route('admin.product-attribute-type.edit', [$product_attribute_type->id]) }}" title="Click to view attribute type" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-wide">
+                <tr href="{{ route('admin.product-attribute-type.edit', [$product_attribute_type->id]) }}" title="Click to view attribute type" class="modal-toggle record-container" data-toggle="modal" data-wide="true">
                     <td>{{ $product_attribute_type->name }}</td>
                     <td>{{ $product_attribute_type->reference }}</td>
                     <td class="center" data-order="{{ $product_attribute_type->highlight ? 1 : '' }}"><i class="far fa-{{ $product_attribute_type->highlight ? 'check-' : '' }}square" title="{{ $product_attribute_type->highlight ? 'Highlighted' : 'Not Highlighted' }}"></i></td>

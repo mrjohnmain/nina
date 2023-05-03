@@ -17,7 +17,7 @@
 
             @if($user_record->level <= $user->level)
 
-                <tr class="record-container" href="{{ route('admin.user.edit', [$user_record->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" data-target="#remote-modal" title="Edit User" data-type="user" data-load=".user-list">
+                <tr class="record-container" href="{{ route('admin.user.edit', [$user_record->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" title="Edit User" data-type="user" data-load=".user-list">
 
             @else
 

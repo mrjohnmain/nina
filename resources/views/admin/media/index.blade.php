@@ -4,7 +4,7 @@
 
     <ul class="list-unstyled">
         
-        <li>{!! link_to_route('admin.media.create', 'Add New', [], ['title' => 'Click to create new media', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-wide']) !!}</li>
+        <li>{!! link_to_route('admin.media.create', 'Add New', [], ['title' => 'Click to create new media', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal', 'data-wide' => 'true']) !!}</li>
 
     </ul>
 

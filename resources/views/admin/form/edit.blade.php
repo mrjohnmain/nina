@@ -73,7 +73,7 @@
                     @if($form->exists)
 
                         <div class="form-text text-muted text-right">
-                            Last updated on {{ $form->updated_at->format('d/m/Y') }}
+                            Last updated on {{ $form->updated_at_date_formatted }}
                         </div>
 
                     @endif
@@ -96,7 +96,7 @@
 
                         <div class="text-right">
                             
-                            {!! link_to_route('admin.form.field.create', 'Add New', [$form->id], ['title' => 'Click to create new field', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-2']) !!}
+                            {!! link_to_route('admin.form.field.create', 'Add New', [$form->id], ['title' => 'Click to create new field', 'class' => 'modal-toggle', 'data-toggle' => 'modal']) !!}
 
                         </div>
 

@@ -50,7 +50,7 @@
 
                 var name_element = $('<h4 />').append(data.name);
 
-                var active_element = data.active ? $('<div/>').addClass('float-left').attr('title', 'Active').append($('<i/>').addClass('far fa-check-square')) : $('<div/>').addClass('float-left').attr('title', 'Inactive').append($('<i/>').addClass('fa fa-square'));
+                var active_element = data.active ? $('<span/>').addClass('btn btn-xs btn-primary mr-1').attr('title', 'Active').append($('<i/>').addClass('far fa-check-square')) : $('<div/>').addClass('float-left').attr('title', 'Inactive').append($('<i/>').addClass('fa fa-square'));
 
                 var delete_element = $('<button />').attr('title', 'Delete').attr('href', '/admin/media/' + data.id).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
@@ -65,7 +65,7 @@
                 var container = $('<div />').addClass('media-thumbnail-container');
 
                 if(data.can_edit) {
-                    container.attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/media/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                    container.attr('data-toggle', 'modal').data('wide', 'true').attr('href', '/admin/media/' + data.id + '/edit').addClass('clickable modal-toggle').attr('title', 'Click to edit');
                 }
 
                 thumbnail.append(button_element).append(thumbnail_element).append(name_element);

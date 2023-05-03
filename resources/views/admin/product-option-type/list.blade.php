@@ -24,7 +24,7 @@
 
             @foreach($product_option_types as $product_option_type)
 
-                <tr href="{{ route('admin.product-option-type.edit', [$product_option_type->id]) }}" title="Click to view option type" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-wide">
+                <tr href="{{ route('admin.product-option-type.edit', [$product_option_type->id]) }}" title="Click to view option type" class="modal-toggle record-container" data-toggle="modal" data-wide="true">
                     <td>{{ $product_option_type->name }}</td>
                     <td>{{ $product_option_type->reference }}</td>
                     <td class="center" data-order="{{ $product_option_type->highlight ? 1 : '' }}"><i class="far fa-{{ $product_option_type->highlight ? 'check-' : '' }}square" title="{{ $product_option_type->highlight ? 'Highlighted' : 'Not Highlighted' }}"></i></td>

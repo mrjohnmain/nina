@@ -39,7 +39,7 @@
         @if($faq->exists)
 
             <div class="form-text text-muted text-right">
-                Last updated on {{ $faq->updated_at->format('d/m/Y') }}
+                Last updated on {{ $faq->updated_at_date_formatted }}
             </div>
 
         @endif

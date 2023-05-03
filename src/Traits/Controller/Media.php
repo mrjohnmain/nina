@@ -12,23 +12,21 @@ trait Media {
 
     public function index(Request $request, $id) {
 
-        if($record = $this->getRecord($id)) {
-            return view('nina::admin.media.embed.index')
-                        ->with('title', 'Media for ' . $record->name)
-                        ->with('record', $record);
-        }
+        $record = $this->getRecord($id, true);
 
-        abort(404);
+        return view('nina::admin.media.embed.index')
+                    ->with('title', 'Media for ' . ($record->exists ? $record->name : 'New Record'))
+                    ->with('record', $record);
     }
 
     public function show(Request $request, $record_id, $media_id) {
 
-        if($record = $this->getRecord($record_id)) {
-            if($media = \MrJohnMain\Nina\Models\Media::find($media_id)) {
-                return view('nina::admin.media.embed.show')
-                            ->with('record', $record)
-                            ->with('media', $media);
-            }
+        $record = $this->getRecord($record_id, true);
+
+        if($media = \MrJohnMain\Nina\Models\Media::find($media_id)) {
+            return view('nina::admin.media.embed.show')
+                        ->with('record', $record)
+                        ->with('media', $media);
         }
 
         abort(404);
@@ -36,38 +34,42 @@ trait Media {
 
     public function store(Request $request, $id) {
 
-        if($record = $this->getRecord($id)) {
+        $record = $this->getRecord($id, true);
 
-            if($request->media_id && is_array($request->media_id)) {
-                $record->media()->sync($request->media_id);
-            }
-            else {
-                $record->media()->sync([]);
-            }
+        if($request->media_id && is_array($request->media_id)) {
 
-            if(is_array($request->input('image-media.' . $record->identifier))) {
-                collect($request->input('image-media.' . $record->identifier))->each(function($filename) use ($record) {
-                    $image = new \MrJohnMain\Nina\Models\Image;
-                    $image->type = 'media';
-                    $image->new_filename = $filename;
+            $media = collect($request->media_id)->mapWithKeys(function($media_id) use ($record) {
+                return [$media_id => ['identifier' => $record->identifier]];
+            });
 
-                    if($image->hasNewFile()) {
+            $record->media()->sync($media);
+        }
+        else {
+            $record->media()->sync([]);
+        }
 
-                        $media = \MrJohnMain\Nina\Models\Media::createFromImage($image);
+        if(is_array($request->input('image-media.' . $record->identifier))) {
+            collect($request->input('image-media.' . $record->identifier))->each(function($filename) use ($record) {
+                $image = new \MrJohnMain\Nina\Models\Image;
+                $image->type = 'media';
+                $image->new_filename = $filename;
 
-                        $media->images()->save($image);
+                if($image->hasNewFile()) {
 
-                        $record->media()->attach($media);
-                    }
-                });
+                    $media = \MrJohnMain\Nina\Models\Media::createFromImage($image);
 
-            }
+                    $image->imageable_identifier = $media->identifier;
 
-            return $this->sendSuccess('Media attached successfully');
+                    $media->images()->save($image);
+
+                    $record->media()->attach($media->id, ['identifier' => $record->identifier]);
+
+                }
+            });
 
         }
 
-        abort(404);
+        return $this->sendSuccess('Media attached successfully');
     }
 
     /**
@@ -76,19 +78,16 @@ trait Media {
      */
     public function data(Request $request, $id) {
 
-        if($record = $this->getRecord($id)) {
+        $record = $this->getRecord($id, true);
 
-            return datatables()->of($record->media)
-                        ->addColumn('thumbnail', function($media) {
-                            return route('media.thumbnail', $media->id);
-                        })
-                        ->addColumn('selected', function($media) use ($record) {
-                            return $record && $record->hasMedia($media);
-                        })
-                        ->toJson();
-        }
-
-        abort(404);
+        return datatables()->of($record->getMedia())
+                    ->addColumn('thumbnail', function($media) {
+                        return route('media.thumbnail', $media->id);
+                    })
+                    ->addColumn('selected', function($media) use ($record) {
+                        return $record->hasMedia($media);
+                    })
+                    ->toJson();
     }
 
     /**
@@ -96,19 +95,17 @@ trait Media {
      * @return \Collection
      */
     public function list(Request $request, $id) {
-        if($record = $this->getRecord($id)) {
 
-            return datatables()->of(\MrJohnMain\Nina\Models\Media::all())
-                        ->addColumn('thumbnail', function($media) {
-                            return route('media.thumbnail', $media->id);
-                        })
-                        ->addColumn('selected', function($media) use ($record) {
-                            return $record && $record->hasMedia($media);
-                        })
-                        ->toJson();
-        }
+        $record = $this->getRecord($id, true);
 
-        abort(404);
+        return datatables()->of(\MrJohnMain\Nina\Models\Media::all())
+                    ->addColumn('thumbnail', function($media) {
+                        return route('media.thumbnail', $media->id);
+                    })
+                    ->addColumn('selected', function($media) use ($record) {
+                        return $record->hasMedia($media);
+                    })
+                    ->toJson();
     }
 
 }

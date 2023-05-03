@@ -102,7 +102,7 @@
                         @if($calendar->exists)
 
                             <div class="form-text text-muted text-right">
-                                Last updated on {{ $calendar->updated_at->format('d/m/Y') }}
+                                Last updated on {{ $calendar->updated_at_date_formatted }}
                             </div>
 
                         @endif
@@ -121,7 +121,7 @@
 
                         <ul class="text-right">
                             
-                            {!! link_to_route('admin.calendar.appointment.create', 'Add New', [$calendar->id], ['title' => 'Click to create new Appointment', 'class' => 'modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal-2']) !!}
+                            {!! link_to_route('admin.calendar.appointment.create', 'Add New', [$calendar->id], ['title' => 'Click to create new Appointment', 'class' => 'modal-toggle', 'data-toggle' => 'modal']) !!}
 
                         </ul>
 

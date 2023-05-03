@@ -59,6 +59,8 @@
 
         </div>
 
+        @include('nina::admin.media.embed.applied', ['record' => $page])
+
         @include('nina::common.parameter', ['record' => $page])
 
         <div class="clear">
@@ -79,7 +81,7 @@
         @if($page->exists)
 
             <div class="form-text text-muted text-right">
-                Last updated on {{ $page->updated_at->format('d/m/Y') }}
+                Last updated on {{ $page->updated_at_date_formatted }}
             </div>
 
         @endif

@@ -96,6 +96,8 @@
                         </div>
 
                     </div>
+                    
+                    @include('nina::admin.media.embed.applied', ['record' => $post])
 
                     <div class="form-group tag-container">
 
@@ -149,7 +151,7 @@
                     @if($post->exists)
 
                         <div class="form-text text-muted text-right">
-                            Last updated on {{ $post->updated_at->format('d/m/Y') }}
+                            Last updated on {{ $post->updated_at_date_formatted }}
                         </div>
 
                     @endif

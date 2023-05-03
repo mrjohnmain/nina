@@ -62,7 +62,7 @@
             ],
             'createdRow': function( row, data, index ) {
                 if(data.can_edit) {
-                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/product/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                    $(row).data('wide', 'true').attr('data-toggle', 'modal').attr('href', '/admin/product/' + data.id + '/edit').addClass('clickable modal-toggle').attr('title', 'Click to edit');
                 }
             }
         });

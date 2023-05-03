@@ -1,9 +1,9 @@
 <h4>{{ $media->name }}</h4>
 
-<div class="form-group">
+<div class="form-group media-detail">
 
     <label>
-        Uplodaded:
+        Uploaded:
         <strong>{{ $media->created_at_date_parsed }}</strong>
     </label>
 
@@ -11,7 +11,6 @@
         Dimensions:
         <strong>{{ $media->width }} x {{ $media->height }}</strong>
     </label>
-
 
     <label>
         Size:

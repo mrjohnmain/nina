@@ -18,7 +18,7 @@
 
         @foreach($form->responses as $response)
 
-            <tr href="{{ route('admin.form.response.show', [$form->id, $response->id]) }}" class="modal-toggle record-container" data-toggle="modal" data-target="#remote-modal-2" title="Click to view response">
+            <tr href="{{ route('admin.form.response.show', [$form->id, $response->id]) }}" class="modal-toggle record-container" data-toggle="modal" title="Click to view response">
 
                 <td>{{ $response->created_at->format('d/m/Y H:i') }}</td>
 

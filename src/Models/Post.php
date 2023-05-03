@@ -37,7 +37,7 @@ class Post extends Base implements Feedable, Collatoral
      * Media relationship
      */
     public function media() {
-        return $this->belongsToMany(Media::class, 'post_media');
+        return $this->belongsToMany(Media::class, 'post_media')->withPivot(['identifier', 'size']);
     }
 
     /*

@@ -46,10 +46,10 @@
                     var delete_icon = $('<button />').attr('href', '/admin/page/' + data).attr('data-method', 'delete').attr('title', 'Delete this page').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
                     if(!delete_icon.can_delete) {
-                        icon.prop('disabled', true).attr('title', 'This page cannot be deleted');
+                        delete_icon.prop('disabled', true).attr('title', 'This page cannot be deleted');
                     }
 
-                    var edit_icon = $('<a />').attr('href', '/admin/page/full/' + data).attr('title', 'Full screen editor').addClass('btn btn-xs btn-secondary').append($('<i />').addClass('fa fa-pencil-alt'));
+                    var edit_icon = $('<a />').attr('data-wide', 'true').attr('data-toggle', 'modal').attr('href', '/admin/page/' + data + '/edit').addClass('modal-toggle').attr('title', 'Quick editor').addClass('btn btn-xs btn-secondary').append($('<i />').addClass('fa fa-pencil-alt'));
 
                     var icons = $('<span />').addClass('nobr').append(delete_icon).append('&nbsp;').append(edit_icon);
 
@@ -58,7 +58,7 @@
             ],
             'createdRow': function( row, data, index ) {
                 if(data.can_edit) {
-                    $(row).attr('data-target', '#remote-modal-wide').attr('data-toggle', 'modal').attr('href', '/admin/page/' + data.id + '/edit').addClass('clickable').attr('title', 'Click to edit');
+                    $(row).attr('href', '/admin/page/' + data.id + '/edit').addClass('navigate').attr('title', 'Click to edit');
                 }
             }
         });

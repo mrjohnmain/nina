@@ -43,4 +43,13 @@ return [
 
     'text.index' => 'Site text is used in specific places throughout the site. It can all be edited here.',
     'link.index' => 'Links can be internal or external, and are available for listing across your site.',
+
+
+    'page.full.create' => 'Custom pages will be full-screen, with the addition of the main page headers and footers, and will be included in your site navigation',
+    'post.full.create' => 'Posts are for classic blog-style content',
+    'article.full.create' => 'Articles are like extended posts, with the ability to add images and downloadable files.',
+
+    'page.full.edit' => 'Custom pages will be full-screen, with the addition of the main page headers and footers, and will be included in your site navigation',
+    'post.full.edit' => 'Posts are for classic blog-style content',
+    'article.full.edit' => 'Articles are like extended posts, with the ability to add images and downloadable files.',
 ];

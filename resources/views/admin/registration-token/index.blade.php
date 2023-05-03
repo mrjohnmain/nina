@@ -4,7 +4,7 @@
 
     <ul class="list-unstyled">
         
-        <li>{!! link_to_route('admin.registration-token.create', 'Add New', [], ['title' => 'Click to create new Registration Token', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
+        <li>{!! link_to_route('admin.registration-token.create', 'Add New', [], ['title' => 'Click to create new Registration Token', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal']) !!}</li>
 
     </ul>
 

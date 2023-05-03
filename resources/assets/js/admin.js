@@ -374,13 +374,6 @@ window.nina = window.nina || {};
              */
             $('.modal').on('shown.bs.modal', function (e) {
 
-                var trigger = $(e.relatedTarget);
-                var dialog = $(trigger.data('target')).find('.modal-dialog');
-
-                if(trigger.data('wide')) {
-                    dialog.addClass('full-width');
-                }
-
                 $('select').not('.select-plain, .select-tags, .custom-select').chosen('destroy').chosen();
 
             });
@@ -391,26 +384,6 @@ window.nina = window.nina || {};
             $('.modal').on('loaded.bs.modal', function () {
                 window.nina.admin.prepareDropzone();
                 window.nina.admin.observe();
-
-                if($(this).find('.modal-dialog').hasClass('full-width')) {
-                    $(this).find('.modal-dialog .full-width-toggle').html('&gt;&lt;');
-                }
-            });
-
-            /*
-             * Toggle full width
-             */
-            $('.modal').on('click', '.full-width-toggle', function() {
-                var dialog = $(this).parents('.modal-dialog');
-
-                if(dialog.hasClass('full-width')) {
-                    dialog.removeClass('full-width');
-                    dialog.find('.full-width-toggle').html('&lt;&gt;');
-                }
-                else {
-                    dialog.addClass('full-width');
-                    dialog.find('.full-width-toggle').html('&gt;&lt;');
-                }
             });
 
             /*
@@ -659,6 +632,14 @@ window.nina = window.nina || {};
 
                 return false;
 
+            });
+
+            /*
+             * Media embed submit catch
+             */
+            $('.modal').on('submit', '.media-embed', function() {
+                window.nina.notification.dirty = true;
+                return true;
             });
 
             $('.admin-table').dataTable();

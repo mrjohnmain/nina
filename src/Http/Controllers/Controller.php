@@ -105,14 +105,29 @@ class Controller extends BaseController
     /**
      * Get record
      * @param integer $id ID
+     * @param boolean [$create_new=false] Create new
      * @return \MrJohnMain\Nina\Models\Base
      */
-    protected function getRecord($id) {
+    protected function getRecord($id, $create_new = false) {
+        $record = false;
+
         if(is_numeric($id)) {
-            return forward_static_call([$this->getClassName(), 'find'], $id);
+            $record = forward_static_call([$this->getClassName(), 'find'], $id);
         }
-        
-        return $this->getRecordByIdentifier($id);
+        else {
+            $record = $this->getRecordByIdentifier($id);
+        }
+
+        if(!$record && $create_new) {
+            $class = $this->getClassName();
+            $record = new $class;
+
+            if(!is_numeric($id)) {
+                $record->identifier = $id;
+            }
+        }
+
+        return $record;
     }
 
     /**

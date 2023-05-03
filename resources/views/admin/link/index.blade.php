@@ -4,7 +4,7 @@
 
     <ul class="list-unstyled">
         
-        <li>{!! link_to_route('admin.link.create', 'Add New', [], ['title' => 'Click to create new link', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal', 'data-target' => '#remote-modal']) !!}</li>
+        <li>{!! link_to_route('admin.link.create', 'Add New', [], ['title' => 'Click to create new link', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal']) !!}</li>
 
     </ul>
 
