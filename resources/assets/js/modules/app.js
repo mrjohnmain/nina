@@ -128,7 +128,10 @@ window.nina = window.nina || {};
                 for(var i = 1; i <= 3; i++) {
                     var target = target_prefix + '-' + i;
 
-                    if(!$(target).hasClass('show')) {
+                    var normal_target = '#remote-modal-' + i;
+                    var wide_target = '#remote-modal-wide-' + i;
+
+                    if(!$(normal_target).hasClass('show') && !$(wide_target).hasClass('show')) {
                         $(target).attr('href', $(this).attr('href'));
                         $(target).data('full-width', $(this).data('full-width'));
                         $(target).data('sub-modal', $(this).data('sub-modal'));
