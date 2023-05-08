@@ -38,16 +38,19 @@ class ProductController extends Controller
         }
 
         if($product) {
-            if(!$product->is_visible)
-                abort(403);
 
-            $product->flagViewed();
+            if($product->is_visible || ($request->preview && $product->can_preview)) {
 
-            $view = view()->exists('product.show') ? view('product.show') : view('nina::product.show');
+                $product->flagViewed();
 
-            return $view->with('title', $product->name)
-                        ->with('product', $product)
-                        ->with('categories', $product->category_hierarchy);
+                $view = view()->exists('product.show') ? view('product.show') : view('nina::product.show');
+
+                return $view->with('title', $product->name)
+                            ->with('product', $product)
+                            ->with('categories', $product->category_hierarchy);
+            }
+
+            abort(403);
         }
 
         abort(404);
@@ -68,8 +71,10 @@ class ProductController extends Controller
         }
 
         if($product) {
-            if(!$product->is_visible && !$this->active_user->isAdmin())
+
+            if(!$product->is_visible && !$product->can_preview) {
                 abort(403);
+            }
 
             if($image = $product->previewImage()) {
                 return $image;
@@ -94,8 +99,10 @@ class ProductController extends Controller
         }
 
         if($product) {
-            if(!$product->is_visible && !$this->active_user->isAdmin())
+
+            if(!$product->is_visible && !$product->can_preview) {
                 abort(403);
+            }
 
             if($image = $product->largeImage()) {
                 return $image;
@@ -120,8 +127,10 @@ class ProductController extends Controller
         }
 
         if($product) {
-            if(!$product->is_visible && !$this->active_user->isAdmin())
+
+            if(!$product->is_visible && !$product->can_preview) {
                 abort(403);
+            }
 
             if($image = $product->largeImage()) {
                 return $image;
@@ -146,8 +155,10 @@ class ProductController extends Controller
         }
 
         if($product) {
-            if(!$product->is_visible && !$this->active_user->isAdmin())
+
+            if(!$product->is_visible && !$product->can_preview) {
                 abort(403);
+            }
 
             if($image = $product->thumbnailImage()) {
                 return $image;

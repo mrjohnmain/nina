@@ -29,6 +29,8 @@
 
         @if($text = __('nina::' . \Route::currentRouteName()))
 
+            <hr />
+
             <div class="form-text text-muted">
 
                 {!! $text !!}

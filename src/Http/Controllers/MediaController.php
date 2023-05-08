@@ -23,8 +23,9 @@ class MediaController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
         if($media) {
 
-            if(!$media->active && !$this->active_user->isAdmin())
+            if(!$media->is_visible && !$media->can_preview) {
                 abort(403);
+            }
 
             if($image = $media->thumbnailImage()) {
                 return $image;

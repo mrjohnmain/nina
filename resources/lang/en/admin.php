@@ -36,20 +36,20 @@ return [
 
     'information.index' => 'Site Information is fixed single-line text that can be embedded anywhere around the site. It is primarily used for things like straplines, notices, and meta-tag content.',
     'setting.index' => 'Settings are used for configuration values, references, and keys for third-party plugins',
-    'log' => [
-        'index' => 'Logs',
-        'access' => 'Simple visitor tracking logs'
-    ],
 
     'text.index' => 'Site text is used in specific places throughout the site. It can all be edited here.',
     'link.index' => 'Links can be internal or external, and are available for listing across your site.',
 
+    'page.create' => 'Custom pages will be full-screen, with the addition of the main page headers and footers, and will be included in your site navigation',
+    'post.create' => 'Posts are for classic blog-style content',
+    'article.create' => 'Articles are like extended posts, with the ability to add images and downloadable files.',
 
-    'page.full.create' => 'Custom pages will be full-screen, with the addition of the main page headers and footers, and will be included in your site navigation',
-    'post.full.create' => 'Posts are for classic blog-style content',
-    'article.full.create' => 'Articles are like extended posts, with the ability to add images and downloadable files.',
+    'page.edit' => 'Custom pages will be full-screen, with the addition of the main page headers and footers, and will be included in your site navigation',
+    'post.edit' => 'Posts are for classic blog-style content',
+    'article.edit' => 'Articles are like extended posts, with the ability to add images and downloadable files.',
 
-    'page.full.edit' => 'Custom pages will be full-screen, with the addition of the main page headers and footers, and will be included in your site navigation',
-    'post.full.edit' => 'Posts are for classic blog-style content',
-    'article.full.edit' => 'Articles are like extended posts, with the ability to add images and downloadable files.',
+    'log' => [
+        'index' => 'Logs',
+        'access' => 'Simple visitor tracking logs'
+    ],
 ];

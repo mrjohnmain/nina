@@ -15,6 +15,7 @@ class Product extends Base implements Feedable, Collatoral
     use \MrJohnMain\Nina\Traits\Feedable;
     use \MrJohnMain\Nina\Traits\Fileable;
     use \MrJohnMain\Nina\Traits\Viewable;
+    use \MrJohnMain\Nina\Traits\Mediable;
     use \MrJohnMain\Nina\Traits\Imageable;
     use \MrJohnMain\Nina\Traits\Orderable;
     use \MrJohnMain\Nina\Traits\Collatoral;

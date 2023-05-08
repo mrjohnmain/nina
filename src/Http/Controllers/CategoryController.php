@@ -29,8 +29,9 @@ class CategoryController extends Controller
     public function show(Request $request, $id)
     {
         if($category = \Category::find($id)) {
-            if(!$category->active)
+            if(!$category->active) {
                 abort(403);
+            }
 
             $view = view()->exists('category.show') ? view('category.show') : view('nina::category.show');
 

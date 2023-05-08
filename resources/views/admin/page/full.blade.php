@@ -2,6 +2,24 @@
 
 @section('sidebar-actions')
 
+    @if($page->exists)
+
+        <div class="mt-2 form-text text-muted text-right">
+            Last updated on {{ $page->updated_at_date_formatted }}
+        </div>
+
+    @endif
+
+    <div class="form-group text-right">
+
+        {!! link_to_route('admin.page.index', 'Cancel', [], ['class' => 'btn btn-md btn-secondary', 'title' => 'Cancel your edit']) !!}
+
+        {!! Form::submit($page->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
+
+    </div>
+
+    <hr />
+
     <div class="form-group">
 
         <label>Publish Date</label>
@@ -30,24 +48,6 @@
         {!! Form::checkbox('registered', 1, $page->registered, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
     </div>
 
-    <hr />
-
-    <div class="form-group text-right">
-
-        {!! link_to_route('admin.page.index', 'Cancel', [], ['class' => 'btn btn-md btn-secondary', 'title' => 'Cancel your edit']) !!}
-
-        {!! Form::submit($page->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
-
-    </div>
-
-    @if($page->exists)
-
-        <div class="mt-2 form-text text-muted text-right">
-            Last updated on {{ $page->updated_at_date_formatted }}
-        </div>
-
-    @endif
-
 @endsection
 
 @section('prefix')
@@ -69,7 +69,21 @@
 
     <div class="card full-edit-container">
 
-        <div class="card-header">{{ $title }}</div>
+        <div class="card-header">
+
+            @if($page->exists)
+
+                <div class="float-right">
+
+                    {!! link_to_route('page.show', 'View', [$page->reference, 'preview' => true], ['class' => 'btn btn-md btn-secondary', 'target' => '_BLANK', 'title' => 'View This Page']) !!}
+
+                </div>
+
+            @endif
+
+            {{ $title }}
+
+        </div>
 
         <div class="card-body">
 
@@ -107,7 +121,21 @@
 
                 </div>
 
-                @include('nina::admin.media.embed.applied', ['record' => $page])
+                @if(config('nina.media-for-images'))
+
+                    @include('nina::admin.media.embed.applied', ['record' => $page])
+            
+                @else
+
+                    <div class="form-group">
+
+                        <div class="dropzone">
+                            <div class="file-input file-input-image" data-url="{{ route('admin.page.image.store', $page->identifier) }}" data-type="page" data-id="{{ $page->identifier }}" data-existing="{{ $page->exists ? route('admin.page.image.index', $page->id) : '' }}"></div>
+                        </div>
+
+                    </div>
+
+                @endif
 
             </div>
 

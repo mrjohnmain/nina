@@ -634,6 +634,27 @@ window.nina = window.nina || {};
 
             });
 
+            $('.modal').on('click', '.media-name-edit .submit', function(e) {
+
+                var form = $(this).parents('.media-name-edit');
+                var name = form.find('.name').val();
+                var id = form.data('id');
+
+                $.putJSON(form.data('url'), { 'name': name }, function(response) {
+
+                    $('.media-name-' + id).html(name);
+
+                    if(response.success) {
+                        window.nina.notification.successNoticePopup(response.message);
+                    }
+                    else {
+                        window.nina.notification.errorResponse(response);
+                    }
+                });
+
+                return false;
+            });
+
             /*
              * Media embed submit catch
              */

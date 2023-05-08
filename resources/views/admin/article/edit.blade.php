@@ -172,9 +172,17 @@
 
                 <div class="tab-pane fade" id="article-images" role="tabpanel" aria-labelledby="article-image-tab">
 
-                    <div class="dropzone">
-                        <div class="file-input file-input-image" data-url="{{ route('admin.article.image.store', $article->identifier) }}" data-type="article" data-id="{{ $article->identifier }}" data-existing="{{ $article->exists ? route('admin.article.image.index', $article->id) : '' }}"></div>
-                    </div>
+                    @if(config('nina.media-for-images'))
+
+                        @include('nina::admin.media.embed.applied', ['record' => $article])
+                
+                    @else
+
+                        <div class="dropzone">
+                            <div class="file-input file-input-image" data-url="{{ route('admin.article.image.store', $article->identifier) }}" data-type="article" data-id="{{ $article->identifier }}" data-existing="{{ $article->exists ? route('admin.article.image.index', $article->id) : '' }}"></div>
+                        </div>
+
+                    @endif
 
                 </div>
 

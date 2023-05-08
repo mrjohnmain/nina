@@ -5,9 +5,9 @@
         $('.table-media').dataTable({
             'autoWidth': false,
             'processing': true,
-            'pageLength': 25,
-            'dom': '',
-            'lengthMenu': [10, 25, 50, 100],
+            'pageLength': 50,
+            'dom': 'p',
+            'lengthMenu': [],
             'columns': [
                 {
                     'data': 'thumbnail',
@@ -44,7 +44,7 @@
 
                 var thumbnail_element = $('<img />').attr('src', data.thumbnail).attr('alt', data.name + ' Thumbnail').addClass('product-thumbnail').addClass(data.name);
 
-                var name_element = $('<h4 />').append(data.name);
+                var name_element = $('<h4 />').addClass('media-name media-name-' + data.id).append(data.name);
 
                 var thumbnail = $('<div />').addClass('media-thumbnail');
 
@@ -66,7 +66,17 @@
 
 <div class="form-group media-container">
 
-    <label>Media</label>
+    <div class="mb-1 clear">
+
+        <div class="float-right">
+
+            {!! link_to_route('admin.' . $record->type . '.media.index', 'Add / Edit Media', [$record->identifier], ['class' => 'btn btn-sm btn-secondary modal-toggle', 'data-toggle' => 'modal', 'data-wide' => 'true', 'data-full-width' => 'true', 'data-sub-modal' => 'true', 'title' => 'Add / edit media']) !!}
+
+        </div>
+
+        <h4>Media</h4>
+
+    </div>
 
     <div class="table-responsive hidden-container">
 
@@ -95,12 +105,6 @@
     </div>
 
     <div class="table-media-grid grid">
-    </div>
-
-    <div class="text-right mt-1">
-
-        {!! link_to_route('admin.' . $record->type . '.media.index', 'Add / Edit Media', [$record->identifier], ['class' => 'btn btn-sm btn-secondary modal-toggle', 'data-toggle' => 'modal', 'data-wide' => 'true', 'data-full-width' => 'true', 'data-sub-modal' => 'true', 'title' => 'Add / edit media']) !!}
-
     </div>
 
 </div>

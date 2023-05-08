@@ -28,22 +28,27 @@ class PostController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if(is_numeric($id))
+        if(is_numeric($id)) {
             $post = Post::find($id);
-        else
+        }
+        else {
             $post = Post::findByReference($id);
+        }
 
         if($post) {
-            if(!$post->is_visible)
-                abort(403);
 
-            $post->flagViewed();
+            if($post->is_visible || ($request->preview && $post->can_preview)) {
 
-            $view = view()->exists('post.show') ? view('post.show') : view('nina::post.show');
+                $post->flagViewed();
 
-            return $view->with('title', $post->name)
-                        ->with('post', $post)
-                        ->with('categories', $post->category_hierarchy);
+                $view = view()->exists('post.show') ? view('post.show') : view('nina::post.show');
+
+                return $view->with('title', $post->name)
+                            ->with('post', $post)
+                            ->with('categories', $post->category_hierarchy);
+            }
+
+            abort(403);
         }
 
         abort(404);

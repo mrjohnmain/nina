@@ -5,9 +5,9 @@
         $('.table-media-list').dataTable({
             'autoWidth': false,
             'processing': true,
-            'pageLength': 25,
-            'dom': '',
-            'lengthMenu': [10, 25, 50, 100],
+            'pageLength': 50,
+            'dom': 'p',
+            'lengthMenu': [],
             'columns': [
                 {
                     'data': 'thumbnail',
@@ -48,7 +48,7 @@
 
                 var thumbnail_element = $('<img />').attr('src', data.thumbnail).attr('alt', data.name + ' Thumbnail').addClass('product-thumbnail').addClass(data.name);
 
-                var name_element = $('<h4 />').append(data.name);
+                var name_element = $('<h4 />').addClass('media-name media-name-' + data.id).append(data.name);
 
                 var select_element = $('<button />').attr('title', 'Select').data('id', data.id).addClass('btn btn-xs btn-secondary media-thumbnail-select').append($('<i />').addClass('fa fa-check-square')).append($('<i />').addClass('fa fa-square'));
 

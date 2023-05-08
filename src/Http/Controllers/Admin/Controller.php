@@ -236,7 +236,7 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
      * @return boolean
      */
     protected function canEdit(\MrJohnMain\Nina\Models\Base $record) {
-        return true;
+        return $record->can_edit;
     }
 
     /**
@@ -245,6 +245,6 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
      * @return boolean
      */
     protected function canDelete(\MrJohnMain\Nina\Models\Base $record) {
-        return true;
+        return $record->can_delete;
     }
 }

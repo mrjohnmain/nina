@@ -45,6 +45,19 @@ class Image extends Base {
         return $this->morphTo();
     }
 
+    /**
+     * Name attribute
+     * @return string
+     */
+    public function getNameAttribute($value)
+    {
+        if($this->type == 'media' && $this->imageable) {
+            return $this->imageable->name;
+        }
+
+        return $value;
+    }
+
     /*
      * Check if visible
      * @return boolean

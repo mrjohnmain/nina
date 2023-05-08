@@ -15,21 +15,26 @@ class PageController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if(is_numeric($id))
+        if(is_numeric($id)) {
             $page = Page::find($id);
-        else
+        }
+        else {
             $page = Page::findByReference($id);
+        }
 
         if($page) {
-            if(!$page->is_visible)
-                abort(403);
 
-            $page->flagViewed();
+            if($page->is_visible || ($request->preview && $page->can_preview)) {
 
-            $view = view()->exists('page.show') ? view('page.show') : view('nina::page.show');
+                $page->flagViewed();
 
-            return $view->with('title', $page->name)
-                        ->with('page', $page);
+                $view = view()->exists('page.show') ? view('page.show') : view('nina::page.show');
+
+                return $view->with('title', $page->name)
+                            ->with('page', $page);
+            }
+
+            abort(403);
         }
 
         abort(404);

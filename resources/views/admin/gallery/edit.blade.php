@@ -57,7 +57,7 @@
 
                         <label>Content</label>
 
-                        {!! Form::textarea('content', $gallery->content, ['placeholder' => 'Content', 'class' => 'form-control editor']) !!}
+                        {!! Form::textarea('content', $gallery->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal']) !!}
 
                     </div>
 
@@ -76,9 +76,17 @@
 
                 <div class="tab-pane fade" id="gallery-images" role="tabpanel" aria-labelledby="gallery-image-tab">
 
-                    <div class="dropzone">
-                        <div class="file-input file-input-image" data-url="{{ route('admin.gallery.image.store', $gallery->identifier) }}" data-type="gallery" data-id="{{ $gallery->identifier }}" data-existing="{{ $gallery->exists ? route('admin.gallery.image.index', $gallery->id) : '' }}"></div>
-                    </div>
+                    @if(config('nina.media-for-images'))
+
+                        @include('nina::admin.media.embed.applied', ['record' => $gallery])
+                
+                    @else
+
+                        <div class="dropzone">
+                            <div class="file-input file-input-image" data-url="{{ route('admin.gallery.image.store', $gallery->identifier) }}" data-type="gallery" data-id="{{ $gallery->identifier }}" data-existing="{{ $gallery->exists ? route('admin.gallery.image.index', $gallery->id) : '' }}"></div>
+                        </div>
+
+                    @endif
 
                 </div>
 

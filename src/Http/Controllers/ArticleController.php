@@ -28,21 +28,26 @@ class ArticleController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if(is_numeric($id))
+        if(is_numeric($id)) {
             $article = Article::find($id);
-        else
+        }
+        else {
             $article = Article::findByReference($id);
+        }
 
-        if($article && $article->is_visible) {
-            $article->flagViewed();
+        if($article) {
 
-            $view = view()->exists('article.show') ? view('article.show') : view('nina::article.show');
+            if($article->is_visible || ($request->preview && $article->can_preview)) {
 
-            if(!$article->is_visible)
-                abort(403);
-            
-            return $view->with('title', $article->name)
-                        ->with('article', $article);
+                $article->flagViewed();
+
+                $view = view()->exists('article.show') ? view('article.show') : view('nina::article.show');
+                
+                return $view->with('title', $article->name)
+                            ->with('article', $article);
+            }
+
+            abort(403);
         }
 
         abort(404);
@@ -63,8 +68,10 @@ class ArticleController extends Controller
         }
 
         if($article) {
-            if(!$article->is_visible && !$this->active_user->isAdmin())
+
+            if(!$article->is_visible && !$article->can_preview) {
                 abort(403);
+            }
 
             if($image = $article->thumbnailImage()) {
                 return $image;

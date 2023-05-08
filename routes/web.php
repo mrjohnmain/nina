@@ -442,12 +442,17 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('gallery', Admin\GalleryController::class);
                     Route::resource('gallery.image', Admin\Gallery\ImageController::class, ['only' => ['index', 'store']]);
 
+                    Route::get('gallery/{id}/media/data', 'Admin\Gallery\MediaController@data')->name('gallery.media.data');
+                    Route::get('gallery/{id}/media/list', 'Admin\Gallery\MediaController@list')->name('gallery.media.list');
+                    Route::resource('gallery.media', Admin\Gallery\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+
                 });
 
                 Route::group(['middleware' => ['component:media']], function() {
 
                     Route::get('media/list', 'Admin\MediaController@list')->name('media.list');
                     Route::get('media/data', 'Admin\MediaController@data')->name('media.data');
+                    Route::put('media/{id}/name', 'Admin\MediaController@name')->name('media.name');
 
                     Route::resource('media', Admin\MediaController::class);
                     Route::resource('media.image', Admin\Media\ImageController::class, ['only' => ['index', 'store']]);

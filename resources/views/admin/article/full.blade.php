@@ -67,7 +67,21 @@
 
     <div class="card full-edit-container">
 
-        <div class="card-header">{{ $title }}</div>
+        <div class="card-header">
+
+            @if($article->exists)
+
+                <div class="float-right">
+
+                    {!! link_to_route('article.category.index', 'View', [$article->path, 'preview' => true], ['class' => 'btn btn-md btn-secondary', 'target' => '_BLANK', 'title' => 'View This Article']) !!}
+
+                </div>
+
+            @endif
+
+            {{ $title }}
+
+        </div>
 
         <div class="card-body">
 
@@ -178,7 +192,21 @@
 
                         @include('nina::common.parameter', ['record' => $article])
 
-                        @include('nina::admin.media.embed.applied', ['record' => $article])
+                        @if(config('nina.media-for-images'))
+
+                            @include('nina::admin.media.embed.applied', ['record' => $article])
+                    
+                        @else
+
+                            <div class="form-group">
+
+                                <div class="dropzone">
+                                    <div class="file-input file-input-image" data-url="{{ route('admin.article.image.store', $article->identifier) }}" data-type="article" data-id="{{ $article->identifier }}" data-existing="{{ $article->exists ? route('admin.article.image.index', $article->id) : '' }}"></div>
+                                </div>
+
+                            </div>
+
+                        @endif
 
                     </div>
 

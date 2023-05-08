@@ -45,7 +45,7 @@
                 { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
                     var delete_icon = $('<button />').attr('href', '/admin/page/' + data).attr('data-method', 'delete').attr('title', 'Delete this page').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
-                    if(!delete_icon.can_delete) {
+                    if(!full.can_delete) {
                         delete_icon.prop('disabled', true).attr('title', 'This page cannot be deleted');
                     }
 

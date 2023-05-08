@@ -4,6 +4,8 @@ return [
 
     'short-name' => env('APP_SHORT_NAME', env('APP_NAME', 'NINA Site')),
 
+    'media-for-images' => false,
+
     /*
     |--------------------------------------------------------------------------
     | Enabled components

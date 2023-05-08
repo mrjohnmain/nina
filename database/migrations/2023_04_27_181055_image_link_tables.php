@@ -36,6 +36,14 @@ class ImageLinkTables extends Migration
             $table->string('identifier')->nullable()->index();
             $table->string('size')->default('full');
         });
+
+        Schema::create('gallery_media', function ($table) {
+            $table->increments('id');
+            $table->unsignedInteger('gallery_id')->index()->nullable();
+            $table->unsignedInteger('media_id')->index();
+            $table->string('identifier')->nullable()->index();
+            $table->string('size')->default('full');
+        });
     }
 
     /**
@@ -48,5 +56,6 @@ class ImageLinkTables extends Migration
         Schema::drop('post_media');
         Schema::drop('page_media');
         Schema::drop('article_media');
+        Schema::drop('gallery_media');
     }
 }

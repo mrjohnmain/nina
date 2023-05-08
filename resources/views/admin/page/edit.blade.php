@@ -59,7 +59,21 @@
 
         </div>
 
-        @include('nina::admin.media.embed.applied', ['record' => $page])
+        @if(config('nina.media-for-images'))
+
+            @include('nina::admin.media.embed.applied', ['record' => $page])
+
+        @else
+
+            <div class="form-group">
+
+                <div class="dropzone">
+                    <div class="file-input file-input-image" data-url="{{ route('admin.page.image.store', $page->identifier) }}" data-type="page" data-id="{{ $page->identifier }}" data-existing="{{ $page->exists ? route('admin.page.image.index', $page->id) : '' }}"></div>
+                </div>
+
+            </div>
+
+        @endif
 
         @include('nina::common.parameter', ['record' => $page])
 

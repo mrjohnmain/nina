@@ -305,6 +305,7 @@ footer.sticky-footer {
             border: 1px solid $grey-400;
             text-align: center;
             margin-right: 1rem;
+            margin-top: 1rem;
             position: relative;
 
             &.highlight {
@@ -385,6 +386,18 @@ footer.sticky-footer {
             display: block;
 
         }
+
+    }
+
+}
+
+.media-container {
+    
+    .pagination {
+
+        justify-content: center;
+
+        margin-bottom: 1rem;
 
     }
 

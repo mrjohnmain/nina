@@ -64,4 +64,12 @@ trait Ownable {
     public function getCanDeleteAttribute() {
         return \Auth::check() && (\Auth::id() == $this->user_id || \Auth::user()->isSuper());
     }
+
+    /**
+     * Check if can preview
+     * @return boolean
+     */
+    public function getCanPreviewAttribute() {
+        return $this->can_edit;
+    }
 }
