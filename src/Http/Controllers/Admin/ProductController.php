@@ -7,17 +7,6 @@ use MrJohnMain\Nina\Models\Product;
 
 class ProductController extends Controller
 {
-    /**
-     * Get query for datatables selection
-     * @return \Collection
-     */
-    protected function query() {
-        return Product::select('products.*')
-                            ->leftJoin('product_categories', 'product_categories.product_id', '=', 'products.id')
-                            ->leftJoin('categories', 'product_categories.category_id', '=', 'categories.id')
-                            ->groupBy('products.id')
-                            ->get();
-    }
 
     /**
      * Get datatables

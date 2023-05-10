@@ -12,6 +12,7 @@ use MrJohnMain\Nina\Interfaces\Collatoral;
 class Product extends Base implements Feedable, Collatoral
 {
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Ownable;
     use \MrJohnMain\Nina\Traits\Feedable;
     use \MrJohnMain\Nina\Traits\Fileable;
     use \MrJohnMain\Nina\Traits\Viewable;

@@ -112,45 +112,45 @@ class Category extends Base
     /**
      * Hierarchical product relationship
      */
-    public function productsHierarchy($group = true) {
+    public function productsHierarchy($distinct = true) {
         $query = Product::select('products.*')
                             ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
                             ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('products.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
      * Live hierarchical product relationship
      */
-    public function liveProductsHierarchy($group = true) {
+    public function liveProductsHierarchy($distinct = true) {
         $query = Product::live()->select('products.*')
                             ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
                             ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('products.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
      * Visible hierarchical product relationship
      */
-    public function visibleProductsHierarchy($group = true) {
+    public function visibleProductsHierarchy($distinct = true) {
         $query = Product::visible()->select('products.*')
                             ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
                             ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('products.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
      * Unregistered hierarchical product relationship
      */
-    public function unregisteredProductsHierarchy($group = true) {
+    public function unregisteredProductsHierarchy($distinct = true) {
         $query = Product::unregistered()->select('products.*')
                             ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
                             ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('products.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
@@ -191,45 +191,45 @@ class Category extends Base
     /**
      * Hierarchical post relationship
      */
-    public function postsHierarchy($group = true) {
+    public function postsHierarchy($distinct = true) {
         $query = Post::select('posts.*')
                             ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
                             ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('posts.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
      * Live hierarchical post relationship
      */
-    public function livePostsHierarchy($group = true) {
+    public function livePostsHierarchy($distinct = true) {
         $query = Post::live()->select('posts.*')
                             ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
                             ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('posts.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
      * Visible hierarchical post relationship
      */
-    public function visiblePostsHierarchy($group = true) {
+    public function visiblePostsHierarchy($distinct = true) {
         $query = Post::visible()->select('posts.*')
                             ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
                             ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('posts.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
      * Unregistered hierarchical post relationship
      */
-    public function unregisteredPostsHierarchy($group = true) {
+    public function unregisteredPostsHierarchy($distinct = true) {
         $query = Post::unregistered()->select('posts.*')
                             ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
                             ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('posts.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
@@ -263,45 +263,45 @@ class Category extends Base
     /**
      * Hierarchical article relationship
      */
-    public function articlesHierarchy($group = true) {
+    public function articlesHierarchy($distinct = true) {
         $query = Article::select('articles.*')
                             ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
                             ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('articles.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
      * Live hierarchical article relationship
      */
-    public function liveArticlesHierarchy($group = true) {
+    public function liveArticlesHierarchy($distinct = true) {
         $query = Article::live()->select('articles.*')
                             ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
                             ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('articles.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
      * Visible hierarchical article relationship
      */
-    public function visibleArticlesHierarchy($group = true) {
+    public function visibleArticlesHierarchy($distinct = true) {
         $query = Article::visible()->select('articles.*')
                             ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
                             ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('articles.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
      * Unregistered hierarchical article relationship
      */
-    public function unregisteredArticlesHierarchy($group = true) {
+    public function unregisteredArticlesHierarchy($distinct = true) {
         $query = Article::unregistered()->select('articles.*')
                             ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
                             ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-        
-        return $group ? $query->groupBy('articles.id') : $query;
+
+        return $distinct ? $query->distinct() : $query;
     }
 
     /**
