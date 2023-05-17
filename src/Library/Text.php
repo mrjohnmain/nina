@@ -20,10 +20,11 @@ class Text
     /*
      * Find and format for embed
      * @param string $reference Reference
+     * @param boolean [$use_br=true] Include linebreaks
      * @return string
      */
-    public static function embed($reference) {
-        return Util::parse(\MrJohnMain\Nina\Models\Text::textFromReference($reference));
+    public static function embed($reference, $use_br = true) {
+        return Util::parse(\MrJohnMain\Nina\Models\Text::textFromReference($reference), $use_br);
     }
 
     /*

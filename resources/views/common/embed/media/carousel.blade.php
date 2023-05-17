@@ -24,7 +24,7 @@
 
                 <li>
                     <a class="carousel-trigger" data-index="{{ $index }}">
-                        {!! Html::image($media->thumbnail_url, $media->clean_filename, ['class' => '']) !!}
+                        {!! Html::image($media->image->thumbnail_url, $media->name, ['class' => '']) !!}
                     </a>
                 </li>
 
@@ -32,7 +32,7 @@
 
         </ul>
 
-        <div class="modal fade" id="modal-{{ $parent->identifier }}" role="dialog" aria-hidden="true" data-target-index="1">
+        <div class="modal modal-carousel fade" id="modal-{{ $parent->identifier }}" role="dialog" aria-hidden="true" data-target-index="1">
 
             <div class="modal-dialog" role="document">
 

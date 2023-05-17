@@ -19,7 +19,7 @@ class Util {
     /**
      * Parse the indents, formatting and linebreaks within a piece of text
      * @param string $text The text
-     * @param boolean [$use_br=true]
+     * @param boolean [$use_br=true] Include linebreaks
      * @return string
      */
     public static function parse($text, $use_br = true) {
