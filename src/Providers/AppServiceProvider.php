@@ -52,6 +52,7 @@ class AppServiceProvider extends ServiceProvider
         $router->aliasMiddleware('admin', \MrJohnMain\Nina\Http\Middleware\Admin::class);
         $router->aliasMiddleware('super', \MrJohnMain\Nina\Http\Middleware\Super::class);
         $router->aliasMiddleware('log', \MrJohnMain\Nina\Http\Middleware\Log::class);
+        $router->aliasMiddleware('image', \MrJohnMain\Nina\Http\Middleware\Image::class);
 
         if ($this->app->runningInConsole()) {
             $this->commands([

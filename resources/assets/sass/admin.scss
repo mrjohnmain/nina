@@ -292,6 +292,28 @@ footer.sticky-footer {
     }
 }
 
+.sidebar {
+
+    .sidebar-brand {
+
+        padding: 0.5rem;
+
+        .sidebar-brand-icon i {
+
+            font-size: 1.2rem;
+
+        }
+
+        .sidebar-brand-text {
+
+            font-size: 0.8rem;
+
+        }
+
+    }
+
+}
+
 .media-container {
 
     .media-thumbnail-container {

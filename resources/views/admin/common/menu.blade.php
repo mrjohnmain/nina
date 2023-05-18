@@ -4,10 +4,10 @@
 
     <!-- Sidebar - Brand -->
     <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('home') }}">
-        <div class="sidebar-brand-icon rotate-n-15">
+        <span class="sidebar-brand-icon rotate-n-15">
           <i class="fas fa-fw fa-cog"></i>
-        </div>
-        <div class="sidebar-brand-text mx-3">{{ config('nina.short-name', config('app.name')) }}</div>
+        </span>
+        <span class="sidebar-brand-text">{{ config('nina.short-name', config('app.name')) }}</span>
     </a>
 
     <!-- Divider -->

@@ -31,6 +31,8 @@ class ImageObserver
      */
     public function saved(Image $image)
     {
+        $image->caches()->delete();
+
         if($image->hasNewFile()) {
 
             $image->deleteFile();
@@ -57,6 +59,8 @@ class ImageObserver
      */
     public function deleted(Image $image)
     {
+        $image->caches()->delete();
+
         $image->deleteFile();
     }
 }

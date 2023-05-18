@@ -46,6 +46,14 @@ class Image extends Base {
     }
 
     /**
+     * Cache relationship
+     */
+    public function caches()
+    {
+        return $this->hasMany(ImageCache::class);
+    }
+
+    /**
      * Name attribute
      * @return string
      */
@@ -73,5 +81,14 @@ class Image extends Base {
             return $this->imageable->getIsVisibleAttribute(); //Shouldn't need to call it like this...
 
         return \Auth::check() && \Auth::user()->isAdmin();
+    }
+
+    /**
+     * Name attribute
+     * @return string
+     */
+    public function cache($path)
+    {
+        $this->caches()->create(['url' => request()->url(), 'path' => $path]);
     }
 }

@@ -101,8 +101,9 @@ trait Image {
      * @return string
      */
     public function path($archive = false) {
-        if($archive)
+        if($archive) {
             return config('nina.path.image.archive.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename;
+        }
 
         return config('nina.path.image.full.' . $this->type) . DIRECTORY_SEPARATOR . $this->filename;
     }
@@ -132,8 +133,9 @@ trait Image {
      * @return \Image|false
      */
     public function thumbnail() {
-        if($this->hasFile())
+        if($this->hasFile()) {
             return \MrJohnMain\Nina\Library\Image::thumbnail($this);
+        }
 
         return false;
     }
@@ -143,8 +145,9 @@ trait Image {
      * @return \Image|false
      */
     public function preview() {
-        if($this->hasFile())
+        if($this->hasFile()) {
             return \MrJohnMain\Nina\Library\Image::preview($this);
+        }
 
         return false;
     }
@@ -154,8 +157,9 @@ trait Image {
      * @return \Image|false
      */
     public function large() {
-        if($this->hasFile())
+        if($this->hasFile()) {
             return \MrJohnMain\Nina\Library\Image::large($this);
+        }
 
         return false;
     }

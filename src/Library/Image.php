@@ -396,6 +396,8 @@ class Image
      */
     protected function output($path)
     {
+        $this->image->cache($path);
+
         header('Content-Type: image/jpeg');
         header('Content-Length: ' . filesize($path));
         readfile($path);

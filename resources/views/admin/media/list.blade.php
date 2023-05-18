@@ -5,7 +5,6 @@
         $('.table-media').dataTable({
             'autoWidth': false,
             'processing': true,
-            'pageLength': 25,
             'dom': 'p',
             'lengthMenu': [10, 25, 50, 100],
             'columns': [
@@ -86,7 +85,7 @@
 <div class="media-container">
 
     <div class="table-responsive hidden-container">
-        <table class="table table-bordered table-media" data-page-length="10" data-ajax="{{ route('admin.media.data') }}">
+        <table class="table table-bordered table-media" data-page-length="25" data-ajax="{{ route('admin.media.data') }}">
             <thead>
                 <tr>
                     <th class="narrow"></th>
