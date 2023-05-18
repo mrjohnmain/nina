@@ -6,7 +6,7 @@
             'autoWidth': false,
             'processing': true,
             'pageLength': 25,
-            'dom': '',
+            'dom': 'p',
             'lengthMenu': [10, 25, 50, 100],
             'columns': [
                 {
