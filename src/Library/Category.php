@@ -110,10 +110,10 @@ class Category
             if(!in_array($type, ['product', 'post', 'article']))
                 return collect([]);
 
-            return \MrJohnMain\Nina\Models\Category::root()->sequenced()->where($type, true)->get();
+            return \MrJohnMain\Nina\Models\Category::root()->active()->sequenced()->where($type, true)->get();
         }
         else {
-            return \MrJohnMain\Nina\Models\Category::root()->sequenced()->get();
+            return \MrJohnMain\Nina\Models\Category::root()->active()->sequenced()->get();
         }
     }
 
