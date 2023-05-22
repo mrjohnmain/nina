@@ -71,11 +71,19 @@ trait Imageable {
     }
 
     /*
+     * Get the first image
+     * @return \Image|false
+     */
+    public function getImageAttribute() {
+        return $this->images()->first();
+    }
+
+    /*
      * Thumbnail image
      * @return \Image|false
      */
     public function thumbnailImage() {
-        if($image = $this->images()->first()) {
+        if($image = $this->image) {
             return $image->thumbnail();
         }
 
@@ -87,7 +95,7 @@ trait Imageable {
      * @return \Image|false
      */
     public function previewImage() {
-        if($image = $this->images()->first()) {
+        if($image = $this->image) {
             return $image->preview();
         }
 
@@ -99,7 +107,7 @@ trait Imageable {
      * @return \Image|false
      */
     public function largeImage() {
-        if($image = $this->images()->first()) {
+        if($image = $this->image) {
             return $image->large();
         }
 
@@ -111,7 +119,7 @@ trait Imageable {
      * @return \Image|false
      */
     public function fullImage() {
-        if($image = $this->images()->first()) {
+        if($image = $this->image) {
             return $image->full();
         }
 
@@ -123,7 +131,7 @@ trait Imageable {
      * @return string|false
      */
     public function thumbnailUrl() {
-        if($image = $this->images()->first()) {
+        if($image = $this->image) {
             return route($this->type . '.image.thumbnail', [$this->identifier, $image->id]);
         }
 
@@ -134,8 +142,8 @@ trait Imageable {
      * PReview URL
      * @return string|false
      */
-    public function previewlUrl() {
-        if($image = $this->images()->first()) {
+    public function previewUrl() {
+        if($image = $this->image) {
             return route($this->type . '.image.preview', [$this->identifier, $image->id]);
         }
 
@@ -147,7 +155,7 @@ trait Imageable {
      * @return string|false
      */
     public function largeUrl() {
-        if($image = $this->images()->first()) {
+        if($image = $this->image) {
             return route($this->type . '.image.large', [$this->identifier, $image->id]);
         }
 
@@ -159,7 +167,7 @@ trait Imageable {
      * @return string|false
      */
     public function fulllUrl() {
-        if($image = $this->images()->first()) {
+        if($image = $this->image) {
             return route($this->type . '.image.full', [$this->identifier, $image->id]);
         }
 
@@ -171,7 +179,7 @@ trait Imageable {
      * @return array|false
      */
     public function getSizeAttribute() {
-        if($image = $this->images()->first()) {
+        if($image = $this->image) {
             return $image->size;
         }
 
@@ -183,7 +191,7 @@ trait Imageable {
      * @return array|false
      */
     public function getDimensionsAttribute() {
-        if($image = $this->images()->first()) {
+        if($image = $this->image) {
             $image->dimensions;
         }
 
@@ -195,7 +203,7 @@ trait Imageable {
      * @return integer|false
      */
     public function getWidthAttribute() {
-        if($image = $this->images()->first()) {
+        if($image = $this->image) {
             return $image->width;
         }
 
@@ -207,7 +215,7 @@ trait Imageable {
      * @return integer|false
      */
     public function getHeightAttribute() {
-        if($image = $this->images()->first()) {
+        if($image = $this->image) {
             return $image->height;
         }
 

@@ -8,7 +8,7 @@
 
         @include('nina::common.embed.posts', ['categories' => Category::post()])
 
-        @if(config('nina.display.post.listing.date') || config('nina.display.post.listing.category') || $posts->hasMorePages())
+        @if(config('nina.display.post.listing.date') || config('nina.display.post.listing.category') || $posts->hasPages())
 
             <div class="row">
 
@@ -36,7 +36,7 @@
 
                 @endif
 
-                @if($posts->hasMorePages())
+                @if($posts->hasPages())
 
                     <div class="col-md-4 col-sm-12 post-container-navigation">
 

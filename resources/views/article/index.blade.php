@@ -14,7 +14,7 @@
 
         @include('nina::common.embed.articles')
 
-        @if(config('nina.display.article.listing.date') || config('nina.display.article.listing.category') || $articles->hasMorePages())
+        @if(config('nina.display.article.listing.date') || config('nina.display.article.listing.category') || $articles->hasPages())
 
             <div class="row">
 
@@ -42,7 +42,7 @@
 
                 @endif
 
-                @if($articles->hasMorePages())
+                @if($articles->hasPages())
 
                     <div class="col-md-4 col-sm-12 article-container-navigation">
 

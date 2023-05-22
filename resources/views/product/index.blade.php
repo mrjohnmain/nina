@@ -14,7 +14,7 @@
 
         @include('nina::common.embed.products')
 
-        @if(config('nina.display.product.listing.date') || config('nina.display.product.listing.category') || $products->hasMorePages())
+        @if(config('nina.display.product.listing.date') || config('nina.display.product.listing.category') || $products->hasPages())
 
             <div class="row">
 
@@ -42,7 +42,7 @@
 
                 @endif
 
-                @if($products->hasMorePages())
+                @if($products->hasPages())
 
                     <div class="col-md-4 col-sm-12 product-container-navigation">
 
