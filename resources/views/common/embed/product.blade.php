@@ -1,4 +1,5 @@
 <div class="card record-container">
+
     <div class="card-header">
         <h3 class="mb-0 clickable">
             {!! link_to_route('product.category.index', $product->name, [$product->path], ['title' => $product->name]) !!}
@@ -30,6 +31,9 @@
                 @endif
 
             </div>
+
         </div>
+
     </div>
+
 </div>

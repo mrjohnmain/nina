@@ -1,4 +1,5 @@
 <div class="card record-container">
+
     <div class="card-header">
         <h2 class="mb-0 clickable">
             {!! link_to_route('post.category.index', $post->name, [$post->path], ['title' => $post->name]) !!}
@@ -7,6 +8,7 @@
         @include('nina::common.embed.category.inline', ['parent' => $post])
 
     </div>
+
     <div class="card-body">
 
         <div class="row">
@@ -25,11 +27,15 @@
 
                 </div>
 
-                <div class="image-container">
+                @if($media = $post->media()->first())
 
-                    @include('nina::common.embed.media', ['media' => $post->media()->first()])
+                    <div class="image-container">
 
-                </div>
+                        @include('nina::common.embed.media', ['media' => $media])
+
+                    </div>
+
+                @endif
 
                 @include('nina::common.embed.tag.inline', ['parent' => $post])
 

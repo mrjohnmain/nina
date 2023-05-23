@@ -2,21 +2,25 @@
 
 @section('content')
 
-    <div class="article-listing-container">
+    <div class="collatoral-listing-container article-listing-container">
 
         @if($base_category ?? false)
 
-            <h1>{{ $base_category->name }}</h1>
+            <div class="collatoral-listing-header article-listing-header">
+
+                <h1>{{ $base_category->name }}</h1>
+
+                @include('nina::common.embed.category.navigation', ['type' => 'article', 'show_home' => true])
+
+            </div>
 
         @endif
-
-        @include('nina::common.embed.category.navigation', ['type' => 'article', 'show_home' => true])
 
         @include('nina::common.embed.articles')
 
         @if(config('nina.display.article.listing.date') || config('nina.display.article.listing.category') || $articles->hasPages())
 
-            <div class="row">
+            <div class="row collatoral-listing-metadata article-listing-metadata">
 
                 @if(config('nina.display.article.listing.date'))
 

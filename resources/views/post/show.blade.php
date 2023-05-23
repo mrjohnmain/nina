@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="post-show-container">
+<div class="collatoral-show-container post-show-container">
 
     <div class="card">
 

@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="product-show-container">
+<div class="collatoral-show-container product-show-container">
 
     @include('nina::common.embed.category.navigation', ['type' => 'product', 'show_home' => true])
 
