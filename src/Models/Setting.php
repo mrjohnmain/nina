@@ -8,6 +8,8 @@ namespace MrJohnMain\Nina\Models;
  */
 class Setting extends Base {
 
+    use \MrJohnMain\Nina\Traits\Super;
+
     /*
      * Check if text input
      * @return boolean

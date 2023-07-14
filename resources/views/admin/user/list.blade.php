@@ -1,7 +1,50 @@
-{? $users = \MrJohnMain\Nina\Models\User::orderBy($default_sort_column, $default_sort_direction)->get() ?}
+<script>
+
+    $(function() {
+
+        $('.table-user').dataTable({
+            'autoWidth': false,
+            'processing': true,
+            'serverSide': true,
+            'stateSave': true,
+            'columns': [
+                { 'data': 'name' },
+                { 'data': 'email' },
+                { 'data': 'text_level' },
+                {
+                    'data': 'active',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
+
+                        return data ? '1' : '';
+                    }
+                },
+                { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
+                    var icon = $('<button />').attr('href', '/admin/user/' + data).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
+
+                    if(!full.can_delete) {
+                        icon.prop('disabled', true).attr('title', 'This user cannot be deleted');
+                    }
+
+                    return icon[0].outerHTML;
+                }}
+            ],
+            'createdRow': function( row, data, index ) {
+                if(data.can_edit) {
+                    $(row).attr('data-toggle', 'modal').attr('href', '/admin/user/' + data.id + '/edit').addClass('clickable modal-toggle').attr('title', 'Click to edit');
+                }
+            }
+        });
+
+    });
+
+</script>
 
 <div class="table-responsive">
-    <table class="table table-bordered admin-table">
+    <table class="table table-bordered table-user" data-page-length="10" data-ajax="{{ route('admin.user.data') }}">
 
         <thead>
             <tr>
@@ -12,39 +55,6 @@
                 <th class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
-
-        @foreach($users as $user_record)
-
-            @if($user_record->level <= $user->level)
-
-                <tr class="record-container" href="{{ route('admin.user.edit', [$user_record->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" title="Edit User" data-type="user" data-load=".user-list">
-
-            @else
-
-                <tr>
-
-            @endif
-
-                <td>{{ $user_record->name }}</td>
-                <td>{{ $user_record->email }}</td>
-                <td>{{ $user_record->text_level }}</td>
-
-                <td class="center" data-order="{{ $user_record->active ? 1 : '' }}"><i class="far fa-{{ $user_record->active ? 'check-' : '' }}square" title="{{ $user_record->active ? 'Active' : 'Inactive' }}"></i></td>
-
-                <td class="narrow">
-
-                    @if($user_record->level <= $user->level)
-
-                        <a href="{{ route('admin.user.destroy', [$user_record->id]) }}" class="delete btn btn-xs btn-danger" title="Delete User" data-type="user" data-load=".user-list">
-                            <i class="fa fa-trash"></i>
-                        </a>
-
-                    @endif
-
-                </td>
-            </tr>
-
-        @endforeach
 
         <tfoot>
             <tr>
