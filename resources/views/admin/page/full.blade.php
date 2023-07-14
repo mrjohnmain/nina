@@ -52,7 +52,7 @@
 
 @section('prefix')
 
-    {!! Form::open(['route' => $page->exists ? ['admin.page.update', $page->id] : ['admin.page.store'], 'method' => ($page->exists ? 'put' : 'post'), 'class' => 'page-update']) !!}
+    {!! Form::open(['route' => $page->exists ? ['admin.page.update', $page->id] : ['admin.page.store'], 'method' => ($page->exists ? 'put' : 'post'), 'class' => 'page-update full-screen-edit']) !!}
 
     {!! Form::hidden('id', $page->id, ['class' => 'id']) !!}
     {!! Form::hidden('identifier', $page->identifier, ['class' => 'identifier']) !!}

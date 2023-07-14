@@ -16,7 +16,7 @@
 
     <label>
         Uploaded:
-        <strong>{{ $media->created_at_date_parsed }}</strong>
+        <strong>{{ $media->created_at_date_formatted }}</strong>
     </label>
 
     <label>

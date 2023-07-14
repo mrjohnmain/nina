@@ -12,6 +12,7 @@ class Page extends Base implements Collatoral
 {
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Ownable;
+    use \MrJohnMain\Nina\Traits\Mediable;
     use \MrJohnMain\Nina\Traits\Viewable;
     use \MrJohnMain\Nina\Traits\Collatoral;
     use \MrJohnMain\Nina\Traits\Contentable;

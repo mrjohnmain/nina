@@ -771,6 +771,14 @@ window.nina = window.nina || {};
                 }
             });
 
+            /*
+             * Submit catch
+             */
+            $(document).on('submit', '.full-screen-edit', function() {
+                window.nina.notification.dirty = false;
+                return true;
+            });
+
             $(document).on('submit', '.core-search', function(e) {
                 
                 $.ajax({
