@@ -2,7 +2,7 @@
 
 namespace MrJohnMain\Nina\Extensions;
 
-class FormBuilder extends \Collective\Html\FormBuilder
+class FormBuilder extends \MrJohnMain\Html\FormBuilder
 {
     public function selectRangeWithInterval($name, $start, $end, $interval, $default = null, $attributes = [])
     {
