@@ -29,7 +29,7 @@
         "laravel/tinker": "^2.8",
         "laravel/ui": "^4.2",
         "mrjohnmain/tools": "^2.0",
-        "mrjohnmain/html": "^1.0",
+        "mrjohnmain/html": "1.0.0",
         "pda/pheanstalk": "^4.0",
         "spatie/browsershot": "^3.52",
         "spatie/laravel-cookie-consent": "^3.2",
