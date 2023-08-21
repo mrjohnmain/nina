@@ -34,7 +34,6 @@
         "spatie/browsershot": "^3.52",
         "spatie/laravel-cookie-consent": "^3.2",
         "spatie/laravel-feed": "^4.1",
-        "spatie/laravel-html": "^3.2",
         "spatie/laravel-sitemap": "^6.3",
         "yajra/laravel-datatables-oracle": "^10.6",
         "yajra/laravel-disqus": "^1.2"
@@ -53,16 +52,8 @@
             "url":  "https://github.com/mrjohnmain/tools.git"
         },
         {
-            "type": "package",
-            "package": {
-                "name": "mrjohnmain/html",
-                "version": "1.0.0",
-                "source": {
-                    "url": "https://github.com/mrjohnmain/html.git",
-                    "type": "git",
-                    "reference": "tags/1.0.0"
-                }
-            }
+            "type": "git",
+            "url":  "https://github.com/mrjohnmain/html.git"
         }
     ],
     "config": {
