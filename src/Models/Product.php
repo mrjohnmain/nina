@@ -29,7 +29,7 @@ class Product extends Base implements Feedable, Collatoral
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
-    protected $dates = ['published_at', 'created_at', 'updated_at'];
+    protected $casts = ['published_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
 
     /**
      * Scope a query to sort by views

@@ -20,7 +20,7 @@ class Help extends Base
      */
     protected $table = 'help';
 
-    protected $dates = ['completed_at', 'created_at', 'updated_at'];
+    protected $casts = ['completed_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
 
     /*
      * Responder relationship

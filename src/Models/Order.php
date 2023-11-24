@@ -11,7 +11,7 @@ class Order extends Base
     use \MrJohnMain\Nina\Traits\Ownable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
-    protected $dates = ['shipped_at', 'charged_at', 'cancelled_at'];
+    protected $casts = ['shipped_at' => 'datetime', 'charged_at' => 'datetime', 'cancelled_at' => 'datetime'];
 
     /*
      * Payment relationship

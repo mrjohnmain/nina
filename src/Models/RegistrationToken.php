@@ -14,7 +14,7 @@ class RegistrationToken extends Base
     use \Illuminate\Notifications\Notifiable;
     use \MrJohnMain\Nina\Traits\Categorisable;
 
-    protected $dates = ['sent_at', 'expires_at', 'used_at'];
+    protected $casts = ['sent_at' => 'datetime', 'expires_at' => 'datetime', 'used_at' => 'datetime'];
 
     /**
      * Scope a query to only include expired records.

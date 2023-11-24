@@ -14,7 +14,7 @@ class Appointment extends Base
     use \MrJohnMain\Nina\Traits\Contentable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
-    protected $dates = ['start_at', 'end_at', 'created_at', 'updated_at'];
+    protected $casts = ['start_at' => 'datetime', 'end_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
 
     /*
      * Calendar relationship

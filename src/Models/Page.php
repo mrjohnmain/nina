@@ -23,7 +23,7 @@ class Page extends Base implements Collatoral
     use \MrJohnMain\Nina\Traits\Imageable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
-    protected $dates = ['published_at', 'created_at', 'updated_at'];
+    protected $casts = ['published_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
 
     /*
      * Cache
