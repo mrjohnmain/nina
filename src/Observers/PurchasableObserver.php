@@ -2,7 +2,7 @@
 
 namespace MrJohnMain\Nina\Observers;
 
-use MrJohnMain\Nina\Models\Product;
+use MrJohnMain\Nina\Models\Base;
 
 /**
  * @package NINA
@@ -16,7 +16,7 @@ class PurchasableObserver
      * @param  \MrJohnMain\Nina\Models\Base  $record
      * @return void
      */
-    public function saved(Product $record)
+    public function saved(Base $record)
     {
         $record->savePurchaseUrls(request());
     }

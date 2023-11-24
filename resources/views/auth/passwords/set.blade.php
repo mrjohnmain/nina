@@ -1,4 +1,4 @@
-@extends(view()->exists('layouts.app') ? 'layouts.app' : 'nina::layouts.app')
+@extends(view()->exists('layouts.app') ? 'layouts.app' : 'nina::layouts.app', ['body_class' => 'auth'])
 
 @section('content')
 

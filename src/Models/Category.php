@@ -9,6 +9,7 @@ namespace MrJohnMain\Nina\Models;
 class Category extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Editable;
     use \MrJohnMain\Nina\Traits\Orderable;
     use \MrJohnMain\Nina\Traits\Sequenced;
     use \MrJohnMain\Nina\Traits\Contentable;

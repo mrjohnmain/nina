@@ -1,0 +1,3 @@
+[submodule "nina-config"]
+	path = nina-config
+	url = git@bitbucket.org:mrjohnmain/nina-config.git

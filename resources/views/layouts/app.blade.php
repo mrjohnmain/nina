@@ -24,7 +24,7 @@
     @yield('assets')
 
 </head>
-<body>
+<body class="{{ $body_class ?? '' }}">
     <div id="app">
 
         @include('nina::common.menu')

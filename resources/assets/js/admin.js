@@ -411,7 +411,7 @@ window.nina = window.nina || {};
             /*
              * Add category
              */
-            $('.modal').on('click', '.category-add', function () {
+            $('form').on('click', '.category-add', function () {
                 $.get($(this).data('url'), function(response) {
                     $('.category-list').append(response);
                     window.nina.admin.observe();
@@ -424,7 +424,7 @@ window.nina = window.nina || {};
             /*
              * Delete category
              */
-            $('.modal').on('click', '.category-delete', function () {
+            $('form').on('click', '.category-delete', function () {
                 window.nina.notification.confirmCallback('Are you sure you wish to remove this category?', ()=> {
                     $(this).parents('.category-select-container').remove();
                 });
@@ -433,7 +433,7 @@ window.nina = window.nina || {};
             /*
              * Add tag
              */
-            $('.modal').on('click', '.tag-add', function () {
+            $('form').on('click', '.tag-add', function () {
                 $.get($(this).data('url'), function(response) {
                     $('.tag-list').append(response);
                     window.nina.notification.dirty = true;

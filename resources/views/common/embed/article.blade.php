@@ -1,29 +1,25 @@
-@foreach($articles as $article)
+<div class="article-list-container">
 
-    <div class="article-list-container">
+    <div class="card">
 
-        <div class="card">
+        <div class="card-header">
 
-            <div class="card-header">
+            <div class="float-right small">
 
-                <div class="float-right small">
-
-                    @include('nina::common.embed.category.navigation', ['type' => 'article', 'categories' => $article->category_hierarchy])
-
-                </div>
-
-                {!! link_to($article->category_url, $article->name) !!}
+                @include('nina::common.embed.category.navigation', ['type' => 'article', 'categories' => $article->category_hierarchy])
 
             </div>
 
-            <div class="card-body">
+            {!! link_to($article->category_url, $article->name) !!}
 
-                {!! $article->abstract_parsed !!}
+        </div>
 
-            </div>
+        <div class="card-body">
+
+            {!! $article->abstract_parsed !!}
 
         </div>
 
     </div>
 
-@endforeach
+</div>
