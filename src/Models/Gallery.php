@@ -28,11 +28,4 @@ class Gallery extends Base
     {
         return $this->active || \Auth::user()->isAuthor();
     }
-
-    /*
-     * Media relationship
-     */
-    public function media() {
-        return $this->belongsToMany(Media::class, 'gallery_media')->withPivot(['identifier', 'size']);
-    }
 }

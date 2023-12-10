@@ -90,6 +90,8 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\TaggableObserver::class);
 
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
+        \MrJohnMain\Nina\Models\Faq::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
+        \MrJohnMain\Nina\Models\Form::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
         \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
 
@@ -106,6 +108,8 @@ class AppServiceProvider extends ServiceProvider
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
 
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
+        \MrJohnMain\Nina\Models\Faq::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
+        \MrJohnMain\Nina\Models\Form::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
         \MrJohnMain\Nina\Models\Gallery::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
         \MrJohnMain\Nina\Models\Media::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
         \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);

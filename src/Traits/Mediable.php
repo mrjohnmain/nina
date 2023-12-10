@@ -9,6 +9,13 @@ namespace MrJohnMain\Nina\Traits;
 trait Mediable {
 
     /*
+     * Media relationship
+     */
+    public function media() {
+        return $this->belongsToMany(\MrJohnMain\Nina\Models\Media::class, $this->type . '_media')->withPivot(['identifier', 'size']);
+    }
+
+    /*
      * Get media
      * @return \Collection
      */

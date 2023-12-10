@@ -31,11 +31,4 @@ class Page extends Base implements Collatoral
     public function cache() {
         $this->update(['registered_only' => $this->registered]);
     }
-
-    /*
-     * Media relationship
-     */
-    public function media() {
-        return $this->belongsToMany(Media::class, 'page_media')->withPivot(['identifier', 'size']);
-    }
 }

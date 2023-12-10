@@ -38,13 +38,6 @@ class Article extends Base implements Feedable, Collatoral
     }
 
     /*
-     * Media relationship
-     */
-    public function media() {
-        return $this->belongsToMany(Media::class, 'article_media')->withPivot(['identifier', 'size']);
-    }
-
-    /*
      * Tag relationship
      */
     public function tags() {
