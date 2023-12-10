@@ -41,7 +41,7 @@
                     <div class="form-group">
 
                         <div class="dropzone">
-                            <div class="file-input file-input" data-url="{{ route('admin.media.image.store', $record->identifier) }}" data-id="{{ $record->identifier }}" data-type="media" data-single="false"></div>
+                            <div class="file-input file-input-image" data-url="{{ route('admin.media.image.store', $record->identifier) }}" data-id="{{ $record->identifier }}" data-type="media" data-single="false"></div>
                         </div>
 
                     </div>
