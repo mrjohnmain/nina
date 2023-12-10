@@ -25,9 +25,21 @@
 
             <label>Content</label>
 
-            {!! Form::textarea('content', $faq->content, ['placeholder' => 'Content', 'class' => 'form-control', 'rows' => 6, 'cols' => null]) !!}
+            {!! Form::textarea('content', $faq->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.faq.image.media', $faq->identifier)]) !!}
 
         </div>
+
+        @if(config('nina.media-for-images'))
+
+            @include('nina::admin.media.embed.applied', ['record' => $faq])
+    
+        @else
+
+            <div class="dropzone">
+                <div class="file-input file-input-image" data-url="{{ route('admin.faq.image.store', $faq->identifier) }}" data-type="faq" data-id="{{ $faq->identifier }}" data-existing="{{ $faq->exists ? route('admin.faq.image.index', $faq->id) : '' }}"></div>
+            </div>
+
+        @endif
 
         <div class="form-group right">
             <label>

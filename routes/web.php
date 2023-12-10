@@ -433,6 +433,14 @@ Route::group(['middleware' => ['web']], function() {
 
                 Route::group(['middleware' => ['component:faq']], function() {
 
+                    Route::get('faq/{id}/image/media', 'Admin\Faq\ImageController@media')->name('faq.image.media');
+                    Route::post('faq/{id}/image/media', 'Admin\Faq\ImageController@storeMedia')->name('faq.image.media');
+                    Route::resource('faq.image', Admin\Page\ImageController::class, ['only' => ['index', 'show', 'store']]);
+
+                    Route::get('faq/{id}/media/data', 'Admin\Faq\MediaController@data')->name('faq.media.data');
+                    Route::get('page/{id}/media/list', 'Admin\Faq\MediaController@list')->name('faq.media.list');
+                    Route::resource('faq.media', Admin\Faq\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+
                     Route::get('faq/list', 'Admin\FaqController@list')->name('faq.list');
                     Route::get('faq/data', 'Admin\FaqController@data')->name('faq.data');
                     Route::post('faq/sort', 'Admin\FaqController@doSort')->name('faq.sort');
