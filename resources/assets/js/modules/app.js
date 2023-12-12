@@ -123,6 +123,11 @@ window.nina = window.nina || {};
                 e.preventDefault();
                 e.stopPropagation();
 
+                if($(this).hasClass('modal-inhibit')) {
+                    $(this).removeClass('modal-inhibit');
+                    return false;
+                }
+
                 var target_prefix = $(this).data('wide') ? '#remote-modal-wide' : '#remote-modal';
 
                 for(var i = 1; i <= 3; i++) {
@@ -222,6 +227,16 @@ window.nina = window.nina || {};
                 else {
                     dialog.addClass('full-width');
                     dialog.find('.full-width-toggle').html('&gt;&lt;');
+                }
+            });
+
+            /*
+             * Handles main form submission
+             */
+            $('body').on('submit', '.nina-form', function() {
+                if($(this)[0].checkValidity()) {
+                    window.nina.notification.dirty = false;
+                    window.nina.notification.is_clicked = false;
                 }
             });
 

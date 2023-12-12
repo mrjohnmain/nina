@@ -50,7 +50,7 @@
 
 @section('prefix')
 
-    {!! Form::open(['route' => $article->exists ? ['admin.article.update', $article->id] : ['admin.article.store'], 'method' => ($article->exists ? 'put' : 'post'), 'class' => 'article-update']) !!}
+    {!! Form::open(['route' => $article->exists ? ['admin.article.update', $article->id] : ['admin.article.store'], 'method' => ($article->exists ? 'put' : 'post'), 'class' => 'article-update nina-form']) !!}
 
     {!! Form::hidden('id', $article->id, ['class' => 'id']) !!}
     {!! Form::hidden('identifier', $article->identifier, ['class' => 'identifier']) !!}

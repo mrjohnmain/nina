@@ -134,14 +134,24 @@ window.nina = window.nina || {};
             });
 
             $('.sortable').sortable({
+                start: function (event, ui) {
+                    $(ui.item).addClass('modal-inhibit');
+
+                },
                 update: function (event, ui) {
 
                     var data = $(this).sortable('serialize');
+
                     $.ajax({
                         data: data,
                         type: 'POST',
-                        url: $(this).data('url')
+                        url: $(this).data('url'),
+                        success: function() {
+                            $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
+                        }
                     });
+
+                    return false;
                 }
             });
         },

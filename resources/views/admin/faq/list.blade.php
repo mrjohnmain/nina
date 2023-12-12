@@ -6,12 +6,13 @@
             'autoWidth': false,
             'processing': true,
             'serverSide': true,
-            'stateSave': true,
             'columns': [
-                { 'data': 'name' },
+                { 'data': 'sequence', 'visible': false },
+                { 'data': 'name', 'sortable': false },
                 {
                     'data': 'active',
                     'type': 'icon',
+                    'sortable': false,
                     'render': function(data, type, full) {
                         if(type == 'display') {
                             return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
@@ -31,6 +32,8 @@
                 }}
             ],
             'createdRow': function( row, data, index ) {
+                $(row).addClass('sortable-element').attr('id', 'faq_id_' + data.id);
+
                 if(data.can_edit) {
                     $(row).attr('data-toggle', 'modal').attr('href', '/admin/faq/' + data.id + '/edit').addClass('clickable modal-toggle').attr('title', 'Click to edit');
                 }
@@ -45,6 +48,7 @@
     <table class="table table-bordered table-faq" data-page-length="10" data-ajax="{{ route('admin.faq.data') }}">
         <thead>
             <tr>
+                <th></th>
                 <th>Name</th>
                 <th class="narrow">Active</th>
                 <th class="narrow" data-orderable="false"></th>
@@ -52,12 +56,13 @@
         </thead>
         <tfoot>
             <tr>
+                <th></th>
                 <th>Name</th>
                 <th>Active</th>
                 <th></th>
             </tr>
         </tfoot>
-        <tbody>
+        <tbody class="sortable" data-url="{{ route('admin.faq.sort') }}">
 
         </tbody>
     </table>
