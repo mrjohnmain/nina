@@ -20,4 +20,14 @@ class Information
 
         return $default;
     }
+
+    /*
+     * Find and format for embed
+     * @param string $reference Reference
+     * @param boolean [$use_br=true] Include linebreaks
+     * @return string
+     */
+    public static function embed($reference, $use_br = true) {
+        return Util::parse(self::get($reference), $use_br);
+    }
 }

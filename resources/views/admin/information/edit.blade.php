@@ -33,7 +33,7 @@
 
             <label>Content</label>
 
-            {!! Form::text('content', $information->content, ['placeholder' => 'Content', 'class' => 'form-control']) !!}
+            {!! Form::textarea('content', $information->content, ['placeholder' => 'Content', 'class' => 'form-control', 'rows' => 1, 'cols' => null]) !!}
 
         </div>
 
