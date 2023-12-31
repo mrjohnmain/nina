@@ -785,8 +785,14 @@ window.nina = window.nina || {};
              * Submit catch
              */
             $(document).on('submit', '.full-screen-edit', function() {
-                window.nina.notification.dirty = false;
-                return true;
+
+                if($(this)[0].checkValidity()) {
+                    window.nina.notification.dirty = false;
+                    window.nina.notification.is_clicked = false;
+                    return true;
+                }
+
+                return false;
             });
 
             $(document).on('submit', '.core-search', function(e) {

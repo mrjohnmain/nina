@@ -10,7 +10,7 @@
 
                 <div class="card-body">
 
-                    {!! Form::open(['route' => ['login'], 'method' => 'POST', 'class' => 'login']) !!}
+                    {!! Form::open(['route' => ['login'], 'method' => 'POST', 'class' => 'login auth']) !!}
 
                         @csrf
 
@@ -56,9 +56,8 @@
 
                         <div class="form-group row mb-0">
                             <div class="col-md-8 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Login') }}
-                                </button>
+                                
+                                {!! Form::submit(__('Login'), ['class' => 'btn btn-primary']) !!}
 
                                 @if (\Route::has('password.request'))
                                     <a class="btn btn-primary" href="{{ route('password.request') }}">

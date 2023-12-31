@@ -4,7 +4,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
 
-                {!! Form::open(['route' => ['ajax.login'], 'method' => 'post', 'class' => 'login ajax-form']) !!}
+                {!! Form::open(['route' => ['ajax.login'], 'method' => 'post', 'class' => 'login ajax-form auth']) !!}
                     {!! Form::hidden('user_id', \Auth::id()) !!}
 
                     <div class="modal-header">

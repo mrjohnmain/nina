@@ -11,7 +11,7 @@
                 <div class="card-body">
                     {{ __('Please confirm your password before continuing.') }}
 
-                    {!! Form::open(['route' => ['password.confirm'], 'method' => 'POST', 'class' => 'password-confirm']) !!}
+                    {!! Form::open(['route' => ['password.confirm'], 'method' => 'POST', 'class' => 'password-confirm auth']) !!}
 
                         @csrf
 
@@ -31,9 +31,7 @@
 
                         <div class="form-group row mb-0">
                             <div class="col-md-8 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Confirm Password') }}
-                                </button>
+                                {!! Form::submit(__('Confirm Password'), ['class' => 'btn btn-primary']) !!}
 
                                 @if (Route::has('password.request'))
                                     <a class="btn btn-link" href="{{ route('password.request') }}">

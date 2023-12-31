@@ -10,7 +10,7 @@
 
                 <div class="card-body">
 
-                    {!! Form::open(['route' => ['register'], 'method' => 'POST', 'class' => 'register']) !!}
+                    {!! Form::open(['route' => ['register'], 'method' => 'POST', 'class' => 'register auth']) !!}
 
                         @csrf
 
@@ -102,9 +102,7 @@
 
                         <div class="form-group row mb-0">
                             <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Register') }}
-                                </button>
+                                {!! Form::submit(__('Register'), ['class' => 'btn btn-primary']) !!}
                             </div>
                         </div>
 

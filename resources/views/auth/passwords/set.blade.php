@@ -10,7 +10,7 @@
 
                 <div class="card-body">
 
-                    {!! Form::open(['route' => ['password.do-set', $user->id], 'method' => 'POST', 'class' => 'password-set']) !!}
+                    {!! Form::open(['route' => ['password.do-set', $user->id], 'method' => 'POST', 'class' => 'password-set auth']) !!}
 
                         @csrf
 
@@ -52,9 +52,7 @@
 
                         <div class="form-group row mb-0">
                             <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Reset Password') }}
-                                </button>
+                                {!! Form::submit(__('Reset Password'), ['class' => 'btn btn-primary']) !!}
                             </div>
                         </div>
 

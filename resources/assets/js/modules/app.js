@@ -75,7 +75,11 @@ window.nina = window.nina || {};
             });
 
             $(document).on('keydown', 'form', function(event) {
-                return event.keyCode != 13 || event.target.localName == 'textarea';
+                if($(this).hasClass('auth')) {
+                    return true;
+                }
+
+                return event.keyCode != 13 || event.target.localName == 'textarea' || !(event.target.localName == 'input' && $(event.target).attr('type') == 'text');
             });
 
             /*

@@ -84,7 +84,7 @@
 
 @section('prefix')
 
-    {!! Form::open(['route' => $post->exists ? ['admin.post.update', $post->id] : ['admin.post.store'], 'method' => ($post->exists ? 'put' : 'post'), 'class' => 'post-update', 'data-load' => '.post-list']) !!}
+    {!! Form::open(['route' => $post->exists ? ['admin.post.update', $post->id] : ['admin.post.store'], 'method' => ($post->exists ? 'put' : 'post'), 'class' => 'post-update full-screen-edit', 'data-load' => '.post-list']) !!}
 
         {!! Form::hidden('id', $post->id, ['class' => 'id']) !!}
         {!! Form::hidden('identifier', $post->identifier, ['class' => 'identifier']) !!}
