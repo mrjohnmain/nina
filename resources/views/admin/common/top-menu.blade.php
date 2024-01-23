@@ -1,6 +1,6 @@
 
 <!-- Topbar -->
-<nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+<nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 p-3 static-top shadow">
 
     <!-- Sidebar Toggle (Topbar) -->
     <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
@@ -34,7 +34,7 @@
             </a>
 
             <!-- Dropdown - Messages -->
-            <div class="dropdown-menu dropdown-menu-right p-3 shadow animated--grow-in" aria-labelledby="searchDropdown">
+            <div class="dropdown-menu dropdown-menu-end p-3 shadow animated--grow-in" aria-labelledby="searchDropdown">
 
                 {!! Form::open(['route' => ['admin.search.index'], 'method' => 'get', 'class' => 'd-none d-sm-inline-block  mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search']) !!}
 
@@ -66,7 +66,7 @@
                     <span class="badge badge-danger badge-counter">{{ \MrJohnMain\Nina\Models\Order::new()->count() }}</span>
                 </a>
                 <!-- Dropdown - Orders -->
-                <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="new-order">
+                <div class="dropdown-list dropdown-menu dropdown-menu-end shadow animated--grow-in" aria-labelledby="new-order">
                     <label class="dropdown-header">
                         New Orders
                     </label>
@@ -105,7 +105,7 @@
                 </a>
 
                 <!-- Dropdown - Help -->
-                <div class="dropdown-list dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="open-help">
+                <div class="dropdown-list dropdown-menu dropdown-menu-end shadow animated--grow-in" aria-labelledby="open-help">
                     <label class="dropdown-header">
                         Help Requests
                     </label>
@@ -141,7 +141,7 @@
                 <i class="far fa-user fa-fw"></i>
             </a>
             <!-- Dropdown - User Information -->
-            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="user-dropdown">
+            <div class="dropdown-menu dropdown-menu-end shadow animated--grow-in" aria-labelledby="user-dropdown">
                 <a class="dropdown-item modal-toggle" data-toggle="modal" href="{{ route('user.edit') }}" title="{{ __('tooltip.menu.profile') }}">
                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                     {{ __('Profile') }}

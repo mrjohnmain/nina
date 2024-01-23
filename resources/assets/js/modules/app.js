@@ -6,8 +6,8 @@ require('bootstrap4-toggle');
 require('jquery-ui-sortable-npm');
 require('chosen-js');
 require('datatables.net');
-require('datatables.net-bs4');
-require('datatables.net-responsive-bs4');
+require('datatables.net-bs5');
+require('datatables.net-responsive-bs5');
 require('datatables.net-plugins/sorting/natural');
 
 import moment from 'moment';
@@ -192,7 +192,7 @@ window.nina = window.nina || {};
                     window.nina.notification.dirty = false;
                 }
 
-                $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
+                $('input[type=checkbox][data-bs-toggle=toggle]').bootstrapToggle();
 
                 $('.tab-auto a:first').tab('show');
 

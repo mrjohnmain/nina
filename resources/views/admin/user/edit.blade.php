@@ -17,10 +17,10 @@
 
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
-                    <a class="nav-link active" href="#user-detail" id="user-detail-tab" data-toggle="tab" aria-controls="user-detail" aria-selected="true">Details</a>
+                    <a class="nav-link active" data-bs-target="#user-detail" id="user-detail-tab" data-bs-toggle="tab" aria-controls="user-detail" aria-selected="true">Details</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#user-category" id="user-category-tab" data-toggle="tab" aria-controls="user-category" aria-selected="true">Categories</a>
+                    <a class="nav-link" data-bs-target="#user-category" id="user-category-tab" data-bs-toggle="tab" aria-controls="user-category" aria-selected="true">Categories</a>
                 </li>
             </ul>
 
@@ -78,7 +78,7 @@
 
                         </div>
 
-                        <div class="text-right mt-3 mb-3">
+                        <div class="text-end mt-3 mb-3">
                             <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user->id }}" aria-expanded="true" aria-controls="password-{{ $user->id }}">
                                 <i class="fa fa-key"></i>
                                 Change Password
@@ -103,7 +103,7 @@
 
                     </div>
 
-                    <div class="text-right form-group">
+                    <div class="text-end form-group">
 
                         <label class="strong">Admin Level</label>
 
@@ -143,7 +143,7 @@
 
                     <div class="mt-3 clear-container">
 
-                        <div class="float-right form-group">
+                        <div class="float-end form-group">
                             <label>
                                 {!! Form::hidden('active', 0) !!}
                                 {!! Form::checkbox('active', 1, $user->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive', 'autocomplete' => 'off']) !!}
@@ -169,7 +169,7 @@
 
                     <div class="clear-container">
 
-                        <div class="form-group float-right">
+                        <div class="form-group float-end">
                             <label>
                                 {!! Form::hidden('all_categories', 0) !!}
                                 {!! Form::checkbox('all_categories', 1, $user->all_categories, ['title' => 'All Categories', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'All Categories', 'data-off' => 'All Categories', 'autocomplete' => 'off', 'class' => 'all-categories']) !!}
@@ -193,7 +193,7 @@
     </div>
     <div class="modal-footer">
 
-        <div class="text-right mt-3">
+        <div class="text-end mt-3">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

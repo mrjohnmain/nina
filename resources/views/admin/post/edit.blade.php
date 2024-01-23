@@ -18,10 +18,10 @@
 
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
-                    <a class="nav-link active" href="#post-details" id="post-detail-tab" data-toggle="tab" aria-controls="post-details" aria-selected="true">Details</a>
+                    <a class="nav-link active" data-bs-target="#post-details" id="post-detail-tab" data-bs-toggle="tab" aria-controls="post-details" aria-selected="true">Details</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#post-content" id="post-content-tab" data-toggle="tab" aria-controls="post-content" aria-selected="true">Content</a>
+                    <a class="nav-link" data-bs-target="#post-content" id="post-content-tab" data-bs-toggle="tab" aria-controls="post-content" aria-selected="true">Content</a>
                 </li>
 
             </ul>
@@ -89,7 +89,7 @@
 
                         </div>
 
-                        <div class="text-right mb-3">
+                        <div class="text-end mb-3">
 
                             <button class="btn btn-secondary btn-sm category-add" type="button" data-url="{{ route('admin.category.select', 'post') }}">Add New Category</button>
 
@@ -135,7 +135,7 @@
 
                         </div>
 
-                        <div class="text-right mb-3">
+                        <div class="text-end mb-3">
 
                             <button class="btn btn-secondary btn-sm tag-add" type="button" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
 
@@ -147,7 +147,7 @@
 
                     <div class="clear">
 
-                        <div class="form-group float-right">
+                        <div class="form-group float-end">
                             <label>
                                 {!! Form::hidden('active', 0) !!}
                                 {!! Form::checkbox('active', 1, $post->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
@@ -164,7 +164,7 @@
 
                     @if($post->exists)
 
-                        <div class="form-text text-muted text-right">
+                        <div class="form-text text-muted text-end">
                             Last updated on {{ $post->updated_at_date_formatted }}
                         </div>
 
@@ -199,7 +199,7 @@
     </div>
     <div class="modal-footer">
 
-        <div class="post-right">
+        <div class="post-end">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

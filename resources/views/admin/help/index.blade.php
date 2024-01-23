@@ -10,10 +10,10 @@
 
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
-                    <a class="nav-link active" href="#help-open" id="help-open-tab" data-toggle="tab" aria-controls="help-open" aria-selected="true">Open Tickets</a>
+                    <a class="nav-link active" data-bs-target="#help-open" id="help-open-tab" data-bs-toggle="tab" aria-controls="help-open" aria-selected="true">Open Tickets</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#help-completed" id="help-completed-tab" data-toggle="tab" aria-controls="help-completed" aria-selected="true">Completed Tickets</a>
+                    <a class="nav-link" data-bs-target="#help-completed" id="help-completed-tab" data-bs-toggle="tab" aria-controls="help-completed" aria-selected="true">Completed Tickets</a>
                 </li>
             </ul>
 
@@ -43,7 +43,7 @@
 
                                                 <p>{!! $help->content_parsed !!}</p>
 
-                                                <div class="text-right mt-3">
+                                                <div class="text-end mt-3">
                                                     {{ $help->created_at->format('d/m/Y H:i') }}
                                                     |
 
@@ -104,7 +104,7 @@
 
                                                 <p>{!! $help->content_parsed !!}</p>
 
-                                                <div class="text-right mt-3">
+                                                <div class="text-end mt-3">
                                                     {{ $help->created_at->format('d/m/Y H:i') }}
                                                     |
 

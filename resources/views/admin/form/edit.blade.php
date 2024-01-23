@@ -18,13 +18,13 @@
 
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
-                    <a class="nav-link active" href="#form-edit" id="form-edit-tab" data-toggle="tab" aria-controls="form-edit" aria-selected="true">Edit</a>
+                    <a class="nav-link active" data-bs-target="#form-edit" id="form-edit-tab" data-bs-toggle="tab" aria-controls="form-edit" aria-selected="true">Edit</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#form-fields" id="form-field-tab" data-toggle="tab" aria-controls="form-fields" aria-selected="true">Fields</a>
+                    <a class="nav-link" data-bs-target="#form-fields" id="form-field-tab" data-bs-toggle="tab" aria-controls="form-fields" aria-selected="true">Fields</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#form-blacklists" id="form-blacklist-tab" data-toggle="tab" aria-controls="form-blacklists" aria-selected="true">Blacklist</a>
+                    <a class="nav-link" data-bs-target="#form-blacklists" id="form-blacklist-tab" data-bs-toggle="tab" aria-controls="form-blacklists" aria-selected="true">Blacklist</a>
                 </li>
             </ul>
 
@@ -56,7 +56,7 @@
 
                     </div>
 
-                    <div class="form-group float-right">
+                    <div class="form-group float-end">
                         <label>
                             {!! Form::hidden('active', 0) !!}
                             {!! Form::checkbox('active', 1, $form->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
@@ -72,7 +72,7 @@
 
                     @if($form->exists)
 
-                        <div class="form-text text-muted text-right">
+                        <div class="form-text text-muted text-end">
                             Last updated on {{ $form->updated_at_date_formatted }}
                         </div>
 
@@ -94,7 +94,7 @@
                             Drag fields to re-order
                         </div>
 
-                        <div class="text-right">
+                        <div class="text-end">
                             
                             {!! link_to_route('admin.form.field.create', 'Add New', [$form->id], ['title' => 'Click to create new field', 'class' => 'modal-toggle', 'data-toggle' => 'modal']) !!}
 
@@ -143,7 +143,7 @@
 
                     </div>
 
-                    <div class="text-right mt-2">
+                    <div class="text-end mt-2">
                         
                         {!! link_to_route('admin.form.blacklist.create', 'Add Another', [$form->id ?: 0], ['title' => 'Click to add new blacklist', 'class' => 'form-blacklist-add']) !!}
 
@@ -158,7 +158,7 @@
     </div>
     <div class="modal-footer">
 
-        <div class="text-right">
+        <div class="text-end">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

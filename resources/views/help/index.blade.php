@@ -65,7 +65,7 @@
 
                                                         <p>{!! $help->content_parsed !!}</p>
 
-                                                        <div class="text-right mt-3">
+                                                        <div class="text-end mt-3">
                                                             {{ $help->created_at->format('d/m/Y H:i') }}
                                                             |
 
@@ -126,7 +126,7 @@
 
                                                         <p>{!! $help->content_parsed !!}</p>
 
-                                                        <div class="text-right mt-3">
+                                                        <div class="text-end mt-3">
                                                             {{ $help->created_at->format('d/m/Y H:i') }}
                                                             |
 

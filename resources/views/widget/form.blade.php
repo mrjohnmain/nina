@@ -62,7 +62,7 @@
 
         @endif
 
-        <div class="text-right mt-3">
+        <div class="text-end mt-3">
 
             {!! Form::submit('Submit', ['class' => 'btn btn-md btn-primary']) !!}
 

@@ -4,7 +4,7 @@
 
         <div class="card-header">
 
-            <div class="float-right small">
+            <div class="float-end small">
 
                 @include('nina::common.embed.category.navigation', ['type' => 'article', 'categories' => $article->category_hierarchy])
 

@@ -37,7 +37,7 @@
 
         </div>
 
-        <div class="form-group text-right">
+        <div class="form-group text-end">
             <label>
                 {!! Form::hidden('active', 0) !!}
                 {!! Form::checkbox('active', 1, $currency->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
@@ -46,7 +46,7 @@
     </div>
     <div class="modal-footer">
 
-        <div class="text-right mt-3">
+        <div class="text-end mt-3">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

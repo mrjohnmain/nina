@@ -30,7 +30,7 @@
 
     <hr />
 
-    <div class="form-group text-right">
+    <div class="form-group text-end">
 
         {!! link_to_route('admin.article.index', 'Cancel', [], ['class' => 'btn btn-md btn-secondary', 'title' => 'Cancel your edit']) !!}
 
@@ -40,7 +40,7 @@
 
     @if($article->exists)
 
-        <div class="mt-2 form-text text-muted text-right">
+        <div class="mt-2 form-text text-muted text-end">
             Last updated on {{ $article->updated_at_date_formatted }}
         </div>
 
@@ -71,7 +71,7 @@
 
             @if($article->exists)
 
-                <div class="float-right">
+                <div class="float-end">
 
                     {!! link_to_route('article.category.index', 'View', [$article->path, 'preview' => true], ['class' => 'btn btn-md btn-secondary', 'target' => '_BLANK', 'title' => 'View This Article']) !!}
 
@@ -89,16 +89,16 @@
 
                 <ul class="nav nav-tabs" role="tablist">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#article-details" id="article-detail-tab" data-toggle="tab" aria-controls="article-details" aria-selected="true">Details</a>
+                        <a class="nav-link active" data-bs-target="#article-details" id="article-detail-tab" data-bs-toggle="tab" aria-controls="article-details" aria-selected="true">Details</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#article-content" id="article-content-tab" data-toggle="tab" aria-controls="article-content" aria-selected="true">Content</a>
+                        <a class="nav-link" data-bs-target="#article-content" id="article-content-tab" data-bs-toggle="tab" aria-controls="article-content" aria-selected="true">Content</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#article-images" id="article-image-tab" data-toggle="tab" aria-controls="article-images" aria-selected="true">Images</a>
+                        <a class="nav-link" data-bs-target="#article-images" id="article-image-tab" data-bs-toggle="tab" aria-controls="article-images" aria-selected="true">Images</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#article-files" id="article-file-tab" data-toggle="tab" aria-controls="article-files" aria-selected="true">Files</a>
+                        <a class="nav-link" data-bs-target="#article-files" id="article-file-tab" data-bs-toggle="tab" aria-controls="article-files" aria-selected="true">Files</a>
                     </li>
                 </ul>
 
@@ -152,7 +152,7 @@
 
                             </div>
 
-                            <div class="text-right mb-3">
+                            <div class="text-end mb-3">
 
                                 <button class="btn btn-secondary btn-sm category-add" type="button" data-url="{{ route('admin.category.select', 'article') }}">Add New Category</button>
 
@@ -182,7 +182,7 @@
 
                             </div>
 
-                            <div class="text-right mb-3">
+                            <div class="text-end mb-3">
 
                                 <button class="btn btn-secondary btn-sm tag-add" type="button" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
 

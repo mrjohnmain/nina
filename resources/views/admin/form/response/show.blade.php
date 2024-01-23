@@ -33,7 +33,7 @@
 
     @endforeach
 
-    <div class="form-group text-right">
+    <div class="form-group text-end">
 
         <strong>IP</strong>
         {{ $response->ip }}
@@ -43,7 +43,7 @@
 </div>
 <div class="modal-footer">
 
-    <div class="text-right mt-3">
+    <div class="text-end mt-3">
 
         <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

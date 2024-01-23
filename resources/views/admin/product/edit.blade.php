@@ -18,25 +18,25 @@
 
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
-                    <a class="nav-link active" href="#product-details" id="product-detail-tab" data-toggle="tab" aria-controls="product-details" aria-selected="true">Details</a>
+                    <a class="nav-link active" data-bs-target="#product-details" id="product-detail-tab" data-bs-toggle="tab" aria-controls="product-details" aria-selected="true">Details</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#product-content" id="product-content-tab" data-toggle="tab" aria-controls="product-content" aria-selected="true">Content</a>
+                    <a class="nav-link" data-bs-target="#product-content" id="product-content-tab" data-bs-toggle="tab" aria-controls="product-content" aria-selected="true">Content</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#product-attributes" id="product-attribute-tab" data-toggle="tab" aria-controls="product-attributes" aria-selected="true">Attributes</a>
+                    <a class="nav-link" data-bs-target="#product-attributes" id="product-attribute-tab" data-bs-toggle="tab" aria-controls="product-attributes" aria-selected="true">Attributes</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#product-options" id="product-option-tab" data-toggle="tab" aria-controls="product-options" aria-selected="true">Options</a>
+                    <a class="nav-link" data-bs-target="#product-options" id="product-option-tab" data-bs-toggle="tab" aria-controls="product-options" aria-selected="true">Options</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#product-related" id="product-related-tab" data-toggle="tab" aria-controls="product-related" aria-selected="true">Related</a>
+                    <a class="nav-link" data-bs-target="#product-related" id="product-related-tab" data-bs-toggle="tab" aria-controls="product-related" aria-selected="true">Related</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#product-images" id="product-image-tab" data-toggle="tab" aria-controls="product-images" aria-selected="true">Images</a>
+                    <a class="nav-link" data-bs-target="#product-images" id="product-image-tab" data-bs-toggle="tab" aria-controls="product-images" aria-selected="true">Images</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#product-files" id="product-file-tab" data-toggle="tab" aria-controls="product-files" aria-selected="true">Files</a>
+                    <a class="nav-link" data-bs-target="#product-files" id="product-file-tab" data-bs-toggle="tab" aria-controls="product-files" aria-selected="true">Files</a>
                 </li>
             </ul>
 
@@ -97,7 +97,7 @@
 
                         </div>
 
-                        <div class="text-right mb-3">
+                        <div class="text-end mb-3">
 
                             <button class="btn btn-secondary btn-sm category-add" type="button" data-url="{{ route('admin.category.select', 'product') }}">Add New Category</button>
 
@@ -129,7 +129,7 @@
 
                         </div>
 
-                        <div class="text-right mb-3">
+                        <div class="text-end mb-3">
 
                             <button class="btn btn-secondary btn-sm tag-add" type="button" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
 
@@ -157,7 +157,7 @@
 
                             </div>
 
-                            <div class="text-right mb-3">
+                            <div class="text-end mb-3">
 
                                 <button class="btn btn-secondary btn-sm purchase-url-add" data-url="{{ route('admin.purchase-url.create', $product->identifier) }}">Add New Purchase URL</button>
 
@@ -259,7 +259,7 @@
 
                         </div>
 
-                        <div class="float-right mt-3">
+                        <div class="float-end mt-3">
 
                             <button class="btn btn-secondary btn-sm product-attribute-add" data-url="{{ route('admin.product.attribute.create', $product->identifier) }}">Add New Attribute</button>
 
@@ -283,7 +283,7 @@
 
                         </div>
 
-                        <div class="float-right mt-3">
+                        <div class="float-end mt-3">
 
                             <button class="btn btn-secondary btn-sm product-option-add" data-url="{{ route('admin.product.option.create', $product->identifier) }}">Add New Option</button>
 
@@ -315,7 +315,7 @@
 
                         </div>
 
-                        <div class="text-right mb-3">
+                        <div class="text-end mb-3">
 
                             <button class="btn btn-secondary btn-sm related-product-add" data-url="{{ route('admin.product.select') }}">Add Related Product</button>
 
@@ -349,7 +349,7 @@
 
     <div class="modal-footer">
 
-        <div class="text-right mt-3">
+        <div class="text-end mt-3">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

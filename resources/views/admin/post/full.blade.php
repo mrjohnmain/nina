@@ -4,13 +4,13 @@
 
     @if($post->exists)
 
-        <div class="mt-2 form-text text-muted text-right">
+        <div class="mt-2 form-text text-muted text-end">
             Last updated on {{ $post->updated_at_date_formatted }}
         </div>
 
     @endif
 
-    <div class="form-group text-right">
+    <div class="form-group text-end">
 
         {!! link_to_route('admin.post.index', 'Cancel', [], ['class' => 'btn btn-md btn-secondary', 'title' => 'Cancel your edit']) !!}
 
@@ -57,7 +57,7 @@
 
         </div>
 
-        <div class="text-right mb-3">
+        <div class="text-end mb-3">
 
             <button class="btn btn-secondary btn-sm tag-add" type="button" data-url="{{ route('admin.tag.edit') }}">Add New Tag</button>
 
@@ -105,7 +105,7 @@
 
             @if($post->exists)
 
-                <div class="float-right">
+                <div class="float-end">
 
                     {!! link_to_route('post.category.index', 'View', [$post->path, 'preview' => true], ['class' => 'btn btn-md btn-secondary', 'target' => '_BLANK', 'title' => 'View This Post']) !!}
 
@@ -123,10 +123,10 @@
 
                 <ul class="nav nav-tabs" role="tablist">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#post-details" id="post-detail-tab" data-toggle="tab" aria-controls="post-details" aria-selected="true">Details</a>
+                        <a class="nav-link active" data-bs-target="#post-details" id="post-detail-tab" data-bs-toggle="tab" aria-controls="post-details" aria-selected="true">Details</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#post-content" id="post-content-tab" data-toggle="tab" aria-controls="post-content" aria-selected="true">Content</a>
+                        <a class="nav-link" data-bs-target="#post-content" id="post-content-tab" data-bs-toggle="tab" aria-controls="post-content" aria-selected="true">Content</a>
                     </li>
 
                 </ul>
@@ -181,7 +181,7 @@
 
                             </div>
 
-                            <div class="text-right mb-3">
+                            <div class="text-end mb-3">
 
                                 <button class="btn btn-secondary btn-sm category-add" type="button" data-url="{{ route('admin.category.select', 'post') }}">Add New Category</button>
 

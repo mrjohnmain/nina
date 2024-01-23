@@ -15,10 +15,10 @@
 
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
-                    <a class="nav-link active" href="#media-select" id="media-select-tab" data-toggle="tab" aria-controls="media-select" aria-selected="true">Select</a>
+                    <a class="nav-link active" data-bs-target="#media-select" id="media-select-tab" data-bs-toggle="tab" aria-controls="media-select" aria-selected="true">Select</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#media-upload" id="media-upload-tab" data-toggle="tab" aria-controls="media-upload">Upload</a>
+                    <a class="nav-link" data-bs-target="#media-upload" id="media-upload-tab" data-bs-toggle="tab" aria-controls="media-upload">Upload</a>
                 </li>
 
             </ul>
@@ -56,7 +56,7 @@
 
     <div class="modal-footer">
 
-        <div class="text-right mt-3">
+        <div class="text-end mt-3">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

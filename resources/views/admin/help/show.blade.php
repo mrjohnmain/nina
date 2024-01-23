@@ -34,7 +34,7 @@
 
                                 <p>{!! $comment->content_parsed !!}</p>
 
-                                <div class="text-right mt-3">
+                                <div class="text-end mt-3">
 
                                     @if($comment->hasFile())
 
@@ -85,7 +85,7 @@
 
         <li>{!! link_to_route('admin.help.index', 'Back to Listing', [], ['title' => 'Back to listing']) !!}</li>
 
-        <li class="text-right">{!! link_to_route('admin.help.destroy', 'Delete', [$help->id], ['class' => 'delete', 'title' => 'Delete Ticket', 'data-type' => 'ticket', 'data-redirect' => route('admin.help.index')]) !!}</li>
+        <li class="text-end">{!! link_to_route('admin.help.destroy', 'Delete', [$help->id], ['class' => 'delete', 'title' => 'Delete Ticket', 'data-type' => 'ticket', 'data-redirect' => route('admin.help.index')]) !!}</li>
     </ul>
 
 @endsection

@@ -50,7 +50,7 @@
 
         @if($faq->exists)
 
-            <div class="form-text text-muted text-right">
+            <div class="form-text text-muted text-end">
                 Last updated on {{ $faq->updated_at_date_formatted }}
             </div>
 
@@ -59,7 +59,7 @@
     </div>
     <div class="modal-footer">
 
-        <div class="text-right">
+        <div class="text-end">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

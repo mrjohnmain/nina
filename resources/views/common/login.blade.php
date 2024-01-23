@@ -25,7 +25,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer text-right">
+                    <div class="modal-footer text-end">
                         {!! Form::submit('Login', ['class' => 'btn btn-md btn-secondary']) !!}
                     </div>
 

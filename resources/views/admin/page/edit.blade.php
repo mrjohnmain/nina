@@ -79,7 +79,7 @@
 
         <div class="clear">
 
-            <div class="form-group float-right">
+            <div class="form-group float-end">
                 {!! Form::hidden('active', 0) !!}
                 {!! Form::checkbox('active', 1, $page->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
             </div>
@@ -94,7 +94,7 @@
 
         @if($page->exists)
 
-            <div class="form-text text-muted text-right">
+            <div class="form-text text-muted text-end">
                 Last updated on {{ $page->updated_at_date_formatted }}
             </div>
 
@@ -103,7 +103,7 @@
     </div>
     <div class="modal-footer">
 
-        <div class="text-right">
+        <div class="text-end">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

@@ -16,7 +16,7 @@
         {!! Form::text('purchase_url_label[' . $purchase_url->id . ']', $purchase_url->getRawOriginal('label'), ['placeholder' => 'Label', 'class' => 'form-control']) !!}
     </div>
 
-    <div class="form-group text-right mb-3">
+    <div class="form-group text-end mb-3">
 
         {!! Form::hidden('purchase_url_active[' . $purchase_url->id . ']', 0) !!}
 

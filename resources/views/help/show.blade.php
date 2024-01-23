@@ -36,7 +36,7 @@
 
                                         <p>{!! $comment->content_parsed !!}</p>
 
-                                        <div class="text-right mt-3">
+                                        <div class="text-end mt-3">
 
                                             @if($comment->hasFile())
 

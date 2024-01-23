@@ -1,21 +1,12 @@
 // Variables
 @import 'variables';
 @import 'app';
+@import 'modules/sb-admin';
 
-@import '~startbootstrap-sb-admin-2/css/sb-admin-2.min.css';
+@import '~startbootstrap-sb-admin/dist/css/styles.css';
 
 .edit-navigation {
     font-size: 0.8em;
-}
-
-footer.sticky-footer {
-
-    .copyright {
-
-        font-size: 1.1rem;
-
-    }
-
 }
 
 .admin-menu {
@@ -239,14 +230,6 @@ footer.sticky-footer {
     min-width: 100%;
 }
 
-.sidebar .nav-item .collapse .collapse-inner .collapse-item.active, .sidebar .nav-item .collapsing .collapse-inner .collapse-item.active {
-    color: #3a3b45;
-}
-
-.bg-light-grey {
-    background-color: #eeeeee;
-}
-
 .bootstrap-datetimepicker-widget .timepicker-picker .btn {
     color: #212529;
 }
@@ -292,29 +275,9 @@ footer.sticky-footer {
     }
 }
 
-.sidebar {
-
-    .sidebar-brand {
-
-        padding: 0.5rem;
-
-        .sidebar-brand-icon i {
-
-            font-size: 1.2rem;
-
-        }
-
-        .sidebar-brand-text {
-
-            font-size: 0.8rem;
-
-        }
-
-    }
-
-}
-
 .media-container {
+
+    margin: 1rem 0;
 
     .media-thumbnail-container {
 

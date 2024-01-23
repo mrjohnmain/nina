@@ -7,7 +7,7 @@
             @if($search_data['users']->isNotEmpty())
 
                 <li class="nav-item">
-                    <a data-toggle="tab" data-target="#search-users" class="nav-link">Users</a>
+                    <a data-bs-toggle="tab" data-target="#search-users" class="nav-link">Users</a>
                 </li>
 
             @endif
@@ -15,7 +15,7 @@
             @if($search_data['posts']->isNotEmpty())
 
                 <li class="nav-item">
-                    <a data-toggle="tab" data-target="#search-posts" class="nav-link">Posts</a>
+                    <a data-bs-toggle="tab" data-target="#search-posts" class="nav-link">Posts</a>
                 </li>
 
             @endif
@@ -23,7 +23,7 @@
             @if($search_data['pages']->isNotEmpty())
 
                 <li class="nav-item">
-                    <a data-toggle="tab" data-target="#search-pages" class="nav-link">Pages</a>
+                    <a data-bs-toggle="tab" data-target="#search-pages" class="nav-link">Pages</a>
                 </li>
 
             @endif
@@ -31,7 +31,7 @@
             @if($search_data['articles']->isNotEmpty())
 
                 <li class="nav-item">
-                    <a data-toggle="tab" data-target="#search-articles" class="nav-link">Articles</a>
+                    <a data-bs-toggle="tab" data-target="#search-articles" class="nav-link">Articles</a>
                 </li>
 
             @endif
@@ -39,7 +39,7 @@
             @if($search_data['faqs']->isNotEmpty())
 
                 <li class="nav-item">
-                    <a data-toggle="tab" data-target="#search-faqs" class="nav-link">FAQs</a>
+                    <a data-bs-toggle="tab" data-target="#search-faqs" class="nav-link">FAQs</a>
                 </li>
 
             @endif
@@ -47,7 +47,7 @@
             @if($search_data['text']->isNotEmpty())
 
                 <li class="nav-item">
-                    <a data-toggle="tab" data-target="#search-text" class="nav-link">Site Text</a>
+                    <a data-bs-toggle="tab" data-target="#search-text" class="nav-link">Site Text</a>
                 </li>
 
             @endif

@@ -1,4 +1,5 @@
 require('./modules/app')
+require('./modules/sb-admin');
 
 require('dropzone');
 
@@ -12,6 +13,8 @@ window.nina = window.nina || {};
         observe: function observe() {
             $('.tab-auto a:first').tab('show');
 
+            $('input[type=checkbox][data-toggle^=toggle]').bootstrapToggle();
+
             autosize($('textarea'));
 
             $('.admin-table').not('.dataTable').dataTable();
@@ -19,7 +22,7 @@ window.nina = window.nina || {};
             $('select').not('.select-plain, .select-tags, .custom-select').chosen('destroy').chosen();
             $('select.custom-select').not('.select-plain, .select-tags').chosen('destroy').chosen({inherit_select_classes: true});
 
-            $('input[type=checkbox][data-toggle=toggle]').bootstrapToggle();
+            $('input[type=checkbox][data-bs-toggle=toggle]').bootstrapToggle();
 
             $('textarea.editor').each(function() {
                 $(this).tinymce({

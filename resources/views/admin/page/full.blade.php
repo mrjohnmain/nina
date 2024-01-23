@@ -4,13 +4,13 @@
 
     @if($page->exists)
 
-        <div class="mt-2 form-text text-muted text-right">
+        <div class="mt-2 form-text text-muted text-end">
             Last updated on {{ $page->updated_at_date_formatted }}
         </div>
 
     @endif
 
-    <div class="form-group text-right">
+    <div class="form-group text-end">
 
         {!! link_to_route('admin.page.index', 'Cancel', [], ['class' => 'btn btn-md btn-secondary', 'title' => 'Cancel your edit']) !!}
 
@@ -73,7 +73,7 @@
 
             @if($page->exists)
 
-                <div class="float-right">
+                <div class="float-end">
 
                     {!! link_to_route('page.show', 'View', [$page->reference, 'preview' => true], ['class' => 'btn btn-md btn-secondary', 'target' => '_BLANK', 'title' => 'View This Page']) !!}
 

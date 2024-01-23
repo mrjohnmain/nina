@@ -24,15 +24,15 @@
     @yield('assets')
 
 </head>
-<body id="page-top">
+<body id="page-top" class="sb-nav-fixed">
 
     <!-- Page Wrapper -->
-    <div id="wrapper">
+    <div id="wrapper" class="wrapper d-flex">
 
         @include('nina::admin.common.menu')
 
         <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content-wrapper" class="w-100 d-flex flex-column">
 
             <!-- Main Content -->
             <div id="content">

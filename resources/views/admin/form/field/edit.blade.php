@@ -90,7 +90,7 @@
     </div>
     <div class="modal-footer">
 
-        <div class="text-right mt-3">
+        <div class="text-end mt-3">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

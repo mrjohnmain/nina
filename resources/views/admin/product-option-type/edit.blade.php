@@ -17,10 +17,10 @@
 
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
-                    <a class="nav-link active" href="#product-option-type-details" id="product-option-type-detail-tab" data-toggle="tab" aria-controls="product-option-type-details" aria-selected="true">Details</a>
+                    <a class="nav-link active" data-bs-target="#product-option-type-details" id="product-option-type-detail-tab" data-bs-toggle="tab" aria-controls="product-option-type-details" aria-selected="true">Details</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#product-option-type-values" id="product-option-type-values-tab" data-toggle="tab" aria-controls="product-option-type-values" aria-selected="true">Values</a>
+                    <a class="nav-link" data-bs-target="#product-option-type-values" id="product-option-type-values-tab" data-bs-toggle="tab" aria-controls="product-option-type-values" aria-selected="true">Values</a>
                 </li>
             </ul>
 
@@ -52,7 +52,7 @@
 
                     </div>
 
-                    <div class="form-group float-right">
+                    <div class="form-group float-end">
                         <label>
                             {!! Form::hidden('active', 0) !!}
                             {!! Form::checkbox('active', 1, $product_option_type->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
@@ -82,7 +82,7 @@
 
                         </div>
 
-                        <div class="float-right mt-3">
+                        <div class="float-end mt-3">
 
                             <button class="btn btn-secondary btn-sm product-option-type-value-add" data-url="{{ route('admin.product-option-type-value.create') }}">Add New Value</button>
 
@@ -99,7 +99,7 @@
     </div>
     <div class="modal-footer">
 
-        <div class="post-right">
+        <div class="post-end">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

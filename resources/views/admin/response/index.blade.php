@@ -15,7 +15,7 @@
                     @foreach($forms as $form)
 
                         <li class="nav-item">
-                            <a class="nav-link" href="#form-{{ $form->id }}" id="form-tab-{{ $form->id }}" data-toggle="tab" aria-controls="form-{{ $form->id }}" >{{ $form->name }}</a>
+                            <a class="nav-link" id="form-tab-{{ $form->id }}" data-bs-toggle="tab" data-bs-target="#form-{{ $form->id }}" aria-controls="form-{{ $form->id }}" >{{ $form->name }}</a>
                         </li>
 
                     @endforeach

@@ -49,7 +49,7 @@
 
                 var name_element = $('<h4 />').append(data.name);
 
-                var active_element = data.active ? $('<span/>').addClass('btn btn-xs btn-primary mr-1').attr('title', 'Active').append($('<i/>').addClass('far fa-check-square')) : $('<div/>').addClass('float-left').attr('title', 'Inactive').append($('<i/>').addClass('fa fa-square'));
+                var active_element = data.active ? $('<span/>').addClass('btn btn-xs btn-primary mr-1').attr('title', 'Active').append($('<i/>').addClass('far fa-check-square')) : $('<div/>').addClass('float-start').attr('title', 'Inactive').append($('<i/>').addClass('fa fa-square'));
 
                 var delete_element = $('<button />').attr('title', 'Delete').attr('href', '/admin/media/' + data.id).attr('data-method', 'delete').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
 
@@ -57,7 +57,7 @@
                     delete_element.prop('disabled', true).attr('title', 'This media cannot be deleted');
                 }
 
-                var button_element = $('<div />').addClass('button-container text-right').append(active_element).append(delete_element);
+                var button_element = $('<div />').addClass('button-container text-end').append(active_element).append(delete_element);
 
                 var thumbnail = $('<div />').addClass('media-thumbnail');
 

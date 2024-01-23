@@ -68,7 +68,7 @@
 
     <div class="mb-1 clear">
 
-        <div class="float-right">
+        <div class="float-end">
 
             {!! link_to_route('admin.' . $record->type . '.media.index', 'Add / Edit Media', [$record->identifier], ['class' => 'btn btn-sm btn-secondary modal-toggle', 'data-toggle' => 'modal', 'data-wide' => 'true', 'data-full-width' => 'true', 'data-sub-modal' => 'true', 'title' => 'Add / edit media']) !!}
 

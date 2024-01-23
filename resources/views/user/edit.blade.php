@@ -52,7 +52,7 @@
 
         </div>
 
-        <div class="text-right mt-3 mb-3">
+        <div class="text-end mt-3 mb-3">
             <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user->id }}" aria-expanded="true" aria-controls="password-{{ $user->id }}">
                 <i class="fa fa-key"></i>
                 Change Password
@@ -76,7 +76,7 @@
     </div>
     <div class="modal-footer">
 
-        <div class="text-right mt-3">
+        <div class="text-end mt-3">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

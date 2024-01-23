@@ -19,10 +19,10 @@
 
                 <ul class="nav nav-tabs" role="tablist">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#calendar-edit" id="calendar-edit-tab" data-toggle="tab" aria-controls="calendar-edit" aria-selected="true">Edit</a>
+                        <a class="nav-link active" data-bs-target="#calendar-edit" id="calendar-edit-tab" data-bs-toggle="tab" aria-controls="calendar-edit" aria-selected="true">Edit</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#calendar-appointments" id="calendar-appointment-tab" data-toggle="tab" aria-controls="calendar-appointments" aria-selected="true">Appointments</a>
+                        <a class="nav-link" data-bs-target="#calendar-appointments" id="calendar-appointment-tab" data-bs-toggle="tab" aria-controls="calendar-appointments" aria-selected="true">Appointments</a>
                     </li>
                 </ul>
 
@@ -72,7 +72,7 @@
 
                             </div>
 
-                            <div class="form-group text-right">
+                            <div class="form-group text-end">
                                 <label>
                                     {!! Form::hidden('google_show_title', 0) !!}
                                     {!! Form::checkbox('google_show_title', 1, $calendar->google_show_title, ['title' => 'Use Event Titles', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Use Event Titles', 'data-off' => 'Use Event Titles', 'autocomplete' => 'off']) !!}
@@ -83,7 +83,7 @@
 
                         <div class="clear-container">
 
-                            <div class="form-group float-right">
+                            <div class="form-group float-end">
                                 <label>
                                     {!! Form::hidden('active', 0) !!}
                                     {!! Form::checkbox('active', 1, $calendar->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
@@ -101,7 +101,7 @@
 
                         @if($calendar->exists)
 
-                            <div class="form-text text-muted text-right">
+                            <div class="form-text text-muted text-end">
                                 Last updated on {{ $calendar->updated_at_date_formatted }}
                             </div>
 
@@ -119,7 +119,7 @@
 
                         </div>
 
-                        <ul class="text-right">
+                        <ul class="text-end">
                             
                             {!! link_to_route('admin.calendar.appointment.create', 'Add New', [$calendar->id], ['title' => 'Click to create new Appointment', 'class' => 'modal-toggle', 'data-toggle' => 'modal']) !!}
 
@@ -136,7 +136,7 @@
     </div>
     <div class="modal-footer">
 
-        <div class="text-right">
+        <div class="text-end">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

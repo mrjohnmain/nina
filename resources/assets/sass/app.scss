@@ -8,12 +8,11 @@
 
 // Bootstrap
 @import '~bootstrap/scss/bootstrap';
-@import "~datatables.net-bs4/css/dataTables.bootstrap4.min.css";
+@import "~datatables.net-bs5/css/dataTables.bootstrap5.min.css";
 @import "~bootstrap4-toggle/css/bootstrap4-toggle.min.css";
 
 //Core libraries
 @import "~bootstrap-datepicker/dist/css/bootstrap-datepicker.standalone.min.css";
-//@import '~tempusdominus-bootstrap-4/src/sass/tempusdominus-bootstrap-4-build.scss';
 
 // Variables and generic
 @import 'variables';
@@ -28,7 +27,7 @@ th.narrow, td.narrow {
     margin: 0;
 }
 
-.clickable, .navigate, [data-toggle=modal] {
+.clickable, .navigate, [data-bs-toggle=modal] {
     cursor: pointer;
 }
 
@@ -65,6 +64,11 @@ label.btn.toggle-off {
 
 .modal-header button, .modal-header .btn, .modal-footer button, .modal-footer .btn {
     color: #e3e3e3;
+}
+
+.btn-danger {
+    color: $white;
+    background-color: $red;
 }
 
 .modal-header-text, .modal-title {
@@ -134,18 +138,16 @@ input.hny {
 
     .close, .close:focus, .close:hover, .full-width-toggle {
         text-shadow: none;
-        opacity: .5;
         font-size: 22pt;
         color: #ffffff;
         font-weight: 300;
-        margin: -1rem -1rem -1rem 0;
+        background: 0 0;
+        border: none;
     }
 
     .full-width-toggle {
         -webkit-appearance: none;
         cursor: pointer;
-        background: 0 0;
-        border: 0;
         line-height: 1;
         padding: 1rem 0.5rem;
     }

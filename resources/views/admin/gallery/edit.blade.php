@@ -18,10 +18,10 @@
 
             <ul class="nav nav-tabs" role="tablist">
                 <li class="nav-item">
-                    <a class="nav-link active" href="#gallery-details" id="gallery-detail-tab" data-toggle="tab" aria-controls="gallery-details" aria-selected="true">Details</a>
+                    <a class="nav-link active" data-bs-target="#gallery-details" id="gallery-detail-tab" data-bs-toggle="tab" aria-controls="gallery-details" aria-selected="true">Details</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#gallery-images" id="gallery-image-tab" data-toggle="tab" aria-controls="gallery-images" aria-selected="true">Images</a>
+                    <a class="nav-link" data-bs-target="#gallery-images" id="gallery-image-tab" data-bs-toggle="tab" aria-controls="gallery-images" aria-selected="true">Images</a>
                 </li>
             </ul>
 
@@ -98,7 +98,7 @@
 
     <div class="modal-footer">
 
-        <div class="text-right mt-3">
+        <div class="text-end mt-3">
 
             <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
 

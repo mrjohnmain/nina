@@ -6,7 +6,7 @@
 
         <div class="col-sm-12 form-group">
 
-            <div class="float-right">
+            <div class="float-end">
 
                 <button class="btn btn-secondary btn-xs product-option-type-value-remove" data-id="{{ $product_option_type_value->id }}">x</button>
 
@@ -40,7 +40,7 @@
     </div>
     -->
 
-    <div class="form-group text-right">
+    <div class="form-group text-end">
 
         {!! Form::hidden('product_option_type_value_active[' . $product_option_type_value->id . ']', 0) !!}
 

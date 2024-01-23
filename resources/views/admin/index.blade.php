@@ -70,7 +70,7 @@
                                     <i class="fa {{ $menu['icon'] }} fa-5x"></i>
                                 </a>
                             </div>
-                            <div class="col-sm-9 text-right">
+                            <div class="col-sm-9 text-end">
                                 <a href="{{ $menu['url'] }}">
                                     <div class="huge">{{ $menu['count'] }}</div>
                                     <div>{{ $menu['name'] }}</div>
@@ -80,7 +80,7 @@
                     </div>
                     <a href="{{ $menu['url'] }}">
                         <div class="card-footer">
-                            <span class="float-right"><i class="fa fa-arrow-circle-right"></i></span>
+                            <span class="float-end"><i class="fa fa-arrow-circle-end"></i></span>
                             View Details
                         </div>
                     </a>

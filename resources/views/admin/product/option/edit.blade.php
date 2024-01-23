@@ -57,7 +57,7 @@
 
     </div>
 
-    <div class="form-group text-right">
+    <div class="form-group text-end">
 
         {!! Form::hidden('product_option_active[' . $product_option->id . ']', 0) !!}
 

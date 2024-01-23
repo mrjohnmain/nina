@@ -71,7 +71,7 @@
 
     <div class="container">
 
-        <div class="fc text-right mb-3">
+        <div class="fc text-end mb-3">
 
             <span class=" nobr">
 
