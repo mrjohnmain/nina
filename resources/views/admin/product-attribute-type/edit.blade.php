@@ -7,7 +7,7 @@
         <button type="button" class="full-width-toggle" aria-label="Full Width Toggle" title="Toggle Full Width">
             &lt;&gt;
         </button>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
@@ -56,7 +56,7 @@
 
         <div class="post-end">
 
-            <button class="btn btn-md btn-secondary" data-dismiss="modal" aria-label="Close">Close</button>
+            <button type="button" class="btn btn-md btn-secondary" data-bs-dismiss="modal" aria-label="Close">Close</button>
 
             {!! Form::submit($product_attribute_type->exists ? 'Update' : 'Create', ['class' => 'btn btn-md btn-primary']) !!}
 

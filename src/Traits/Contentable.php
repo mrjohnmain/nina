@@ -23,4 +23,20 @@ trait Contentable {
     public function getAbstractParsedAttribute() {
         return \MrJohnMain\Nina\Library\Util::parse($this->abstract ?: $this->content);
     }
+
+    /*
+     * Parsed content slim
+     * @return string
+     */
+    public function getContentParsedSlimAttribute() {
+        return \MrJohnMain\Nina\Library\Util::parse($this->content ?: $this->abstract, false);
+    }
+
+    /*
+     * Parsed abstract slim
+     * @return string
+     */
+    public function getAbstractParsedSlimAttribute() {
+        return \MrJohnMain\Nina\Library\Util::parse($this->abstract ?: $this->content, false);
+    }
 }

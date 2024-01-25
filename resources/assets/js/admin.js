@@ -391,6 +391,12 @@ window.nina = window.nina || {};
 
             });
 
+            $('.tab-classic').on('shown.bs.tab', function() {
+
+                window.nina.admin.prepareDropzone();
+
+            });
+
             /*
              * Triggers observers on modals
              */

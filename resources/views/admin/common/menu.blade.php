@@ -351,7 +351,9 @@
 
         <!-- Sidebar Toggler (Sidebar) -->
         <div class="text-center d-none d-md-inline">
-            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+            <button class="rounded-circle border-0 sidebar-toggle">
+                <i class="fas fa-angle-left indicator"></i>
+            </button>
         </div>
 
     </ul>

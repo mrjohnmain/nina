@@ -1,5 +1,29 @@
 @import 'variables';
 
+// Spacing Variables
+// Change below variable if the height of the navbar changes
+$topbar-base-height: 4.375rem !default;
+// Change below variable to change the width of the sidenav
+$sidebar-base-width: 14rem !default;
+// Change below variable to change the width of the sidenav when collapsed
+$sidebar-collapsed-width: 6.5rem !default;
+
+// Card
+$card-cap-bg: $gray-100 !default;
+$card-border-color: $border-color !default;
+
+// Adjust column spacing for symmetry
+$spacer: 1rem !default;
+$grid-gutter-width: $spacer * 1.5 !default;
+
+// Transitions
+$transition-collapse: height .15s ease !default;
+
+// Dropdowns
+$dropdown-font-size: 0.85rem !default;
+$dropdown-border-color: $border-color !default;
+
+
 .btn-primary {
     --bs-btn-color: #fff;
 }
@@ -61,7 +85,7 @@ footer {
 
 .sidebar {
 
-    width: 14rem !important;
+    width: $sidebar-base-width;
     min-height: 100vh;
 
     hr.sidebar-divider {
@@ -72,15 +96,14 @@ footer {
 
     .nav-item {
 
-        position: relative;
+        text-align: left;
+        width: 100%;
 
         .nav-link {
 
             color: hsla(0,0%,100%,.9);
             display: block;
             padding: 1rem;
-            text-align: left;
-            width: 14rem;
 
             span {
 
@@ -97,6 +120,72 @@ footer {
 
             }
         }
+
+        // Accordion
+        .collapse {
+
+            position: absolute;
+            left: calc(#{$sidebar-collapsed-width} + #{$grid-gutter-width} / 2);
+            z-index: 1;
+            top: 2px;
+            // Grow In Animation
+            @extend .animated--grow-in;
+
+            .collapse-inner {
+                border-radius: $border-radius;
+                box-shadow: $box-shadow;
+            }
+        }
+
+        .collapsing {
+            display: none;
+            transition: none;
+        }
+
+        .collapse,
+        .collapsing {
+
+            .collapse-inner {
+
+                padding: .5rem 0;
+                min-width: 10rem;
+                font-size: $dropdown-font-size;
+                margin: 0 0 1rem 0;
+
+                .collapse-header {
+                    margin: 0;
+                    white-space: nowrap;
+                    padding: .5rem 1.5rem;
+                    text-transform: uppercase;
+                    font-weight: 800;
+                    font-size: 0.65rem;
+                    color: $gray-500;
+                }
+
+                .collapse-item {
+                    padding: 0.5rem 1rem;
+                    margin: 0 0.5rem;
+                    display: block;
+                    color: $gray-900;
+                    text-decoration: none;
+                    border-radius: $border-radius;
+                    white-space: nowrap;
+
+                    &:hover {
+                        background-color: $gray-200;
+                    }
+
+                    &:active {
+                        background-color: $gray-300;
+                    }
+
+                    &.active {
+                        color: $primary;
+                        font-weight: 700;
+                    }
+                }
+            }
+        }
     }
 
     .sidebar-heading {
@@ -104,7 +193,7 @@ footer {
         font-size: .65rem;
         font-weight: 800;
         padding: 0 1rem;
-        text-align: left;
+        text-align: center;
         color: hsla(0,0%,100%,.4);
         text-transform: uppercase !important;
         width: 100%;
@@ -138,6 +227,25 @@ footer {
 
     }
 
+    .sidebar-toggle {
+
+        cursor: pointer;
+        height: 2.5rem;
+        margin-bottom: 1rem;
+        text-align: center;
+        width: 2.5rem;
+        background-color: hsla(0,0%,100%,.2);
+        color: $white;
+    }
+
+    &.toggled {
+        width: $sidebar-collapsed-width !important;
+        overflow: hidden;
+
+        .sidebar-card {
+            display: none;
+        }
+    }
 }
 
 .sidebar .nav-item .collapse .collapse-inner .collapse-item.active, .sidebar .nav-item .collapsing .collapse-inner .collapse-item.active {
@@ -147,3 +255,7 @@ footer {
 .bg-light-grey {
     background-color: #eeeeee;
 }
+
+.rounded-circle {
+    border-radius: 50% !important;
+} 
