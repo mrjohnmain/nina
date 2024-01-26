@@ -46,33 +46,34 @@
                     </div>
                     <div class="modal-body">
 
-                        <div id="carousel-{{ $parent->identifier }}" class="carousel slide" data-ride="carousel">
-                            <ol class="carousel-indicators">
+                        <div id="carousel-{{ $parent->identifier }}" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-indicators">
 
                                 @foreach($parent->media as $index => $media)
 
-                                    <li data-target="#carousel-{{ $media->identifier }}" data-slide-to="{{ $index }}" class="{{ $index == 0 ? 'active' : '' }}"></li>
+                                    <button data-bs-target="#carousel-{{ $parent->identifier }}" data-bs-slide-to="{{ $index }}" class="{{ $index == 0 ? 'active' : '' }}" aria-label="Image {{ $index + 1 }}"></button>
 
                                 @endforeach
 
-                            </ol>
+                            </div>
                             <div class="carousel-inner">
 
                                 @foreach($parent->media as $index => $media)
 
                                     <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
                                         {!! Html::image(route($parent->type . '.image.height', [$media->id, $media->image->id, 400]), $media->name, ['class' => 'd-block w-100']) !!}
+                                        
 
                                     </div>
 
                                 @endforeach
 
                             </div>
-                            <a class="carousel-control-prev" href="#carousel-{{ $parent->identifier }}" role="button" data-slide="prev">
+                            <a class="carousel-control-prev" data-bs-target="#carousel-{{ $parent->identifier }}" role="button" data-bs-slide="prev">
                                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                                 <span class="sr-only">Previous</span>
                             </a>
-                            <a class="carousel-control-next" href="#carousel-{{ $parent->identifier }}" role="button" data-slide="next">
+                            <a class="carousel-control-next" data-bs-target="#carousel-{{ $parent->identifier }}" role="button" data-bs-slide="next">
                                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
                                 <span class="sr-only">Next</span>
                             </a>

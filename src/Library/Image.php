@@ -204,7 +204,7 @@ class Image
         if(!file_exists($local_path)) {
             \Image::make($this->image->path)->resize($width, $height, function($const) {
                 $const->aspectRatio();
-            })->resizeCanvas($width, $height)->save($local_path, $quality);
+            })->resizeCanvas($width, $height, 'center', false, config('nina.image.background'))->save($local_path, $quality);
         }
 
         if($output) {
