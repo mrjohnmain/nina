@@ -6,7 +6,7 @@ $topbar-base-height: 4.375rem !default;
 // Change below variable to change the width of the sidenav
 $sidebar-base-width: 14rem !default;
 // Change below variable to change the width of the sidenav when collapsed
-$sidebar-collapsed-width: 6.5rem !default;
+$sidebar-collapsed-width: 5rem !default;
 
 // Card
 $card-cap-bg: $gray-100 !default;
@@ -51,7 +51,7 @@ $dropdown-border-color: $border-color !default;
 .scroll-to-top {
 
     background: rgba(90,92,105,.5);
-    bottom: 1rem;
+    bottom: 0.5rem;
     color: $white;
     display: none;
     height: 2.75rem;
@@ -239,10 +239,23 @@ footer {
     }
 
     &.toggled {
+
         width: $sidebar-collapsed-width !important;
         overflow: hidden;
 
         .sidebar-card {
+            display: none;
+        }
+
+        .sidebar-heading {
+            visibility: hidden;
+        }
+
+        .nav-link {
+            text-align: center;
+        }
+
+        .sidebar-brand-text {
             display: none;
         }
     }

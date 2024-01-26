@@ -1,6 +1,7 @@
 {!! Form::open(['route' => $faq->exists ? ['admin.faq.update', $faq->id] : ['admin.faq.store'], 'method' => ($faq->exists ? 'put' : 'post'), 'class' => 'faq-update ajax-form']) !!}
 
     {!! Form::hidden('id', $faq->id) !!}
+    {!! Form::hidden('identifier', $faq->identifier, ['class' => 'identifier']) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>

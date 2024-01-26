@@ -35,7 +35,7 @@
         <div id="content-wrapper" class="w-100 d-flex flex-column">
 
             <!-- Main Content -->
-            <div id="content">
+            <div id="content" class="mb-3">
 
                 @include('nina::admin.common.top-menu')
 

@@ -684,7 +684,7 @@ window.nina = window.nina || {};
 
             $('.admin-table').dataTable();
 
-            $('.search-tabs .nav-tabs li:first a').click();
+            $('.search-tabs .nav-tabs li:first a').tab('show');
 
             /*
              * Select all checkboxes in this group
@@ -814,7 +814,7 @@ window.nina = window.nina || {};
                         if(xhr.status == 200) {
                             $('.core-search-container').html(response);
 
-                            $('.search-tabs .nav-tabs li:first a').click();
+                            $('.search-tabs .nav-tabs li:first a').tab('show');
 
                             if($('.search-tabs table').length) {
                                 $('.search-tabs table').dataTable();
