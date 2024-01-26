@@ -29,7 +29,7 @@
         <!-- Nav Item - Search Dropdown (Visible Only XS) -->
         <li class="nav-item dropdown no-arrow d-sm-none">
 
-            <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <i class="fas fa-search fa-fw"></i>
             </a>
 
@@ -60,7 +60,7 @@
 
             <!-- Nav Item - Orders -->
             <li class="nav-item dropdown no-arrow mx-1">
-                <a class="nav-link dropdown-toggle" href="#" id="new-order" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <a class="nav-link dropdown-toggle" href="#" id="new-order" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-shopping-cart fa-fw"></i>
                     <!-- Counter - Orders -->
                     <span class="badge badge-danger badge-counter">{{ \MrJohnMain\Nina\Models\Order::new()->count() }}</span>
@@ -98,7 +98,7 @@
             <!-- Nav Item - Help -->
             <li class="nav-item dropdown no-arrow mx-1">
 
-                <a class="nav-link dropdown-toggle" href="#" id="open-help" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <a class="nav-link dropdown-toggle" href="#" id="open-help" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="fa fa-comments fa-fw"></i>
                     <!-- Counter - Help -->
                     <span class="badge badge-danger badge-counter">{{ \MrJohnMain\Nina\Models\Help::open()->count() }}</span>
@@ -136,7 +136,7 @@
 
         <!-- Nav Item - User Information -->
         <li class="nav-item dropdown no-arrow">
-            <a class="nav-link dropdown-toggle" href="#" id="user-dropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="nav-link dropdown-toggle" href="#" id="user-dropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ $user->name }}</span>
                 <i class="far fa-user fa-fw"></i>
             </a>
