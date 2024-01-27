@@ -6,7 +6,7 @@
 
             $().ready(function() {
 
-                $('.carousel-trigger').on('click', function() {
+                $('.carousel-trigger-{{ $parent->identifier }}').on('click', function() {
 
                     $('#modal-{{ $parent->identifier }}').modal('show');
 
@@ -23,7 +23,7 @@
             @foreach($parent->media as $index => $media)
 
                 <li>
-                    <a class="carousel-trigger" data-index="{{ $index }}">
+                    <a class="carousel-trigger carousel-trigger-{{ $parent->identifier }}" data-index="{{ $index }}">
                         {!! Html::image($media->image->thumbnail_url, $media->name, ['class' => '']) !!}
                     </a>
                 </li>
