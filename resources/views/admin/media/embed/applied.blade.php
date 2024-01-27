@@ -46,11 +46,21 @@
 
                 var name_element = $('<h4 />').addClass('media-name media-name-' + data.id).append(data.name);
 
+                var select_element = $('<button />').attr('title', 'Featured').data('id', data.id).addClass('btn btn-xs btn-secondary media-featured-select').append($('<i />').addClass('fa fa-check-square')).append($('<i />').addClass('fa fa-square'));
+
+                var featured_media_id = {{ $record->featuredMedia() ? $record->featuredMedia()->id : 'false' }};
+
+                if(data.id == featured_media_id) {
+                    select_element.addClass('selected');
+                }
+
+                var button_element = $('<div />').addClass('button-container').append(select_element);
+
                 var thumbnail = $('<div />').addClass('media-thumbnail');
 
                 var container = $('<div />').addClass('media-thumbnail-container');
 
-                thumbnail.append(thumbnail_element).append(name_element);
+                thumbnail.append(button_element).append(thumbnail_element).append(name_element);
 
                 container.append(thumbnail);
 
@@ -63,6 +73,8 @@
     });
 
 </script>
+
+{!! Form::hidden('featured_media_id', ($record->featuredMedia() ? $record->featuredMedia()->id : false), ['class' => 'featured_media_id']) !!}
 
 <div class="form-group media-container">
 
@@ -108,3 +120,6 @@
     </div>
 
 </div>
+
+
+<div class="help-block">Select a media item to set is as the featured media for this record</div>

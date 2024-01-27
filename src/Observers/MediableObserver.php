@@ -18,6 +18,10 @@ class MediableObserver
      */
     public function saved(Base $record)
     {
-        \DB::table($record->type . '_media')->where('identifier', $record->identifier)->update([$record->type . '_id' => $record->id]);
+        \DB::table($record->type . '_media')->where('identifier', $record->identifier)->update([$record->type . '_id' => $record->id, 'featured' => false]);
+
+        if(request()->featured_media_id) {
+            \DB::table($record->type . '_media')->where('identifier', $record->identifier)->where('media_id', request()->featured_media_id)->update(['featured' => true]);
+        }
     }
 }

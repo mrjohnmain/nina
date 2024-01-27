@@ -5,8 +5,8 @@
         $('.table-media-list').dataTable({
             'autoWidth': false,
             'processing': true,
-            'pageLength': 50,
-            'dom': 'p',
+            'saveState': true,
+            'dom': 'pf',
             'lengthMenu': [],
             'columns': [
                 {
@@ -92,7 +92,7 @@
 
             <div class="table-responsive hidden-container">
 
-                <table class="table table-bordered table-media-list" data-page-length="10" data-ajax="{{ route('admin.' . $record->type . '.media.list', [$record->identifier]) }}">
+                <table class="table table-bordered table-media-list" data-page-length="50" data-ajax="{{ route('admin.' . $record->type . '.media.list', [$record->identifier]) }}">
                     <thead>
                         <tr>
                             <th class="narrow"></th>

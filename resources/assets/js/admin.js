@@ -461,6 +461,23 @@ window.nina = window.nina || {};
                 return false;
             });
 
+            $('form').on('click', '.media-featured-select', function(e) {
+
+                if($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+                    $('.featured_media_id').val('');
+                }
+                else {
+                    $('.media-featured-select').removeClass('selected');
+
+                    $(this).addClass('selected');
+                    $('.featured_media_id').val($(this).data('id'));
+                }
+
+                return false;
+
+            });
+
             /*
              * Add purchase url
              */
@@ -665,6 +682,7 @@ window.nina = window.nina || {};
 
                     if(response.success) {
                         window.nina.notification.successNoticePopup(response.message);
+                        $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
                     }
                     else {
                         window.nina.notification.errorResponse(response);

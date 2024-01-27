@@ -158,3 +158,12 @@ input.hny {
     max-width: none;
     width: 85% !important;
 }
+
+.help-block {
+    border: 1px dashed $dark-blue;
+    margin: 1rem 0;
+    padding: 0.5rem;
+    background-color: $blue;
+    border-radius: 0.5rem;
+    font-weight: bold;
+}
