@@ -46,7 +46,7 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
 
         if($response = $this->form->responses()->create([])) {
             if(!$response->blacklist) {
-                foreach(\MrJohnMain\Nina\Helpers\User::notifiable()->get() as $admin) {
+                foreach(\MrJohnMain\Nina\Helpers\User::notifiable() as $admin) {
                     $admin->notify(new \MrJohnMain\Nina\Notifications\Widget\Form($response));
                 }
             }
