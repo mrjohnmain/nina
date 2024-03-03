@@ -37,7 +37,7 @@
 
         </div>
 
-        <div class="form-group text-end">
+        <div class="form-group mt-2 text-end">
             <label>
                 {!! Form::hidden('active', 0) !!}
                 {!! Form::checkbox('active', 1, $currency->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}

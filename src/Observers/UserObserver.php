@@ -18,8 +18,9 @@ class UserObserver
      */
     public function saving(User $user)
     {
-        if($user->level < 2)
+        if($user->level < 2) {
             $user->notifications = false;
+        }
     }
     /**
      * Handle the order "created" event.
@@ -44,8 +45,9 @@ class UserObserver
 
         $user->saveParameters(request());
 
-        if(\Auth::check() && \Auth::user()->isAdmin())
+        if(\Auth::check() && \Auth::user()->isAdmin()) {
             $user->savePermissions(request());
+        }
 
         if($user->all_categories) {
             $user->categories()->detach();

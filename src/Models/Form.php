@@ -65,4 +65,45 @@ class Form extends Base
     public function blacklists() {
         return $this->hasMany(FormBlacklist::class);
     }
+
+    /*
+     * Check if should blacklist
+     * @param FormResponse $response Form response
+     * @return boolean
+     */
+    public function shouldBlacklist(FormResponse $response) {
+
+        foreach ($this->blacklists as $blacklist) {
+            if($blacklist->test($response)) {
+                return true;
+            }
+        }
+
+        $blacklist_file = base_path() . DIRECTORY_SEPARATOR . 'blacklist';
+
+        if(is_file($blacklist_file)) {
+
+            $patterns = collect(preg_split('/\n|\r/', file_get_contents($blacklist_file)));
+
+            if($patterns->isEmpty()) {
+                return false;
+            }
+
+            foreach ($this->textFields as $field) {
+                if($value = $response->valueFor($field)) {
+
+                    $matches = $patterns->filter(function($pattern) use ($value) {
+                        return stripos($value, $pattern) !== false;
+                    });
+
+                    if($matches->isNotEmpty()) {
+                        return true;
+                    }
+                }
+            }
+
+        }
+
+        return false;
+    }
 }

@@ -41,9 +41,8 @@ class User extends Authenticatable
      * @var array
      */
     protected $casts = [
-        'email_verified_at' => 'datetime',
+        'email_verified_at' => 'datetime', 'notifications' => 'boolean', 'active' => 'boolean'
     ];
-
 
     public $type = 'user';
 
@@ -62,6 +61,16 @@ class User extends Authenticatable
         parent::__construct($attributes);
     }
 
+    /**
+     * Scope a query to only include notifiable users.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeNotifiable($query)
+    {
+        return $query->where('users.notifications', true);
+    }
 
     /*
      * Permission relationship

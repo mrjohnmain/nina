@@ -48,7 +48,7 @@
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group mb-2">
 
                         <label>Content</label>
 
@@ -110,36 +110,17 @@
 
                 <div class="tab-pane fade" id="form-blacklists" role="tabpanel" aria-labelledby="form-blacklist-tab">
 
-                    <div class="blacklist-list table-responsive">
+                    <ul class="blacklist-list list-unstyled">
 
-                        <table class="table table-bordered">
+                        @if($form->blacklists->isNotEmpty())
 
-                            <thead>
-                                <tr>
-                                    <th>Pattern</th>
-                                    <th class="narrow"></th>
-                                </tr>
-                            </thead>
+                            @foreach($form->blacklists as $blacklist)
 
-                            <tbody>
+                                @include('nina::admin.form.blacklist.edit')
 
-                                @if($form->blacklists->isNotEmpty())
+                            @endforeach
 
-                                    @foreach($form->blacklists as $blacklist)
-
-                                        @include('nina::admin.form.blacklist.edit')
-
-                                    @endforeach
-
-                                @else
-
-                                    @include('nina::admin.form.blacklist.edit', ['blacklist' => new \MrJohnMain\Nina\Models\FormBlacklist])
-
-                                @endif
-
-                            </tbody>
-
-                        </table>
+                        @endif
 
                     </div>
 

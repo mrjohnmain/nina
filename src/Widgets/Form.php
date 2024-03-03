@@ -30,21 +30,23 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
         $message = 'Thank you. Your ' . $this->form->name . ' Submission has been received.';
 
         //Handle honeypot
-        if(request()->hny)
+        if(request()->hny) {
             return $message;
+        }
 
         $rules = $this->form->requiredFields()->pluck('form_fields.id')->mapWithKeys(function($id) {
             return ['field.' . $id => 'required'];
         });
 
-        if($this->form->captcha)
+        if($this->form->captcha) {
             $rules->put('g-recaptcha-response', 'required|captcha');
+        }
 
         request()->validate($rules->all());
 
         if($response = $this->form->responses()->create([])) {
             if(!$response->blacklist) {
-                foreach(\MrJohnMain\Nina\Helpers\User::admins() as $admin) {
+                foreach(\MrJohnMain\Nina\Helpers\User::notifiable()->get() as $admin) {
                     $admin->notify(new \MrJohnMain\Nina\Notifications\Widget\Form($response));
                 }
             }

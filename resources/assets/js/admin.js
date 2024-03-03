@@ -624,7 +624,7 @@ window.nina = window.nina || {};
              */
             $('.modal').on('click', '.form-blacklist-add', function () {
                 $.get($(this).attr('href'), function(response) {
-                    $('.blacklist-list table tbody').append(response)
+                    $('.blacklist-list').append(response)
                 });
 
                 return false;
@@ -634,8 +634,8 @@ window.nina = window.nina || {};
              * Remove blacklist
              */
             $('.modal').on('click', '.form-blacklist-remove', function () {
-                window.nina.notification.confirmCallback('Are you sure you wish to remove this blacklist?', ()=> {
-                    $(this).parents('tr').remove();
+                window.nina.notification.confirmCallback('Are you sure you wish to remove this blacklist pattern?', ()=> {
+                    $(this).parents('li').remove();
                 });
 
                 return false;

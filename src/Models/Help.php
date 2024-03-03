@@ -120,7 +120,7 @@ class Help extends Base
         if(\Auth::user()->isAdmin())
             $this->user->notify(new \MrJohnMain\Nina\Notifications\Help\Reopen($this));
         else
-            \Helper\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Help\Admin\Reopen($this));
+            \Helper\User::notifiable()->notify(new \MrJohnMain\Nina\Notifications\Help\Admin\Reopen($this));
 
     }
 }

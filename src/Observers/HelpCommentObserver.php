@@ -21,6 +21,6 @@ class HelpCommentObserver
         if(\Auth::user()->isAdmin())
             $help->user->notify(new \MrJohnMain\Nina\Notifications\Help\Comment($help));
         else
-            \Helper\User::admin()->notify(new \MrJohnMain\Nina\Notifications\Admin\Help\Comment($help));
+            \Helper\User::notifiable()->notify(new \MrJohnMain\Nina\Notifications\Admin\Help\Comment($help));
     }
 }

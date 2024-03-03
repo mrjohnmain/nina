@@ -29,7 +29,7 @@
 
         </div>
 
-        <div class="form-group">
+        <div class="form-group mb-2">
 
             <label>Content</label>
 

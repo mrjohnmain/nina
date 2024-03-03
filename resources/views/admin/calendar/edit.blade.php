@@ -81,7 +81,7 @@
 
                         </div>
 
-                        <div class="clear-container">
+                        <div class="clear-container mt-2">
 
                             <div class="form-group float-end">
                                 <label>

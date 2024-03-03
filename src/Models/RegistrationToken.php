@@ -127,7 +127,7 @@ class RegistrationToken extends Base
 
         $this->notify(new \MrJohnMain\Nina\Notifications\Registration\Complete());
 
-        with(\MrJohnMain\Nina\Helpers\User::admin())->notify(new \MrJohnMain\Nina\Notifications\Registration\Accepted($this));
+        with(\MrJohnMain\Nina\Helpers\User::notifiable())->notify(new \MrJohnMain\Nina\Notifications\Registration\Accepted($this));
 
         return $user;
     }
