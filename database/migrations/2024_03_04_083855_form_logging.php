@@ -20,7 +20,7 @@ class FormLogging extends Migration
             $table->timestamp('resent_at')->nullable()->after('sent_at');
         });
 
-        Schema::table('form_response_recipients', function ($table) {
+        Schema::create('form_response_recipients', function ($table) {
             $table->increments('id');
             $table->unsignedInteger('form_response_id')->index();
             $table->unsignedInteger('user_id')->index();
