@@ -38,10 +38,12 @@ class CalendarController extends Controller
             if(!$calendar->active)
                 abort(403);
 
-            if($calendar->google)
+            if($calendar->google) {
                 $view = view()->exists('calendar.google.show') ? view('calendar.google.show') : view('nina::calendar.google.show');
-            else
+            }
+            else {
                 $view = view()->exists('calendar.show') ? view('calendar.show') : view('nina::calendar.show');
+            }
 
             return $view->with('title', $calendar->name)
                         ->with('calendar', $calendar);

@@ -1,5 +1,66 @@
+<script>
+
+    $(function() {
+
+        $('.table-response-{{ $form->id }}').dataTable({
+            'autoWidth': false,
+            'processing': true,
+            'serverSide': true,
+            'stateSave': true,
+            'columns': [
+                {
+                    'data': 'created_at',
+                    'render': function(data, type, full) {
+                        if (type == 'display')  {
+                            return moment(data).format('DD/MM/YYYY HH:mm');
+                        }
+
+                        return data;
+                    }
+                },
+                { 'data': 'first_field' },
+                { 'data': 'ip' },
+                {
+                    'data': 'blacklist',
+                    'type': 'icon',
+                    'render': function(data, type, full) {
+                        if(type == 'display') {
+                            return data ? $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-check-square'))[0].outerHTML : $('<div/>').addClass('text-center').append($('<i/>').addClass('far fa-square'))[0].outerHTML;
+                        }
+
+                        return data ? '1' : '';
+                    }
+                },
+                { 'data': 'id', 'sortable': false, 'render': function(data, type, full) {
+
+                    var release_icon = $('<button />').attr('href', '/admin/form/{{ $form->id }}/response/' + data + '/release').attr('title', 'Release This Response').addClass('btn btn-xs btn-secondary ajax-link').attr('data-confirmation', 'Are you sure you wish to release this response?').attr('data-table-reload', true).append($('<i />').addClass('fa fa-sign-out-alt'));
+
+                    var resend_icon = $('<button />').attr('href', '/admin/form/{{ $form->id }}/response/' + data + '/resend').attr('title', 'Resend This Response').addClass('btn btn-xs btn-secondary ajax-link').attr('data-confirmation', 'Are you sure you wish to resend this response?').append($('<i />').addClass('fa fa-sync'));
+
+                    var delete_icon = $('<button />').attr('href', '/admin/form/{{ $form->id }}/response/' + data).attr('data-method', 'delete').attr('title', 'Delete This Response').data('type', 'response').addClass('btn btn-xs btn-danger delete').append($('<i />').addClass('fa fa-trash'));
+
+                    var icons = $('<span />').addClass('nobr');
+
+                    if(full.blacklist) {
+                        icons.append(release_icon).append('&nbsp;');
+                    }
+
+                    icons.append(resend_icon).append('&nbsp;').append(delete_icon);
+
+                    return icons[0].outerHTML;
+                }}
+            ],
+            'createdRow': function( row, data, index ) {
+                $(row).attr('href', '/admin/form/{{ $form->id }}/response/' + data.id).addClass('modal-toggle record-container').attr('title', 'Click to view response');
+            }
+        });
+
+    });
+
+</script>
+
 <div class="table-responsive">
-    <table class="table table-bordered admin-table" data-order='[[0, "desc"]]'>
+    <table class="table table-bordered table-response table-response-{{ $form->id }}" data-order='[[0, "desc"]]' data-page-length="10" data-ajax="{{ route('admin.form.response.data', [$form->id, 'blacklist' => ($blacklist ?? false)]) }}">
 
         <thead>
             <tr>
@@ -9,48 +70,34 @@
 
                     <th>{{ $field->name }}</th>
 
+                @else
+
+                    <th></th>
+
                 @endif
 
                 <th>IP</th>
+                <th class="narrow">Blacklist</th>
                 <th class="narrow"></th>
             </tr>
         </thead>
 
-        @foreach($form->responses as $response)
-
-            <tr href="{{ route('admin.form.response.show', [$form->id, $response->id]) }}" class="modal-toggle record-container" data-toggle="modal" title="Click to view response">
-
-                <td>{{ $response->created_at->format('d/m/Y H:i') }}</td>
-
-                @if($field = $form->activeFields()->first())
-
-                    <td>{{ $response->valueFor($field) }}</td>
-
-                @endif
-
-                <td>{{ $response->ip }}</td>
-
-                <td>
-
-                    <a href="{{ route('admin.form.response.destroy', [$form->id, $response->id]) }}" class="delete btn btn-xs btn-danger" title="Delete User" data-type="response" data-load=".response-list">
-                        <i class="fa fa-trash"></i>
-                    </a>
-                </td>
-            </tr>
-
-        @endforeach
-
         <tfoot>
             <tr>
                 <th>Date</th>
-                <th>IP</th>
 
                 @if($field = $form->activeFields()->first())
 
                     <th>{{ $field->name }}</th>
 
+                @else
+
+                    <th></th>
+
                 @endif
 
+                <th>IP</th>
+                <th class="narrow">Blacklist</th>
                 <th class="narrow"></th>
             </tr>
         </tfoot>

@@ -22,9 +22,6 @@ class FormResponseObserver
             $response->responseValues()->create(['form_field_id' => $id, 'value' => $value]);
         }
 
-        if($response->shouldBlacklist()) {
-            $response->update(['blacklist' => true]);
-            $response->delete();
-        }
+        $response->blacklistOrSend();
     }
 }

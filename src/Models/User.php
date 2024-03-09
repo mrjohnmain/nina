@@ -61,17 +61,6 @@ class User extends Authenticatable
         parent::__construct($attributes);
     }
 
-    /**
-     * Scope a query to only include notifiable users.
-     *
-     * @param  \Illuminate\Database\Eloquent\Builder  $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
-    public function scopeNotifiable($query)
-    {
-        return $query->where('users.notifications', true);
-    }
-
     /*
      * Permission relationship
      */
@@ -150,6 +139,13 @@ class User extends Authenticatable
     }
 
     /*
+     * Form responses as recipient relationship
+     */
+    public function formResponsesAsRecipient() {
+        return $this->belongsToMany(FormResponse::class, 'form_response_recipients');
+    }
+
+    /*
      * Is standard
      * @return boolean
      */
@@ -179,6 +175,14 @@ class User extends Authenticatable
      */
     public function isSuper() {
         return $this->level > 2;
+    }
+
+    /*
+     * Is mega
+     * @return boolean
+     */
+    public function isMega() {
+        return $this->level > 3;
     }
 
     /*

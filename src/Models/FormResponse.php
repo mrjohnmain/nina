@@ -10,6 +10,8 @@ class FormResponse extends Base
 {
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
+    protected $casts = ['blacklist' => 'boolean', 'sent_at' => 'datetime', 'released_at' => 'datetime', 'resent_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
+
     /*
      * Form relationship
      */
@@ -22,6 +24,35 @@ class FormResponse extends Base
      */
     public function responseValues() {
         return $this->hasMany(FormResponseValue::class);
+    }
+
+    /*
+     * Recipient user relationship
+     */
+    public function recipients() {
+        return $this->belongsToMany(User::class, 'form_response_recipients');
+    }
+
+    /**
+     * Scope a query to only include blacklisted records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeBlacklisted($query)
+    {
+        return $query->where('blacklist', true);
+    }
+
+    /**
+     * Scope a query to only include valid records.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeValid($query)
+    {
+        return $query->where('blacklist', false);
     }
 
     /*
@@ -41,7 +72,65 @@ class FormResponse extends Base
      * Check if should blacklist
      * @return boolean
      */
-    public function shouldBlacklist() {
-        return $this->form->shouldBlacklist($this);
+    public function checkBlacklist() {
+
+        if($blacklist_match = $this->form->shouldBlacklist($this)) {
+            $this->update(['blacklist' => true, 'blacklist_match' => $blacklist_match]);
+            return true;
+        }
+
+        return false;
+    }
+
+    /*
+     * Release from blacklist
+     * @return boolean
+     */
+    public function release() {
+        $this->update(['blacklist' => false, 'released_at' => now()]);
+        $this->send();
+    }
+
+    /*
+     * Resend
+     * @return boolean
+     */
+    public function resend() {
+        $this->update(['resent_at' => now()]);
+        $this->send();
+    }
+
+    /*
+     * Blacklist or send
+     * @return boolean
+     */
+    public function blacklistOrSend() {
+        if(!$this->checkBlacklist()) {
+            $this->send();
+        }
+    }
+
+    /*
+     * Blacklist or send
+     * @return boolean
+     */
+    protected function send() {
+
+        $notifiables = \MrJohnMain\Nina\Helpers\User::notifiables();
+
+        if($notifiables->isEmpty()) {
+            return false;
+        }
+
+        foreach($notifiables as $notifiable) {
+
+            $notifiable->notify(new \MrJohnMain\Nina\Notifications\Widget\Form($this));
+
+        }
+
+        $this->update(['sent_at' => now()]);
+        $this->recipients()->sync($notifiables->pluck('id'));
+
+        return true;
     }
 }

@@ -9,6 +9,12 @@
 </div>
 <div class="modal-body">
 
+    @if($response->blacklist)
+
+        <div class="danger-block">This response was blacklisted due to the match of <strong>{{ $response->blacklist_match }}</strong></div>
+
+    @endif
+
     @foreach($form->activeFields as $field)
 
         <div class="form-group">
@@ -44,6 +50,18 @@
 <div class="modal-footer">
 
     <div class="text-end mt-3">
+
+        @if($response->blacklist)
+
+            <button type="button" href="{{ route('admin.form.response.release', [$form->id, $response->id]) }}" title="Release This Response" class="btn btn-md btn-secondary ajax-link" data-confirmation="Are you sure you wish to release this response?" data-table-reload="true">
+                <i class="fa fa-sign-out-alt"></i>
+            </button>
+
+        @endif
+
+        <button type="button" href="{{ route('admin.form.response.resend', [$form->id, $response->id]) }}" title="Resend This Response" class="btn btn-md btn-secondary ajax-link" data-confirmation="Are you sure you wish to resend this response?">
+            <i class="fa fa-sync"></i>
+        </button>
 
         <button type="button" class="btn btn-md btn-secondary" data-bs-dismiss="modal" aria-label="Close">Close</button>
 

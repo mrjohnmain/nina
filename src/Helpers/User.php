@@ -9,7 +9,7 @@ class User
      * @return \MrJohnMain\Nina\Models\User
      */
     public static function notifiable() {
-        if($user = \MrJohnMain\Nina\Models\User::active()->notifiable()->first()) {
+        if($user = \MrJohnMain\Nina\Models\User::active()->where('notifications', true)->first()) {
             return $user;
         }
 
@@ -21,7 +21,7 @@ class User
      * @return \MrJohnMain\Nina\Models\User
      */
     public static function notifiables() {
-        $users = \MrJohnMain\Nina\Models\User::active()->notifiable()->get();
+        $users = \MrJohnMain\Nina\Models\User::active()->where('notifications', true)->get();
 
         if($users->isNotEmpty()) {
             return $users;

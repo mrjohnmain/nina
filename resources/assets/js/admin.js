@@ -11,16 +11,46 @@ window.nina = window.nina || {};
     window.nina.admin = {
 
         observe: function observe() {
-            $('.tab-auto a:first').tab('show');
+
+            $('.tab-auto').each(function(tab) {
+                if($(this).find('a.nav-link.active').length == 0) {
+                    $(this).find('a.nav-link:first').tab('show');
+                }
+            });
 
             $('input[type=checkbox][data-toggle^=toggle]').bootstrapToggle();
 
             autosize($('textarea'));
 
+            //Switch tab state
+            if (window.location.hash) {
+                if($("a[data-bs-target='" + window.location.hash + "']")) {
+                    $("a[data-bs-target='" + window.location.hash + "']").tab('show');
+                }
+
+                if($("a[href='" + window.location.hash + "']")) {
+                    $("a[href='" + window.location.hash + "']").tab('show');
+                }
+            }
+
+            //Remember tab state
+            $('ul.nav-tabs.state-save > li > a').on('shown.bs.tab', function(e) {
+                e.preventDefault();
+
+                if($(e.target).attr('data-bs-target')) {
+                    //window.location.hash = $(e.target).attr('data-target');
+                    history.replaceState({}, '', $(e.target).attr('data-bs-target'));
+                }
+                else if($(e.target).attr('href')) {
+                    //window.location.hash = $(e.target).attr('href');
+                    history.replaceState({}, '', $(e.target).attr('href'));
+                }
+            });
+
             $('.admin-table').not('.dataTable').dataTable();
 
-            $('select').not('.select-plain, .select-tags, .custom-select').chosen('destroy').chosen();
-            $('select.custom-select').not('.select-plain, .select-tags').chosen('destroy').chosen({inherit_select_classes: true});
+            $('select').not('.select-plain, .select-tags, .custom-select, .form-select').chosen('destroy').chosen();
+            $('select.custom-select').not('.select-plain, .select-tags, .form-select').chosen('destroy').chosen({inherit_select_classes: true});
 
             $('input[type=checkbox][data-bs-toggle=toggle]').bootstrapToggle();
 
@@ -387,7 +417,7 @@ window.nina = window.nina || {};
              */
             $('.modal').on('shown.bs.modal', function (e) {
 
-                $('select').not('.select-plain, .select-tags, .custom-select').chosen('destroy').chosen();
+                $('select').not('.select-plain, .select-tags, .custom-select, .form-select').chosen('destroy').chosen();
 
             });
 
@@ -703,6 +733,48 @@ window.nina = window.nina || {};
             $('.admin-table').dataTable();
 
             $('.search-tabs .nav-tabs li:first a').tab('show');
+
+
+            /*
+             * Handles ajax form submission
+             */
+            $(document).on('submit', '.ajax-form-admin', function() {
+                var form = $(this);
+
+                $.ajax({
+                    type: $(this).attr('method'),
+                    url: $(this).attr('action'),
+                    data: $(this).serialize(),
+                    success: function(response, text_response, xhr) {
+
+                        if(xhr.status == 200 || response.success) {
+
+                            window.nina.notification.successNoticePopup(response.message);
+
+                            try {
+                                $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
+                            }
+                            catch(e) {}
+
+                            if(form.data('load')) {
+                                $.each(form.data('load').split(' '), function(index, selector) {
+                                    window.nina.app.loadAjax($(selector), function() {
+                                        window.nina.admin.observe();
+                                    });
+                                });
+                            }
+                        }
+                        else {
+                            window.nina.notification.errorResponse(response);
+                        }
+                    },
+                    error: function(response, text_response, xhr) {
+                        window.nina.notification.errorResponse(response, text_response, xhr);
+                    }
+                });
+
+                return false;
+            });
 
             /*
              * Select all checkboxes in this group

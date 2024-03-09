@@ -106,7 +106,7 @@
                         <div class="form-group">
 
                             <div class="dropzone">
-                                <div class="file-input file-input-image" data-url="{{ route('admin.post.image.store', $post->identifier) }}" data-type="post" data-id="{{ $post->identifier }}" data-existing="{{ $post->exists ? route('admin.post.image.index', $page->id) : '' }}"></div>
+                                <div class="file-input file-input-image" data-url="{{ route('admin.post.image.store', $post->identifier) }}" data-type="post" data-id="{{ $post->identifier }}" data-existing="{{ $post->exists ? route('admin.post.image.index', $post->id) : '' }}"></div>
                             </div>
 
                         </div>

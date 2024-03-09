@@ -39,6 +39,40 @@ class ResponseController extends \MrJohnMain\Nina\Http\Controllers\Controller
     }
 
     /**
+     * Get datatables
+     * @return \Collection
+     */
+    public function data(Request $request, $form_id) {
+
+        if($form = Form::find($form_id)) {
+
+            $field = $form->activeFields()->first();
+
+            switch($request->blacklist) {
+
+                case '1':
+                    $responses = $form->responses()->valid();
+                    break;
+
+                case '2':
+                    $responses = $form->responses()->blacklisted();
+                    break;
+
+                default:
+                    $responses = $form->responses();
+            }
+
+            return datatables()->of($responses)
+                            ->addColumn('first_field', function($response) use ($field) {
+                                return $field ? $response->valueFor($field) : '';
+                            })
+                            ->toJson();
+        }
+
+        abort(404);
+    }
+
+    /**
      * Show the record
      *
      * @return \Illuminate\Contracts\Support\Renderable
@@ -72,6 +106,46 @@ class ResponseController extends \MrJohnMain\Nina\Http\Controllers\Controller
                 $response->delete();
 
                 return $this->sendSuccess('The response has been deleted');
+            }
+
+        }
+
+        abort(404);
+    }
+
+    /**
+     * Resend the record
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function resend(Request $request, $form_id, $response_id)
+    {
+        if($form = Form::find($form_id)) {
+            if($response = $form->responses()->where('form_responses.id', $response_id)->first()) {
+
+                $response->resend();
+
+                return $this->sendSuccess('The response has been resent');
+            }
+
+        }
+
+        abort(404);
+    }
+
+    /**
+     * Release the record
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function release(Request $request, $form_id, $response_id)
+    {
+        if($form = Form::find($form_id)) {
+            if($response = $form->responses()->where('form_responses.id', $response_id)->first()) {
+
+                $response->release();
+
+                return $this->sendSuccess('The response has been released');
             }
 
         }

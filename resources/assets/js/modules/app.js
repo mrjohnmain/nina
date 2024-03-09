@@ -194,7 +194,7 @@ window.nina = window.nina || {};
 
                 $('input[type=checkbox][data-bs-toggle=toggle]').bootstrapToggle();
 
-                $('.tab-auto a:first').tab('show');
+                $(this).find('.tab-auto a:first').tab('show');
 
                 var dialog = $(this).find('.modal-dialog');
 
@@ -298,14 +298,17 @@ window.nina = window.nina || {};
              */
             $(document).on('click', '.ajax-link', function() {
 
-                $.getJSON($(this).attr('href'), function(response) {
-                    if(response.success) {
-                        window.nina.notification.successNoticePopup(response.message);
-                    }
-                    else {
-                        window.nina.notification.errorResponse(response);
-                    }
-                });
+                var trigger = $(this);
+
+                if(trigger.data('confirmation')) {
+                    window.nina.notification.confirmCallback($(this).data('confirmation'), function() {
+                        window.nina.app.triggerHandle(trigger);
+                    });
+
+                    return false;
+                }
+
+                window.nina.app.triggerHandle(trigger);
 
                 return false;
             });
@@ -455,6 +458,27 @@ window.nina = window.nina || {};
                                 window.nina.notification.errorNoticePopup('An error occurred');
                         }
                     });
+                }
+            });
+        },
+
+        triggerHandle: function triggerHandle(trigger) {
+
+            $.getJSON(trigger.attr('href'), function(response) {
+
+                if(response.success) {
+
+                    window.nina.notification.successNoticePopup(response.message);
+
+                    if(trigger.data('table-reload')) {
+                        try {
+                            $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
+                        }
+                        catch(e) {}
+                    }
+                }
+                else {
+                    window.nina.notification.errorResponse(response);
                 }
             });
         }

@@ -166,3 +166,11 @@ input.hny {
     background-color: $pale-blue;
     border-radius: 0.5rem;
 }
+
+.danger-block {
+    border: 1px dashed $dark-red;
+    margin: 1rem 0;
+    padding: 0.5rem 1rem;
+    background-color: $pale-red;
+    border-radius: 0.5rem;
+}

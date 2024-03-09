@@ -45,12 +45,6 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
         request()->validate($rules->all());
 
         if($response = $this->form->responses()->create([])) {
-            if(!$response->blacklist) {
-                foreach(\MrJohnMain\Nina\Helpers\User::notifiable() as $admin) {
-                    $admin->notify(new \MrJohnMain\Nina\Notifications\Widget\Form($response));
-                }
-            }
-
             return $message;
         }
 
@@ -72,13 +66,16 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
      * @return string
      */
     public static function load($reference) {
-        if(is_numeric($reference))
+        if(is_numeric($reference)) {
             $form = \MrJohnMain\Nina\Models\Form::find($reference);
-        else
+        }
+        else {
             $form = \MrJohnMain\Nina\Models\Form::findByReference($reference);
+        }
 
-        if($form)
+        if($form) {
             return with(new self($form));
+        }
 
         return false;
     }

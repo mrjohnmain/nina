@@ -19,8 +19,13 @@ class CategorisableObserver
      */
     public function saved(Base $record)
     {
-        if(!request()->admin)
+        if(!request()->admin) {
             return;
+        }
+
+        if(!request()->category_id) {
+            return;
+        }
 
         $request_category_ids = array_filter(request()->category_id) ?: [];
 

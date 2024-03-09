@@ -49,7 +49,7 @@ class Form extends Base
      * Response relationship
      */
     public function responses() {
-        return $this->hasMany(FormResponse::class)->orderBy('id', 'desc')->where('blacklist', false);
+        return $this->hasMany(FormResponse::class)->orderBy('id', 'desc');
     }
 
     /*
@@ -69,13 +69,13 @@ class Form extends Base
     /*
      * Check if should blacklist
      * @param FormResponse $response Form response
-     * @return boolean
+     * @return string
      */
     public function shouldBlacklist(FormResponse $response) {
 
         foreach ($this->blacklists as $blacklist) {
             if($blacklist->test($response)) {
-                return true;
+                return $blacklist->pattern;
             }
         }
 
@@ -92,12 +92,16 @@ class Form extends Base
             foreach ($this->textFields as $field) {
                 if($value = $response->valueFor($field)) {
 
+                    if(strlen($value) < 2) {
+                        return $value;
+                    }
+
                     $matches = $patterns->filter(function($pattern) use ($value) {
                         return stripos($value, $pattern) !== false;
                     });
 
                     if($matches->isNotEmpty()) {
-                        return true;
+                        return $matches->implode(', ');
                     }
                 }
             }

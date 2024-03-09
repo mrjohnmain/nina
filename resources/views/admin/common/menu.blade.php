@@ -347,6 +347,35 @@
 
             @endif
 
+            @if($user->isMega())
+
+                <!-- Heading -->
+                <div class="sidebar-heading">
+                    Commits &amp; Releases
+                </div>
+
+                @if(config('app.env') == 'local')
+
+                    <!-- Nav Item - Commits -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('admin.version.commit') }}">
+                            <i class="fas fa-fw fa-sign-in"></i>
+                            <span>Commits</span>
+                        </a>
+                    </li>
+
+                @endif
+
+                <!-- Nav Item - Releases -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.version.release') }}">
+                        <i class="fas fa-fw fa-sign-out"></i>
+                        <span>Releases</span>
+                    </a>
+                </li>
+
+            @endif
+
         @endif
 
         <!-- Sidebar Toggler (Sidebar) -->

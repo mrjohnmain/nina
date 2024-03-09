@@ -51,6 +51,7 @@ class AppServiceProvider extends ServiceProvider
         $router->aliasMiddleware('author', \MrJohnMain\Nina\Http\Middleware\Author::class);
         $router->aliasMiddleware('admin', \MrJohnMain\Nina\Http\Middleware\Admin::class);
         $router->aliasMiddleware('super', \MrJohnMain\Nina\Http\Middleware\Super::class);
+        $router->aliasMiddleware('mega', \MrJohnMain\Nina\Http\Middleware\Mega::class);
         $router->aliasMiddleware('log', \MrJohnMain\Nina\Http\Middleware\Log::class);
         $router->aliasMiddleware('image', \MrJohnMain\Nina\Http\Middleware\Image::class);
 
@@ -58,6 +59,7 @@ class AppServiceProvider extends ServiceProvider
             $this->commands([
                 \MrJohnMain\Nina\Console\Commands\GenerateSitemap::class,
                 \MrJohnMain\Nina\Console\Commands\Cache::class,
+                \MrJohnMain\Nina\Console\Commands\Git::class,
             ]);
         }
 
@@ -151,6 +153,7 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Category', \MrJohnMain\Nina\Library\Category::class);
         $loader->alias('Date', \MrJohnMain\Nina\Library\Date::class);
         $loader->alias('FAQ', \MrJohnMain\Nina\Library\FAQ::class);
+        $loader->alias('Git', \MrJohnMain\Nina\Library\Git::class);
         $loader->alias('Information', \MrJohnMain\Nina\Library\Information::class);
         $loader->alias('Media', \MrJohnMain\Nina\Library\Media::class);
         $loader->alias('Menu', \MrJohnMain\Nina\Library\Menu::class);

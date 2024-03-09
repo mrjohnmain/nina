@@ -13,10 +13,11 @@ class ResponseController extends \MrJohnMain\Nina\Http\Controllers\Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
         return view('nina::admin.response.index')
                     ->with('title', 'Form Responses')
-                    ->with('forms', Form::active()->ordered()->get());
+                    ->with('forms', Form::active()->ordered()->get())
+                    ->with('blacklist', $request->blacklist);
     }
 }
