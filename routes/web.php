@@ -397,6 +397,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 Route::group(['middleware' => ['component:post']], function() {
 
+                    Route::get('post/quick', 'Admin\PostController@quick')->name('post.quick');
                     Route::get('post/list', 'Admin\PostController@list')->name('post.list');
                     Route::get('post/data', 'Admin\PostController@data')->name('post.data');
                     Route::get('post/full', 'Admin\PostController@fullCreate')->name('post.full.create');
@@ -524,6 +525,11 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('form.blacklist', Admin\Form\BlacklistController::class)->only(['create']);
 
                     Route::get('form/{id}/response/list', 'Admin\Form\ResponseController@list')->name('form.response.list');
+                    Route::get('form/{id}/response/data', 'Admin\Form\ResponseController@data')->name('form.response.data');
+
+                    Route::get('form/{form_id}/response/{response_id}/release', 'Admin\Form\ResponseController@release')->name('form.response.release');
+                    Route::get('form/{form_id}/response/{response_id}/resend', 'Admin\Form\ResponseController@resend')->name('form.response.resend');
+
                     Route::resource('form.response', Admin\Form\ResponseController::class)->only(['index', 'show', 'destroy']);
 
                     Route::resource('response', Admin\ResponseController::class)->only(['index']);
@@ -617,6 +623,17 @@ Route::group(['middleware' => ['web']], function() {
                 Route::get('information/list', 'Admin\InformationController@list')->name('information.list');
                 Route::get('information/data', 'Admin\InformationController@data')->name('information.data');
                 Route::resource('information', Admin\InformationController::class);
+
+            });
+
+            Route::group(['middleware' => ['mega']], function() {
+
+                Route::get('version/release', 'Admin\VersionController@release')->name('version.release');
+                Route::get('version/commit', 'Admin\VersionController@commit')->name('version.commit');
+
+                Route::get('version/do-release', 'Admin\VersionController@doRelease')->name('version.do-release');
+                Route::post('version/release', 'Admin\VersionController@doRelease')->name('version.do-release');
+                Route::post('version/commit', 'Admin\VersionController@doCommit')->name('version.do-commit');
 
             });
 
