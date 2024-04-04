@@ -90,6 +90,7 @@ class Form extends Base
             }
 
             foreach ($this->textFields as $field) {
+
                 if($value = $response->valueFor($field)) {
 
                     if(strlen($value) < 2) {
@@ -97,7 +98,7 @@ class Form extends Base
                     }
 
                     $matches = $patterns->filter(function($pattern) use ($value) {
-                        return stripos($value, $pattern) !== false;
+                        return $pattern && stripos($value, $pattern) !== false;
                     });
 
                     if($matches->isNotEmpty()) {

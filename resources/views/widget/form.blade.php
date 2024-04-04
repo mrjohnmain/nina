@@ -44,7 +44,7 @@
 
         @endforeach
 
-        @if($form->captcha)
+        @if($form->captcha && config('app.env' != 'local'))
         
             <div class="form-group">
 

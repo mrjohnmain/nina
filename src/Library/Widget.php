@@ -19,9 +19,10 @@ class Widget {
     protected static function load($type, $reference) {
         $class = '\MrJohnMain\Nina\Widgets\\' . Str::studly($type);
 
-        if(class_exists($class))
+        if(class_exists($class)) {
             return $class::load($reference);
-        
+        }
+
         return false;
     }
 
@@ -32,8 +33,9 @@ class Widget {
      * @return boolean
      */
     public static function render($type, $reference) {
-        if($widget = self::load($type, $reference))
+        if($widget = self::load($type, $reference)) {
             return $widget->render();
+        }
 
         return false;
     }
@@ -45,8 +47,9 @@ class Widget {
      * @return boolean
      */
     public static function process($type, $reference) {
-        if($widget = self::load($type, $reference))
+        if($widget = self::load($type, $reference)) {
             return $widget->process();
+        }
 
         return false;
     }
@@ -58,8 +61,9 @@ class Widget {
      * @return mixed
      */
     public static function __callStatic($method, $parameters) {
-        if(count($parameters) > 0)
+        if(count($parameters) > 0) {
             return self::render($method, $parameters[0]);
+        }
 
         return false;
     }

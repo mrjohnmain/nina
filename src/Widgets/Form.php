@@ -38,7 +38,7 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
             return ['field.' . $id => 'required'];
         });
 
-        if($this->form->captcha) {
+        if($this->form->captcha && config('app.env' != 'local')) {
             $rules->put('g-recaptcha-response', 'required|captcha');
         }
 
