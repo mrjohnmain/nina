@@ -20,8 +20,12 @@ class Image
      */
     public function handle($request, Closure $next)
     {
+        if(!str_contains(request()->url(), 'image')) {
+            return $next($request);
+        }
+
         if($cache = ImageCache::findByUrl(request()->url())) {
-        
+
             header('Content-Type: image/jpeg');
             header('Content-Length: ' . filesize($cache->path));
             readfile($cache->path);

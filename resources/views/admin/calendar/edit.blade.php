@@ -72,7 +72,7 @@
 
                             </div>
 
-                            <div class="form-group text-end">
+                            <div class="form-group text-end mt-2">
                                 <label>
                                     {!! Form::hidden('google_show_title', 0) !!}
                                     {!! Form::checkbox('google_show_title', 1, $calendar->google_show_title, ['title' => 'Use Event Titles', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Use Event Titles', 'data-off' => 'Use Event Titles', 'autocomplete' => 'off']) !!}

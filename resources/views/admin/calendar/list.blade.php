@@ -15,7 +15,7 @@
 
             @foreach($calendars as $calendar)
 
-                <tr class="record-container" href="{{ route('admin.calendar.edit', [$calendar->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-toggle="modal" title="Edit Calendar" data-type="calendar" data-load=".calendar-list">
+                <tr class="record-container clickable modal-toggle" href="{{ route('admin.calendar.edit', [$calendar->id]) }}" data-toggle="modal" title="Edit Calendar" data-type="calendar" data-load=".calendar-list">
                     <td>{{ $calendar->name }}</td>
                     <td class="center" data-order="{{ $calendar->active ? 1 : '' }}"><i class="far fa-{{ $calendar->active ? 'check-' : '' }}square" title="{{ $calendar->active ? 'Active' : 'Inactive' }}"></i></td>
 

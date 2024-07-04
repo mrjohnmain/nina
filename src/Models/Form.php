@@ -98,7 +98,7 @@ class Form extends Base
                     }
 
                     $matches = $patterns->filter(function($pattern) use ($value) {
-                        return $pattern && stripos($value, $pattern) !== false;
+                        return stripos($value, $pattern) !== false;
                     });
 
                     if($matches->isNotEmpty()) {
