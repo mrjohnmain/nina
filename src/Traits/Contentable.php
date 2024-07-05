@@ -17,6 +17,38 @@ trait Contentable {
     }
 
     /*
+     * Parsed content 1
+     * @return string
+     */
+    public function getContent1ParsedAttribute() {
+        return \MrJohnMain\Nina\Library\Util::parse($this->content ?: $this->abstract);
+    }
+
+    /*
+     * Parsed content 2
+     * @return string
+     */
+    public function getContent2ParsedAttribute() {
+        return \MrJohnMain\Nina\Library\Util::parse($this->content_2 ?: $this->content);
+    }
+
+    /*
+     * Parsed content 3
+     * @return string
+     */
+    public function getContent3ParsedAttribute() {
+        return \MrJohnMain\Nina\Library\Util::parse($this->content_3 ?: $this->content);
+    }
+
+    /*
+     * Parsed content 4
+     * @return string
+     */
+    public function getContent4ParsedAttribute() {
+        return \MrJohnMain\Nina\Library\Util::parse($this->content_4 ?: $this->content);
+    }
+
+    /*
      * Parsed abstract
      * @return string
      */

@@ -393,6 +393,8 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('page/{id}/media/list', 'Admin\Page\MediaController@list')->name('page.media.list');
                     Route::resource('page.media', Admin\Page\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
 
+                    Route::get('page/section-count/{reference}', 'Admin\PageController@sectionCount')->name('page.section-count');
+
                 });
 
                 Route::group(['middleware' => ['component:post']], function() {

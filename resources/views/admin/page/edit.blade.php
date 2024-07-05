@@ -40,6 +40,14 @@
 
         <div class="form-group">
 
+            <label>Template</label>
+
+            {!! Form::select('template', \MrJohnMain\Nina\Library\Page::templates(), $page->template, ['placeholder' => 'Default', 'class' => 'form-control template']) !!} 
+
+        </div>
+
+        <div class="form-group">
+
             <label>Publish Date</label>
 
             <div class="input-group date datepicker">
@@ -51,11 +59,35 @@
 
         </div>
 
-        <div class="form-group">
+        <div class="form-group content-1">
 
-            <label>Content</label>
+            <label>Content Section 1</label>
 
-            {!! Form::textarea('content', $page->content, ['placeholder' => 'Content', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.page.image.media', $page->identifier)]) !!}
+            {!! Form::textarea('content', $page->content, ['placeholder' => 'Content Section 1', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.page.image.media', $page->identifier)]) !!}
+
+        </div>
+
+        <div class="form-group content-2 {{ \MrJohnMain\Nina\Library\Page::sectionCount($page->template) < 2 ? 'hidden' : '' }}">
+
+            <label>Content Section 2</label>
+
+            {!! Form::textarea('content_2', $page->content_2, ['placeholder' => 'Content Section 2', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.page.image.media', $page->identifier)]) !!}
+
+        </div>
+
+        <div class="form-group content-3 {{ \MrJohnMain\Nina\Library\Page::sectionCount($page->template) < 3 ? 'hidden' : '' }}">
+
+            <label>Content Section 3</label>
+
+            {!! Form::textarea('content_3', $page->content_3, ['placeholder' => 'Content Section 3', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.page.image.media', $page->identifier)]) !!}
+
+        </div>
+
+        <div class="form-group content-4 {{ \MrJohnMain\Nina\Library\Page::sectionCount($page->template) < 4 ? 'hidden' : '' }}">
+
+            <label>Content Section 4</label>
+
+            {!! Form::textarea('content_4', $page->content_4, ['placeholder' => 'Content Section 4', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.page.image.media', $page->identifier)]) !!}
 
         </div>
 

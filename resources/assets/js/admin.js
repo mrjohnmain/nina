@@ -166,6 +166,23 @@ window.nina = window.nina || {};
                 }
             });
 
+            $('.page-update').on('change', '.template', function() {
+                var url = '/admin/page/section-count/' + $(this).val();
+
+                $.getJSON(url, function (response) {
+                    var section_count = response.data;
+
+                    for(var i = 1; i <= 4; i++) {
+                        if(i <= section_count) {
+                            $('.page-update .content-' + i).show();
+                        }
+                        else {
+                            $('.page-update .content-' + i).hide();
+                        }
+                    }
+                });
+            });
+
             $('.sortable').sortable({
                 start: function (event, ui) {
                     $(ui.item).addClass('modal-inhibit');

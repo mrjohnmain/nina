@@ -28,10 +28,11 @@ class PageController extends Controller
 
                 $page->flagViewed();
 
-                $view = view()->exists('page.show') ? view('page.show') : view('nina::page.show');
+                if($template = \MrJohnMain\Nina\Library\Page::templatePath($page->template)) {
 
-                return $view->with('title', $page->name)
-                            ->with('page', $page);
+                    return view($template)->with('title', $page->name)
+                                ->with('page', $page);
+                }
             }
 
             abort(403);

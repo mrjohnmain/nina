@@ -203,5 +203,27 @@ return [
 
     'registration-token' => [
         'expiry-days' => 7
-    ]
+    ],
+
+    'page' => [
+
+        'templates' => [
+            'one' => [
+                'name' => 'Single Text Area',
+                'sections' => 1
+            ],
+            'two' => [
+                'name' => 'Two Text Areas',
+                'sections' => 2
+            ],
+            'three' => [
+                'name' => 'Three Text Areas',
+                'sections' => 3
+            ],
+            'four' => [
+                'name' => 'Four Text Areas',
+                'sections' => 4
+            ],
+        ]
+    ],
 ];
