@@ -177,7 +177,11 @@ class Product extends Base implements Feedable, Collatoral
      */
     public function saveRelated($request) {
 
-        $request_related_product_ids = array_filter(request()->related_product_id) ?: [];
+        $request_related_product_ids = [];
+
+        if(request()->related_product_id) {
+            $request_related_product_ids = array_filter(request()->related_product_id) ?: [];
+        }
 
         $this->relatedOne()->sync($request_related_product_ids);
         $this->relatedTwo()->sync($request_related_product_ids);    

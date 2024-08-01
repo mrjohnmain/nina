@@ -441,7 +441,7 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('faq.image', Admin\Page\ImageController::class, ['only' => ['index', 'show', 'store']]);
 
                     Route::get('faq/{id}/media/data', 'Admin\Faq\MediaController@data')->name('faq.media.data');
-                    Route::get('page/{id}/media/list', 'Admin\Faq\MediaController@list')->name('faq.media.list');
+                    Route::get('faq/{id}/media/list', 'Admin\Faq\MediaController@list')->name('faq.media.list');
                     Route::resource('faq.media', Admin\Faq\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
 
                     Route::get('faq/list', 'Admin\FaqController@list')->name('faq.list');

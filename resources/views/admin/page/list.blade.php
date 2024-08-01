@@ -49,9 +49,7 @@
                         delete_icon.prop('disabled', true).attr('title', 'This page cannot be deleted');
                     }
 
-                    var edit_icon = $('<a />').attr('data-wide', 'true').attr('data-toggle', 'modal').attr('href', '/admin/page/' + data + '/edit').addClass('modal-toggle').attr('title', 'Quick editor').addClass('btn btn-xs btn-secondary').append($('<i />').addClass('fa fa-pencil-alt'));
-
-                    var icons = $('<span />').addClass('nobr').append(delete_icon).append('&nbsp;').append(edit_icon);
+                    var icons = $('<span />').addClass('nobr').append(delete_icon);
 
                     return icons[0].outerHTML;
                 }}

@@ -33,8 +33,9 @@ trait Fileable {
                 else {
                     $path = config('nina.path.file.upload.' . $this->type) . DIRECTORY_SEPARATOR . $id;
 
-                    if(file_exists($path))
+                    if(file_exists($path)) {
                         unlink($path);
+                    }
                 }
             });
         }
@@ -45,8 +46,9 @@ trait Fileable {
                 $file->type = $this->type;
                 $file->new_filename = $filename;
 
-                if($file->hasNewFile())
+                if($file->hasNewFile()) {
                     $this->files()->save($file);
+                }
             });
         }
     }

@@ -14,8 +14,9 @@ trait File {
      * @return boolean
      */
     public function saveFile($file) {
-        if(!is_dir($this->base_path))
+        if(!is_dir($this->base_path)) {
             mkdir($this->base_path, 0755, true);
+        }
 
         $filename = $this->id . '_' . $file->getClientOriginalName();
 
@@ -48,8 +49,9 @@ trait File {
      * @return string
      */
     public function getPathAttribute() {
-        if(!$this->filename)
+        if(!$this->filename) {
             return false;
+        }
 
         return $this->base_path . DIRECTORY_SEPARATOR . $this->filename;
     }
@@ -59,9 +61,10 @@ trait File {
      * @return string
      */
     public function getCleanFilenameAttribute() {
-        if(!$this->filename)
+        if(!$this->filename) {
             return false;
+        }
 
-        return preg_replace('/^[0-9+]_/', '', $this->filename);
+        return preg_replace('/^[0-9]+_/', '', $this->filename);
     }
 }

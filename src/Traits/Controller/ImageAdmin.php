@@ -54,7 +54,7 @@ trait ImageAdmin {
     protected function importMedia(Request $request, $upload_name, $imageable_identifier) {
         if($file_upload = $request->file($upload_name)) {
 
-            if(\MrJohnMain\Nina\Library\file::pathWritable(config('nina.path.image.upload.' . $this->type))) {
+            if(\MrJohnMain\Nina\Library\File::pathWritable(config('nina.path.image.upload.' . $this->type))) {
 
                 $file = \MrJohnMain\Nina\Library\File::load($file_upload);
 

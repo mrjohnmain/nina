@@ -122,7 +122,7 @@
 
                         @endif
 
-                    </div>
+                    </ul>
 
                     <div class="text-end mt-2">
                         

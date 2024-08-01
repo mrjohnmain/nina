@@ -36,6 +36,6 @@ class MigrateDataCommand extends \Illuminate\Database\Console\Migrations\Migrate
      */
     protected function getMigrationPath()
     {
-        return parent::getMigrationPath().'/data';
+        return parent::getMigrationPath() . '/data';
     }
 }
