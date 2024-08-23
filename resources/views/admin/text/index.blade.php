@@ -4,7 +4,7 @@
 
     <ul class="list-unstyled">
         
-        <li>{!! link_to_route('admin.text.create', 'Add New', [], ['title' => 'Click to create new site text', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal', 'data-wide' => 'true']) !!}</li>
+        <li>{!! link_to_route('admin.text.create', 'Add New', [], ['title' => 'Click to create new site text', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-bs-toggle' => 'modal', 'data-wide' => 'true']) !!}</li>
 
     </ul>
 

@@ -1,6 +1,7 @@
 // Variables
 @import 'variables';
 @import 'app';
+@import 'modules/sb-admin-5';
 @import 'modules/sb-admin';
 @import 'modules/datatables';
 
@@ -209,10 +210,11 @@ footer.admin-footer {
 }
 
 .currency {
+
     .symbol {
-        position: absolute;
-        left: 22px;
-        top: 34px;
+        position: relative;
+        left: 8px;
+        top: -25px;
         color: #333333;
     }
 

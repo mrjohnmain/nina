@@ -43,11 +43,16 @@ class UrlController extends BaseController {
      * @return Response
      */
     public function show(Request $request, $code) {
-        if($url = \App\Model\Url::findByCode($code)) {
-            $url->log();
-            return redirect($url->url);
+
+        $url = \App\Model\Url::findByCode($code)
+
+        if(!$url) {
+            abort(404);
         }
 
-        abort(404);
+        $url->log();
+        return redirect($url->url);
+    
+
     }
 }

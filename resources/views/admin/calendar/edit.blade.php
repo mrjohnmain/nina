@@ -75,7 +75,7 @@
                             <div class="form-group text-end mt-2">
                                 <label>
                                     {!! Form::hidden('google_show_title', 0) !!}
-                                    {!! Form::checkbox('google_show_title', 1, $calendar->google_show_title, ['title' => 'Use Event Titles', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Use Event Titles', 'data-off' => 'Use Event Titles', 'autocomplete' => 'off']) !!}
+                                    {!! Form::checkbox('google_show_title', 1, $calendar->google_show_title, ['title' => 'Use Event Titles', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Use Event Titles', 'data-off' => 'Use Event Titles', 'autocomplete' => 'off']) !!}
                                 </label>
                             </div>
 
@@ -86,14 +86,14 @@
                             <div class="form-group float-end">
                                 <label>
                                     {!! Form::hidden('active', 0) !!}
-                                    {!! Form::checkbox('active', 1, $calendar->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                                    {!! Form::checkbox('active', 1, $calendar->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
                                 </label>
                             </div>
 
                             <div class="form-group">
                                 <label>
                                     {!! Form::hidden('google', 0) !!}
-                                    {!! Form::checkbox('google', 1, $calendar->google, ['title' => 'Google', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Google', 'data-off' => 'Google', 'autocomplete' => 'off', 'class' => 'google-toggle']) !!}
+                                    {!! Form::checkbox('google', 1, $calendar->google, ['title' => 'Google', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Google', 'data-off' => 'Google', 'autocomplete' => 'off', 'class' => 'google-toggle']) !!}
                                 </label>
                             </div>
 
@@ -121,7 +121,7 @@
 
                         <ul class="text-end">
                             
-                            {!! link_to_route('admin.calendar.appointment.create', 'Add New', [$calendar->id], ['title' => 'Click to create new Appointment', 'class' => 'modal-toggle', 'data-toggle' => 'modal']) !!}
+                            {!! link_to_route('admin.calendar.appointment.create', 'Add New', [$calendar->id], ['title' => 'Click to create new Appointment', 'class' => 'modal-toggle', 'data-bs-toggle' => 'modal']) !!}
 
                         </ul>
 

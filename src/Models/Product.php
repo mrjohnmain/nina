@@ -57,6 +57,13 @@ class Product extends Base implements Feedable, Collatoral
     }
 
     /*
+     * Shop relationship
+     */
+    public function shop() {
+        return $this->belongsTo(Shop::class);
+    }
+
+    /*
      * Category relationship
      */
     public function categories() {

@@ -66,7 +66,7 @@
                         <div class="form-group col-sm-12 right">
                             {!! Form::hidden('active', 0) !!}
 
-                            {!! Form::checkbox('active', 1, $gallery->active, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+                            {!! Form::checkbox('active', 1, $gallery->active, ['class' => 'active toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
 
                         </div>
 

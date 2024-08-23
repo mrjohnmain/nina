@@ -31,22 +31,22 @@
 
         <div class="form-group">
 
-            <div class="input-group date datetimepicker" id="datetimepicker-start-{{ $appointment->id }}" data-target-input="nearest">
-                <div class="input-group-prepend" data-target="#datetimepicker-start-{{ $appointment->id }}" data-toggle="datetimepicker">
+            <div class="input-group date datetimepicker" id="datetimepicker-start-{{ $appointment->id }}" data-bs-target-input="nearest">
+                <div class="input-group-prepend" data-bs-target="#datetimepicker-start-{{ $appointment->id }}" data-bs-toggle="datetimepicker">
                     <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                 </div>
-                {!! Form::text('start_at', ($appointment->start_at ? $appointment->start_at->format('d/m/Y H:i') : ''), ['placeholder' => 'Start At', 'class' => 'form-control datetimepicker-input', 'required' => 'required', 'data-target' => '#datetimepicker-start-' . $appointment->id, 'data-toggle' => 'datetimepicker']) !!}
+                {!! Form::text('start_at', ($appointment->start_at ? $appointment->start_at->format('d/m/Y H:i') : ''), ['placeholder' => 'Start At', 'class' => 'form-control datetimepicker-input', 'required' => 'required', 'data-bs-target' => '#datetimepicker-start-' . $appointment->id, 'data-bs-toggle' => 'datetimepicker']) !!}
             </div>
 
         </div>
 
         <div class="form-group">
 
-            <div class="input-group date datetimepicker" id="datetimepicker-end-{{ $appointment->id }}" data-target-input="nearest">
-                <div class="input-group-prepend" data-target="#datetimepicker-end-{{ $appointment->id }}" data-toggle="datetimepicker">
+            <div class="input-group date datetimepicker" id="datetimepicker-end-{{ $appointment->id }}" data-bs-target-input="nearest">
+                <div class="input-group-prepend" data-bs-target="#datetimepicker-end-{{ $appointment->id }}" data-bs-toggle="datetimepicker">
                     <span class="input-group-text"><i class="fa fa-calendar"></i></span>
                 </div>
-                {!! Form::text('end_at',  ($appointment->end_at ? $appointment->end_at->format('d/m/Y H:i') : ''), ['placeholder' => 'End At', 'class' => 'form-control datetimepicker-input', 'required' => 'required', 'data-target' => '#datetimepicker-end-' . $appointment->id, 'data-toggle' => 'datetimepicker']) !!}
+                {!! Form::text('end_at',  ($appointment->end_at ? $appointment->end_at->format('d/m/Y H:i') : ''), ['placeholder' => 'End At', 'class' => 'form-control datetimepicker-input', 'required' => 'required', 'data-bs-target' => '#datetimepicker-end-' . $appointment->id, 'data-bs-toggle' => 'datetimepicker']) !!}
             </div>
 
         </div>
@@ -56,21 +56,21 @@
             <div class="col-sm-4 form-group">
                 <label>
                     {!! Form::hidden('recur_weekly', 0) !!}
-                    {!! Form::checkbox('recur_weekly', 1, $appointment->recur_weekly, ['title' => 'Weekly', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Weekly', 'data-off' => 'Weekly', 'autocomplete' => 'off']) !!}
+                    {!! Form::checkbox('recur_weekly', 1, $appointment->recur_weekly, ['title' => 'Weekly', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Weekly', 'data-off' => 'Weekly', 'autocomplete' => 'off']) !!}
                 </label>
             </div>
 
             <div class="col-sm-4 form-group center">
                 <label>
                     {!! Form::hidden('recur_monthly', 0) !!}
-                    {!! Form::checkbox('recur_monthly', 1, $appointment->recur_monthly, ['title' => 'Monthly', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Monthly', 'data-off' => 'Monthly', 'autocomplete' => 'off']) !!}
+                    {!! Form::checkbox('recur_monthly', 1, $appointment->recur_monthly, ['title' => 'Monthly', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Monthly', 'data-off' => 'Monthly', 'autocomplete' => 'off']) !!}
                 </label>
             </div>
 
             <div class="col-sm-4 form-group right">
                 <label>
                     {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, $appointment->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                    {!! Form::checkbox('active', 1, $appointment->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
                 </label>
             </div>
 

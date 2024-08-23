@@ -26,7 +26,7 @@
 
             @foreach($payments as $payment)
 
-                <tr href="{{ route('admin.payment.edit', [$payment->id]) }}" title="Click to view payment" class="modal-toggle" data-toggle="modal" data-wide="true">
+                <tr href="{{ route('admin.payment.edit', [$payment->id]) }}" title="Click to view payment" class="modal-toggle" data-bs-toggle="modal" data-wide="true">
                     <td>{{ $payment->charged_at ? $payment->charged_at->format('d/m/Y H:i') : $payment->created_at->format('d/m/Y H:i') }}</td>
                     <td>{{ $payment->reference }}</td>
                     <td>{{ $payment->user ? $payment->user->name : 'N/A' }}</td>

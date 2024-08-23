@@ -23,13 +23,13 @@
                     <div class="card">
                         <div class="card-header" id="comment-heading-{{ $comment->id }}">
                             <h4 class="mb-0 clickable">
-                                <a data-toggle="collapse" data-target="#comment-{{ $comment->id }}" aria-expanded="true" aria-controls="comment-{{ $comment->id }}">
+                                <a data-bs-toggle="collapse" data-bs-target="#comment-{{ $comment->id }}" aria-expanded="true" aria-controls="comment-{{ $comment->id }}">
                                     {{ $comment->user->name }} {{ $comment->created_at->format('d/m/Y H:i') }}
                                 </a>
                             </h4>
                         </div>
 
-                        <div id="comment-{{ $comment->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="comment-heading-{{ $comment->id }}" data-parent="#accordion-comment">
+                        <div id="comment-{{ $comment->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="comment-heading-{{ $comment->id }}" data-bs-parent="#accordion-comment">
                             <div class="card-body">
 
                                 <p>{!! $comment->content_parsed !!}</p>
@@ -73,7 +73,7 @@
 
         @if($help->open)
 
-            <li>{!! link_to_route('admin.help.comment.create', 'Add Reply', [$help->id], ['title' => 'Click to add a reply to this ticket', 'class' => 'modal-toggle', 'data-toggle' => 'modal']) !!}</li>
+            <li>{!! link_to_route('admin.help.comment.create', 'Add Reply', [$help->id], ['title' => 'Click to add a reply to this ticket', 'class' => 'modal-toggle', 'data-bs-toggle' => 'modal']) !!}</li>
 
             <li>{!! link_to_route('admin.help.close', 'Close Ticket', [$help->id], ['title' => 'Click to close this ticket', 'class' => 'help-close']) !!}</li>
 

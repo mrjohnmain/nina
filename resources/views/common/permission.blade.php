@@ -8,7 +8,7 @@
 
             <div class="form-group">
                 {!! Form::hidden('permissions[' . $field . ']', false) !!}
-                {!! Form::checkbox('permissions[' . $field . ']', 1, $record->hasPermission($field), ['class' => $field . ' toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => (strlen($name) * 12), 'data-height' => '20', 'data-on' => $name, 'data-off' => $name]) !!}
+                {!! Form::checkbox('permissions[' . $field . ']', 1, $record->hasPermission($field), ['class' => $field . ' toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => (strlen($name) * 12), 'data-height' => '20', 'data-on' => $name, 'data-off' => $name]) !!}
             </div>
 
         @endforeach
@@ -27,7 +27,7 @@
 
                 <div class="form-group">
                     {!! Form::hidden('permissions[' . $field . ']', false) !!}
-                    {!! Form::checkbox('permissions[' . $field . ']', 1, $record->hasPermission($field), ['class' => $field . ' toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => (strlen($name) * 12), 'data-height' => '20', 'data-on' => $name, 'data-off' => $name]) !!}
+                    {!! Form::checkbox('permissions[' . $field . ']', 1, $record->hasPermission($field), ['class' => $field . ' toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => (strlen($name) * 12), 'data-height' => '20', 'data-on' => $name, 'data-off' => $name]) !!}
                 </div>
 
 

@@ -15,7 +15,7 @@ class MediaTables extends Migration
     {
         Schema::create('media', function ($table) {
             $table->increments('id');
-            $table->string('identifier')->nullable();
+            $table->string('identifier')->nullable()->index();
             $table->string('name');
             $table->string('reference');
             $table->text('content')->nullable();

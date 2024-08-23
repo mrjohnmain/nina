@@ -4,7 +4,7 @@
 
     <ul class="list-unstyled">
 
-        <li>{!! link_to_route('admin.category.create', 'Add New', [], ['title' => 'Click to create new category', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal']) !!}</li>
+        <li>{!! link_to_route('admin.category.create', 'Add New', [], ['title' => 'Click to create new category', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-bs-toggle' => 'modal']) !!}</li>
 
         <li>{!! link_to_route('admin.category.resync', 'Resync', [], ['title' => 'Resync category hierarchies', 'class' => 'btn btn-md btn-secondary ajax-link']) !!}</li>
 

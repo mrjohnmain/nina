@@ -2,16 +2,16 @@
 
     <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
-            <a class="nav-link active" href="#address-billing" id="address-billing-tab" data-toggle="tab" aria-controls="address-billing" aria-selected="true">Billing Address</a>
+            <a class="nav-link active" href="#address-billing" id="address-billing-tab" data-bs-toggle="tab" aria-controls="address-billing" aria-selected="true">Billing Address</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="#address-delivery" id="address-delivery-tab" data-toggle="tab" aria-controls="address-delivery" aria-selected="true">Delivery Address</a>
+            <a class="nav-link" href="#address-delivery" id="address-delivery-tab" data-bs-toggle="tab" aria-controls="address-delivery" aria-selected="true">Delivery Address</a>
         </li>
     </ul>
 
     <div class="tab-content">
 
-        <div class="tab-pane fade show active" id="address-billing" role="tabpanel" aria-labelledby="address-billing-tab">
+        <div class="tab-pane show active" id="address-billing" role="tabpanel" aria-labelledby="address-billing-tab">
 
             <div class="card-body">
 

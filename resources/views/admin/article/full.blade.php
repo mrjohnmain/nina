@@ -19,13 +19,13 @@
 
     <div class="form-group text-center">
         {!! Form::hidden('active', 0) !!}
-        {!! Form::checkbox('active', 1, $article->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+        {!! Form::checkbox('active', 1, $article->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
     </div>
 
     <div class="form-group text-center">
         {!! Form::hidden('registered', 0) !!}
 
-        {!! Form::checkbox('registered', 1, $article->registered, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
+        {!! Form::checkbox('registered', 1, $article->registered, ['class' => 'featured toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
     </div>
 
     <hr />

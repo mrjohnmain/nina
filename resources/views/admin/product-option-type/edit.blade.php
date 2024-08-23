@@ -55,14 +55,14 @@
                     <div class="form-group float-end">
                         <label>
                             {!! Form::hidden('active', 0) !!}
-                            {!! Form::checkbox('active', 1, $product_option_type->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                            {!! Form::checkbox('active', 1, $product_option_type->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
                         </label>
                     </div>
 
                     <div class="form-group">
                         <label>
                             {!! Form::hidden('highlight', 0) !!}
-                            {!! Form::checkbox('highlight', 1, $product_option_type->highlight, ['title' => 'Highlight', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Highlight', 'data-off' => 'Highlight', 'autocomplete' => 'off']) !!}
+                            {!! Form::checkbox('highlight', 1, $product_option_type->highlight, ['title' => 'Highlight', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Highlight', 'data-off' => 'Highlight', 'autocomplete' => 'off']) !!}
                         </label>
                     </div>
 

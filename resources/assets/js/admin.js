@@ -1,4 +1,5 @@
 require('./modules/app')
+require('./modules/sb-admin-5');
 require('./modules/sb-admin');
 
 require('dropzone');
@@ -203,6 +204,57 @@ window.nina = window.nina || {};
 
                     return false;
                 }
+            });
+
+            /*
+             * Add category
+             */
+            $('form').on('click', '.category-add', function () {
+                $.get($(this).data('url'), function(response) {
+                    $('.category-list').append(response);
+                    window.nina.admin.observe();
+                    window.nina.notification.dirty = true;
+                });
+
+                return false;
+            });
+
+            /*
+             * Delete category
+             */
+            $('form').on('click', '.category-delete', function () {
+                window.nina.notification.confirmCallback('Are you sure you wish to remove this category?', ()=> {
+                    $(this).parents('.category-select-container').remove();
+                });
+            });
+
+            /*
+             * Add tag
+             */
+            $('form').on('click', '.tag-add', function () {
+                $.get($(this).data('url'), function(response) {
+                    $('.tag-list').append(response);
+                    window.nina.notification.dirty = true;
+                });
+
+                return false;
+            });
+
+            $('form').on('click', '.media-featured-select', function(e) {
+
+                if($(this).hasClass('selected')) {
+                    $(this).removeClass('selected');
+                    $('.featured_media_id').val('');
+                }
+                else {
+                    $('.media-featured-select').removeClass('selected');
+
+                    $(this).addClass('selected');
+                    $('.featured_media_id').val($(this).data('id'));
+                }
+
+                return false;
+
             });
         },
 
@@ -474,56 +526,6 @@ window.nina = window.nina || {};
                 });
             });
 
-            /*
-             * Add category
-             */
-            $('form').on('click', '.category-add', function () {
-                $.get($(this).data('url'), function(response) {
-                    $('.category-list').append(response);
-                    window.nina.admin.observe();
-                    window.nina.notification.dirty = true;
-                });
-
-                return false;
-            });
-
-            /*
-             * Delete category
-             */
-            $('form').on('click', '.category-delete', function () {
-                window.nina.notification.confirmCallback('Are you sure you wish to remove this category?', ()=> {
-                    $(this).parents('.category-select-container').remove();
-                });
-            });
-
-            /*
-             * Add tag
-             */
-            $('form').on('click', '.tag-add', function () {
-                $.get($(this).data('url'), function(response) {
-                    $('.tag-list').append(response);
-                    window.nina.notification.dirty = true;
-                });
-
-                return false;
-            });
-
-            $('form').on('click', '.media-featured-select', function(e) {
-
-                if($(this).hasClass('selected')) {
-                    $(this).removeClass('selected');
-                    $('.featured_media_id').val('');
-                }
-                else {
-                    $('.media-featured-select').removeClass('selected');
-
-                    $(this).addClass('selected');
-                    $('.featured_media_id').val($(this).data('id'));
-                }
-
-                return false;
-
-            });
 
             /*
              * Add purchase url

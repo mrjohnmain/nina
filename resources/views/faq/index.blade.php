@@ -25,13 +25,13 @@
                                     <div class="card">
                                         <div class="card-header" id="faq-heading-{{ $faq->id }}">
                                             <h4 class="mb-0 clickable">
-                                                <a data-toggle="collapse" data-target="#faq-{{ $faq->id }}" aria-expanded="true" aria-controls="faq-{{ $faq->id }}">
+                                                <a data-bs-toggle="collapse" data-bs-target="#faq-{{ $faq->id }}" aria-expanded="true" aria-controls="faq-{{ $faq->id }}">
                                                     {{ $faq->name }}
                                                 </a>
                                             </h4>
                                         </div>
 
-                                        <div id="faq-{{ $faq->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="faq-heading-{{ $faq->id }}" data-parent="#accordion-faq">
+                                        <div id="faq-{{ $faq->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="faq-heading-{{ $faq->id }}" data-bs-parent="#accordion-faq">
                                             <div class="card-body">
                                                 {!! $faq->content_parsed !!}
                                             </div>

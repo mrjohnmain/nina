@@ -150,14 +150,14 @@
                         <div class="form-group float-end">
                             <label>
                                 {!! Form::hidden('active', 0) !!}
-                                {!! Form::checkbox('active', 1, $post->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                                {!! Form::checkbox('active', 1, $post->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
                             </label>
                         </div>
 
                         <div class="form-group">
                             {!! Form::hidden('registered', 0) !!}
 
-                            {!! Form::checkbox('registered', 1, $post->registered, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
+                            {!! Form::checkbox('registered', 1, $post->registered, ['class' => 'featured toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
                         </div>
 
                     </div>

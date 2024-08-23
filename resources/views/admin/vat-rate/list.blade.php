@@ -22,7 +22,7 @@
 
                 @foreach($vat_rates as $vat_rate)
 
-                    <tr href="{!! route('admin.vat-rate.edit', $vat_rate->id) !!}" class="modal-toggle" data-toggle="modal" title="Click to edit VAT Rate">
+                    <tr href="{!! route('admin.vat-rate.edit', $vat_rate->id) !!}" class="modal-toggle" data-bs-toggle="modal" title="Click to edit VAT Rate">
                         <td>{{ $vat_rate->name }}</td>
                         <td>{{ $vat_rate->value }}</td>
                         <td data-order="{{ $vat_rate->active ? 1 : '' }}">

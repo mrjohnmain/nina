@@ -38,6 +38,18 @@ class UserController extends Controller
     }
 
     /**
+     * Get datatables
+     * @return \Collection
+     */
+    public function data(Request $request) {
+        return $this->datatables()
+                        ->addColumn('text_level', function($user) {
+                            return $user->text_level;
+                        })
+                        ->toJson();
+    }
+
+    /**
      * Check if can edit
      * @param \MrJohnMain\Nina\Models\User $user User
      * @return boolean

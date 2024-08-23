@@ -4,7 +4,7 @@
 
     <ul class="list-unstyled">
         
-        <li>{!! link_to_route('admin.calendar.create', 'Add New', [], ['title' => 'Click to create new Calendar', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-toggle' => 'modal']) !!}</li>
+        <li>{!! link_to_route('admin.calendar.create', 'Add New', [], ['title' => 'Click to create new Calendar', 'class' => 'btn btn-md btn-primary modal-toggle', 'data-bs-toggle' => 'modal']) !!}</li>
 
     </ul>
 

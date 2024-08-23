@@ -79,7 +79,7 @@
                         </div>
 
                         <div class="text-end mt-3 mb-3">
-                            <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user->id }}" aria-expanded="true" aria-controls="password-{{ $user->id }}">
+                            <button type="button" class="btn btn-sm btn-secondary" data-bs-toggle="collapse" data-bs-target="#password-{{ $user->id }}" aria-expanded="true" aria-controls="password-{{ $user->id }}">
                                 <i class="fa fa-key"></i>
                                 Change Password
                             </button>
@@ -146,14 +146,14 @@
                         <div class="float-end form-group">
                             <label>
                                 {!! Form::hidden('active', 0) !!}
-                                {!! Form::checkbox('active', 1, $user->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive', 'autocomplete' => 'off']) !!}
+                                {!! Form::checkbox('active', 1, $user->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive', 'autocomplete' => 'off']) !!}
                             </label>
                         </div>
 
                         <div class="form-group user-admin-notifications {{ $user->isAdmin() ? '' : 'hidden' }}">
                             <label>
                                 {!! Form::hidden('notifications', 0) !!}
-                                {!! Form::checkbox('notifications', 1, $user->notifications, ['title' => 'Notifications', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '130', 'data-height' => '20', 'data-on' => 'Notifications', 'data-off' => 'Notifications', 'autocomplete' => 'off']) !!}
+                                {!! Form::checkbox('notifications', 1, $user->notifications, ['title' => 'Notifications', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '130', 'data-height' => '20', 'data-on' => 'Notifications', 'data-off' => 'Notifications', 'autocomplete' => 'off']) !!}
                             </label>
                         </div>
 
@@ -172,7 +172,7 @@
                         <div class="form-group float-end">
                             <label>
                                 {!! Form::hidden('all_categories', 0) !!}
-                                {!! Form::checkbox('all_categories', 1, $user->all_categories, ['title' => 'All Categories', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'All Categories', 'data-off' => 'All Categories', 'autocomplete' => 'off', 'class' => 'all-categories']) !!}
+                                {!! Form::checkbox('all_categories', 1, $user->all_categories, ['title' => 'All Categories', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'All Categories', 'data-off' => 'All Categories', 'autocomplete' => 'off', 'class' => 'all-categories']) !!}
                             </label>
                         </div>
 

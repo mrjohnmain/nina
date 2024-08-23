@@ -47,7 +47,7 @@
             @if($search_data['text']->isNotEmpty())
 
                 <li class="nav-item">
-                    <a data-bs-toggle="tab" data-target="#search-text" id="search-text-tab" class="nav-link">Site Text</a>
+                    <a data-bs-toggle="tab" data-bs-target="#search-text" id="search-text-tab" class="nav-link">Site Text</a>
                 </li>
 
             @endif

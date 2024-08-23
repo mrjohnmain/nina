@@ -1,4 +1,4 @@
-<nav class="sb-sidenav accordion sidebar sb-sidenav-dark bg-dark navbar-nav bg-gradient">
+<nav class="sb-sidenav accordion sidebar navbar-nav bg-gradient">
 
     <!-- Sidebar -->
     <ul class="navbar navbar-expand navbar-nav bg-gradient-secondary accordion" id="admin-sidebar">
@@ -210,16 +210,16 @@
 
         @endif
 
-        @if(\MrJohnMain\Nina\Library\Component::use('product'))
+        @if(\MrJohnMain\Nina\Library\Component::use('product') || \MrJohnMain\Nina\Library\Component::use('commerce'))
 
             <!-- Nav Item - Products Collapse Menu -->
             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#product" aria-expanded="true" aria-controls="product">
+                <a class="nav-link collapsed" data-bs-toggle="collapse" data-bs-target="#product" aria-expanded="false" aria-controls="product">
                     <i class="fas fa-fw fa-shopping-bag"></i>
                     <span>{{ config('nina.sections.product', 'Products') }}</span>
                 </a>
-                <div id="product" class="collapse" data-parent="#admin-sidebar">
-                    <div class="bg-light-grey py-2 collapse-inner rounded">
+                <div id="product" class="collapse" data-bs-parent="#admin-sidebar">
+                    <div class="bg-gradient-secondary py-2 collapse-inner">
                         {!! link_to_route('admin.product.index', 'Listing', [], ['class' => 'collapse-item active']) !!}
                         {!! link_to_route('admin.product-option-type.index', 'Option Types', [], ['class' => 'collapse-item']) !!}
                         {!! link_to_route('admin.product-attribute-type.index', 'Attribute Types', [], ['class' => 'collapse-item']) !!}
@@ -305,14 +305,22 @@
 
                 @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
+                    <!-- Nav Item - Shop -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('admin.shop.index') }}">
+                            <i class="fas fa-fw fa-store"></i>
+                            <span>{{ config('nina.sections.shop', 'Shops') }}</span>
+                        </a>
+                    </li>
+
                     <!-- Nav Item - Finance Collapse Menu -->
                     <li class="nav-item">
-                        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#finance" aria-expanded="true" aria-controls="finance">
+                        <a class="nav-link collapsed" data-bs-toggle="collapse" data-bs-target="#finance" aria-expanded="false" aria-controls="finance">
                             <i class="fas fa-fw fa-money-bill"></i>
                             <span>Finance</span>
                         </a>
-                        <div id="finance" class="collapse" data-parent="#admin-sidebar">
-                            <div class="bg-light-grey py-2 collapse-inner rounded">
+                        <div id="finance" class="collapse" data-bs-parent="#admin-sidebar">
+                            <div class="bg-gradient-secondary py-2 collapse-inner">
                                 {!! link_to_route('admin.vat-rate.index', 'VAT Rates', [], ['class' => 'collapse-item active']) !!}
                                 <div class="collapse-divider"></div>
                                 {!! link_to_route('admin.currency.index', 'Currencies', [], ['class' => 'collapse-item']) !!}

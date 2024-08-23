@@ -77,7 +77,7 @@
             <div class="form-group float-end">
                 <label>
                     {!! Form::hidden('all_categories', 0) !!}
-                    {!! Form::checkbox('all_categories', 1, $registration_token->all_categories, ['title' => 'All Categories', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'All Categories', 'data-off' => 'All Categories', 'autocomplete' => 'off', 'class' => 'all-categories']) !!}
+                    {!! Form::checkbox('all_categories', 1, $registration_token->all_categories, ['title' => 'All Categories', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'All Categories', 'data-off' => 'All Categories', 'autocomplete' => 'off', 'class' => 'all-categories']) !!}
                 </label>
             </div>
 

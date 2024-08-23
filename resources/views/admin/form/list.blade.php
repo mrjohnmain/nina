@@ -17,14 +17,14 @@
 
             @foreach($forms as $form)
                 
-                <tr href="{!! route('admin.form.edit', $form->id) !!}" class="modal-toggle" data-toggle="modal" data-wide="true" title="Click to edit Form">
+                <tr href="{!! route('admin.form.edit', $form->id) !!}" class="modal-toggle" data-bs-toggle="modal" data-wide="true" title="Click to edit Form">
 
                     <td>{{ $form->name }}</td>
                     <td>{{ $form->responses()->count() }}</td>
                     <td class="center" data-order="{{ $form->captcha ? 1 : '' }}"><i class="far fa-{{ $form->captcha ? 'check-' : '' }}square" title="{{ $form->captcha ? 'Use Captcha' : 'No Captcha' }}"></i></td>
                     <td class="center" data-order="{{ $form->active ? 1 : '' }}"><i class="far fa-{{ $form->active ? 'check-' : '' }}square" title="{{ $form->active ? 'Active' : 'Inactive' }}"></i></td>
                     <td class="narrow">
-                        <a href="{{ route('admin.form.response.index', [$form->id]) }}" class="btn btn-xs btn-secondary modal-toggle" data-toggle="modal" title="Show Responses">
+                        <a href="{{ route('admin.form.response.index', [$form->id]) }}" class="btn btn-xs btn-secondary modal-toggle" data-bs-toggle="modal" title="Show Responses">
                             <i class="fa fa-reply-all"></i>
                         </a>
                         <a href="{{ route('admin.form.destroy', [$form->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Form" data-type="form" data-load=".form-list">

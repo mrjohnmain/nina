@@ -13,7 +13,7 @@
 
         @foreach($calendar->appointments as $appointment)
 
-            <tr class="record-container modal-toggle clickable" href="{{ route('admin.calendar.appointment.edit', [$calendar->id, $appointment->id]) }}" data-toggle="modal" title="Edit Appointment" data-type="appointment" data-load=".appointment-list">
+            <tr class="record-container modal-toggle clickable" href="{{ route('admin.calendar.appointment.edit', [$calendar->id, $appointment->id]) }}" data-bs-toggle="modal" title="Edit Appointment" data-type="appointment" data-load=".appointment-list">
                 <td>{{ $appointment->name }}</td>
                 <td>{{ $appointment->start_at ? $appointment->start_at->format('d/m/Y H:i') : 'N/A' }}</td>
                 <td>{{ $appointment->end_at ? $appointment->end_at->format('d/m/Y H:i') : 'N/A' }}</td>

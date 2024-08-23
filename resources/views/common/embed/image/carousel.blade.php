@@ -51,7 +51,7 @@
 
                                 @foreach($parent->staticImages as $index => $image)
 
-                                    <li data-target="#carousel-{{ $parent->identifier }}" data-slide-to="{{ $index }}" class="{{ $index == 0 ? 'active' : '' }}"></li>
+                                    <li data-bs-target="#carousel-{{ $parent->identifier }}" data-slide-to="{{ $index }}" class="{{ $index == 0 ? 'active' : '' }}"></li>
 
                                 @endforeach
 

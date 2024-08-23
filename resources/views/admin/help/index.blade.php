@@ -32,13 +32,13 @@
                                     <div class="card">
                                         <div class="card-header" id="open-help-heading-{{ $help->id }}">
                                             <h4 class="mb-0 clickable">
-                                                <a data-toggle="collapse" data-target="#open-help-{{ $help->id }}" aria-expanded="true" aria-controls="open-help-{{ $help->id }}">
+                                                <a data-bs-toggle="collapse" data-bs-target="#open-help-{{ $help->id }}" aria-expanded="true" aria-controls="open-help-{{ $help->id }}">
                                                     {{ $help->name }}
                                                 </a>
                                             </h4>
                                         </div>
 
-                                        <div id="open-help-{{ $help->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="open-help-heading-{{ $help->id }}" data-parent="#accordion-open-help">
+                                        <div id="open-help-{{ $help->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="open-help-heading-{{ $help->id }}" data-bs-parent="#accordion-open-help">
                                             <div class="card-body">
 
                                                 <p>{!! $help->content_parsed !!}</p>
@@ -93,13 +93,13 @@
                                     <div class="card">
                                         <div class="card-header" id="closed-help-heading-{{ $help->id }}">
                                             <h4 class="mb-0 clickable">
-                                                <a data-toggle="collapse" data-target="#closed-help-{{ $help->id }}" aria-expanded="true" aria-controls="closed-help-{{ $help->id }}">
+                                                <a data-bs-toggle="collapse" data-bs-target="#closed-help-{{ $help->id }}" aria-expanded="true" aria-controls="closed-help-{{ $help->id }}">
                                                     {{ $help->name }}
                                                 </a>
                                             </h4>
                                         </div>
 
-                                        <div id="closed-help-{{ $help->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="closed-help-heading-{{ $help->id }}" data-parent="#accordion-closed-help">
+                                        <div id="closed-help-{{ $help->id }}" class="collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="closed-help-heading-{{ $help->id }}" data-bs-parent="#accordion-closed-help">
                                             <div class="card-body">
 
                                                 <p>{!! $help->content_parsed !!}</p>

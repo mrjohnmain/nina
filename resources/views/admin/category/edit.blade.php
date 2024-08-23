@@ -51,7 +51,7 @@
 
                 <label>
                     {!! Form::hidden('post', 0) !!}
-                    {!! Form::checkbox('post', 1, $category->post, ['title' => 'Posts', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Posts', 'data-off' => 'Posts', 'autocomplete' => 'off']) !!}
+                    {!! Form::checkbox('post', 1, $category->post, ['title' => 'Posts', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Posts', 'data-off' => 'Posts', 'autocomplete' => 'off']) !!}
                 </label>
 
             </div>
@@ -60,7 +60,7 @@
 
                 <label>
                     {!! Form::hidden('article', 0) !!}
-                    {!! Form::checkbox('article', 1, $category->article, ['title' => 'Articles', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Articles', 'data-off' => 'Articles', 'autocomplete' => 'off']) !!}
+                    {!! Form::checkbox('article', 1, $category->article, ['title' => 'Articles', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Articles', 'data-off' => 'Articles', 'autocomplete' => 'off']) !!}
                 </label>
 
             </div>
@@ -69,7 +69,7 @@
 
                 <label>
                     {!! Form::hidden('product', 0) !!}
-                    {!! Form::checkbox('product', 1, $category->product, ['title' => 'Products', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Products', 'data-off' => 'Products', 'autocomplete' => 'off']) !!}
+                    {!! Form::checkbox('product', 1, $category->product, ['title' => 'Products', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Products', 'data-off' => 'Products', 'autocomplete' => 'off']) !!}
                 </label>
 
             </div>
@@ -82,7 +82,7 @@
 
                 <label>
                     {!! Form::hidden('registered', 0) !!}
-                    {!! Form::checkbox('registered', 1, $category->registered, ['class' => 'registered toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '160', 'data-height' => '20', 'data-on' => 'Registered User', 'data-off' => 'Registered User']) !!}
+                    {!! Form::checkbox('registered', 1, $category->registered, ['class' => 'registered toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '160', 'data-height' => '20', 'data-on' => 'Registered User', 'data-off' => 'Registered User']) !!}
                 </label>
 
             </div>
@@ -91,7 +91,7 @@
 
                 <label>
                     {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, $category->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                    {!! Form::checkbox('active', 1, $category->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
                 </label>
 
             </div>

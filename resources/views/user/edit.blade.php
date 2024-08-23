@@ -53,7 +53,7 @@
         </div>
 
         <div class="text-end mt-3 mb-3">
-            <button type="button" class="btn btn-sm btn-secondary" data-toggle="collapse" data-target="#password-{{ $user->id }}" aria-expanded="true" aria-controls="password-{{ $user->id }}">
+            <button type="button" class="btn btn-sm btn-secondary" data-bs-toggle="collapse" data-bs-target="#password-{{ $user->id }}" aria-expanded="true" aria-controls="password-{{ $user->id }}">
                 <i class="fa fa-key"></i>
                 Change Password
             </button>

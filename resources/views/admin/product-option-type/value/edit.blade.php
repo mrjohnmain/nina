@@ -44,7 +44,7 @@
 
         {!! Form::hidden('product_option_type_value_active[' . $product_option_type_value->id . ']', 0) !!}
 
-        {!! Form::checkbox('product_option_type_value_active[' . $product_option_type_value->id . ']', 1, $product_option_type_value->active, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+        {!! Form::checkbox('product_option_type_value_active[' . $product_option_type_value->id . ']', 1, $product_option_type_value->active, ['class' => 'active toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
 
     </div>
 

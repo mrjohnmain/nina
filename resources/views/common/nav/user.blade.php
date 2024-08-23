@@ -23,7 +23,7 @@
             @endif
 
             <li>
-                <a class="dropdown-item modal-toggle" data-bs-toggle="modal" data-target="#remote-modal" href="{{ route('user.edit') }}" title="{{ __('tooltip.menu.profile') }}">
+                <a class="dropdown-item modal-toggle" data-bs-toggle="modal" data-bs-target="#remote-modal" href="{{ route('user.edit') }}" title="{{ __('tooltip.menu.profile') }}">
                     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
                     {{ __('Profile') }}
                 </a>

@@ -51,7 +51,7 @@
                         delete_icon.prop('disabled', true).attr('title', 'This post cannot be deleted');
                     }
 
-                    var edit_icon = $('<a />').attr('data-wide', 'true').attr('data-toggle', 'modal').attr('href', '/admin/post/' + data + '/edit').addClass('modal-toggle').attr('title', 'Quick editor').addClass('btn btn-xs btn-secondary').append($('<i />').addClass('fa fa-pencil-alt'));
+                    var edit_icon = $('<a />').attr('data-wide', 'true').attr('data-bs-toggle', 'modal').attr('href', '/admin/post/' + data + '/edit').addClass('modal-toggle').attr('title', 'Quick editor').addClass('btn btn-xs btn-secondary').append($('<i />').addClass('fa fa-pencil-alt'));
 
                     var icons = $('<span />').addClass('nobr').append(delete_icon).append('&nbsp;').append(edit_icon);
 

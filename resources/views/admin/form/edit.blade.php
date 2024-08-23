@@ -59,14 +59,14 @@
                     <div class="form-group float-end">
                         <label>
                             {!! Form::hidden('active', 0) !!}
-                            {!! Form::checkbox('active', 1, $form->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                            {!! Form::checkbox('active', 1, $form->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
                         </label>
                     </div>
 
                     <div class="form-group">
                         <label>
                             {!! Form::hidden('captcha', 0) !!}
-                            {!! Form::checkbox('captcha', 1, $form->captcha, ['title' => 'Use Captcha', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Captcha', 'data-off' => 'Captcha', 'autocomplete' => 'off']) !!}
+                            {!! Form::checkbox('captcha', 1, $form->captcha, ['title' => 'Use Captcha', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Captcha', 'data-off' => 'Captcha', 'autocomplete' => 'off']) !!}
                         </label>
                     </div>
 
@@ -96,7 +96,7 @@
 
                         <div class="text-end">
                             
-                            {!! link_to_route('admin.form.field.create', 'Add New', [$form->id], ['title' => 'Click to create new field', 'class' => 'modal-toggle', 'data-toggle' => 'modal']) !!}
+                            {!! link_to_route('admin.form.field.create', 'Add New', [$form->id], ['title' => 'Click to create new field', 'class' => 'modal-toggle', 'data-bs-toggle' => 'modal']) !!}
 
                         </div>
 

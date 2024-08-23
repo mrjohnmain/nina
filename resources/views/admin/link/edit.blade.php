@@ -44,7 +44,7 @@
 
                 <label>
                     {!! Form::hidden('new_window', 0) !!}
-                    {!! Form::checkbox('new_window', 1, $link->new_window, ['class' => 'new-window toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'New Window', 'data-off' => 'New Window']) !!}
+                    {!! Form::checkbox('new_window', 1, $link->new_window, ['class' => 'new-window toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'New Window', 'data-off' => 'New Window']) !!}
                 </label>
 
             </div>
@@ -53,7 +53,7 @@
 
                 <label>
                     {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, $link->active, ['title' => 'Active', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                    {!! Form::checkbox('active', 1, $link->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
                 </label>
 
             </div>

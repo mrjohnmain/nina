@@ -35,7 +35,7 @@
                 $(row).addClass('sortable-element').attr('id', 'faq_id_' + data.id);
 
                 if(data.can_edit) {
-                    $(row).attr('data-toggle', 'modal').attr('href', '/admin/faq/' + data.id + '/edit').addClass('clickable modal-toggle').attr('title', 'Click to edit');
+                    $(row).attr('data-bs-toggle', 'modal').attr('href', '/admin/faq/' + data.id + '/edit').addClass('clickable modal-toggle').attr('title', 'Click to edit');
                 }
             }
         });

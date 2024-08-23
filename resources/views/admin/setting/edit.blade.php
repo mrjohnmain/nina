@@ -49,7 +49,7 @@
             </div>
 
             <div class="form-group center">
-                <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                <div class="btn-group btn-group-toggle" data-bs-toggle="buttons">
                     <label class="btn btn-secondary active">
                         {!! Form::radio('type', 'text', true, ['autocomplete' => 'off']) !!} Text
                     </label>

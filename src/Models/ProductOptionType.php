@@ -14,6 +14,13 @@ class ProductOptionType extends Base
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     /*
+     * Shop relationship
+     */
+    public function shop() {
+        return $this->belongsTo(Shop::class);
+    }
+
+    /*
      * Product option relationship
      */
     public function options() {

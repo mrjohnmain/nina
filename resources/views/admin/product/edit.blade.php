@@ -203,21 +203,21 @@
                         <div class="form-group col-sm-4">
                             {!! Form::hidden('featured', 0) !!}
 
-                            {!! Form::checkbox('featured', 1, $product->featured, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Featured', 'data-off' => 'Featured']) !!}
+                            {!! Form::checkbox('featured', 1, $product->featured, ['class' => 'featured toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Featured', 'data-off' => 'Featured']) !!}
 
                         </div>
 
                         <div class="form-group col-sm-4 center">
                             {!! Form::hidden('registered', 0) !!}
 
-                            {!! Form::checkbox('registered', 1, $product->registered, ['class' => 'featured toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
+                            {!! Form::checkbox('registered', 1, $product->registered, ['class' => 'featured toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
 
                         </div>
 
                         <div class="form-group col-sm-4 right">
                             {!! Form::hidden('active', 0) !!}
 
-                            {!! Form::checkbox('active', 1, $product->active, ['class' => 'active toggle-switch', 'data-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+                            {!! Form::checkbox('active', 1, $product->active, ['class' => 'active toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
 
                         </div>
 
