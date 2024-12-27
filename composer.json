@@ -34,8 +34,8 @@
         "pda/pheanstalk": "^4.0",
         "spatie/browsershot": "^3.52",
         "spatie/laravel-cookie-consent": "^3.2",
-        "spatie/laravel-feed": "^4.1",
-        "spatie/laravel-sitemap": "^6.3",
+        "spatie/laravel-feed": "^4.4",
+        "spatie/laravel-sitemap": "^7.3",
         "yajra/laravel-datatables-oracle": "^11.0",
         "yajra/laravel-disqus": "^1.2"
     },
