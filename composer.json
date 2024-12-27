@@ -36,7 +36,7 @@
         "spatie/laravel-cookie-consent": "^3.2",
         "spatie/laravel-feed": "^4.1",
         "spatie/laravel-sitemap": "^6.3",
-        "yajra/laravel-datatables-oracle": "dev-master",
+        "yajra/laravel-datatables-oracle": "^11.0",
         "yajra/laravel-disqus": "^1.2"
     },
     "require-dev": {
@@ -55,6 +55,10 @@
         {
             "type": "git",
             "url":  "https://github.com/mrjohnmain/html.git"
+        },
+        {
+            "type": "git",
+            "url":  "https://github.com/mrjohnmain/laravel-datatables.git"
         }
     ],
     "config": {
