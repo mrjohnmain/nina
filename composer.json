@@ -50,15 +50,15 @@
     "repositories": [
         {
             "type": "git",
+            "url":  "https://github.com/mrjohnmain/imagecache.git"
+        },
+        {
+            "type": "git",
             "url":  "https://github.com/mrjohnmain/tools.git"
         },
         {
             "type": "git",
             "url":  "https://github.com/mrjohnmain/html.git"
-        },
-        {
-            "type": "git",
-            "url":  "https://github.com/mrjohnmain/imagecache.git"
         },
         {
             "type": "git",
