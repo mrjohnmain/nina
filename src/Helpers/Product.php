@@ -4,6 +4,10 @@ namespace MrJohnMain\Nina\Helpers;
 
 use \MrJohnMain\Nina\Models\ProductOptionType;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class Product
 {
     /*

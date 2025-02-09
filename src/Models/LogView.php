@@ -2,10 +2,13 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\IpObserver;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([IpObserver::class])]
 class LogView extends Base
 {
     /*

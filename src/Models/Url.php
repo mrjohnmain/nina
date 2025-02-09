@@ -1,9 +1,10 @@
 <?php namespace App\Model;
 
 use Jenssegers\Agent\Agent;
+use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
- * @package QuiqCare
+ * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
 class Url extends Base {

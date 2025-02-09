@@ -2,12 +2,17 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\FileableObserver;
+use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([FileableObserver::class])]
 class File extends Base {
 
+    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\Active;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 

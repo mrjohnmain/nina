@@ -4,11 +4,25 @@ namespace MrJohnMain\Nina\Models;
 
 use Spatie\Feed\Feedable;
 use MrJohnMain\Nina\Interfaces\Collatoral;
+use MrJohnMain\Nina\Observers\MediableObserver;
+use MrJohnMain\Nina\Observers\CategorisableObserver;
+use MrJohnMain\Nina\Observers\TaggableObserver;
+use MrJohnMain\Nina\Observers\CollatoralObserver;
+use MrJohnMain\Nina\Observers\ImageableObserver;
+use MrJohnMain\Nina\Observers\IdentifiableObserver;
+use MrJohnMain\Nina\Observers\PostObserver;
 
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([MediableObserver::class])]
+#[ObservedBy([CategorisableObserver::class])]
+#[ObservedBy([TaggableObserver::class])]
+#[ObservedBy([CollatoralObserver::class])]
+#[ObservedBy([ImageableObserver::class])]
+#[ObservedBy([IdentifiableObserver::class])]
+#[ObservedBy([PostObserver::class])]
 class Post extends Base implements Feedable, Collatoral
 {
     use \MrJohnMain\Nina\Traits\Active;

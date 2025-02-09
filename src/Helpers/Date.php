@@ -5,7 +5,7 @@ namespace MrJohnMain\Nina\Helpers;
 use Carbon\Carbon;
 
 /**
- * @package QuiqCare
+ * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
 class Date {

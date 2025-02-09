@@ -2,12 +2,18 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\TagObserver;
+use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([TagObserver::class])]
 class Tag extends Base
 {
+    use BelongsToTenant;
+
     /*
      * Product relationship
      */

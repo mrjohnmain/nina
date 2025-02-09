@@ -1,11 +1,18 @@
-<?php namespace MrJohnMain\Nina\Models;
+<?php
+
+namespace MrJohnMain\Nina\Models;
+
+use MrJohnMain\Nina\Observers\ImageObserver;
+use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([ImageObserver::class])]
 class Image extends Base {
 
+    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\Image;
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Referenceable;

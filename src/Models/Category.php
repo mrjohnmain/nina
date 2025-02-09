@@ -2,12 +2,17 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\CategoryObserver;
+use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([CategoryObserver::class])]
 class Category extends Base
 {
+    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Editable;
     use \MrJohnMain\Nina\Traits\Orderable;

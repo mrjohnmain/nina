@@ -2,12 +2,17 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\OrderObserver;
+use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([OrderObserver::class])]
 class Order extends Base
 {
+    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
