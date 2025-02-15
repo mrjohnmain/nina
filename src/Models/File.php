@@ -2,10 +2,13 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\FileableObserver;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([FileableObserver::class])]
 class File extends Base {
 
     use \MrJohnMain\Nina\Traits\Active;

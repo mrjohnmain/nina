@@ -3,7 +3,7 @@
 use Jenssegers\Agent\Agent;
 
 /**
- * @package QuiqCare
+ * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
 class Url extends Base {

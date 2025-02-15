@@ -1,9 +1,16 @@
 <?php namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\ImageableObserver;
+use MrJohnMain\Nina\Observers\IdentifiableObserver;
+use MrJohnMain\Nina\Observers\MediaObserver;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([ImageableObserver::class])]
+#[ObservedBy([IdentifiableObserver::class])]
+#[ObservedBy([MediaObserver::class])]
 class Media extends Base {
 
     use \MrJohnMain\Nina\Traits\Active;

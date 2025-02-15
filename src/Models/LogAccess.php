@@ -2,10 +2,15 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\AgentObserver;
+use MrJohnMain\Nina\Observers\IpObserver;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([AgentObserver::class])]
+#[ObservedBy([IpObserver::class])]
 class LogAccess extends Base
 {
     /**

@@ -1,9 +1,14 @@
-<?php namespace MrJohnMain\Nina\Models;
+<?php
+
+namespace MrJohnMain\Nina\Models;
+
+use MrJohnMain\Nina\Observers\ImageObserver;
 
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([ImageObserver::class])]
 class Image extends Base {
 
     use \MrJohnMain\Nina\Traits\Image;

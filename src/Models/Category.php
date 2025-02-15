@@ -2,10 +2,13 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\CategoryObserver;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([CategoryObserver::class])]
 class Category extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;

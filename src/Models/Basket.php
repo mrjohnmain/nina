@@ -2,10 +2,13 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\BasketObserver;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([BasketObserver::class])]
 class Basket extends Base
 {
     use \MrJohnMain\Nina\Traits\Ownable;

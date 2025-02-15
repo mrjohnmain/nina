@@ -3,11 +3,13 @@
 namespace MrJohnMain\Nina\Models;
 
 use Illuminate\Support\Facades\Hash;
+use MrJohnMain\Nina\Observers\RegistrationTokenObserver;
 
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([RegistrationTokenObserver::class])]
 class RegistrationToken extends Base
 {
     use \MrJohnMain\Nina\Traits\Ownable;

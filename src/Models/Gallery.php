@@ -2,10 +2,17 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\ImageableObserver;
+use MrJohnMain\Nina\Observers\IdentifiableObserver;
+use MrJohnMain\Nina\Observers\GalleryObserver;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([ImageableObserver::class])]
+#[ObservedBy([IdentifiableObserver::class])]
+#[ObservedBy([GalleryObserver::class])]
 class Gallery extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;

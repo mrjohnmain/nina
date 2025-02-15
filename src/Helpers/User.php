@@ -2,6 +2,10 @@
 
 namespace MrJohnMain\Nina\Helpers;
 
+/**
+ * @package NINA
+ * @author John Main <john@johnmain.co.uk>
+ */
 class User
 {
     /*

@@ -3,11 +3,15 @@
 namespace MrJohnMain\Nina\Models;
 
 use Jenssegers\Agent\Agent;
+use MrJohnMain\Nina\Observers\AgentObserver;
+use MrJohnMain\Nina\Observers\IpObserver;
 
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([AgentObserver::class])]
+#[ObservedBy([IpObserver::class])]
 class LogActivity extends Base
 {
     /**

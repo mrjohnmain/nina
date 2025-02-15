@@ -4,11 +4,23 @@ namespace MrJohnMain\Nina\Models;
 
 use Spatie\Feed\Feedable;
 use MrJohnMain\Nina\Interfaces\Collatoral;
+use MrJohnMain\Nina\Observers\CollatoralObserver;
+use MrJohnMain\Nina\Observers\FileableObserver;
+use MrJohnMain\Nina\Observers\PurchasableObserver;
+use MrJohnMain\Nina\Observers\ImageableObserver;
+use MrJohnMain\Nina\Observers\IdentifiableObserver;
+use MrJohnMain\Nina\Observers\ProductObserver;
 
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([CollatoralObserver::class])]
+#[ObservedBy([FileableObserver::class])]
+#[ObservedBy([PurchasableObserver::class])]
+#[ObservedBy([ImageableObserver::class])]
+#[ObservedBy([IdentifiableObserver::class])]
+#[ObservedBy([ProductObserver::class])]
 class Product extends Base implements Feedable, Collatoral
 {
     use \MrJohnMain\Nina\Traits\Active;

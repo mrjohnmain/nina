@@ -3,6 +3,7 @@
 namespace MrJohnMain\Nina\Observers;
 
 use MrJohnMain\Nina\Models\Basket;
+use \MrJohnMain\Nina\Observers\BasketObserver;
 
 /**
  * @package NINA

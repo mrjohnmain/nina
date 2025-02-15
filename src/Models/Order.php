@@ -2,10 +2,13 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\OrderObserver;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([OrderObserver::class])]
 class Order extends Base
 {
     use \MrJohnMain\Nina\Traits\Ownable;

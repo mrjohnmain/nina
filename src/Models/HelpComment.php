@@ -2,10 +2,13 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\HelpCommentObserver;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([HelpCommentObserver::class])]
 class HelpComment extends Base
 {
     use \MrJohnMain\Nina\Traits\File;

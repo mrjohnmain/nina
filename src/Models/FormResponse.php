@@ -2,10 +2,15 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use MrJohnMain\Nina\Observers\FormResponseObserver;
+use MrJohnMain\Nina\Observers\IpObserver;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([FormResponseObserver::class])]
+#[ObservedBy([IpObserver::class])]
 class FormResponse extends Base
 {
     use \Illuminate\Database\Eloquent\SoftDeletes;
