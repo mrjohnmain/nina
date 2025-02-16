@@ -2,6 +2,7 @@
 
 namespace MrJohnMain\Nina\Providers;
 
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
 
@@ -21,6 +22,8 @@ class AppServiceProvider extends ServiceProvider
         $base_dir = __DIR__ . '/../..';
 
         Passport::enablePasswordGrant();
+
+        Paginator::useBootstrapFive();
 
         $this->loadRoutesFrom($base_dir . '/routes/web.php');
 
