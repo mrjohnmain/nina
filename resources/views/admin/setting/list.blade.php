@@ -22,7 +22,7 @@
 
             @foreach($settings as $setting)
 
-                <tr href="{!! route('admin.setting.edit', $setting->id) !!}" class="modal-toggle" data-bs-toggle="modal" title="Click to edit setting">
+                <tr href="{!! route('admin.setting.edit', $setting->id) !!}" class="modal-toggle" title="Click to edit setting">
                     <td>{{ $setting->key }}</td>
                     <td>{{ $setting->type }}</td>
                     <td>

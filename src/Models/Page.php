@@ -10,7 +10,6 @@ use MrJohnMain\Nina\Observers\CollatoralObserver;
 use MrJohnMain\Nina\Observers\ImageableObserver;
 use MrJohnMain\Nina\Observers\IdentifiableObserver;
 use MrJohnMain\Nina\Observers\PageObserver;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -25,7 +24,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 #[ObservedBy([PageObserver::class])]
 class Page extends Base implements Collatoral
 {
-    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \MrJohnMain\Nina\Traits\Mediable;

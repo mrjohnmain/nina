@@ -5,7 +5,6 @@ namespace MrJohnMain\Nina\Models;
 use Jenssegers\Agent\Agent;
 use MrJohnMain\Nina\Observers\AgentObserver;
 use MrJohnMain\Nina\Observers\IpObserver;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -15,8 +14,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 #[ObservedBy([IpObserver::class])]
 class LogActivity extends Base
 {
-    use BelongsToTenant;
-
     /**
      * Define the table name
      *

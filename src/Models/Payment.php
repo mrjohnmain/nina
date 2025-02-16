@@ -1,7 +1,6 @@
 <?php
 
 namespace MrJohnMain\Nina\Models;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -9,7 +8,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
  */
 class Payment extends Base
 {
-    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 

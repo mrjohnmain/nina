@@ -3,7 +3,6 @@
 namespace MrJohnMain\Nina\Models;
 
 use MrJohnMain\Nina\Observers\BasketObserver;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -12,7 +11,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 #[ObservedBy([BasketObserver::class])]
 class Basket extends Base
 {
-    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 

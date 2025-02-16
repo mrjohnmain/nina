@@ -42,7 +42,7 @@
         "@popperjs/core": "^2.11.8",
         "autosize": "^4.0.2",
         "babel-loader": "^8.1.0",
-        "bootstrap": "^4.0.0",
+        "bootstrap": "^5.0.0",
         "bootstrap-colorpicker": "^3.2.0",
         "bootstrap-datepicker": "^1.9.0",
         "bootstrap4-toggle": "^3.6.1",

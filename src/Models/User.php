@@ -8,7 +8,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use MrJohnMain\Nina\Observers\UserObserver;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -17,7 +16,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 #[ObservedBy([UserObserver::class])]
 class User extends Authenticatable
 {
-    use BelongsToTenant;
     use Billable, Notifiable, SoftDeletes;
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Categorisable;

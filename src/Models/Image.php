@@ -3,7 +3,6 @@
 namespace MrJohnMain\Nina\Models;
 
 use MrJohnMain\Nina\Observers\ImageObserver;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -12,7 +11,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 #[ObservedBy([ImageObserver::class])]
 class Image extends Base {
 
-    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\Image;
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Referenceable;

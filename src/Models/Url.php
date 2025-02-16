@@ -1,7 +1,6 @@
 <?php namespace App\Model;
 
 use Jenssegers\Agent\Agent;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA

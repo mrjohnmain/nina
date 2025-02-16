@@ -10,7 +10,6 @@ use MrJohnMain\Nina\Observers\PurchasableObserver;
 use MrJohnMain\Nina\Observers\ImageableObserver;
 use MrJohnMain\Nina\Observers\IdentifiableObserver;
 use MrJohnMain\Nina\Observers\ProductObserver;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -24,7 +23,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 #[ObservedBy([ProductObserver::class])]
 class Product extends Base implements Feedable, Collatoral
 {
-    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \MrJohnMain\Nina\Traits\Feedable;

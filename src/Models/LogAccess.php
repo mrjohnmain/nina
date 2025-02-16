@@ -4,7 +4,6 @@ namespace MrJohnMain\Nina\Models;
 
 use MrJohnMain\Nina\Observers\AgentObserver;
 use MrJohnMain\Nina\Observers\IpObserver;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -14,8 +13,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 #[ObservedBy([IpObserver::class])]
 class LogAccess extends Base
 {
-    use BelongsToTenant;
-
     /**
      * Define the table name
      *

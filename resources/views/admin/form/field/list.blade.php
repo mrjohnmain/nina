@@ -28,7 +28,7 @@
                         <td><i class="far fa-{{ $field->active ? 'check-' : '' }}square" title="{{ $field->active ? 'Active' : 'Inactive' }}"></i></td>
 
                         <td class="narrow">
-                            <a href="{{ route('admin.form.field.edit', [$form->id, $field->id]) }}" class="btn btn-xs btn-primary modal-toggle" data-bs-toggle="modal" title="Edit Field" data-type="field" data-load=".field-list">
+                            <a href="{{ route('admin.form.field.edit', [$form->id, $field->id]) }}" class="btn btn-xs btn-primary modal-toggle" title="Edit Field" data-type="field" data-load=".field-list">
                                 <i class="far fa-edit"></i>
                             </a>
                             <a href="{{ route('admin.form.field.destroy', [$form->id, $field->id]) }}" class="delete btn btn-xs btn-danger" title="Delete Field" data-type="field" data-load=".field-list">

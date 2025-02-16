@@ -4,7 +4,6 @@ namespace MrJohnMain\Nina\Models;
 
 use Illuminate\Support\Facades\Hash;
 use MrJohnMain\Nina\Observers\RegistrationTokenObserver;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -13,7 +12,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 #[ObservedBy([RegistrationTokenObserver::class])]
 class RegistrationToken extends Base
 {
-    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \Illuminate\Notifications\Notifiable;
     use \MrJohnMain\Nina\Traits\Categorisable;

@@ -5,7 +5,6 @@ namespace MrJohnMain\Nina\Models;
 use MrJohnMain\Nina\Observers\ImageableObserver;
 use MrJohnMain\Nina\Observers\IdentifiableObserver;
 use MrJohnMain\Nina\Observers\GalleryObserver;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -16,7 +15,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 #[ObservedBy([GalleryObserver::class])]
 class Gallery extends Base
 {
-    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \MrJohnMain\Nina\Traits\Mediable;

@@ -3,7 +3,6 @@
 namespace MrJohnMain\Nina\Models;
 
 use MrJohnMain\Nina\Observers\HelpObserver;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -12,7 +11,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 #[ObservedBy([HelpObserver::class])]
 class Help extends Base
 {
-    use BelongsToTenant;
     use \MrJohnMain\Nina\Traits\File;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \MrJohnMain\Nina\Traits\Contentable;

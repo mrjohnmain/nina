@@ -3,7 +3,6 @@
 namespace MrJohnMain\Nina\Models;
 
 use MrJohnMain\Nina\Observers\TagObserver;
-use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 
 /**
  * @package NINA
@@ -12,8 +11,6 @@ use Stancl\Tenancy\Database\Concerns\BelongsToTenant;
 #[ObservedBy([TagObserver::class])]
 class Tag extends Base
 {
-    use BelongsToTenant;
-
     /*
      * Product relationship
      */
