@@ -286,9 +286,7 @@ class Image
         $local_path = $this->path('width') . $this->image->basename . '_' . $width . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->resize($width, null, function($const) {
-                $const->aspectRatio();
-            })->save($local_path, $quality);
+            $this->manager->read($this->image->path)->scale(width: $width)->save($local_path, $quality);
         }
 
         if($output) {
@@ -312,9 +310,7 @@ class Image
         $local_path = $this->path('height') . $this->image->basename . '_' . $height . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->resize(null, $height, function($const) {
-                $const->aspectRatio();
-            })->save($local_path, $quality);
+            $this->manager->read($this->image->path)->scale(height: $height)->save($local_path, $quality);
         }
 
         if($output) {
