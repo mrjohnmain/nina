@@ -26,10 +26,13 @@ class Image
 
         if($cache = ImageCache::findByUrl(request()->url())) {
 
-            header('Content-Type: image/jpeg');
-            header('Content-Length: ' . filesize($cache->path));
-            readfile($cache->path);
-            exit();
+            if(file_exists($cache->path)) {
+
+                header('Content-Type: image/jpeg');
+                header('Content-Length: ' . filesize($cache->path));
+                readfile($cache->path);
+                exit();
+            }
         }
 
         return $next($request);

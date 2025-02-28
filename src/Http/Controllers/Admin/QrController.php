@@ -16,6 +16,15 @@ class QrController extends Controller
      */
     public function index(Request $request)
     {
+        return view('nina::common.qr');
+    }
+    /**
+     * QR index page
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function simple(Request $request)
+    {
         $qr = new QrService();
 
         return $qr->generate();
