@@ -20,6 +20,15 @@
                     <div class="dropdown-divider"></div>
                 </li>
 
+                <li>
+                    <a class="dropdown-item modal-toggle" data-bs-toggle="modal" data-bs-target="#remote-modal" href="{{ route('admin.qr.index') }}" title="{{ __('tooltip.menu.qr') }}">
+                        <i class="fas fa-cog fa-sm fa-fw mr-2 text-gray-400"></i>
+                        {{ __('Qr') }}
+                    </a>
+
+                    <div class="dropdown-divider"></div>
+                </li>
+
             @endif
 
             <li>

@@ -195,6 +195,15 @@ return [
         ]
     ],
 
+    'qr' => [
+        'logo' => '/public/images/logo/qr.jpg',
+        'size' => 200,
+        'margin' => 1,
+        'gradient' => false,
+        'style' => 'square',
+        'eye' =>'square',
+    ],
+
     'date-format' => [
         'product' => 'd/m/Y',
         'post' => 'd/m/Y',

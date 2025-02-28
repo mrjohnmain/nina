@@ -2,6 +2,7 @@
 
 namespace MrJohnMain\Nina\Providers;
 
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Passport\Passport;
 
@@ -21,6 +22,8 @@ class AppServiceProvider extends ServiceProvider
         $base_dir = __DIR__ . '/../..';
 
         Passport::enablePasswordGrant();
+
+        Paginator::useBootstrapFive();
 
         $this->loadRoutesFrom($base_dir . '/routes/web.php');
 
@@ -68,25 +71,24 @@ class AppServiceProvider extends ServiceProvider
 
         $this->loadTranslationsFrom(__DIR__ . '/../../resources/lang', 'nina');
 
-        //\MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\ArticleObserver::class);
-        //\MrJohnMain\Nina\Models\Basket::observe(\MrJohnMain\Nina\Observers\BasketObserver::class);
-        //\MrJohnMain\Nina\Models\Category::observe(\MrJohnMain\Nina\Observers\CategoryObserver::class);
-        //\MrJohnMain\Nina\Models\File::observe(\MrJohnMain\Nina\Observers\FileObserver::class);
-        //\MrJohnMain\Nina\Models\Form::observe(\MrJohnMain\Nina\Observers\FormObserver::class);
-        //\MrJohnMain\Nina\Models\Gallery::observe(\MrJohnMain\Nina\Observers\GalleryObserver::class);
-        //\MrJohnMain\Nina\Models\FormResponse::observe(\MrJohnMain\Nina\Observers\FormResponseObserver::class);
-        //\MrJohnMain\Nina\Models\Help::observe(\MrJohnMain\Nina\Observers\HelpObserver::class);
-        //\MrJohnMain\Nina\Models\HelpComment::observe(\MrJohnMain\Nina\Observers\HelpCommentObserver::class);
-        //\MrJohnMain\Nina\Models\Image::observe(\MrJohnMain\Nina\Observers\ImageObserver::class);
-        //\MrJohnMain\Nina\Models\Media::observe(\MrJohnMain\Nina\Observers\MediaObserver::class);
-        //\MrJohnMain\Nina\Models\Order::observe(\MrJohnMain\Nina\Observers\OrderObserver::class);
-        //\MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\PostObserver::class);
-        //\MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ProductObserver::class);
-        //\MrJohnMain\Nina\Models\RegistrationToken::observe(\MrJohnMain\Nina\Observers\RegistrationTokenObserver::class);
-        //\MrJohnMain\Nina\Models\Tag::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
-        //\MrJohnMain\Nina\Models\User::observe(\MrJohnMain\Nina\Observers\UserObserver::class);
+        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\ArticleObserver::class);
+        \MrJohnMain\Nina\Models\Basket::observe(\MrJohnMain\Nina\Observers\BasketObserver::class);
+        \MrJohnMain\Nina\Models\Category::observe(\MrJohnMain\Nina\Observers\CategoryObserver::class);
+        \MrJohnMain\Nina\Models\File::observe(\MrJohnMain\Nina\Observers\FileObserver::class);
+        \MrJohnMain\Nina\Models\Form::observe(\MrJohnMain\Nina\Observers\FormObserver::class);
+        \MrJohnMain\Nina\Models\Gallery::observe(\MrJohnMain\Nina\Observers\GalleryObserver::class);
+        \MrJohnMain\Nina\Models\FormResponse::observe(\MrJohnMain\Nina\Observers\FormResponseObserver::class);
+        \MrJohnMain\Nina\Models\Help::observe(\MrJohnMain\Nina\Observers\HelpObserver::class);
+        \MrJohnMain\Nina\Models\HelpComment::observe(\MrJohnMain\Nina\Observers\HelpCommentObserver::class);
+        \MrJohnMain\Nina\Models\Image::observe(\MrJohnMain\Nina\Observers\ImageObserver::class);
+        \MrJohnMain\Nina\Models\Media::observe(\MrJohnMain\Nina\Observers\MediaObserver::class);
+        \MrJohnMain\Nina\Models\Order::observe(\MrJohnMain\Nina\Observers\OrderObserver::class);
+        \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\PostObserver::class);
+        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ProductObserver::class);
+        \MrJohnMain\Nina\Models\RegistrationToken::observe(\MrJohnMain\Nina\Observers\RegistrationTokenObserver::class);
+        \MrJohnMain\Nina\Models\Tag::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
+        \MrJohnMain\Nina\Models\User::observe(\MrJohnMain\Nina\Observers\UserObserver::class);
 
-        /*
         \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
         \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
         \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
@@ -136,7 +138,6 @@ class AppServiceProvider extends ServiceProvider
 
         \MrJohnMain\Nina\Models\LogActivity::observe(\MrJohnMain\Nina\Observers\AgentObserver::class);
         \MrJohnMain\Nina\Models\LogAccess::observe(\MrJohnMain\Nina\Observers\AgentObserver::class);
-        */
     }
 
     /**

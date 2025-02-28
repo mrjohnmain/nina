@@ -22,6 +22,7 @@ return [
         'page' => 'Custom Site Pages',
         'help' => 'Ask for Help',
         'admin' => 'Administration Area',
+        'qr' => 'Generate QR Code',
         'profile' => 'View / edit your profile',
         'login' => 'Login to the system',
         'register' => 'Register for the system',

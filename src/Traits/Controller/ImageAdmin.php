@@ -32,11 +32,11 @@ trait ImageAdmin {
     }
 
     public function store(Request $request, $id) {
-        if($this->importFiles($request, 'file', $error))
+        if($this->importFiles($request, 'file', $error)) {
             return $this->sendSuccess();
-        else {
-            return $this->sendFailure($error);
         }
+
+        return $this->sendFailure($error);
     }
 
     public function storeMedia(Request $request, $id) {

@@ -488,6 +488,8 @@ Route::group(['middleware' => ['web']], function() {
                 });
                 
                 Route::get('tag/edit', 'Admin\TagController@edit')->name('tag.edit');
+
+                Route::resource('qr', Admin\QrController::class, ['only' => ['index', 'store']]);
             });
 
             Route::group(['middleware' => ['admin']], function() {

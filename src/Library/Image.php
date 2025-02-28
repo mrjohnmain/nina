@@ -1,6 +1,9 @@
 <?php
 
 namespace MrJohnMain\Nina\Library;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Decoders\FilePathImageDecoder;
 
 /**
  * @package NINA
@@ -9,6 +12,8 @@ namespace MrJohnMain\Nina\Library;
 class Image
 {
     protected $image;
+
+    protected $manager;
 
     protected $base_path;
 
@@ -23,6 +28,8 @@ class Image
         if(!$type) {
             $type = $image->type;
         }
+
+        $this->manager = new ImageManager(new Driver());
 
         $this->image = $image;
         $this->base_path = config('nina.path.image.convert.' . $type);
@@ -177,7 +184,7 @@ class Image
         $local_path = $this->path('pass') . $this->image->basename . '.jpg';
 
         if(!file_exists($local_path)) {
-            \Image::make($this->image->path)->save($local_path, $quality);
+            $this->manager->read($this->image->path)->save($local_path, $quality);
         }
 
         if($output) {
@@ -202,9 +209,9 @@ class Image
         $local_path = $this->path('pad') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
 
         if(!file_exists($local_path)) {
-            \Image::make($this->image->path)->resize($width, $height, function($const) {
+            $this->manager->read($this->image->path)->resize($width, $height, function($const) {
                 $const->aspectRatio();
-            })->resizeCanvas($width, $height, 'center', false, config('nina.image.background'))->save($local_path, $quality);
+            })->resizeCanvas($width, $height, config('nina.image.background', 'ffffff'), 'center')->save($local_path, $quality);
         }
 
         if($output) {
@@ -229,7 +236,7 @@ class Image
         $local_path = $this->path('crop') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
 
         if(!file_exists($local_path)) {
-            \Image::make($this->image->path)->fit($width, $height)->save($local_path, $quality);
+            $this->manager->read($this->image->path)->fit($width, $height)->save($local_path, $quality);
         }
 
         if($output) {
@@ -254,7 +261,7 @@ class Image
         $local_path = $this->path('scale') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
 
         if(!file_exists($local_path)) {
-            \Image::make($this->image->path)->resize($width, $height)->save($local_path, $quality);
+            $this->manager->read($this->image->path)->resize($width, $height)->save($local_path, $quality);
             return url($local_path);
         }
 
@@ -279,7 +286,7 @@ class Image
         $local_path = $this->path('width') . $this->image->basename . '_' . $width . '.jpg';
 
         if(!file_exists($local_path)) {
-            \Image::make($this->image->path)->resize($width, null, function($const) {
+            $this->manager->read($this->image->path)->resize($width, null, function($const) {
                 $const->aspectRatio();
             })->save($local_path, $quality);
         }
@@ -305,7 +312,7 @@ class Image
         $local_path = $this->path('height') . $this->image->basename . '_' . $height . '.jpg';
 
         if(!file_exists($local_path)) {
-            \Image::make($this->image->path)->resize(null, $height, function($const) {
+            $this->manager->read($this->image->path)->resize(null, $height, function($const) {
                 $const->aspectRatio();
             })->save($local_path, $quality);
         }
@@ -332,7 +339,7 @@ class Image
         $local_path = $this->path('max') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
 
         if(!file_exists($local_path)) {
-            \Image::make($this->image->path)->resize($width, $height, function($const) {
+            $this->manager->read($this->image->path)->resize($width, $height, function($const) {
                 $const->aspectRatio();
                 $const->upsize();
             })->save($local_path, $quality);
@@ -359,7 +366,7 @@ class Image
         $local_path = $this->path('watermark') . $this->image->basename . '.jpg';
 
         if(!file_exists($local_path)) {
-            \Image::make($this->image->path)->text($text, 0, 0, function($font) {
+            $this->manager->read($this->image->path)->text($text, 0, 0, function($font) {
                 $font->size(12);
                 $font->color('#eeeeee');
                 $font->align('center');
