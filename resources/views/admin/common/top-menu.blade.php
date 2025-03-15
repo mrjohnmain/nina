@@ -110,7 +110,7 @@
                         Help Requests
                     </label>
 
-                    @foreach(\MrJohnMain\Nina\Models\Help::open()->ordered()->limit(10) as $help)
+                    @foreach(\MrJohnMain\Nina\Models\Help::open()->ordered()->limit(10)->get() as $help)
 
                         <a class="dropdown-item d-flex align-items-center" href="#">
                             <div class="dropdown-list-image mr-3">
