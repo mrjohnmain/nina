@@ -2,6 +2,7 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Support\Facades\Hash;
 use MrJohnMain\Nina\Observers\RegistrationTokenObserver;
 

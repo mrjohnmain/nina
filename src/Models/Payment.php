@@ -2,6 +2,8 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>

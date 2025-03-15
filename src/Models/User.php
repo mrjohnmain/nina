@@ -2,11 +2,12 @@
 
 namespace MrJohnMain\Nina\Models;
 
-use Laravel\Cashier\Billable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Laravel\Cashier\Billable;
 use MrJohnMain\Nina\Observers\UserObserver;
 
 /**

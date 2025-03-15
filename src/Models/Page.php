@@ -2,6 +2,7 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use MrJohnMain\Nina\Interfaces\Collatoral;
 use MrJohnMain\Nina\Observers\MediableObserver;
 use MrJohnMain\Nina\Observers\CategorisableObserver;
@@ -25,6 +26,7 @@ use MrJohnMain\Nina\Observers\PageObserver;
 class Page extends Base implements Collatoral
 {
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Imageable;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \MrJohnMain\Nina\Traits\Mediable;
     use \MrJohnMain\Nina\Traits\Viewable;
@@ -34,7 +36,6 @@ class Page extends Base implements Collatoral
     use \MrJohnMain\Nina\Traits\Parameterable;
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \MrJohnMain\Nina\Traits\Sequenced;
-    use \MrJohnMain\Nina\Traits\Imageable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
     protected $casts = ['published_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];

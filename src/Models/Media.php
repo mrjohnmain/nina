@@ -1,5 +1,6 @@
 <?php namespace MrJohnMain\Nina\Models;
 
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use MrJohnMain\Nina\Observers\ImageableObserver;
 use MrJohnMain\Nina\Observers\IdentifiableObserver;
 use MrJohnMain\Nina\Observers\MediaObserver;

@@ -8,7 +8,13 @@
 
     <div class="center">
 
-        {!! Html::image(route('admin.qr.simple'), 'QR Code', ['class' => '']) !!}
+        <h3>{{ $url }}</h3>
+
+        <div class="mt-2">
+
+            {!! Html::image(route('admin.qr.simple'), 'QR Code', ['class' => '']) !!}
+
+        </div>
 
     </div>
 

@@ -2,6 +2,7 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Jenssegers\Agent\Agent;
 use MrJohnMain\Nina\Observers\AgentObserver;
 use MrJohnMain\Nina\Observers\IpObserver;

@@ -16,7 +16,8 @@ class QrController extends Controller
      */
     public function index(Request $request)
     {
-        return view('nina::common.qr');
+        return view('nina::common.qr')
+                        ->with('url', $request->url ?? $request->headers->get('referer'));
     }
     /**
      * QR index page
@@ -27,7 +28,7 @@ class QrController extends Controller
     {
         $qr = new QrService();
 
-        return $qr->generate();
+        return $qr->setLogo()->generate();
     }
 
     public function store(QrRequest $request)

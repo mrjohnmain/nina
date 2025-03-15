@@ -2,7 +2,7 @@
 
 namespace MrJohnMain\Nina\Models;
 
-use Spatie\Feed\Feedable;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use MrJohnMain\Nina\Interfaces\Collatoral;
 use MrJohnMain\Nina\Observers\ArticleObserver;
 use MrJohnMain\Nina\Observers\MediableObserver;
@@ -13,6 +13,7 @@ use MrJohnMain\Nina\Observers\ImageableObserver;
 use MrJohnMain\Nina\Observers\IdentifiableObserver;
 use MrJohnMain\Nina\Observers\FileableObserver;
 use MrJohnMain\Nina\Observers\PurchasableObserver;
+use Spatie\Feed\Feedable;
 
 /**
  * @package NINA

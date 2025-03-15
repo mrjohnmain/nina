@@ -2,6 +2,7 @@
 
 namespace MrJohnMain\Nina\Models;
 
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use MrJohnMain\Nina\Observers\HelpObserver;
 
 /**
