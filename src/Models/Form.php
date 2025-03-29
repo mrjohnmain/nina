@@ -89,21 +89,25 @@ class Form extends Base
 
         $blacklist_file = base_path() . DIRECTORY_SEPARATOR . 'blacklist';
 
+        $patterns = collect([]);
+
         if(is_file($blacklist_file)) {
-
             $patterns = collect(preg_split('/\n|\r/', file_get_contents($blacklist_file)));
+        }
 
-            if($patterns->isEmpty()) {
-                return false;
-            }
+        foreach ($this->textFields as $field) {
 
-            foreach ($this->textFields as $field) {
+            if($value = $response->valueFor($field)) {
 
-                if($value = $response->valueFor($field)) {
+                if(strlen($value) < 2) {
+                    return $value;
+                }
 
-                    if(strlen($value) < 2) {
-                        return $value;
-                    }
+                if(!preg_match('/^[\p{Latin}\p{P}0-9\s\£\$\^\`\~]+$/', $value)) {
+                    return 'Character Set';
+                }
+
+                if(!$patterns->isEmpty()) {
 
                     $matches = $patterns->filter(function($pattern) use ($value) {
                         return stripos($value, $pattern) !== false;
@@ -114,7 +118,6 @@ class Form extends Base
                     }
                 }
             }
-
         }
 
         return false;
