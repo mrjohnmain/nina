@@ -193,7 +193,7 @@ Route::group(['middleware' => ['web']], function() {
 
     Route::group(['middleware' => ['component:form']], function() {
 
-        Route::post('widget/{reference}/{id}', 'WidgetController@store')->name('widget.store');
+        Route::post('widget/{reference}/{id?}', 'WidgetController@store')->name('widget.store');
 
     });
 
