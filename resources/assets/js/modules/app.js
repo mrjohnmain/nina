@@ -322,51 +322,80 @@ window.nina = window.nina || {};
 
                 form.find('input[type=submit]').prop('disabled', true);
 
-                $.ajax({
-                    type: $(this).attr('method'),
-                    url: $(this).attr('action'),
-                    data: $(this).serialize(),
-                    success: function(response, text_response, xhr) {
-                        if(xhr.status == 200 || response.success) {
-                            if(form.data('reset-form')) {
-                                form.trigger('reset');
-                            }
+                if(form.data('image')) {
+                    $.ajax({ 
+                        type: $(this).attr('method'),
+                        url: $(this).attr('action'),
+                        data: $(this).serialize(),
+                        processData : false,
+                    }).always(function(response) {
+                        if(form.data('reset-form')) {
+                            form.trigger('reset');
+                        }
 
-                            if(form.data('hide-form')) {
-                                form.remove();
-                            }
+                        if(form.data('hide-form')) {
+                            form.remove();
+                        }
 
-                            if(form.data('hide-modal')) {
-                                form.parents('.modal').modal('hide');
-                            }
+                        var img = $('<img />').attr('src', 'data:image/png;base64,'+response);
 
-                            if(form.data('message-inline')) {
-                                container.append($('<div>').addClass('message').append(response.message));
+                        $('.widget-image-container h3').html(form.find('.url').val());
+                        $('.widget-image-container .widget-image').html(img);
+
+                        $('.widget-image-container').removeClass('d-none');
+
+                        form.find('input[type=submit]').prop('disabled', false);
+                    });   
+                }
+                else {
+
+                    $.ajax({
+                        type: $(this).attr('method'),
+                        url: $(this).attr('action'),
+                        data: $(this).serialize(),
+                        success: function(response, text_response, xhr) {
+                            if(xhr.status == 200 || response.success) {
+                                if(form.data('reset-form')) {
+                                    form.trigger('reset');
+                                }
+
+                                if(form.data('hide-form')) {
+                                    form.remove();
+                                }
+
+                                if(form.data('hide-modal')) {
+                                    form.parents('.modal').modal('hide');
+                                }
+
+                                if(form.data('load')) {
+                                    $.each(form.data('load').split(' '), function(index, selector) {
+                                        window.nina.app.loadAjax($(selector), function() {
+                                            $('.admin-table').dataTable();
+                                        });
+                                    });
+                                }
+
+                                if(form.data('message-inline')) {
+                                    container.append($('<div>').addClass('message').append(response.message));
+                                }
+                                else {
+                                    window.nina.notification.successNoticePopup(response.message);
+                                }
+
                             }
                             else {
-                                window.nina.notification.successNoticePopup(response.message);
+                                window.nina.notification.errorResponse(response);
                             }
 
-                            if(form.data('load')) {
-                                $.each(form.data('load').split(' '), function(index, selector) {
-                                    window.nina.app.loadAjax($(selector), function() {
-                                        $('.admin-table').dataTable();
-                                    });
-                                });
-                            }
-                        }
-                        else {
-                            window.nina.notification.errorResponse(response);
-                        }
+                            form.find('input[type=submit]').prop('disabled', false);
+                        },
+                        error: function(response, text_response, xhr) {
+                            window.nina.notification.errorResponse(response, text_response, xhr);
 
-                        form.find('input[type=submit]').prop('disabled', false);
-                    },
-                    error: function(response, text_response, xhr) {
-                        window.nina.notification.errorResponse(response, text_response, xhr);
-
-                        form.find('input[type=submit]').prop('disabled', false);
-                    }
-                });
+                            form.find('input[type=submit]').prop('disabled', false);
+                        }
+                    });
+                }
 
                 return false;
             });

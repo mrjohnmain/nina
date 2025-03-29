@@ -19,6 +19,7 @@ class QrController extends Controller
         return view('nina::common.qr')
                         ->with('url', $request->url ?? $request->headers->get('referer'));
     }
+
     /**
      * QR index page
      *

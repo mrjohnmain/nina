@@ -2,6 +2,7 @@
 
 namespace MrJohnMain\Nina\Interfaces;
 
+use Illuminate\Http\Request;
 use MrJohnMain\Nina\Models\Base;
 
 /**
@@ -10,8 +11,8 @@ use MrJohnMain\Nina\Models\Base;
  */
 interface Widget
 {
-    public function __construct(Base $model);
-    public function process();
+    public function __construct(?Base $model = null);
+    public function process(Request $request);
     public function render();
     public static function load($reference);
 }

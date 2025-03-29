@@ -2,6 +2,7 @@
 
 namespace MrJohnMain\Nina\Library;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 /**
@@ -16,11 +17,16 @@ class Widget {
      * @param string $reference The widget reference
      * @return boolean
      */
-    protected static function load($type, $reference) {
-        $class = '\MrJohnMain\Nina\Widgets\\' . Str::studly($type);
+    protected static function load($type, $reference = null) {
+        $local_class = '\App\Widgets\\' . Str::studly($type);
+        $core_class = '\MrJohnMain\Nina\Widgets\\' . Str::studly($type);
 
-        if(class_exists($class)) {
-            return $class::load($reference);
+        if(class_exists($local_class)) {
+            return $local_class::load($reference);
+        }
+
+        if(class_exists($core_class)) {
+            return $core_class::load($reference);
         }
 
         return false;
@@ -42,13 +48,14 @@ class Widget {
 
     /**
      * Process widget
+     * @param Request $request Request
      * @param string $type The wiget type
      * @param string $reference The widget reference
      * @return boolean
      */
-    public static function process($type, $reference) {
+    public static function process($request, $type, $reference) {
         if($widget = self::load($type, $reference)) {
-            return $widget->process();
+            return $widget->process($request);
         }
 
         return false;
@@ -61,10 +68,8 @@ class Widget {
      * @return mixed
      */
     public static function __callStatic($method, $parameters) {
-        if(count($parameters) > 0) {
-            return self::render($method, $parameters[0]);
-        }
-
-        return false;
+        $reference = count($parameters) ? $parameters[0] : null;
+        
+        return self::render($method, $reference);
     }
 }

@@ -3,6 +3,7 @@
 namespace MrJohnMain\Nina\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use MrJohnMain\Nina\Library\Widget;
 
 class WidgetController extends Controller
@@ -12,10 +13,14 @@ class WidgetController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function store(Request $request, $reference, $id)
+    public function store(Request $request, $type, $reference = null)
     {
-        if($message = Widget::process($reference, $id)) {
-            return $this->sendSuccess($message);
+        if($response = Widget::process($request, $type, $reference)) {
+            if($response instanceof Response) {
+                return $response;
+            }
+
+            return $this->sendSuccess($response);
         }
 
         abort(404);

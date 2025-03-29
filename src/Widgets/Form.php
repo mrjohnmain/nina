@@ -4,12 +4,13 @@ namespace MrJohnMain\Nina\Widgets;
 
 use Illuminate\Http\Request;
 use MrJohnMain\Nina\Models\Base;
+use MrJohnMain\Nina\Interfaces\Widget;
 
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
-class Form implements \MrJohnMain\Nina\Interfaces\Widget {
+class Form implements Widget {
 
     protected $form;
 
@@ -17,15 +18,16 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
      * Constructor
      * @param Base $form The form
      */
-    public function __construct(Base $form) {
+    public function __construct(?Base $form = null) {
         $this->form = $form;
     }
 
     /**
      * Process any submission logic
+     * @param Request $request Request
      * @return \MrJohnMain\Nina\Models\FormResponse|false
      */
-    public function process() {
+    public function process(Request $request) {
 
         $message = 'Thank you. Your ' . $this->form->name . ' Submission has been received.';
 
@@ -53,7 +55,7 @@ class Form implements \MrJohnMain\Nina\Interfaces\Widget {
 
     /**
      * Check if we have an uploaded file
-     * @return string
+     * @return Widget
      */
     public function render() {
         return view('nina::widget.form')
