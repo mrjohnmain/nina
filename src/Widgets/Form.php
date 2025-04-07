@@ -40,7 +40,7 @@ class Form implements Widget {
             return ['field.' . $id => 'required'];
         });
 
-        if($this->form->captcha && config('app.env' != 'local')) {
+        if($this->form->captcha && config('app.env') != 'local') {
             $rules->put('g-recaptcha-response', 'required|captcha');
         }
 
