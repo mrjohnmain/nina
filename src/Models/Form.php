@@ -92,7 +92,7 @@ class Form extends Base
         $patterns = collect([]);
 
         if(is_file($blacklist_file)) {
-            $patterns = collect(preg_split('/\n|\r/', file_get_contents($blacklist_file)));
+            $patterns = collect(preg_split('/\n|\r/', file_get_contents($blacklist_file)))->filter();
         }
 
         foreach ($this->textFields as $field) {
@@ -107,7 +107,7 @@ class Form extends Base
                     return 'Character Set';
                 }
 
-                if(!$patterns->isEmpty()) {
+                if($patterns->isNotEmpty()) {
 
                     $matches = $patterns->filter(function($pattern) use ($value) {
                         return stripos($value, $pattern) !== false;
