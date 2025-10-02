@@ -21,6 +21,8 @@
     <link href="{{ asset('vendor/mrjohnmain/nina/css/vendor.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/mrjohnmain/nina/css/app.css') }}" rel="stylesheet">
 
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     @yield('assets')
 
 </head>

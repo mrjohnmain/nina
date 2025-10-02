@@ -3,13 +3,13 @@
 namespace MrJohnMain\Nina\Models;
 
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
-use MrJohnMain\Nina\Observers\FileObserver;
+use MrJohnMain\Nina\Observers\FileableObserver;
 
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
-#[ObservedBy([FileObserver::class])]
+#[ObservedBy([FileableObserver::class])]
 class File extends Base {
 
     use \MrJohnMain\Nina\Traits\Active;

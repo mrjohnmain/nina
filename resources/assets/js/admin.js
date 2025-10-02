@@ -209,10 +209,9 @@ window.nina = window.nina || {};
             /*
              * Add category
              */
-            $('form').on('click', '.category-add', function () {
+            $('form').off('click').on('click', '.category-add', function () {
                 $.get($(this).data('url'), function(response) {
                     $('.category-list').append(response);
-                    window.nina.admin.observe();
                     window.nina.notification.dirty = true;
                 });
 
@@ -231,7 +230,7 @@ window.nina = window.nina || {};
             /*
              * Add tag
              */
-            $('form').on('click', '.tag-add', function () {
+            $('form').off('click').on('click', '.tag-add', function () {
                 $.get($(this).data('url'), function(response) {
                     $('.tag-list').append(response);
                     window.nina.notification.dirty = true;
@@ -466,7 +465,12 @@ window.nina = window.nina || {};
             });
         },
 
-        init: function init(row) {
+        init: function init() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
 
             $('.hover-collapse').hover(
                 function() {
