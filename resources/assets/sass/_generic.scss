@@ -33,7 +33,7 @@ a, a:hover, a:visited {
     font-weight: bold;
 }
 
-a.btn, a.btn:hover, a.btn:visited {
+a.btn, a.btn:hover, a.btn:visited, input.btn, input.btn:hover, input.btn:visited {
     color: $white !important;
     font-weight: normal;
 }

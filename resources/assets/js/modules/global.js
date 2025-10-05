@@ -1,5 +1,3 @@
-require('startbootstrap-sb-admin/dist/js/scripts.js');
-
 import autosize from 'autosize';
 global.autosize = autosize;
 
