@@ -24,6 +24,7 @@ return [
     'calendar.index' => 'Calendars allow you to display scheduling and availability information to your visitors',
     'faq.index' => 'Frequently Asked Questions are a way of providing help',
     'help.index' => 'Help tickets submitted by users will appear here. You can also use this interface to make replies',
+    'image-modifier.index' => 'Bulk modification of images for dimensions and/or file size',
 
     'order.index' => 'All orders placed via the system will appear here',
     'payment.index' => 'Payments will be made against orders, and can be managed here',

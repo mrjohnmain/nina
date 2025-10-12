@@ -19,8 +19,9 @@ class CollatoralObserver
      */
     public function saved(Base $record)
     {
-        if(!request()->admin)
+        if(!request()->admin && !app()->runningInConsole()) {
             return;
+        }
 
         if($record->published_at && !$record->isPage()) {
             $publish_date = PublishDate::generate($record->published_at);

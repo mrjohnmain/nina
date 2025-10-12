@@ -18,8 +18,9 @@ class CategoryObserver
      */
     public function saving(Category $category)
     {
-        if(!$category->parent_id)
+        if(!$category->parent_id) {
             $category->parent_id = null;
+        }
     }
 
     /**

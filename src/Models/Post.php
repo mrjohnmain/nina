@@ -62,4 +62,11 @@ class Post extends Base implements Feedable, Collatoral
     public function publishDates() {
         return $this->belongsToMany(PublishDate::class, 'post_publish_dates');
     }
+
+    /*
+     * Video relationship
+     */
+    public function videos() {
+        return $this->hasMany(Video::class);
+    }
 }

@@ -18,8 +18,9 @@ class PageObserver
      */
     public function saving(Page $page)
     {
-        if(!request()->admin)
+        if(!request()->admin && !app()->runningInConsole()) {
             return;
+        }
 
         while(!$page->reference || (!$page->exists && Page::findByReference($page->reference))) {
             $page->reference = substr(md5(mt_rand()), 0, 8);

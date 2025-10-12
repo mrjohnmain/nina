@@ -19,8 +19,9 @@ class TaggableObserver
      */
     public function saved(Base $record)
     {
-        if(!request()->admin)
+        if(!request()->admin) {
             return;
+        }
 
         if(request()->tag && is_array(request()->tag)) {
             $tags = collect(request()->tag)->map(function($tag_name) {

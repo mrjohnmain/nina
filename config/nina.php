@@ -121,6 +121,7 @@ return [
                 'post' => base_path('files/image/upload/post'),
                 'gallery' => base_path('files/image/upload/gallery'),
                 'media' => base_path('files/image/upload/media'),
+                'modifier' => base_path('files/image/upload/modifier'),
             ],
             'full' => [
                 'product' => base_path('files/image/product'),
@@ -151,6 +152,7 @@ return [
                 'post' => base_path('files/image/convert/post'),
                 'gallery' => base_path('files/image/convert/gallery'),
                 'media' => base_path('files/image/convert/media'),
+                'modifier' => base_path('files/image/upload/modifier/convert'),
             ]
         ],
         'file' => [

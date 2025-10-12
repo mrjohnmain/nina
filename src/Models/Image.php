@@ -10,7 +10,7 @@ use MrJohnMain\Nina\Observers\ImageObserver;
  * @author John Main <john@johnmain.co.uk>
  */
 #[ObservedBy([ImageObserver::class])]
-class Image extends Base {
+class Image extends Base implements \MrJohnMain\Nina\Interfaces\Image {
 
     use \MrJohnMain\Nina\Traits\Image;
     use \MrJohnMain\Nina\Traits\Active;
@@ -77,21 +77,25 @@ class Image extends Base {
      * @return boolean
      */
     public function getIsVisibleAttribute() {
-        if($this->media)
+        if($this->media) {
             return true;
+        }
 
-        if(!$this->active)
+        if(!$this->active) {
             return false;
+        }
 
-        if($this->imageable)
+        if($this->imageable) {
             return $this->imageable->getIsVisibleAttribute(); //Shouldn't need to call it like this...
+        }
 
         return \Auth::check() && \Auth::user()->isAdmin();
     }
 
     /**
-     * Name attribute
-     * @return string
+     * Cache
+     * @param string $path Path
+     * @return void
      */
     public function cache($path)
     {

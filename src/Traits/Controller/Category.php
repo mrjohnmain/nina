@@ -53,14 +53,18 @@ trait Category {
             return $this->showRecord($record, $categories);
         }
 
-        $base_category = $categories->last();
+        if($base_category = $categories->last()) {
 
-        $view = view()->exists($this->type . '.category.index') ? view($this->type . '.category.index') : view('nina::' . $this->type . '.category.index');
+            $view = view()->exists($this->type . '.category.index') ? view($this->type . '.category.index') : view('nina::' . $this->type . '.category.index');
 
-        return $view->with('title', $base_category->name)
-                    ->with('categories', $categories)
-                    ->with('base_category', $base_category)
-                    ->with(\Str::plural($this->type), $base_category->visibleRecordsHierarchy($this->type)->simplePaginate());
+            return $view->with('title', '')
+                        ->with('categories', $categories)
+                        ->with('base_category', $base_category)
+                        ->with(\Str::plural($this->type), $base_category->visibleRecordsHierarchy($this->type)->simplePaginate());
+        }
+
+        return redirect('/');
+
     }
 
     /**
@@ -79,8 +83,9 @@ trait Category {
 
         }
 
-        if(!$record->is_visible)
+        if(!$record->is_visible) {
             abort(403);
+        }
 
         $record->flagViewed();
 

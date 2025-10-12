@@ -4,6 +4,8 @@ require('./modules/sb-admin');
 
 require('dropzone');
 
+Dropzone.autoDiscover = false;
+
 window.nina = window.nina || {};
 
 (function ($) {
@@ -12,6 +14,8 @@ window.nina = window.nina || {};
     window.nina.admin = {
 
         observe: function observe() {
+
+            window.nina.admin.prepareDropzone();
 
             $('.tab-auto').each(function(tab) {
                 if($(this).find('a.nav-link.active').length == 0) {
@@ -916,6 +920,33 @@ window.nina = window.nina || {};
 
                 return false;
             });
+
+            $(document).on('submit', '.image-modifier-create', function(e) {
+                $(this).find('.btn').prop('disabled', true);
+                window.nina.notification.successNoticePopup('Processing...');
+
+                $.ajax({
+                    type: 'POST',
+                    url: $(this).attr('action'),
+                    data: $(this).serialize(),
+                    success: function(response, text_response, xhr) {
+                        if(xhr.status == 200) {
+                            window.nina.notification.dirty = false;
+
+                            $('.modifier-container').html(response);
+                        }
+                        else {
+                            window.nina.notification.errorNoticePopup('Unable to modify images');
+                        }
+                    },
+                    error: function(response, text_response, xhr) {
+                        window.nina.notification.errorResponse(response);
+                    }
+                });
+
+                return false;
+            });
+
 
             $(document).on('submit', '.core-search', function(e) {
                 

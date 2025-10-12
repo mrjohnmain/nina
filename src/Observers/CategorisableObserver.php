@@ -19,7 +19,7 @@ class CategorisableObserver
      */
     public function saved(Base $record)
     {
-        if(!request()->admin) {
+        if(!request()->admin && !app()->runningInConsole()) {
             return;
         }
 

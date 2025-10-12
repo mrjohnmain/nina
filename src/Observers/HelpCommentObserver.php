@@ -2,7 +2,9 @@
 
 namespace MrJohnMain\Nina\Observers;
 
+use MrJohnMain\Nina\Helpers\User;
 use MrJohnMain\Nina\Models\HelpComment;
+use MrJohnMain\Nina\Notifications\Help\Comment;
 
 /**
  * @package NINA
@@ -18,9 +20,11 @@ class HelpCommentObserver
      */
     public function created(HelpComment $help_comment)
     {
-        if(\Auth::user()->isAdmin())
-            $help->user->notify(new \MrJohnMain\Nina\Notifications\Help\Comment($help));
-        else
-            \Helper\User::notifiable()->notify(new \MrJohnMain\Nina\Notifications\Admin\Help\Comment($help));
+        if(\Auth::user()->isAdmin()) {
+            $help->user->notify(new Comment($help));
+        }
+        else {
+            User::notifiable()->notify(new Comment($help));
+        }
     }
 }

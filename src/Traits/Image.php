@@ -41,7 +41,7 @@ trait Image {
      * Get the base filename
      * @return string
      */
-    public function getBasenameAttribute($value) {
+    public function getBasenameAttribute() {
         return pathinfo($this->filename, PATHINFO_FILENAME);
     }
 

@@ -19,7 +19,7 @@ class Image
 
     /*
      * Transform and render
-     * @param \MrJohnMain\Nina\Models\Image $image Source image
+     * @param \MrJohnMain\Nina\Interfaces\Image $image Source image
      * @param string [$type=null] Type
      * @return resource
      */
@@ -46,7 +46,7 @@ class Image
 
     /*
      * Transform and render
-     * @param \MrJohnMain\Nina\Models\Image $image Source image
+     * @param \MrJohnMain\Nina\Interfaces\Image $image Source image
      * @param string $operation Operation
      * @param array [$arguments = []] Arguments
      * @param boolean [$output=true] Output image
@@ -69,7 +69,7 @@ class Image
 
     /*
      * Render thumbnail
-     * @param \MrJohnMain\Nina\Models\Image $image Source image
+     * @param \MrJohnMain\Nina\Interfaces\Image $image Source image
      * @return resource
      */
     public static function thumbnail($image, $output = true) {
@@ -93,7 +93,7 @@ class Image
 
     /*
      * Render preview
-     * @param \MrJohnMain\Nina\Models\Image $image Source image
+     * @param \MrJohnMain\Nina\Interfaces\Image $image Source image
      * @param boolean [$output=true] Output image
      * @return resource
      */
@@ -118,7 +118,7 @@ class Image
 
     /*
      * Render large
-     * @param \MrJohnMain\Nina\Models\Image $image Source image
+     * @param \MrJohnMain\Nina\Interfaces\Image $image Source image
      * @param boolean [$output=true] Output image
      * @return resource
      */
@@ -143,7 +143,7 @@ class Image
 
     /*
      * Render full
-     * @param \MrJohnMain\Nina\Models\Image $image Source image
+     * @param \MrJohnMain\Nina\Interfaces\Image $image Source image
      * @param boolean [$output=true] Output image
      * @return resource
      */
@@ -153,17 +153,18 @@ class Image
 
     /*
      * Transform and save
-     * @param \MrJohnMain\Nina\Models\Image $image Source image
+     * @param \MrJohnMain\Nina\Interfaces\Image $image Source image
      * @param string $operation Operation
      * @param array [$arguments = []] Arguments
+     * @param boolean [$output=false] Output
      * @return string|false
      */
-    public static function save($image, $operation, $arguments = []) {
+    public static function save($image, $operation, $arguments = [], $quality = 85, $output = false) {
         if($image->hasFile()) {
             $image_renderer = new self($image);
 
             if(method_exists($image_renderer, $operation)) {
-                return $image_renderer->$operation($arguments, true);
+                return $image_renderer->$operation($arguments, $output, $quality);
             }
 
             return false;
@@ -181,7 +182,7 @@ class Image
      */
     public function passthrough($arguments, $output = true, $quality = 85)
     {
-        $local_path = $this->path('pass') . $this->image->basename . '.jpg';
+        $local_path = $this->path('pass') . $this->image->basename . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
             $this->manager->read($this->image->path)->save($local_path, $quality);
@@ -191,7 +192,7 @@ class Image
             return $this->output($local_path);
         }
 
-        return true;
+        return $local_path;
     }
 
     /*
@@ -206,7 +207,7 @@ class Image
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        $local_path = $this->path('pad') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
+        $local_path = $this->path('pad') . $this->image->basename . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
             $this->manager->read($this->image->path)->resize($width, $height, function($const) {
@@ -218,7 +219,7 @@ class Image
             return $this->output($local_path);
         }
 
-        return true;
+        return $local_path;
     }
 
     /*
@@ -233,7 +234,7 @@ class Image
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        $local_path = $this->path('crop') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
+        $local_path = $this->path('crop') . $this->image->basename . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
             $this->manager->read($this->image->path)->fit($width, $height)->save($local_path, $quality);
@@ -243,7 +244,7 @@ class Image
             return $this->output($local_path);
         }
 
-        return true;
+        return $local_path;
     }
 
     /*
@@ -258,7 +259,7 @@ class Image
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        $local_path = $this->path('scale') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
+        $local_path = $this->path('scale') . $this->image->basename . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
             $this->manager->read($this->image->path)->resize($width, $height)->save($local_path, $quality);
@@ -269,7 +270,7 @@ class Image
             return $this->output($local_path);
         }
 
-        return true;
+        return $local_path;
     }
 
     /*
@@ -283,7 +284,7 @@ class Image
     {
         $width = $arguments['width'] ?: 100;
 
-        $local_path = $this->path('width') . $this->image->basename . '_' . $width . '.jpg';
+        $local_path = $this->path('width') . $this->image->basename . '_' . $width . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
             $this->manager->read($this->image->path)->scale(width: $width)->save($local_path, $quality);
@@ -293,7 +294,7 @@ class Image
             return $this->output($local_path);
         }
 
-        return true;
+        return $local_path;
     }
 
     /*
@@ -307,7 +308,7 @@ class Image
     {
         $height = $arguments['height'] ?: 100;
 
-        $local_path = $this->path('height') . $this->image->basename . '_' . $height . '.jpg';
+        $local_path = $this->path('height') . $this->image->basename . '_' . $height . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
             $this->manager->read($this->image->path)->scale(height: $height)->save($local_path, $quality);
@@ -317,7 +318,7 @@ class Image
             return $this->output($local_path);
         }
 
-        return true;
+        return $local_path;
     }
 
     /*
@@ -332,7 +333,7 @@ class Image
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        $local_path = $this->path('max') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
+        $local_path = $this->path('max') . $this->image->basename . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
             $this->manager->read($this->image->path)->resize($width, $height, function($const) {
@@ -345,7 +346,7 @@ class Image
             return $this->output($local_path);
         }
 
-        return true;
+        return $local_path;
     }
 
     /*
@@ -359,7 +360,7 @@ class Image
     {
         $text = $arguments['text'] ?: 'watermark';
 
-        $local_path = $this->path('watermark') . $this->image->basename . '.jpg';
+        $local_path = $this->path('watermark') . $this->image->basename . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
             $this->manager->read($this->image->path)->text($text, 0, 0, function($font) {
@@ -374,7 +375,7 @@ class Image
             return $this->output($local_path);
         }
 
-        return true;
+        return $local_path;
     }
 
     /*

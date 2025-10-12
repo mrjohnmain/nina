@@ -499,6 +499,9 @@ Route::group(['middleware' => ['web']], function() {
                 Route::get('user/data', 'Admin\UserController@data')->name('user.data');
                 Route::resource('user', Admin\UserController::class);
 
+                Route::resource('image-modifier', Admin\ImageModifierController::class)->only(['index', 'store', 'show']);
+                Route::resource('image-modifier.image', Admin\ImageModifier\ImageController::class, ['only' => ['index', 'show', 'store']]);
+
                 Route::group(['middleware' => ['component:registration']], function() {
 
                     Route::get('registration-token/list', 'Admin\RegistrationTokenController@list')->name('registration-token.list');

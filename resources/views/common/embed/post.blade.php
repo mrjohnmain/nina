@@ -15,7 +15,7 @@
             <div class="col-md-2 col-sm-12 sub-section">
 
                 <h3 class="publish-date">{{ $post->published_at->format(config('nina.date-format.post')) }}</h3>
-                <h4 class="author">{{ $post->user->alias }}</h4>
+                <h4 class="author">{{ $post->user?->alias || '' }}</h4>
 
             </div>
 
@@ -29,11 +29,13 @@
 
                 @if($media = $post->media()->first())
 
-                    <div class="image-container">
+                    @include('nina::common.embed.media', ['media' => $media])
 
-                        @include('nina::common.embed.media', ['media' => $media])
+                @endif
 
-                    </div>
+                @if($video = $post->videos()->first())
+
+                    @include('nina::common.embed.video', ['video' => $video])
 
                 @endif
 

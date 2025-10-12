@@ -335,6 +335,22 @@
 
             @endif
 
+                <!-- Heading -->
+                <div class="sidebar-heading">
+                    Utilities
+                </div>
+
+                <!-- Nav Item - Access Logs -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('admin.image-modifier.index') }}">
+                        <i class="fas fa-fw fa-images"></i>
+                        <span>Image Modifier</span>
+                    </a>
+                </li>
+
+                <!-- Divider -->
+                <hr class="sidebar-divider">
+
             @if(\MrJohnMain\Nina\Library\Component::use('log'))
 
                 <!-- Heading -->

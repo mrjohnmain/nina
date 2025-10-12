@@ -18,7 +18,7 @@ class PostObserver
      */
     public function saving(Post $post)
     {
-        if(!request()->admin) {
+        if(!request()->admin && !app()->runningInConsole()) {
             return;
         }
 
