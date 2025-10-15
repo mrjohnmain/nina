@@ -46,7 +46,7 @@ class YouTube
      * Get branches
      * @return bool
      */
-    public static function sync(bool $create_post = false) {
+    public static function sync(bool $all = false, bool $create_post = false) {
         $api_key = env('YOUTUBE_API_KEY');
         $handle = Setting::get('youtube');
 
@@ -61,8 +61,9 @@ class YouTube
         $yt = new self($api_key);
         $channel = $yt->getChannelByHandle($handle);
 
+        $count = $all ? 999999 : 12;
 
-        $videos = $yt->listChannelVideos($channel->id, 12, 'date');
+        $videos = $yt->listChannelVideos($channel->id, $count, 'date');
 
         foreach($videos as $data) {
             $reference = $data->id->videoId;
@@ -77,11 +78,11 @@ class YouTube
             if(!$video) {
                 $video = new Video;
                 $video->reference = $reference;
+                $video->content = $data->snippet->description;
             }
 
             $video->identifier = $etag;
             $video->name = $data->snippet->title;
-            $video->content = $data->snippet->description;
             $video->published_at = \Carbon::parse($data->snippet->publishedAt);
             $video->thumbnail = $data->snippet->thumbnails->high->url;
             $video->active = true;

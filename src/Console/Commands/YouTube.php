@@ -11,7 +11,7 @@ class YouTube extends Command
      *
      * @var string
      */
-    protected $signature = 'youtube:sync';
+    protected $signature = 'youtube:sync {--all} {--post}';
 
     /**
      * The console command description.
@@ -27,6 +27,9 @@ class YouTube extends Command
      */
     public function handle()
     {
-        \MrJohnMain\Nina\Library\YouTube::sync(true);
+        $all = $this->option('all');
+        $post = $this->option('post');
+
+        \MrJohnMain\Nina\Library\YouTube::sync($all, $post);
     }
 }
