@@ -78,7 +78,7 @@ class YouTube
             if(!$video) {
                 $video = new Video;
                 $video->reference = $reference;
-                $video->content = $data->snippet->description;
+                $video->abstract = $data->snippet->description;
             }
 
             $video->identifier = $etag;
