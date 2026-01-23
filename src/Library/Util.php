@@ -58,9 +58,9 @@ class Util {
         $replace = '<hr />';
         $text = preg_replace($pattern, $replace, $text);
 
-        $text = preg_replace('/\<\/ul\>\s*(\<br\s?\/\>)?\s*\<ul\>/i', '', $text);
-
         if($use_br) {
+            //replace multiple BRs in a row with a single
+            $text = preg_replace('/(\\r\\n\s*){2,}/i', "\r\n", $text);
             return nl2br(self::parseUrl($text));
         }
 

@@ -62,7 +62,7 @@ class ImageModifierController extends Controller
                     unlink($file);
                 }
 
-                $file = ImageLibrary::save($image, $operation, $arguments, $quality);
+                $file = ImageLibrary::save($image, $operation, $arguments, $quality, $request->watermark);
                 $quality -= 10;
             }
             while(!is_null($request->size) && filesize($file) >= ($request->size * 1000) && $quality >= 10);
@@ -89,7 +89,7 @@ class ImageModifierController extends Controller
             }
 
             $files->each(function($file) {
-                unlink($file);
+                @unlink($file);
             });
 
             return view('nina::admin.image-modifier.modified', ['id' => $request->id]);

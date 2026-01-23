@@ -61,7 +61,7 @@ class YouTube
         $yt = new self($api_key);
         $channel = $yt->getChannelByHandle($handle);
 
-        $count = $all ? 999999 : 12;
+        $count = $all ? 200 : 12;
 
         $videos = $yt->listChannelVideos($channel->id, $count, 'date');
 
@@ -78,7 +78,6 @@ class YouTube
             if(!$video) {
                 $video = new Video;
                 $video->reference = $reference;
-                $video->abstract = $data->snippet->description;
             }
 
             $video->identifier = $etag;
@@ -87,8 +86,11 @@ class YouTube
             $video->thumbnail = $data->snippet->thumbnails->high->url;
             $video->active = true;
 
+            file_put_contents(storage_path('thumbnails').'/'.$reference.'.jpg', file_get_contents($data->snippet->thumbnails->high->url));
+
             if($create_post && !$video->post) {
-                $post = Post::create(['name' => $video->name, 'content' => $video->content, 'published_at' => $video->published_at, 'active' => true]);
+                $video->abstract = $data->snippet->description;
+                $post = Post::create(['name' => $video->name, 'abstract' => $data->snippet->description, 'published_at' => $video->published_at, 'active' => true]);
                 $video->post_id = $post->id;
             }
 
@@ -304,7 +306,16 @@ class YouTube
             $params['order'] = $order;
         }
 
-        return $this->searchAdvanced($params, $page_info);
+        $videos = [];
+
+        do {
+            $response = $this->paginateResults($params, $this->page_info['nextPageToken'] ?? null);
+
+            $videos = array_merge($videos, $response['results']);
+        }
+        while($this->page_info['nextPageToken'] ?? null);
+
+        return $videos;
     }
 
     /**
@@ -325,6 +336,7 @@ class YouTube
         }
 
         $api_data = $this->apiGet($api_url, $params);
+
         if ($page_info) {
             return [
                 'results' => $this->decodeList($api_data),
@@ -750,6 +762,7 @@ class YouTube
     protected function decodeList(&$api_data)
     {
         $resObj = json_decode($api_data);
+
         if (isset($resObj->error)) {
             $msg = "Error " . $resObj->error->code . " " . $resObj->error->message;
             if (isset($resObj->error->errors[0])) {

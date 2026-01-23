@@ -44,6 +44,14 @@
 
                 </div>
 
+                <div class="form-group">
+
+                    <label>Watermark</label>
+
+                    {!! Form::text('watermark', '', ['placeholder' => 'None', 'class' => 'form-control watermark']) !!}
+
+                </div>
+
                 <div class="text-end mt-3">
 
                     {!! Form::submit('Convert', ['class' => 'btn btn-md btn-primary']) !!}

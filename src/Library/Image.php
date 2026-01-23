@@ -15,6 +15,8 @@ class Image
 
     protected $manager;
 
+    protected $name;
+
     protected $base_path;
 
     /*
@@ -31,7 +33,9 @@ class Image
 
         $this->manager = new ImageManager(new Driver());
 
-        $this->image = $image;
+        $this->image = $this->manager->read($image->path);
+        $this->name = $image->basename;
+
         $this->base_path = config('nina.path.image.convert.' . $type);
 
         try {
@@ -49,15 +53,22 @@ class Image
      * @param \MrJohnMain\Nina\Interfaces\Image $image Source image
      * @param string $operation Operation
      * @param array [$arguments = []] Arguments
-     * @param boolean [$output=true] Output image
+     * @param integer [$quality = 85] JPEG quality
+     * @param string [$watermark=''] Watermark
      * @return resource
      */
-    public static function render($image, $operation, $arguments = [], $output = true) {
+    public static function render($image, $operation, $arguments = [], $quality = 85, $watermark = '') {
         if($image->hasFile()) {
             $image_renderer = new self($image);
 
             if(method_exists($image_renderer, $operation)) {
-                return $image_renderer->$operation($arguments, $output);
+                if($watermark) {
+                    $image_renderer->simpleWatermark($watermark);
+                }
+
+                $path = $image_renderer->$operation($arguments, true, $quality);
+
+                return $this->output($path);
             }
             else {
                 abort(500, 'Invalid image operation - ' . $operation);
@@ -65,6 +76,37 @@ class Image
         }
 
         abort(500, 'Image not found');
+    }
+
+    /*
+     * Transform and save
+     * @param \MrJohnMain\Nina\Interfaces\Image $image Source image
+     * @param string $operation Operation
+     * @param array [$arguments = []] Arguments
+     * @param string $operation Operation
+     * @param integer [$quality = 85] JPEG quality
+     * @param string [$watermark=''] Watermark
+     * @return string|false
+     */
+    public static function save($image, $operation, $arguments = [], $quality = 85, $watermark = '') {
+        if($image->hasFile()) {
+            $image_renderer = new self($image);
+
+            if(method_exists($image_renderer, $operation)) {
+                if($watermark) {
+                    $image_renderer->simpleWatermark($watermark);
+                }
+
+                $path = $image_renderer->$operation($arguments, false, $quality);
+
+                return $path;
+
+            }
+
+            return false;
+        }
+
+        return false;
     }
 
     /*
@@ -152,25 +194,48 @@ class Image
     }
 
     /*
-     * Transform and save
-     * @param \MrJohnMain\Nina\Interfaces\Image $image Source image
-     * @param string $operation Operation
-     * @param array [$arguments = []] Arguments
-     * @param boolean [$output=false] Output
-     * @return string|false
+     * Simple watermark
+     * @param string $watermark Watermark
+     * @param integer [$quality = 85] JPEG quality
+     * @return void
      */
-    public static function save($image, $operation, $arguments = [], $quality = 85, $output = false) {
-        if($image->hasFile()) {
-            $image_renderer = new self($image);
+    public function simpleWatermark($watermark, $quality = 85)
+    {
+        $watermark_file = preg_replace('/[^0-9a-z]/', '-', strtolower($watermark)) . '.png';
+        $watermark_path = storage_path('watermarks/' . $watermark_file);
 
-            if(method_exists($image_renderer, $operation)) {
-                return $image_renderer->$operation($arguments, $output, $quality);
-            }
+        if(true && !file_exists($watermark_path)) {
 
-            return false;
+            @mkdir(dirname($watermark_path));
+
+            $font = base_path('vendor/mrjohnmain/nina/resources/fonts/courier.ttf');
+            $font_bold = base_path('vendor/mrjohnmain/nina/resources/fonts/courier_bold.ttf');
+
+            $size = 100;
+
+            $dimensions = imageftbbox($size, 0, $font_bold, $watermark);
+            $height = ($dimensions[1] - $dimensions[7]) + 20;
+            $width = $dimensions[2] + 20;
+
+            $x = 12;
+            $y = ($height-10);
+
+            $img = imagecreatetruecolor($width, $height);
+
+            $white = imagecolorallocate($img, 255, 255, 255);
+            $black = imagecolorallocate($img, 0, 0, 0);
+
+            $background = imagecolorallocatealpha($img, 0, 0, 0, 64);
+
+            imagefill($img, 0, 0, $background);
+
+            imagettftext($img, $size, 0, $x, $y, $white, $font_bold, $watermark);
+            imagesavealpha($img, true);
+
+            imagepng($img, $watermark_path);
         }
 
-        return false;
+        $this->image->place($watermark_path, 'bottom-right', 10, 10);
     }
 
     /*
@@ -182,10 +247,10 @@ class Image
      */
     public function passthrough($arguments, $output = true, $quality = 85)
     {
-        $local_path = $this->path('pass') . $this->image->basename . '_' . $quality . '.jpg';
+        $local_path = $this->path('pass') . $this->name . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->save($local_path, $quality);
+            $this->image->save($local_path, $quality);
         }
 
         if($output) {
@@ -207,10 +272,10 @@ class Image
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        $local_path = $this->path('pad') . $this->image->basename . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
+        $local_path = $this->path('pad') . $this->name . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->resize($width, $height, function($const) {
+            $this->image->resize($width, $height, function($const) {
                 $const->aspectRatio();
             })->resizeCanvas($width, $height, config('nina.image.background', 'ffffff'), 'center')->save($local_path, $quality);
         }
@@ -234,10 +299,10 @@ class Image
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        $local_path = $this->path('crop') . $this->image->basename . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
+        $local_path = $this->path('crop') . $this->name . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->fit($width, $height)->save($local_path, $quality);
+            $this->image->fit($width, $height)->save($local_path, $quality);
         }
 
         if($output) {
@@ -259,10 +324,10 @@ class Image
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        $local_path = $this->path('scale') . $this->image->basename . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
+        $local_path = $this->path('scale') . $this->name . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->resize($width, $height)->save($local_path, $quality);
+            $this->image->resize($width, $height)->save($local_path, $quality);
             return url($local_path);
         }
 
@@ -284,10 +349,10 @@ class Image
     {
         $width = $arguments['width'] ?: 100;
 
-        $local_path = $this->path('width') . $this->image->basename . '_' . $width . '_' . $quality . '.jpg';
+        $local_path = $this->path('width') . $this->name . '_' . $width . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->scale(width: $width)->save($local_path, $quality);
+            $this->image->scale(width: $width)->save($local_path, $quality);
         }
 
         if($output) {
@@ -308,10 +373,10 @@ class Image
     {
         $height = $arguments['height'] ?: 100;
 
-        $local_path = $this->path('height') . $this->image->basename . '_' . $height . '_' . $quality . '.jpg';
+        $local_path = $this->path('height') . $this->name . '_' . $height . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->scale(height: $height)->save($local_path, $quality);
+            $this->image->scale(height: $height)->save($local_path, $quality);
         }
 
         if($output) {
@@ -333,10 +398,10 @@ class Image
         $width = $arguments['width'] ?: 100;
         $height = $arguments['height'] ?: 100;
 
-        $local_path = $this->path('max') . $this->image->basename . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
+        $local_path = $this->path('max') . $this->name . '_' . $width . '_' . $height . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->resize($width, $height, function($const) {
+            $this->image->resize($width, $height, function($const) {
                 $const->aspectRatio();
                 $const->upsize();
             })->save($local_path, $quality);
@@ -360,13 +425,13 @@ class Image
     {
         $text = $arguments['text'] ?: 'watermark';
 
-        $local_path = $this->path('watermark') . $this->image->basename . '_' . $quality . '.jpg';
+        $local_path = $this->path('watermark') . $this->name . '_' . $quality . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->text($text, 0, 0, function($font) {
+            $this->image->text($text, 0, 0, function($font) {
                 $font->size(12);
                 $font->color('#eeeeee');
-                $font->align('center');
+                $font->align('right');
                 $font->valign('bottom');
             })->save($local_path, $quality);
         }
