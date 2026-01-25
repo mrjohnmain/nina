@@ -34,7 +34,6 @@ class Parameter
         $config = self::load();
 
         if(!empty($config->parameters) && !empty($config->parameters->{$parent->type})) {
-
             return collect($config->parameters->{$parent->type})->mapWithKeys(function($parameter, $key) use ($parent) {
 
                 if(!empty($parameter->input_source))

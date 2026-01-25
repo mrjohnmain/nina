@@ -12,7 +12,7 @@ trait Mediable {
      * Media relationship
      */
     public function media() {
-        return $this->belongsToMany(\MrJohnMain\Nina\Models\Media::class, $this->type . '_media')->withPivot(['identifier', 'size', 'featured']);
+        return $this->belongsToMany(\MrJohnMain\Nina\Models\Media::class, $this->type . '_media')->withPivot(['identifier', 'size', 'featured'])->orderByPivot('featured', 'desc');
     }
 
     /*

@@ -17,6 +17,8 @@ class Image
 
     protected $name;
 
+    protected $source_image;
+
     protected $base_path;
 
     /*
@@ -32,6 +34,7 @@ class Image
         }
 
         $this->manager = new ImageManager(new Driver());
+        $this->source_image = $image;
 
         $this->image = $this->manager->read($image->path);
         $this->name = $image->basename;
@@ -465,7 +468,7 @@ class Image
      */
     protected function output($path)
     {
-        $this->image->cache($path);
+        $this->source_image->cache($path);
 
         header('Content-Type: image/jpeg');
         header('Content-Length: ' . filesize($path));
