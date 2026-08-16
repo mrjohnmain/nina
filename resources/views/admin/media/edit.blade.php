@@ -38,7 +38,7 @@
 
         </div>
 
-        <div class="form-group">
+        <div class="form-group mt-2">
 
             <div class="dropzone">
                 <div class="file-input file-input-image" data-url="{{ route('admin.media.image.store', $media->identifier) }}" data-type="media" data-id="{{ $media->identifier }}" data-single="true" data-existing="{{ $media->exists ? route('admin.media.image.index', $media->id) : '' }}"></div>

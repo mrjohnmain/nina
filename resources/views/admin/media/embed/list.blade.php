@@ -5,7 +5,7 @@
         $('.table-media-list').dataTable({
             'autoWidth': false,
             'processing': true,
-            'saveState': true,
+            'serverSide': true,
             'dom': 'pf',
             'lengthMenu': [],
             'columns': [

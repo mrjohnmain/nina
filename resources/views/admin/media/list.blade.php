@@ -5,6 +5,7 @@
         $('.table-media').dataTable({
             'autoWidth': false,
             'processing': true,
+            'serverSide': true,
             'dom': 'p',
             'lengthMenu': [10, 25, 50, 100],
             'columns': [
