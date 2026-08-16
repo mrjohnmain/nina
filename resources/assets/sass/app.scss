@@ -66,8 +66,14 @@ label.btn.toggle-off {
     color: #e3e3e3;
 }
 
+.btn-primary {
+    color: $white;
+    --bs-btn-color: $white;
+}
+
 .btn-danger {
     color: $white;
+    --bs-btn-color: $white;
     background-color: $red;
 }
 
