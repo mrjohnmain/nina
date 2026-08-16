@@ -9,6 +9,7 @@
 /vendor/
 /files/
 /storage/
+/public/shop/
 .env
 
 # NINA managed files
