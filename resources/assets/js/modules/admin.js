@@ -41,13 +41,22 @@ window.nina = window.nina || {};
             });
         },
 
+        // Bootstrap 5 requires a real DOM element when creating a component.
+        showTab: function showTab(element) {
+            if (!element || !window.bootstrap?.Tab) {
+                return;
+            }
+
+            window.bootstrap.Tab.getOrCreateInstance(element).show();
+        },
+
         observe: function observe() {
 
             window.nina.admin.prepareDropzone();
 
             $('.tab-auto').each(function(tab) {
                 if($(this).find('a.nav-link.active').length == 0) {
-                    bootstrap.Tab.getOrCreateInstance($(this).find('a.nav-link:first').get(0)).show();
+                    window.nina.admin.showTab($(this).find('a.nav-link:first').get(0));
                 }
             });
 
@@ -59,11 +68,11 @@ window.nina = window.nina || {};
                 const hrefTab = document.querySelector("a[href='" + window.location.hash + "']");
 
                 if (targetTab) {
-                    bootstrap.Tab.getOrCreateInstance(targetTab).show();
+                    window.nina.admin.showTab(targetTab);
                 }
 
                 if (hrefTab) {
-                    bootstrap.Tab.getOrCreateInstance(hrefTab).show();
+                    window.nina.admin.showTab(hrefTab);
                 }
             }
 
@@ -788,7 +797,7 @@ window.nina = window.nina || {};
 
             $('.admin-table').dataTable();
 
-            bootstrap.Tab.getOrCreateInstance($('.search-tabs .nav-tabs li:first a').get(0)).show();
+            window.nina.admin.showTab($('.search-tabs .nav-tabs li:first a').get(0));
 
 
             /*
@@ -987,7 +996,7 @@ window.nina = window.nina || {};
                         if(xhr.status == 200) {
                             $('.core-search-container').html(response);
 
-                            bootstrap.Tab.getOrCreateInstance($('.search-tabs .nav-tabs li:first a').get(0)).show();
+                            window.nina.admin.showTab($('.search-tabs .nav-tabs li:first a').get(0));
 
                             if($('.search-tabs table').length) {
                                 $('.search-tabs table').dataTable();

@@ -14,6 +14,39 @@ use Symfony\Component\Process\Process;
  */
 class Git
 {
+    /**
+     * SSH command used for read-only access to the Nina repository.
+     *
+     * Override NINA_GIT_SSH_KEY in the environment if the key is stored
+     * somewhere other than the default deployment location.
+     */
+    protected static function remoteSshEnvironment(): array
+    {
+        $key = env('NINA_GIT_SSH_KEY', '/etc/ssh/nina_bitbucket');
+
+        if (!is_file($key) || !is_readable($key)) {
+            throw new RuntimeException('The Nina updater SSH key is missing or unreadable: ' . $key);
+        }
+
+        return [
+            'GIT_SSH_COMMAND' => 'ssh -i ' . escapeshellarg($key)
+                . ' -o IdentitiesOnly=yes'
+                . ' -o UserKnownHostsFile=/etc/ssh/ssh_known_hosts'
+                . ' -o StrictHostKeyChecking=yes',
+        ];
+    }
+
+    /**
+     * Use the current Bitbucket SSH endpoint for Nina remote operations.
+     */
+    protected static function ninaRepositoryUrl(string $repository): string
+    {
+        return preg_replace(
+            '/^git@bitbucket\.org:/i',
+            'git@ssh.bitbucket.org:',
+            $repository
+        );
+    }
 
     /**
      * Get tags from a remote repository without using the host site's
@@ -23,7 +56,14 @@ class Git
      */
     public static function remoteTags(string $repository): array
     {
-        $process = new Process(['git', 'ls-remote', '--tags', '--refs', $repository]);
+        $process = new Process([
+            'git',
+            'ls-remote',
+            '--tags',
+            '--refs',
+            self::ninaRepositoryUrl($repository),
+        ]);
+        $process->setEnv(self::remoteSshEnvironment());
         $process->setTimeout(45);
         $process->run();
 
@@ -51,6 +91,8 @@ class Git
     {
         $directory = storage_path('framework/cache/nina-git-' . Str::uuid());
         File::ensureDirectoryExists(dirname($directory));
+        $repository = self::ninaRepositoryUrl($repository);
+        $sshEnvironment = self::remoteSshEnvironment();
 
         try {
             $init = new Process(['git', 'init', '--bare', $directory]);
@@ -62,6 +104,7 @@ class Git
             }
 
             $fetch = new Process(['git', '-C', $directory, 'fetch', '--depth=1', '--no-tags', $repository, $reference]);
+            $fetch->setEnv($sshEnvironment);
             $fetch->setTimeout(90);
             $fetch->run();
 
