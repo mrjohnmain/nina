@@ -48,14 +48,14 @@ class Git
     }
 
     /*
-     * Get current branch
+     * Get current tag
      * @return string|false
      */
     public static function current() {
-        foreach(self::branches() as $branch) {
-            if(\Str::startsWith($branch, '*')) {
-                return \Str::substr($branch, 2);
-            }
+        $cmd = 'git describe --exact-match --tags 2>&1 || git rev-parse --short HEAD';
+
+        if(self::command($cmd, $response)) {
+            return $response[0];
         }
 
         return false;
@@ -109,21 +109,22 @@ class Git
     }
 
     /*
-     * Update
+     * Remote Update
      * @return boolean
      */
-    public static function update() {
+    public static function remoteUpdate() {
         return self::command('git remote update', $response);
     }
 
     /*
-     * Update
+     * Release
+     * @param string $identifier Identifier
      * @return boolean
      */
-    public static function release() {
-        $identifier = self::current();
+    public static function update(string $identifier) {
 
-        if(self::pull($identifier)) {
+        if(self::checkout($identifier)) {
+            self::command('npm i -y');
             self::command('composer install -y');
             self::command('php artisan migrate -y');
 
@@ -134,26 +135,24 @@ class Git
     }
 
     /*
-     * Update
+     * Execute command
      * @param string $command Command
      * @param \Collection [&$response=null] Response
      * @return boolean
      */
-    protected static function command($command, &$response = null) {
+    protected static function command(string $command, &$response = null) {
         $full_command = 'cd ' . base_path() . ' && ' . $command;
 
         $response = null;
         $code = null;
         $success = false;
-
         try {
             ob_start();
-            passthru($full_command, $code);
+            system($full_command, $code);
             $raw_response = trim(ob_get_contents());
             ob_end_clean();
 
             $response = \Str::of($raw_response)->split('/[\r\n]/')->filter();
-
             $success = true;
         }
         catch(\Throwable $e) {

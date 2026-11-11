@@ -1,12 +1,12 @@
 <script type="text/javascript">
 
 
-    $(function() {
+    document.addEventListener('DOMContentLoaded', function() {
 
         var calendar_element = document.getElementById('calendar');
 
         var calendar = new Calendar(calendar_element, {
-            plugins: [ googleCalendarPlugin, dayGridPlugin, listPlugin, timeGridPlugin ],
+            plugins: [ classicThemePlugin, googleCalendarPlugin, dayGridPlugin, listPlugin, timeGridPlugin ],
             googleCalendarApiKey: '{{ $calendar->google_api_key }}',
             initialView: 'dayGridMonth',
             events: {
@@ -16,7 +16,7 @@
             eventClick: function(info) {
                 info.jsEvent.preventDefault();
 
-                var content = moment(info.event.start).format('H:mm') + ' - ' + moment(info.event.end).format('H:mm');
+                var content = dayjs(info.event.start).format('H:mm') + ' - ' + dayjs(info.event.end).format('H:mm');
 
                 @if($calendar->google_show_title)
 

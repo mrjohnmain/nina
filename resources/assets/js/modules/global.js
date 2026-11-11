@@ -1,8 +1,10 @@
+import $ from 'jquery';
 import autosize from 'autosize';
-global.autosize = autosize;
+import dayjs from 'dayjs';
 
-import moment from 'moment';
-window.moment = moment;
+window.$ = window.jQuery = $;
+window.autosize = autosize;
+window.dayjs = dayjs;
 
 // Function to detect touch devices
 function is_touch_device() {

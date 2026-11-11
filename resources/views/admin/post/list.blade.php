@@ -1,6 +1,6 @@
 <script>
 
-    $().ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
 
         $('.table-posts').dataTable({
             'autoWidth': false,
@@ -14,7 +14,7 @@
                     'data': 'updated_at',
                     'render': function(data, type, full) {
                         if (type == 'display')  {
-                            return moment(data).format('DD/MM/YYYY HH:mm');
+                            return dayjs(data).format('DD/MM/YYYY HH:mm');
                         }
 
                         return data;
@@ -27,7 +27,7 @@
                             return '';
 
                         if (type == 'display')  {
-                            return moment(data).format('DD/MM/YYYY HH:mm');
+                            return dayjs(data).format('DD/MM/YYYY HH:mm');
                         }
 
                         return data;

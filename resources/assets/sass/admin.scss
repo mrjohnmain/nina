@@ -1,9 +1,9 @@
-// Variables
-@import 'variables';
-@import 'app';
-@import 'modules/sb-admin-5';
-@import 'modules/sb-admin';
-@import 'modules/datatables';
+@use 'variables' as *;
+@use 'app' as *;
+@use 'modules/sb-admin-5';
+@use 'modules/sb-admin';
+@use 'modules/datatables';
+
 
 .edit-navigation {
     font-size: 0.8em;
@@ -249,14 +249,6 @@ footer.admin-footer {
     border-bottom: 1px solid $grey-300;
 }
 
-.select2-container {
-    min-width: 100%;
-}
-
-.bootstrap-datetimepicker-widget .timepicker-picker .btn {
-    color: #212529;
-}
-
 .table-responsive .narrow {
     width: 1rem;
 }
@@ -282,20 +274,15 @@ footer.admin-footer {
     padding-left: 1rem;
 }
 
-.chosen-container.custom-select {
+.ts-wrapper.custom-select {
+    padding: 0;
+    background: transparent;
+}
 
-    background: none;
-    padding-right: 0;
-
-    .chosen-single {
-        border: none;
-        background: none;
-        box-shadow: none;
-    }
-
-    .chosen-drop {
-        left: -1px;
-    }
+.ts-wrapper.custom-select .ts-control {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 .table-response {

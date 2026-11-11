@@ -1,3 +1,5 @@
+@use 'variables' as *;
+
 
 h1 {
     font-size: 1.8em;
@@ -128,7 +130,7 @@ ul, ol, dl {
 
 }
 
-.chosen-fixed .chosen-container {
+.select-fixed .ts-wrapper {
     min-width: 100% !important;
 }
 

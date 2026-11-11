@@ -31,22 +31,18 @@
 
         <div class="form-group">
 
-            <div class="input-group date datetimepicker" id="datetimepicker-start-{{ $appointment->id }}" data-bs-target-input="nearest">
-                <div class="input-group-prepend" data-bs-target="#datetimepicker-start-{{ $appointment->id }}" data-bs-toggle="datetimepicker">
-                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
-                </div>
-                {!! Form::text('start_at', ($appointment->start_at ? $appointment->start_at->format('d/m/Y H:i') : ''), ['placeholder' => 'Start At', 'class' => 'form-control datetimepicker-input', 'required' => 'required', 'data-bs-target' => '#datetimepicker-start-' . $appointment->id, 'data-bs-toggle' => 'datetimepicker']) !!}
+            <div class="input-group date datetimepicker" id="datetimepicker-start-{{ $appointment->id }}">
+                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                {!! Form::text('start_at', ($appointment->start_at ? $appointment->start_at->format('d/m/Y H:i') : ''), ['placeholder' => 'Start At', 'class' => 'form-control datetimepicker-input', 'required' => 'required']) !!}
             </div>
 
         </div>
 
         <div class="form-group">
 
-            <div class="input-group date datetimepicker" id="datetimepicker-end-{{ $appointment->id }}" data-bs-target-input="nearest">
-                <div class="input-group-prepend" data-bs-target="#datetimepicker-end-{{ $appointment->id }}" data-bs-toggle="datetimepicker">
-                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
-                </div>
-                {!! Form::text('end_at',  ($appointment->end_at ? $appointment->end_at->format('d/m/Y H:i') : ''), ['placeholder' => 'End At', 'class' => 'form-control datetimepicker-input', 'required' => 'required', 'data-bs-target' => '#datetimepicker-end-' . $appointment->id, 'data-bs-toggle' => 'datetimepicker']) !!}
+            <div class="input-group date datetimepicker" id="datetimepicker-end-{{ $appointment->id }}">
+                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                {!! Form::text('end_at',  ($appointment->end_at ? $appointment->end_at->format('d/m/Y H:i') : ''), ['placeholder' => 'End At', 'class' => 'form-control datetimepicker-input', 'required' => 'required']) !!}
             </div>
 
         </div>

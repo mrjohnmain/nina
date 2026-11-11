@@ -4,6 +4,8 @@ namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
 use MrJohnMain\Nina\Library\Git;
+use MrJohnMain\Nina\Http\Requests\Version\Release;
+use MrJohnMain\Nina\Http\Requests\Version\Commit;
 
 class VersionController extends Controller
 {
@@ -34,10 +36,10 @@ class VersionController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function doRelease(Request $request)
+    public function doRelease(Release $request)
     {
-        if(Git::update()) {
-            return $this->sendSuccess('Platform updated to latest version');
+        if(Git::checkout($request->tag)) {
+            return $this->sendSuccess('Platform updated to version ' . $request->tag);
         }
 
         return $this->sendFailure('Update failed');
@@ -48,9 +50,12 @@ class VersionController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function doCommit(Request $request)
+    public function doCommit(Commit $request)
     {
-        return redirect()->route('admin.version.release')
-                            ->with('message', 'Commit Completed Successfully');
+        if(Git::commit($request->message)) {
+            return $this->sendSuccess('Changes committed');
+        }
+
+        return $this->sendFailure('Commit failed');
     }
 }

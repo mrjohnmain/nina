@@ -24,7 +24,7 @@
 
         <script type="text/javascript">
 
-            $().ready(function() {
+            document.addEventListener('DOMContentLoaded', function() {
 
                 $('.zoom-trigger').on('click', function() {
 

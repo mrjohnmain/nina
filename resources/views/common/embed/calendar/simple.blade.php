@@ -5,9 +5,9 @@
         var calendar_element = document.getElementById('calendar');
 
         var calendar = new Calendar(calendar_element, {
-            plugins: [ dayGridPlugin, timeGridPlugin, listPlugin ],
+            plugins: [ classicThemePlugin, dayGridPlugin, timeGridPlugin, listPlugin ],
             // put your options and callbacks here
-            defaultView: 'timeGridWeek',
+            initialView: 'timeGridWeek',
             events : [
                 @foreach($calendar->activeAppointments as $appointment)
                     {

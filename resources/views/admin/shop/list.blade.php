@@ -1,6 +1,6 @@
 <script>
 
-    $(function() {
+    document.addEventListener('DOMContentLoaded', function() {
 
         $('.table-shop').dataTable({
             'autoWidth': false,

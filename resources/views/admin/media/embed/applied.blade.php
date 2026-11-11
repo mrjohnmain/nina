@@ -1,6 +1,6 @@
 <script>
 
-    $().ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
 
         $('.table-media').dataTable({
             'autoWidth': false,

@@ -1,6 +1,6 @@
 <script>
 
-    $(function() {
+    document.addEventListener('DOMContentLoaded', function() {
 
         $('.table-response-{{ $form->id }}').dataTable({
             'autoWidth': false,
@@ -12,7 +12,7 @@
                     'data': 'created_at',
                     'render': function(data, type, full) {
                         if (type == 'display')  {
-                            return moment(data).format('DD/MM/YYYY HH:mm');
+                            return dayjs(data).format('DD/MM/YYYY HH:mm');
                         }
 
                         return data;

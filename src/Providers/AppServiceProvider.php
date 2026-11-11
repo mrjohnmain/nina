@@ -38,14 +38,6 @@ class AppServiceProvider extends ServiceProvider
         ], 'lang');
 
         $this->publishes([
-            $base_dir . '/public/css' => public_path('vendor/mrjohnmain/nina/css'),
-            $base_dir . '/public/js' => public_path('vendor/mrjohnmain/nina/js'),
-            $base_dir . '/public/webfonts' => public_path('vendor/mrjohnmain/nina/webfonts'),
-            $base_dir . '/public/images' => public_path('vendor/mrjohnmain/nina/images'),
-            $base_dir . '/public/tinymce' => public_path('vendor/mrjohnmain/nina/tinymce'),
-        ], 'assets');
-
-        $this->publishes([
             $base_dir . '/database/migrations/' => database_path('migrations')
         ], 'migrations');
 

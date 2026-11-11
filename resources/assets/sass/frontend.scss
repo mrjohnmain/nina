@@ -1,6 +1,5 @@
-// Variables
-@import 'variables';
-@import 'app';
+@use 'variables' as *;
+@use 'app' as *;
 
 .category-nav {
     li {

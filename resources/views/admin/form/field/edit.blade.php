@@ -32,7 +32,7 @@
 
         </div>
 
-        <div class="form-group chosen-fixed">
+        <div class="form-group select-fixed">
 
             <label>Input Type</label>
 

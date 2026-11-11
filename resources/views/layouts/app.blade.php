@@ -10,16 +10,13 @@
     <title>{{ $title ?? 'Home' }} | {{ config('app.name') }}</title>
 
     <!-- Scripts -->
-    <script src="{{ asset('vendor/mrjohnmain/nina/js/frontend.js') }}"></script>
-    <script src="{{ asset('vendor/mrjohnmain/nina/js/vendor.js') }}"></script>
+    @vite('resources/js/app.js')
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
 
     <!-- Styles -->
-    <link href="{{ asset('vendor/mrjohnmain/nina/css/vendor.css') }}" rel="stylesheet">
-    <link href="{{ asset('vendor/mrjohnmain/nina/css/app.css') }}" rel="stylesheet">
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
 

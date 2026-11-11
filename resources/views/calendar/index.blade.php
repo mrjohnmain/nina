@@ -6,36 +6,32 @@
 
 @endsection
 
-@section('assets')
-
-    <link href="{{ asset('vendor/mrjohnmain/nina/css/calendar.css') }}" rel="stylesheet">
-    <script src="{{ asset('vendor/mrjohnmain/nina/js/calendar.js') }}"></script>
-
-@endsection
-
 @section('content')
 
     <script type="text/javascript">
 
-        $(document).ready(function() {
+        document.addEventListener('DOMContentLoaded', function() {
 
             @foreach($calendars as $calendar)
 
-                $('#calendar-{{ $calendar->id }}').fullCalendar({
-                    // put your options and callbacks here
-                    defaultView: 'agendaWeek',
-                    events : [
+                var calendarElement{{ $calendar->id }} = document.getElementById('calendar-{{ $calendar->id }}');
+                var calendar{{ $calendar->id }} = new Calendar(calendarElement{{ $calendar->id }}, {
+                    plugins: [ classicThemePlugin, dayGridPlugin, timeGridPlugin, listPlugin ],
+                    initialView: 'timeGridWeek',
+                    events: [
                         @foreach($calendar->activeAppointments as $appointment)
                             {
-                                title : '{{ $appointment->name }}',
-                                start : '{{ $appointment->start_at }}',
+                                title: @json($appointment->name),
+                                start: @json($appointment->start_at),
                                 @if ($appointment->end_at)
-                                        end: '{{ $appointment->end_at }}',
+                                    end: @json($appointment->end_at),
                                 @endif
                             },
                         @endforeach
-                    ],
+                    ]
                 });
+
+                calendar{{ $calendar->id }}.render();
 
             @endforeach
         });

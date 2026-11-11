@@ -1,24 +1,74 @@
-window.Popper = require('popper.js').default;
-window.$ = window.jQuery = require('jquery');
+import $ from 'jquery';
 
-require('bootstrap');
-require('bootstrap4-toggle');
-require('jquery-ui-sortable-npm');
-require('chosen-js');
-require('datatables.net');
-require('datatables.net-bs5');
-require('datatables.net-responsive-bs5');
-require('datatables.net-plugins/sorting/natural');
+import DataTable from 'datatables.net-bs5';
+import 'datatables.net-responsive-bs5';
+import 'datatables.net-plugins/sorting/natural';
+import autosize from 'autosize';
+import dayjs from 'dayjs';
+import TomSelect from 'tom-select';
+import flatpickr from 'flatpickr';
+import 'core-js/stable';
 
-import moment from 'moment';
-window.moment = moment;
+// Vendor styles are bundled by the same Vite entry as the platform scripts.
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import 'datatables.net-bs5/css/dataTables.bootstrap5.min.css';
+import 'flatpickr/dist/flatpickr.min.css';
+import 'pnotify/dist/PNotifyBrightTheme.css';
+import 'jqcloud2/dist/jqcloud.min.css';
+import 'fullcalendar/skeleton.css';
+import 'fullcalendar/themes/classic/theme.css';
+import 'fullcalendar/themes/classic/palette.css';
 
-require('tempusdominus-bootstrap-4');
-require('../vendor/datepicker'); 
+window.$ = window.jQuery = $;
 
-require('./global')
-require('./notification')
-require('./control')
+// Bootstrap 5 only installs its jQuery bridge when jQuery exists at import time.
+await import('bootstrap');
+window.autosize = autosize;
+window.dayjs = dayjs;
+window.TomSelect = TomSelect;
+window.flatpickr = flatpickr;
+window.DataTable = DataTable;
+window.dataTable = DataTable;
+
+
+// These modules rely on the globals above and install the shared Nina helpers.
+import './global.js';
+import './notification.js';
+import './control.js';
+import './calendar.js';
+
+/**
+ * Convert legacy bootstrap4-toggle checkboxes to accessible Bootstrap 5 switches.
+ * This is safe to call repeatedly on the document or on newly loaded modal content.
+ */
+export function initialiseNativeSwitches(root = document) {
+    root.querySelectorAll('input[type="checkbox"][data-bs-toggle="toggle"]').forEach((input) => {
+        if (input.dataset.nativeSwitch === 'true') return;
+
+        const onText = input.dataset.on || input.title || '';
+        const offText = input.dataset.off || onText;
+        const container = input.closest('label') || input.parentElement;
+
+        input.classList.add('form-check-input');
+        input.dataset.nativeSwitch = 'true';
+
+        if (container) {
+            container.classList.add('form-check', 'form-switch', 'native-toggle');
+            const label = document.createElement('span');
+            label.className = 'toggle-label';
+            label.textContent = input.checked ? onText : offText;
+            input.insertAdjacentElement('afterend', label);
+            input.addEventListener('change', () => {
+                label.textContent = input.checked ? onText : offText;
+            });
+        }
+
+        [
+            'data-bs-toggle', 'data-onstyle', 'data-offstyle', 'data-width',
+            'data-height', 'data-on', 'data-off'
+        ].forEach((attribute) => input.removeAttribute(attribute));
+    });
+}
 
 window.nina = window.nina || {};
 
@@ -192,7 +242,7 @@ window.nina = window.nina || {};
                     window.nina.notification.dirty = false;
                 }
 
-                $('input[type=checkbox][data-bs-toggle=toggle]').bootstrapToggle();
+                initialiseNativeSwitches(this);
 
                 $(this).find('.tab-auto a:first').tab('show');
 
@@ -328,24 +378,36 @@ window.nina = window.nina || {};
                         url: $(this).attr('action'),
                         data: $(this).serialize(),
                         processData : false,
-                    }).always(function(response) {
-                        if(form.data('reset-form')) {
-                            form.trigger('reset');
+                        success: function(response, text_response, xhr) {
+                            if(xhr.status == 200 || response.success) {
+
+                                if(form.data('reset-form')) {
+                                    form.trigger('reset');
+                                }
+
+                                if(form.data('hide-form')) {
+                                    form.remove();
+                                }
+
+                                var img = $('<img />').attr('src', 'data:image/png;base64,'+response);
+
+                                $('.widget-image-container h3').html(form.find('.url').val());
+                                $('.widget-image-container .widget-image').html(img);
+
+                                $('.widget-image-container').removeClass('d-none');
+                            }
+                            else {
+                                window.nina.notification.errorResponse(response);
+                            }
+
+                            form.find('input[type=submit]').prop('disabled', false);
+                        },
+                        error: function(response, text_response, xhr) {
+                            window.nina.notification.errorResponse(response, text_response, xhr);
+
+                            form.find('input[type=submit]').prop('disabled', false);
                         }
-
-                        if(form.data('hide-form')) {
-                            form.remove();
-                        }
-
-                        var img = $('<img />').attr('src', 'data:image/png;base64,'+response);
-
-                        $('.widget-image-container h3').html(form.find('.url').val());
-                        $('.widget-image-container .widget-image').html(img);
-
-                        $('.widget-image-container').removeClass('d-none');
-
-                        form.find('input[type=submit]').prop('disabled', false);
-                    });   
+                    });
                 }
                 else {
 

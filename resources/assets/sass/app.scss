@@ -1,22 +1,17 @@
-// Fonts
-@import url('https://fonts.googleapis.com/css?family=Nunito');
+// Sass modules must be loaded before CSS rules.
+@use 'variables' as vars;
+@use 'bootstrap/scss/bootstrap' with (
+    $body-bg: vars.$body-bg,
+    $font-family-sans-serif: vars.$font-family-sans-serif,
+    $font-size-base: vars.$font-size-base,
+    $line-height-base: vars.$line-height-base
+);
+@use 'variables' as *;
+@use 'modules/jqcloud';
+@use 'modules/pnotify';
+@use 'generic';
 
-// Modules
-@import 'modules/chosen';
-@import 'modules/jqcloud';
-@import 'modules/pnotify';
-
-// Bootstrap
-@import '~bootstrap/scss/bootstrap';
-@import "~datatables.net-bs5/css/dataTables.bootstrap5.min.css";
-@import "~bootstrap4-toggle/css/bootstrap4-toggle.min.css";
-
-//Core libraries
-@import "~bootstrap-datepicker/dist/css/bootstrap-datepicker.standalone.min.css";
-
-// Variables and generic
-@import 'variables';
-@import 'generic';
+// External CSS resources (plain CSS imports, not deprecated Sass imports).
 
 th.narrow, td.narrow {
     width: 10px;
@@ -29,12 +24,6 @@ th.narrow, td.narrow {
 
 .clickable, .navigate, [data-bs-toggle=modal] {
     cursor: pointer;
-}
-
-label.btn.toggle-off {
-    color: $white;
-    background-color: #343a40;
-    border-color: #343a40;
 }
 
 .help-status {
@@ -179,4 +168,23 @@ input.hny {
     padding: 0.5rem 1rem;
     background-color: $pale-red;
     border-radius: 0.5rem;
+}
+// Native Bootstrap 5 switches replacing bootstrap4-toggle.
+.form-check.form-switch.native-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 1.5rem;
+    padding-left: 2.5em;
+}
+
+.form-check.form-switch.native-toggle .form-check-input {
+    float: none;
+    flex: 0 0 auto;
+    margin-left: -2.5em;
+    margin-right: .25rem;
+}
+
+.form-check.form-switch.native-toggle .toggle-label {
+    white-space: nowrap;
 }

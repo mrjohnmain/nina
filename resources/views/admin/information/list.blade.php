@@ -1,6 +1,6 @@
 <script>
 
-    $().ready(function() {
+    document.addEventListener('DOMContentLoaded', function() {
 
         $('.table-information').dataTable({
             'ajax': '{{ route('admin.information.data') }}',

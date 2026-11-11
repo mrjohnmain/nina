@@ -4,7 +4,7 @@
 
         <script type="text/javascript">
 
-            $().ready(function() {
+            document.addEventListener('DOMContentLoaded', function() {
 
                 $('.carousel-trigger-{{ $parent->identifier }}').on('click', function() {
 

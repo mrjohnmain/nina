@@ -3,6 +3,8 @@
 namespace MrJohnMain\Nina\Widgets;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\ValidationException;
 use MrJohnMain\Nina\Models\Base;
 use MrJohnMain\Nina\Interfaces\Widget;
 
@@ -33,6 +35,8 @@ class Form implements Widget {
 
         //Handle honeypot
         if(request()->hny) {
+            Log::info('Form widget honeypot triggered', $this->logContext());
+
             return $message;
         }
 
@@ -44,11 +48,27 @@ class Form implements Widget {
             $rules->put('g-recaptcha-response', 'required|captcha');
         }
 
-        request()->validate($rules->all());
+        try {
+            request()->validate($rules->all());
+        }
+        catch(ValidationException $e) {
+            Log::warning('Form widget validation failed', $this->logContext() + ['fields' => array_keys($e->errors())]);
+
+            //Rethrow so the visitor still gets the standard validation redirect
+            throw $e;
+        }
 
         if($response = $this->form->responses()->create([])) {
+            Log::info('Form widget response stored', $this->logContext() + [
+                'response_id' => $response->id,
+                'blacklisted' => (bool) $response->blacklist,
+                'notified' => (bool) $response->sent_at,
+            ]);
+
             return $message;
         }
+
+        Log::error('Form widget could not store response', $this->logContext());
 
         return false;
     }
@@ -76,9 +96,19 @@ class Form implements Widget {
         }
 
         if($form) {
-            return with(new self($form));
+            return new self($form);
         }
 
+        Log::warning('Form widget reference not found', ['form' => $reference]);
+
         return false;
+    }
+
+    /**
+     * Shared log context identifying the form
+     * @return array
+     */
+    protected function logContext() {
+        return ['form_id' => $this->form->id, 'form' => $this->form->reference];
     }
 }
