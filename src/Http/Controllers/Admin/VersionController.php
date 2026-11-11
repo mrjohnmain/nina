@@ -3,56 +3,73 @@
 namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use MrJohnMain\Nina\Library\Git;
-use MrJohnMain\Nina\Http\Requests\Version\Release;
+use Illuminate\Support\Facades\Log;
 use MrJohnMain\Nina\Http\Requests\Version\Commit;
+use MrJohnMain\Nina\Http\Requests\Version\Release;
+use MrJohnMain\Nina\Library\Git;
+use MrJohnMain\Nina\Library\VersionManager;
+use Throwable;
 
 class VersionController extends Controller
 {
     /**
-     * Release
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * Show installed Nina version and available releases.
      */
-    public function release(Request $request)
+    public function release(Request $request, VersionManager $versions)
     {
+        $status = null;
+        $statusError = null;
+
+        try {
+            $status = $versions->status();
+        } catch (Throwable $exception) {
+            $statusError = $exception->getMessage();
+            Log::error('Unable to load Nina version information.', ['exception' => $exception]);
+        }
+
         return view('nina::admin.version.release')
-                    ->with('title', 'Version Release Tool');
+            ->with('title', 'Nina Version Manager')
+            ->with('status', $status)
+            ->with('statusError', $statusError);
     }
 
     /**
-     * Commit
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * Retain the existing local-only commit screen.
      */
     public function commit(Request $request)
     {
         return view('nina::admin.version.commit')
-                    ->with('title', 'Version Commit Tool');
+            ->with('title', 'Version Commit Tool');
     }
 
     /**
-     * Release
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * Upgrade the Nina Composer dependency to a selected release tag.
      */
-    public function doRelease(Release $request)
+    public function doRelease(Release $request, VersionManager $versions)
     {
-        if(Git::checkout($request->tag)) {
-            return $this->sendSuccess('Platform updated to version ' . $request->tag);
+        // Composer, migrations and the frontend build can take longer than the
+        // normal PHP request limit. The process itself has explicit timeouts.
+        if (function_exists('set_time_limit')) {
+            @set_time_limit(0);
         }
 
-        return $this->sendFailure('Update failed');
+        try {
+            $message = $versions->upgrade($request->validated()['tag']);
+
+            return $this->sendSuccess($message);
+        } catch (Throwable $exception) {
+            Log::error('Nina version upgrade failed.', ['exception' => $exception]);
+
+            return $this->sendFailure($exception->getMessage(), 500);
+        }
     }
 
     /**
-     * Commit
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * Existing commit functionality is deliberately separate from releases.
      */
     public function doCommit(Commit $request)
     {
-        if(Git::commit($request->message)) {
+        if (Git::commit($request->message)) {
             return $this->sendSuccess('Changes committed');
         }
 
