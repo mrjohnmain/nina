@@ -637,10 +637,8 @@ Route::group(['middleware' => ['web']], function() {
             Route::group(['middleware' => ['mega']], function() {
 
                 Route::get('version/release', 'Admin\VersionController@release')->name('version.release');
-                Route::get('version/commit', 'Admin\VersionController@commit')->name('version.commit');
 
                 Route::post('version/release', 'Admin\VersionController@doRelease')->name('version.do-release');
-                Route::post('version/commit', 'Admin\VersionController@doCommit')->name('version.do-commit');
 
             });
 

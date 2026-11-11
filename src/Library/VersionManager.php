@@ -5,7 +5,6 @@ namespace MrJohnMain\Nina\Library;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
 use RuntimeException;
 use Symfony\Component\Process\Process;
 use Throwable;
@@ -56,6 +55,14 @@ class VersionManager
             Log::warning('Unable to retrieve Nina release tags.', ['exception' => $exception]);
         }
 
+        if ($commit) {
+            try {
+                $committedAt = Git::remoteCommitDate($repository, $commit);
+            } catch (Throwable $exception) {
+                Log::warning('Unable to retrieve the installed Nina commit date.', ['exception' => $exception]);
+            }
+        }
+
         $compatibleTags = array_values(array_filter($tags, fn (array $tag) => $tag['composer_compatible']));
         usort($compatibleTags, fn (array $a, array $b) => version_compare(
             $this->normaliseTag($b['name']),
@@ -80,7 +87,7 @@ class VersionManager
 
         if ($latest && $isBranch && $committedAt) {
             try {
-                $latestTagDate = $this->fetchTagCommitDate($repository, $latest['name']);
+                $latestTagDate = Git::remoteCommitDate($repository, 'refs/tags/'.$latest['name']);
                 $newerAvailable = CarbonImmutable::parse($latestTagDate)
                     ->greaterThan(CarbonImmutable::parse($committedAt));
             } catch (Throwable $exception) {
@@ -267,28 +274,14 @@ class VersionManager
     /** @return array<int, array{name:string, commit:string, composer_compatible:bool}> */
     private function remoteTags(string $repository): array
     {
-        $process = $this->run(['git', 'ls-remote', '--tags', '--refs', $repository], 45);
+        $tags = array_map(function (array $tag) {
+            $tag['composer_compatible'] = (bool) preg_match(
+                '/^v?(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/',
+                $tag['name']
+            );
 
-        if (! $process->isSuccessful()) {
-            throw new RuntimeException($this->lastOutput($process) ?: 'Git could not contact the Nina repository.');
-        }
-
-        $tags = [];
-        foreach (preg_split('/\r?\n/', trim($process->getOutput())) as $line) {
-            if (! $line || ! preg_match('/^([a-f0-9]+)\s+refs\/tags\/(.+)$/i', trim($line), $matches)) {
-                continue;
-            }
-
-            $name = $matches[2];
-            $tags[] = [
-                'name' => $name,
-                'commit' => $matches[1],
-                'composer_compatible' => (bool) preg_match(
-                    '/^v?(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/',
-                    $name
-                ),
-            ];
-        }
+            return $tag;
+        }, Git::remoteTags($repository));
 
         usort($tags, function (array $a, array $b) {
             if ($a['composer_compatible'] !== $b['composer_compatible']) {
@@ -303,36 +296,6 @@ class VersionManager
         });
 
         return $tags;
-    }
-
-    private function fetchTagCommitDate(string $repository, string $tag): string
-    {
-        $directory = storage_path('framework/cache/nina-version-'.Str::uuid());
-        File::ensureDirectoryExists(dirname($directory));
-
-        try {
-            $init = $this->run(['git', 'init', '--bare', $directory], 30);
-            if (! $init->isSuccessful()) {
-                throw new RuntimeException($this->lastOutput($init));
-            }
-
-            $fetch = $this->run([
-                'git', '-C', $directory, 'fetch', '--depth=1', '--no-tags',
-                $repository, 'refs/tags/'.$tag,
-            ], 90);
-            if (! $fetch->isSuccessful()) {
-                throw new RuntimeException($this->lastOutput($fetch));
-            }
-
-            $log = $this->run(['git', '-C', $directory, 'log', '-1', '--format=%cI', 'FETCH_HEAD'], 30);
-            if (! $log->isSuccessful() || ! trim($log->getOutput())) {
-                throw new RuntimeException('The commit date for tag '.$tag.' could not be read.');
-            }
-
-            return trim($log->getOutput());
-        } finally {
-            File::deleteDirectory($directory);
-        }
     }
 
     private function run(array $command, int $timeout): Process

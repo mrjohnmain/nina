@@ -1,4 +1,5 @@
 import $ from 'jquery';
+import 'bootstrap';
 
 import DataTable from 'datatables.net-bs5';
 import 'datatables.net-responsive-bs5';
@@ -9,20 +10,7 @@ import TomSelect from 'tom-select';
 import flatpickr from 'flatpickr';
 import 'core-js/stable';
 
-// Vendor styles are bundled by the same Vite entry as the platform scripts.
-import '@fortawesome/fontawesome-free/css/all.min.css';
-import 'datatables.net-bs5/css/dataTables.bootstrap5.min.css';
-import 'flatpickr/dist/flatpickr.min.css';
-import 'pnotify/dist/PNotifyBrightTheme.css';
-import 'jqcloud2/dist/jqcloud.min.css';
-import 'fullcalendar/skeleton.css';
-import 'fullcalendar/themes/classic/theme.css';
-import 'fullcalendar/themes/classic/palette.css';
-
 window.$ = window.jQuery = $;
-
-// Bootstrap 5 only installs its jQuery bridge when jQuery exists at import time.
-await import('bootstrap');
 window.autosize = autosize;
 window.dayjs = dayjs;
 window.TomSelect = TomSelect;
@@ -329,6 +317,14 @@ window.nina = window.nina || {};
                                         $('.admin-table').dataTable();
                                     });
                                 });
+                            }
+
+                            // A package upgrade replaces the code and assets used
+                            // by this page; reload after the success notice is shown.
+                            if(form.hasClass('version-release')) {
+                                window.setTimeout(function() {
+                                    window.location.reload();
+                                }, 1200);
                             }
                         }
                         else {

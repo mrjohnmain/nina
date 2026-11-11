@@ -3,6 +3,10 @@
 namespace MrJohnMain\Nina\Library;
 
 use MrJohnMain\Nina\Models\LogCommand;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+use RuntimeException;
+use Symfony\Component\Process\Process;
 
 /**
  * @package NINA
@@ -10,6 +14,75 @@ use MrJohnMain\Nina\Models\LogCommand;
  */
 class Git
 {
+
+    /**
+     * Get tags from a remote repository without using the host site's
+     * working tree. This is used by the Nina version manager.
+     *
+     * @return array<int, array{name:string, commit:string}>
+     */
+    public static function remoteTags(string $repository): array
+    {
+        $process = new Process(['git', 'ls-remote', '--tags', '--refs', $repository]);
+        $process->setTimeout(45);
+        $process->run();
+
+        if (!$process->isSuccessful()) {
+            throw new RuntimeException(trim($process->getErrorOutput() ?: $process->getOutput()) ?: 'Git could not contact the repository.');
+        }
+
+        $tags = [];
+        foreach (preg_split('/\r?\n/', trim($process->getOutput())) as $line) {
+            if (!$line || !preg_match('/^([a-f0-9]+)\s+refs\/tags\/(.+)$/i', trim($line), $matches)) {
+                continue;
+            }
+
+            $tags[] = ['name' => $matches[2], 'commit' => $matches[1]];
+        }
+
+        return $tags;
+    }
+
+    /**
+     * Resolve the committer date for a remote commit using a temporary bare
+     * repository. No files in the host site's Git checkout are touched.
+     */
+    public static function remoteCommitDate(string $repository, string $reference): string
+    {
+        $directory = storage_path('framework/cache/nina-git-' . Str::uuid());
+        File::ensureDirectoryExists(dirname($directory));
+
+        try {
+            $init = new Process(['git', 'init', '--bare', $directory]);
+            $init->setTimeout(30);
+            $init->run();
+
+            if (!$init->isSuccessful()) {
+                throw new RuntimeException(trim($init->getErrorOutput() ?: $init->getOutput()) ?: 'Unable to initialise temporary Git repository.');
+            }
+
+            $fetch = new Process(['git', '-C', $directory, 'fetch', '--depth=1', '--no-tags', $repository, $reference]);
+            $fetch->setTimeout(90);
+            $fetch->run();
+
+            if (!$fetch->isSuccessful()) {
+                throw new RuntimeException(trim($fetch->getErrorOutput() ?: $fetch->getOutput()) ?: 'Unable to fetch the requested Nina commit.');
+            }
+
+            $log = new Process(['git', '-C', $directory, 'log', '-1', '--format=%cI', 'FETCH_HEAD']);
+            $log->setTimeout(30);
+            $log->run();
+
+            if (!$log->isSuccessful() || !trim($log->getOutput())) {
+                throw new RuntimeException('The commit date could not be read from the Nina repository.');
+            }
+
+            return trim($log->getOutput());
+        } finally {
+            File::deleteDirectory($directory);
+        }
+    }
+
     /*
      * Get branches
      * @return \Collection
