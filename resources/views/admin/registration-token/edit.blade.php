@@ -75,10 +75,11 @@
             <label>Categories</label>
 
             <div class="form-group float-end">
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('all_categories', 0) !!}
-                    {!! Form::checkbox('all_categories', 1, $registration_token->all_categories, ['title' => 'All Categories', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'All Categories', 'data-off' => 'All Categories', 'autocomplete' => 'off', 'class' => 'all-categories']) !!}
-                </label>
+                    {!! Form::checkbox('all_categories', 1, $registration_token->all_categories, ['title' => 'All Categories', 'autocomplete' => 'off', 'class' => 'form-check-input all-categories', 'role' => 'switch', 'aria-label' => 'All Categories']) !!}
+<label class="form-check-label ms-2">All Categories</label>
+                </div>
             </div>
 
             <div class="category-container {{ $registration_token->all_categories ? 'hidden' : '' }}">

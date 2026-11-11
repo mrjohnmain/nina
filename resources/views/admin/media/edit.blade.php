@@ -51,7 +51,10 @@
             <div class="form-group col-sm-12 right">
                 {!! Form::hidden('active', 0) !!}
 
-                {!! Form::checkbox('active', 1, $media->active, ['class' => 'active toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+                <div class="form-check form-switch">
+{!! Form::checkbox('active', 1, $media->active, ['class' => 'form-check-input active toggle-switch', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+</div>
 
             </div>
 

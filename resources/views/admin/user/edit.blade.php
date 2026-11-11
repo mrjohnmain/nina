@@ -144,17 +144,19 @@
                     <div class="mt-3 clear-container">
 
                         <div class="float-end form-group">
-                            <label>
+                            <div class="form-check form-switch">
                                 {!! Form::hidden('active', 0) !!}
-                                {!! Form::checkbox('active', 1, $user->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive', 'autocomplete' => 'off']) !!}
-                            </label>
+                                {!! Form::checkbox('active', 1, $user->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+                            </div>
                         </div>
 
                         <div class="form-group user-admin-notifications {{ $user->isAdmin() ? '' : 'hidden' }}">
-                            <label>
+                            <div class="form-check form-switch">
                                 {!! Form::hidden('notifications', 0) !!}
-                                {!! Form::checkbox('notifications', 1, $user->notifications, ['title' => 'Notifications', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '130', 'data-height' => '20', 'data-on' => 'Notifications', 'data-off' => 'Notifications', 'autocomplete' => 'off']) !!}
-                            </label>
+                                {!! Form::checkbox('notifications', 1, $user->notifications, ['class' => 'form-check-input', 'title' => 'Notifications', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Notifications']) !!}
+<label class="form-check-label ms-2">Notifications</label>
+                            </div>
                         </div>
 
                     </div>
@@ -170,10 +172,11 @@
                     <div class="clear-container">
 
                         <div class="form-group float-end">
-                            <label>
+                            <div class="form-check form-switch">
                                 {!! Form::hidden('all_categories', 0) !!}
-                                {!! Form::checkbox('all_categories', 1, $user->all_categories, ['title' => 'All Categories', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'All Categories', 'data-off' => 'All Categories', 'autocomplete' => 'off', 'class' => 'all-categories']) !!}
-                            </label>
+                                {!! Form::checkbox('all_categories', 1, $user->all_categories, ['title' => 'All Categories', 'autocomplete' => 'off', 'class' => 'form-check-input all-categories', 'role' => 'switch', 'aria-label' => 'All Categories']) !!}
+<label class="form-check-label ms-2">All Categories</label>
+                            </div>
                         </div>
 
                         <div class="category-container {{ $user->all_categories ? 'hidden' : '' }}">

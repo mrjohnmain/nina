@@ -65,7 +65,7 @@
                 var container = $('<div />').addClass('media-thumbnail-container');
 
                 if(data.can_edit) {
-                    container.attr('data-bs-toggle', 'modal').data('wide', 'true').attr('href', '/admin/media/' + data.id + '/edit').addClass('clickable modal-toggle').attr('title', 'Click to edit');
+                    container.data('wide', 'true').attr('href', '/admin/media/' + data.id + '/edit').addClass('clickable modal-toggle').attr('title', 'Click to edit');
                 }
 
                 thumbnail.append(button_element).append(thumbnail_element).append(name_element);

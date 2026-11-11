@@ -8,7 +8,10 @@
 
             <div class="form-group">
                 {!! Form::hidden('permissions[' . $field . ']', false) !!}
-                {!! Form::checkbox('permissions[' . $field . ']', 1, $record->hasPermission($field), ['class' => $field . ' toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => (strlen($name) * 12), 'data-height' => '20', 'data-on' => $name, 'data-off' => $name]) !!}
+                <div class="form-check form-switch">
+{!! Form::checkbox('permissions[' . $field . ']', 1, $record->hasPermission($field), ['class' => 'form-check-input ' . $field . ' toggle-switch', 'role' => 'switch', 'aria-label' => $name]) !!}
+<label class="form-check-label ms-2">{{ $name }}</label>
+</div>
             </div>
 
         @endforeach
@@ -27,7 +30,10 @@
 
                 <div class="form-group">
                     {!! Form::hidden('permissions[' . $field . ']', false) !!}
-                    {!! Form::checkbox('permissions[' . $field . ']', 1, $record->hasPermission($field), ['class' => $field . ' toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => (strlen($name) * 12), 'data-height' => '20', 'data-on' => $name, 'data-off' => $name]) !!}
+                    <div class="form-check form-switch">
+{!! Form::checkbox('permissions[' . $field . ']', 1, $record->hasPermission($field), ['class' => 'form-check-input ' . $field . ' toggle-switch', 'role' => 'switch', 'aria-label' => $name]) !!}
+<label class="form-check-label ms-2">{{ $name }}</label>
+</div>
                 </div>
 
 

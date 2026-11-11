@@ -44,7 +44,10 @@
 
             <div class="form-group float-end">
                 {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, $shop->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+                <div class="form-check form-switch">
+{!! Form::checkbox('active', 1, $shop->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+</div>
             </div>
 
         </div>

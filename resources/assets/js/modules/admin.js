@@ -1,4 +1,3 @@
-import { initialiseNativeSwitches } from './app.js';
 import './sb-admin-5.js';
 import './sb-admin.js';
 import 'core-js/stable';
@@ -93,8 +92,6 @@ window.nina = window.nina || {};
             $('.admin-table').not('.dataTable').dataTable();
 
             window.nina.admin.initialiseSelects(document);
-
-            initialiseNativeSwitches(document);
 
             // TinyMCE 8 no longer uses the old jQuery integration. Initialise
             // each textarea through the supported tinymce.init({ target }) API.

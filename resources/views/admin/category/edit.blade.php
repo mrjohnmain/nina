@@ -49,28 +49,31 @@
 
             <div class="form-group col-sm-4">
 
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('post', 0) !!}
-                    {!! Form::checkbox('post', 1, $category->post, ['title' => 'Posts', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Posts', 'data-off' => 'Posts', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('post', 1, $category->post, ['class' => 'form-check-input', 'title' => 'Posts', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Posts']) !!}
+<label class="form-check-label ms-2">Posts</label>
+                </div>
 
             </div>
 
             <div class="form-group col-sm-4 center">
 
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('article', 0) !!}
-                    {!! Form::checkbox('article', 1, $category->article, ['title' => 'Articles', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Articles', 'data-off' => 'Articles', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('article', 1, $category->article, ['class' => 'form-check-input', 'title' => 'Articles', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Articles']) !!}
+<label class="form-check-label ms-2">Articles</label>
+                </div>
 
             </div>
 
             <div class="form-group col-sm-4 right">
 
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('product', 0) !!}
-                    {!! Form::checkbox('product', 1, $category->product, ['title' => 'Products', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Products', 'data-off' => 'Products', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('product', 1, $category->product, ['class' => 'form-check-input', 'title' => 'Products', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Products']) !!}
+<label class="form-check-label ms-2">Products</label>
+                </div>
 
             </div>
 
@@ -80,19 +83,21 @@
 
             <div class="form-group col-sm-6">
 
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('registered', 0) !!}
-                    {!! Form::checkbox('registered', 1, $category->registered, ['class' => 'registered toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '160', 'data-height' => '20', 'data-on' => 'Registered User', 'data-off' => 'Registered User']) !!}
-                </label>
+                    {!! Form::checkbox('registered', 1, $category->registered, ['class' => 'form-check-input registered toggle-switch', 'role' => 'switch', 'aria-label' => 'Registered User']) !!}
+<label class="form-check-label ms-2">Registered User</label>
+                </div>
 
             </div>
 
             <div class="form-group col-sm-6 right">
 
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, $category->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('active', 1, $category->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+                </div>
 
             </div>
 

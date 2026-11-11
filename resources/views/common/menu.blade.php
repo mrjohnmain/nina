@@ -84,7 +84,7 @@
 
                             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
 
-                                <a class="dropdown-item modal-toggle" data-bs-toggle="modal" data-bs-target="#remote-modal" href="{{ route('user.edit') }}" title="{{ __('tooltip.menu.profile') }}">{{ __('Profile') }}</a>
+                                <a class="dropdown-item modal-toggle" data-bs-target="#remote-modal" href="{{ route('user.edit') }}" title="{{ __('tooltip.menu.profile') }}">{{ __('Profile') }}</a>
 
                                 <a class="dropdown-item" href="{{ route('logout') }}" title="{{ __('tooltip.menu.logout') }}">
                                     {{ __('Logout') }}

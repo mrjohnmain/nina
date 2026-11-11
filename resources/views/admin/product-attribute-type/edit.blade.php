@@ -38,17 +38,19 @@
         </div>
 
         <div class="form-group float-end">
-            <label>
+            <div class="form-check form-switch">
                 {!! Form::hidden('active', 0) !!}
-                {!! Form::checkbox('active', 1, $product_attribute_type->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-            </label>
+                {!! Form::checkbox('active', 1, $product_attribute_type->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+            </div>
         </div>
 
         <div class="form-group">
-            <label>
+            <div class="form-check form-switch">
                 {!! Form::hidden('highlight', 0) !!}
-                {!! Form::checkbox('highlight', 1, $product_attribute_type->highlight, ['title' => 'Highlight', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Highlight', 'data-off' => 'Highlight', 'autocomplete' => 'off']) !!}
-            </label>
+                {!! Form::checkbox('highlight', 1, $product_attribute_type->highlight, ['class' => 'form-check-input', 'title' => 'Highlight', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Highlight']) !!}
+<label class="form-check-label ms-2">Highlight</label>
+            </div>
         </div>
 
     </div>

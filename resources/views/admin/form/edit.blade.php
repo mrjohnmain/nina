@@ -57,17 +57,19 @@
                     </div>
 
                     <div class="form-group float-end">
-                        <label>
+                        <div class="form-check form-switch">
                             {!! Form::hidden('active', 0) !!}
-                            {!! Form::checkbox('active', 1, $form->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-                        </label>
+                            {!! Form::checkbox('active', 1, $form->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+                        </div>
                     </div>
 
                     <div class="form-group">
-                        <label>
+                        <div class="form-check form-switch">
                             {!! Form::hidden('captcha', 0) !!}
-                            {!! Form::checkbox('captcha', 1, $form->captcha, ['title' => 'Use Captcha', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Captcha', 'data-off' => 'Captcha', 'autocomplete' => 'off']) !!}
-                        </label>
+                            {!! Form::checkbox('captcha', 1, $form->captcha, ['class' => 'form-check-input', 'title' => 'Use Captcha', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Captcha']) !!}
+<label class="form-check-label ms-2">Captcha</label>
+                        </div>
                     </div>
 
                     @if($form->exists)

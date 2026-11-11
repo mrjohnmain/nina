@@ -137,14 +137,20 @@
                     <div class="form-group float-end">
                         {!! Form::hidden('active', 0) !!}
 
-                        {!! Form::checkbox('active', 1, $article->active, ['class' => 'active toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+                        <div class="form-check form-switch">
+{!! Form::checkbox('active', 1, $article->active, ['class' => 'form-check-input active toggle-switch', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+</div>
 
                     </div>
 
                     <div class="form-group">
                         {!! Form::hidden('registered', 0) !!}
 
-                        {!! Form::checkbox('registered', 1, $article->registered, ['class' => 'registered toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Registered User', 'data-off' => 'Registered User']) !!}
+                        <div class="form-check form-switch">
+{!! Form::checkbox('registered', 1, $article->registered, ['class' => 'form-check-input registered toggle-switch', 'role' => 'switch', 'aria-label' => 'Registered User']) !!}
+<label class="form-check-label ms-2">Registered User</label>
+</div>
 
                     </div>
 

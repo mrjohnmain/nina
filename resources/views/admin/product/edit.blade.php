@@ -203,21 +203,30 @@
                         <div class="form-group col-sm-4">
                             {!! Form::hidden('featured', 0) !!}
 
-                            {!! Form::checkbox('featured', 1, $product->featured, ['class' => 'featured toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '100', 'data-height' => '20', 'data-on' => 'Featured', 'data-off' => 'Featured']) !!}
+                            <div class="form-check form-switch">
+{!! Form::checkbox('featured', 1, $product->featured, ['class' => 'form-check-input featured toggle-switch', 'role' => 'switch', 'aria-label' => 'Featured']) !!}
+<label class="form-check-label ms-2">Featured</label>
+</div>
 
                         </div>
 
                         <div class="form-group col-sm-4 center">
                             {!! Form::hidden('registered', 0) !!}
 
-                            {!! Form::checkbox('registered', 1, $product->registered, ['class' => 'featured toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
+                            <div class="form-check form-switch">
+{!! Form::checkbox('registered', 1, $product->registered, ['class' => 'form-check-input featured toggle-switch', 'role' => 'switch', 'aria-label' => 'Registered']) !!}
+<label class="form-check-label ms-2">Registered</label>
+</div>
 
                         </div>
 
                         <div class="form-group col-sm-4 right">
                             {!! Form::hidden('active', 0) !!}
 
-                            {!! Form::checkbox('active', 1, $product->active, ['class' => 'active toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Inactive']) !!}
+                            <div class="form-check form-switch">
+{!! Form::checkbox('active', 1, $product->active, ['class' => 'form-check-input active toggle-switch', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+</div>
 
                         </div>
 

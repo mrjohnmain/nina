@@ -73,10 +73,11 @@
                             </div>
 
                             <div class="form-group text-end mt-2">
-                                <label>
+                                <div class="form-check form-switch">
                                     {!! Form::hidden('google_show_title', 0) !!}
-                                    {!! Form::checkbox('google_show_title', 1, $calendar->google_show_title, ['title' => 'Use Event Titles', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'Use Event Titles', 'data-off' => 'Use Event Titles', 'autocomplete' => 'off']) !!}
-                                </label>
+                                    {!! Form::checkbox('google_show_title', 1, $calendar->google_show_title, ['class' => 'form-check-input', 'title' => 'Use Event Titles', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Use Event Titles']) !!}
+<label class="form-check-label ms-2">Use Event Titles</label>
+                                </div>
                             </div>
 
                         </div>
@@ -84,17 +85,19 @@
                         <div class="clear-container mt-2">
 
                             <div class="form-group float-end">
-                                <label>
+                                <div class="form-check form-switch">
                                     {!! Form::hidden('active', 0) !!}
-                                    {!! Form::checkbox('active', 1, $calendar->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-                                </label>
+                                    {!! Form::checkbox('active', 1, $calendar->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+                                </div>
                             </div>
 
                             <div class="form-group">
-                                <label>
+                                <div class="form-check form-switch">
                                     {!! Form::hidden('google', 0) !!}
-                                    {!! Form::checkbox('google', 1, $calendar->google, ['title' => 'Google', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Google', 'data-off' => 'Google', 'autocomplete' => 'off', 'class' => 'google-toggle']) !!}
-                                </label>
+                                    {!! Form::checkbox('google', 1, $calendar->google, ['title' => 'Google', 'autocomplete' => 'off', 'class' => 'form-check-input google-toggle', 'role' => 'switch', 'aria-label' => 'Google']) !!}
+<label class="form-check-label ms-2">Google</label>
+                                </div>
                             </div>
 
                         </div>

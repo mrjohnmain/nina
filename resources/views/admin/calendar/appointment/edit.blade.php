@@ -50,24 +50,27 @@
         <div class="row">
 
             <div class="col-sm-4 form-group">
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('recur_weekly', 0) !!}
-                    {!! Form::checkbox('recur_weekly', 1, $appointment->recur_weekly, ['title' => 'Weekly', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Weekly', 'data-off' => 'Weekly', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('recur_weekly', 1, $appointment->recur_weekly, ['class' => 'form-check-input', 'title' => 'Weekly', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Weekly']) !!}
+<label class="form-check-label ms-2">Weekly</label>
+                </div>
             </div>
 
             <div class="col-sm-4 form-group center">
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('recur_monthly', 0) !!}
-                    {!! Form::checkbox('recur_monthly', 1, $appointment->recur_monthly, ['title' => 'Monthly', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Monthly', 'data-off' => 'Monthly', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('recur_monthly', 1, $appointment->recur_monthly, ['class' => 'form-check-input', 'title' => 'Monthly', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Monthly']) !!}
+<label class="form-check-label ms-2">Monthly</label>
+                </div>
             </div>
 
             <div class="col-sm-4 form-group right">
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, $appointment->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('active', 1, $appointment->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+                </div>
             </div>
 
         </div>

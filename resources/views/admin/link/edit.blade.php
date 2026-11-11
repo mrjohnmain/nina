@@ -42,19 +42,21 @@
 
             <div class="form-group col-sm-6">
 
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('new_window', 0) !!}
-                    {!! Form::checkbox('new_window', 1, $link->new_window, ['class' => 'new-window toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '150', 'data-height' => '20', 'data-on' => 'New Window', 'data-off' => 'New Window']) !!}
-                </label>
+                    {!! Form::checkbox('new_window', 1, $link->new_window, ['class' => 'form-check-input new-window toggle-switch', 'role' => 'switch', 'aria-label' => 'New Window']) !!}
+<label class="form-check-label ms-2">New Window</label>
+                </div>
 
             </div>
 
             <div class="form-group col-sm-6 right">
 
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, $link->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('active', 1, $link->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+                </div>
 
             </div>
 

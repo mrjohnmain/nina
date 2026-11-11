@@ -71,13 +71,19 @@
 
     <div class="form-group text-center">
         {!! Form::hidden('active', 0) !!}
-        {!! Form::checkbox('active', 1, $post->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
+        <div class="form-check form-switch">
+{!! Form::checkbox('active', 1, $post->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+</div>
     </div>
 
     <div class="form-group text-center">
         {!! Form::hidden('registered', 0) !!}
 
-        {!! Form::checkbox('registered', 1, $post->registered, ['class' => 'featured toggle-switch', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '120', 'data-height' => '20', 'data-on' => 'Registered', 'data-off' => 'Registered']) !!}
+        <div class="form-check form-switch">
+{!! Form::checkbox('registered', 1, $post->registered, ['class' => 'form-check-input featured toggle-switch', 'role' => 'switch', 'aria-label' => 'Registered']) !!}
+<label class="form-check-label ms-2">Registered</label>
+</div>
     </div>
 
 @endsection

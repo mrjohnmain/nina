@@ -27,39 +27,6 @@ import './notification.js';
 import './control.js';
 import './calendar.js';
 
-/**
- * Convert legacy bootstrap4-toggle checkboxes to accessible Bootstrap 5 switches.
- * This is safe to call repeatedly on the document or on newly loaded modal content.
- */
-export function initialiseNativeSwitches(root = document) {
-    root.querySelectorAll('input[type="checkbox"][data-bs-toggle="toggle"]').forEach((input) => {
-        if (input.dataset.nativeSwitch === 'true') return;
-
-        const onText = input.dataset.on || input.title || '';
-        const offText = input.dataset.off || onText;
-        const container = input.closest('label') || input.parentElement;
-
-        input.classList.add('form-check-input');
-        input.dataset.nativeSwitch = 'true';
-
-        if (container) {
-            container.classList.add('form-check', 'form-switch', 'native-toggle');
-            const label = document.createElement('span');
-            label.className = 'toggle-label';
-            label.textContent = input.checked ? onText : offText;
-            input.insertAdjacentElement('afterend', label);
-            input.addEventListener('change', () => {
-                label.textContent = input.checked ? onText : offText;
-            });
-        }
-
-        [
-            'data-bs-toggle', 'data-onstyle', 'data-offstyle', 'data-width',
-            'data-height', 'data-on', 'data-off'
-        ].forEach((attribute) => input.removeAttribute(attribute));
-    });
-}
-
 window.nina = window.nina || {};
 
 (function ($) {
@@ -181,10 +148,19 @@ window.nina = window.nina || {};
                     var wide_target = '#remote-modal-wide-' + i;
 
                     if(!$(normal_target).hasClass('show') && !$(wide_target).hasClass('show')) {
-                        $(target).attr('href', $(this).attr('href'));
-                        $(target).data('full-width', $(this).data('full-width'));
-                        $(target).data('sub-modal', $(this).data('sub-modal'));
-                        bootstrap.Modal.getOrCreateInstance(document.querySelector(target)).show();
+
+                        const element = document.querySelector(target);
+
+                        if (!element) {
+                            console.error('Remote modal element not found:', target);
+                            return false;
+                        }
+
+                        element.setAttribute('href', $(this).attr('href'));
+                        $(element).data('full-width', $(this).data('full-width'));
+                        $(element).data('sub-modal', $(this).data('sub-modal'));
+
+                        bootstrap.Modal.getOrCreateInstance(element).show();
 
                         return false;
                     }
@@ -232,9 +208,7 @@ window.nina = window.nina || {};
                     window.nina.notification.dirty = false;
                 }
 
-                initialiseNativeSwitches(this);
-
-                bootstrap.Tab.getOrCreateInstance($(this).find('.tab-auto a:first').get(0)).show();
+                window.nina.admin.showTab($(this).find('.tab-auto a:first').get(0));
 
                 var dialog = $(this).find('.modal-dialog');
 

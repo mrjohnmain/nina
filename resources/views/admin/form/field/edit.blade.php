@@ -51,17 +51,19 @@
         <div class="row">
 
             <div class="col-lg-6 form-group">
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('email', 0) !!}
-                    {!! Form::checkbox('email', 1, $field->email, ['title' => 'Email', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Email', 'data-off' => 'Email', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('email', 1, $field->email, ['class' => 'form-check-input', 'title' => 'Email', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Email']) !!}
+<label class="form-check-label ms-2">Email</label>
+                </div>
             </div>
 
             <div class="col-lg-6 form-group right">
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('required', 0) !!}
-                    {!! Form::checkbox('required', 1, $field->required, ['title' => 'Required', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Required', 'data-off' => 'Required', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('required', 1, $field->required, ['class' => 'form-check-input', 'title' => 'Required', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Required']) !!}
+<label class="form-check-label ms-2">Required</label>
+                </div>
 
             </div>
 
@@ -70,18 +72,20 @@
         <div class="row">
 
             <div class="col-lg-6 form-group">
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('numeric', 0) !!}
-                    {!! Form::checkbox('numeric', 1, $field->numeric, ['title' => 'Numeric', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '110', 'data-height' => '20', 'data-on' => 'Numeric', 'data-off' => 'Numeric', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('numeric', 1, $field->numeric, ['class' => 'form-check-input', 'title' => 'Numeric', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Numeric']) !!}
+<label class="form-check-label ms-2">Numeric</label>
+                </div>
 
             </div>
 
             <div class="col-lg-6 form-group right">
-                <label>
+                <div class="form-check form-switch">
                     {!! Form::hidden('active', 0) !!}
-                    {!! Form::checkbox('active', 1, $field->active, ['title' => 'Active', 'data-bs-toggle' => 'toggle', 'data-onstyle' => 'success', 'data-width' => '90', 'data-height' => '20', 'data-on' => 'Active', 'data-off' => 'Active', 'autocomplete' => 'off']) !!}
-                </label>
+                    {!! Form::checkbox('active', 1, $field->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+<label class="form-check-label ms-2">Active</label>
+                </div>
 
             </div>
 
