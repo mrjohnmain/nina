@@ -1,5 +1,5 @@
 import $ from 'jquery';
-import 'bootstrap';
+import * as bootstrap from 'bootstrap';
 
 import DataTable from 'datatables.net-bs5';
 import 'datatables.net-responsive-bs5';
@@ -11,6 +11,7 @@ import flatpickr from 'flatpickr';
 import 'core-js/stable';
 
 window.$ = window.jQuery = $;
+window.bootstrap = bootstrap;
 window.autosize = autosize;
 window.dayjs = dayjs;
 window.TomSelect = TomSelect;
@@ -95,7 +96,7 @@ window.nina = window.nina || {};
 
             $(document).ajaxError(function(event, jqxhr, settings, exception) {
                 if(jqxhr.status == 401) {
-                    $('#ajax-login').modal('show');
+                    bootstrap.Modal.getOrCreateInstance(document.querySelector('#ajax-login')).show();
                 }
                 else if(jqxhr.status == 403) {
                     window.nina.notification.errorNoticePopup('You do not have the necessary permissions to perform that action');
@@ -182,7 +183,7 @@ window.nina = window.nina || {};
                         $(target).attr('href', $(this).attr('href'));
                         $(target).data('full-width', $(this).data('full-width'));
                         $(target).data('sub-modal', $(this).data('sub-modal'));
-                        $(target).modal('show');
+                        bootstrap.Modal.getOrCreateInstance(document.querySelector(target)).show();
 
                         return false;
                     }
@@ -232,7 +233,7 @@ window.nina = window.nina || {};
 
                 initialiseNativeSwitches(this);
 
-                $(this).find('.tab-auto a:first').tab('show');
+                bootstrap.Tab.getOrCreateInstance($(this).find('.tab-auto a:first').get(0)).show();
 
                 var dialog = $(this).find('.modal-dialog');
 
@@ -304,7 +305,7 @@ window.nina = window.nina || {};
 
                             }
 
-                            modal.modal('hide');
+                            bootstrap.Modal.getOrCreateInstance(modal.get(0)).hide();
 
                             try {
                                 $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
@@ -422,7 +423,7 @@ window.nina = window.nina || {};
                                 }
 
                                 if(form.data('hide-modal')) {
-                                    form.parents('.modal').modal('hide');
+                                    bootstrap.Modal.getOrCreateInstance(form.parents('.modal').get(0)).hide();
                                 }
 
                                 if(form.data('load')) {

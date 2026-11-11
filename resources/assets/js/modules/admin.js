@@ -47,7 +47,7 @@ window.nina = window.nina || {};
 
             $('.tab-auto').each(function(tab) {
                 if($(this).find('a.nav-link.active').length == 0) {
-                    $(this).find('a.nav-link:first').tab('show');
+                    bootstrap.Tab.getOrCreateInstance($(this).find('a.nav-link:first').get(0)).show();
                 }
             });
 
@@ -55,12 +55,15 @@ window.nina = window.nina || {};
 
             //Switch tab state
             if (window.location.hash) {
-                if($("a[data-bs-target='" + window.location.hash + "']")) {
-                    $("a[data-bs-target='" + window.location.hash + "']").tab('show');
+                const targetTab = document.querySelector("a[data-bs-target='" + window.location.hash + "']");
+                const hrefTab = document.querySelector("a[href='" + window.location.hash + "']");
+
+                if (targetTab) {
+                    bootstrap.Tab.getOrCreateInstance(targetTab).show();
                 }
 
-                if($("a[href='" + window.location.hash + "']")) {
-                    $("a[href='" + window.location.hash + "']").tab('show');
+                if (hrefTab) {
+                    bootstrap.Tab.getOrCreateInstance(hrefTab).show();
                 }
             }
 
@@ -504,9 +507,9 @@ window.nina = window.nina || {};
 
             $('.hover-collapse').hover(
                 function() {
-                    $(this).find('.collapse').collapse('show');
+                    $(this).find('.collapse').each(function() { bootstrap.Collapse.getOrCreateInstance(this, { toggle: false }).show(); });
                 }, function() {
-                    $(this).find('.collapse').collapse('hide');
+                    $(this).find('.collapse').each(function() { bootstrap.Collapse.getOrCreateInstance(this, { toggle: false }).hide(); });
                 }
             );
 
@@ -785,7 +788,7 @@ window.nina = window.nina || {};
 
             $('.admin-table').dataTable();
 
-            $('.search-tabs .nav-tabs li:first a').tab('show');
+            bootstrap.Tab.getOrCreateInstance($('.search-tabs .nav-tabs li:first a').get(0)).show();
 
 
             /*
@@ -984,7 +987,7 @@ window.nina = window.nina || {};
                         if(xhr.status == 200) {
                             $('.core-search-container').html(response);
 
-                            $('.search-tabs .nav-tabs li:first a').tab('show');
+                            bootstrap.Tab.getOrCreateInstance($('.search-tabs .nav-tabs li:first a').get(0)).show();
 
                             if($('.search-tabs table').length) {
                                 $('.search-tabs table').dataTable();

@@ -18,7 +18,7 @@ window.nina = window.nina || {};
                 $('.nav-item .nav-link span').toggle();
 
                 if ($('.sidebar').hasClass('toggled')) {
-                    $('.sidebar .collapse').collapse('hide');
+                    $('.sidebar .collapse').each(function() { bootstrap.Collapse.getOrCreateInstance(this, { toggle: false }).hide(); });
                 }
 
             });
@@ -27,14 +27,14 @@ window.nina = window.nina || {};
             $(window).resize(function() {
 
                 if ($(window).width() < 768) {
-                    $('.sidebar .collapse').collapse('hide');
+                    $('.sidebar .collapse').each(function() { bootstrap.Collapse.getOrCreateInstance(this, { toggle: false }).hide(); });
                 };
 
                 // Toggle the side navigation when window is resized below 480px
                 if ($(window).width() < 480 && !$(".sidebar").hasClass("toggled")) {
                     $("body").addClass("sidebar-toggled");
                     $(".sidebar").addClass("toggled");
-                    $('.sidebar .collapse').collapse('hide');
+                    $('.sidebar .collapse').each(function() { bootstrap.Collapse.getOrCreateInstance(this, { toggle: false }).hide(); });
                 };
             });
 

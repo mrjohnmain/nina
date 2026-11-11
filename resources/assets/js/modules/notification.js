@@ -135,7 +135,7 @@ window.nina = window.nina || {};
                 notice.on('pnotify.confirm', function() {
                     window.nina.notification.dirty = false;
                     window.nina.notification.is_clicked = false;
-                    modal.modal('hide');
+                    window.bootstrap.Modal.getOrCreateInstance(modal.get(0)).hide();
                 });
 
                 notice.on('pnotify.cancel', function() {
