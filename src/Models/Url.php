@@ -1,4 +1,6 @@
-<?php namespace App\Model;
+<?php
+
+namespace MrJohnMain\Nina\Models;
 
 use Jenssegers\Agent\Agent;
 
@@ -34,7 +36,7 @@ class Url extends Base {
     /*
      * Generate code
      * @param string $code Code
-     * @return \App\Model\Url
+     * @return \MrJohnMain\Nina\Models\Url
      */
     public static function findByCode($code) {
         return self::where('code', strtoupper($code))->first();

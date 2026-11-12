@@ -23,7 +23,7 @@ class FormController extends Controller
             $view = view()->exists('form.show') ? view('form.show') : view('nina::form.show');
 
             return $view->with('title', $form->name)
-                        ->with('form', $form));
+                        ->with('form', $form);
         }
 
         abort(404);

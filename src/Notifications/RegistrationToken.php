@@ -23,6 +23,6 @@ class RegistrationToken extends \MrJohnMain\Nina\Notifications\Base
                     ->greeting('Hi There')
                     ->line('You have been invited to join ' . config('app.name'))
                     ->line('Your unique registration code is ' . $notifiable->code)
-                    ->action('Click Here to Register', route('register', ['code' => $notifiable->code]);
+                    ->action('Click Here to Register', route('register', ['code' => $notifiable->code]));
     }
 }

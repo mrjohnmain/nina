@@ -39,12 +39,14 @@
         "yajra/laravel-disqus": "^1.2"
     },
     "require-dev": {
-        "phpunit/phpunit": "^10.2",
-        "symfony/css-selector": "^7.0",
-        "symfony/dom-crawler": "^7.0",
+        "ext-pdo_sqlite": "*",
         "filp/whoops": "^2.0",
         "mockery/mockery": "^1.6",
-        "nunomaduro/collision": "^8.5"
+        "nunomaduro/collision": "^8.5",
+        "orchestra/testbench": "^11.0",
+        "phpunit/phpunit": "^11.5.50",
+        "symfony/css-selector": "^7.0",
+        "symfony/dom-crawler": "^7.0"
     },
     "repositories": [
         {
@@ -63,7 +65,10 @@
     "config": {
         "optimize-autoloader": true,
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
     },
     "extra": {
         "laravel": {
@@ -87,10 +92,13 @@
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
+    "autoload-dev": {
+        "psr-4": {
+            "MrJohnMain\\Nina\\Tests\\": "src/Tests/"
+        }
+    },
     "scripts": {
-        "post-install-cmd": [
-            "php artisan clear-compiled",
-            "php artisan optimize"
-        ]
+        "test": "@php vendor/bin/phpunit",
+        "test-coverage": "@php vendor/bin/phpunit --coverage-text"
     }
 }

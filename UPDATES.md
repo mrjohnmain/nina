@@ -1,0 +1,49 @@
+# Repository update notes
+
+This repository snapshot combines the Nina release-manager work and the
+package-level test-suite work from the preceding updates.
+
+## Release manager
+
+- Added cached version and release-tag status in `VersionManager`.
+- Added the `nina:version-cache` Artisan command and registered it with Nina's
+  application service provider.
+- Added a progress state for release upgrades: disabled submit button, spinner,
+  in-page message and the existing waiting notification.
+- Set Composer's `HOME` and `COMPOSER_HOME` to `storage/app/composer` for
+  non-interactive upgrades running under web-server accounts without a home
+  directory.
+
+## Package test suite
+
+- Added Orchestra Testbench so tests boot a disposable Laravel application from
+  inside this package; a host application is not needed.
+- Configured PHPUnit 11 and Composer test scripts.
+- Configured an in-memory SQLite database and array cache for tests.
+- Added 30 direct tests plus a data-provider contract check covering all 24
+  Nina traits; selected database-backed trait scopes are exercised against
+  SQLite.
+- Added GitHub Actions to install dependencies and run the package suite.
+- Removed Composer post-install Artisan commands, which cannot run in a
+  standalone package repository with no host `artisan` file.
+
+## Defects corrected while adding tests
+
+- Fixed the currency formatter using an undefined variable.
+- Corrected Carbon parsing to use the imported Carbon class rather than relying
+  on a host application's global class alias.
+- Completed the unfinished music interval/chord helper and added validation.
+- Corrected fiscal quarter calculation for financial years that cross calendar
+  years.
+- Fixed syntax errors in two request classes, three notification classes and
+  two controllers; the URL controller/model now resolve through Nina's PSR-4
+  namespace.
+
+## Verification
+
+All 881 PHP files outside the bundled `images/vendor` assets passed PHP syntax
+checks, the changed JavaScript passed `node --check`, and the Composer and
+PHPUnit configuration files passed JSON/XML parsing. The PHPUnit suite itself
+could not be executed in this environment because Composer and the PDO SQLite
+extension are not installed. The GitHub Actions workflow runs it in a suitable
+PHP environment.

@@ -4,8 +4,9 @@ namespace MrJohnMain\Nina\Http\Controllers;
 use Illuminate\Http\Request;
 use MrJohnMain\Nina\Library\Url;
 use MrJohnMain\Nina\Http\Requests\Url as UrlRequest;
+use MrJohnMain\Nina\Models\Url as UrlModel;
 
-class UrlController extends BaseController {
+class UrlController extends Controller {
 
     /**
      * Generate code
@@ -44,7 +45,7 @@ class UrlController extends BaseController {
      */
     public function show(Request $request, $code) {
 
-        $url = \App\Model\Url::findByCode($code)
+        $url = UrlModel::findByCode($code);
 
         if(!$url) {
             abort(404);

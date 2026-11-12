@@ -68,6 +68,10 @@
                     <form action="{{ route('admin.version.do-release') }}" method="POST" class="ajax-form version-release">
                         @csrf
                         <div class="card-body">
+                            <div class="alert alert-info version-release-progress d-none" role="status" aria-live="polite">
+                                <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+                                Nina is being upgraded. This may take several minutes; please keep this page open.
+                            </div>
                             <p class="mb-3">
                                 Select a tagged release. The site's Composer requirement and lockfile will be updated,
                                 then database migrations and the site's compile script will run.

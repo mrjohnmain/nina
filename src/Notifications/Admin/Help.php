@@ -22,7 +22,7 @@ class Help extends \MrJohnMain\Nina\Notifications\Base
                     ->subject('You Have a New Help Ticket')
                     ->greeting('Hi ' . $notifiable->name)
                     ->line('You have a new help ticket')
-                    ->action('View Ticket', route('admin.help.show', $this->record->id)
+                    ->action('View Ticket', route('admin.help.show', $this->record->id))
                     ->line('You have received this email as a you are a designated administrator on ' . config('app.name'));
     }
 }

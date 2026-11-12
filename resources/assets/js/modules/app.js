@@ -263,24 +263,47 @@ window.nina = window.nina || {};
              */
             $('body').on('submit', '.ajax-form', function() {
                 var form = $(this);
-                var modal = $(this).parents('.modal');
+                var modal = form.parents('.modal');
+                var isVersionRelease = form.hasClass('version-release');
+                var submitButton = form.find(':submit').first();
+                var originalButtonHtml = submitButton.html();
+
+                if (isVersionRelease) {
+                    if (submitButton.prop('disabled')) {
+                        return false;
+                    }
+
+                    submitButton.prop('disabled', true)
+                        .html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Upgrading Nina...');
+                    form.find('.version-release-progress').removeClass('d-none');
+                    window.nina.notification.waitingNoticePopup(
+                        'Nina is being upgraded. This may take several minutes; please keep this page open.'
+                    );
+                }
+
+                function restoreVersionReleaseButton() {
+                    if (isVersionRelease) {
+                        submitButton.prop('disabled', false).html(originalButtonHtml);
+                        form.find('.version-release-progress').addClass('d-none');
+                    }
+                }
 
                 $.ajax({
-                    type: $(this).attr('method'),
-                    url: $(this).attr('action'),
-                    data: $(this).serialize(),
+                    type: form.attr('method'),
+                    url: form.attr('action'),
+                    data: form.serialize(),
                     success: function(response, text_response, xhr) {
                         if(xhr.status == 200 || response.success) {
                             window.nina.notification.successNoticePopup(response.message);
 
                             if(!modal.data('sub-modal')) {
-
                                 window.nina.notification.dirty = false;
                                 window.nina.notification.is_clicked = false;
-
                             }
 
-                            bootstrap.Modal.getOrCreateInstance(modal.get(0)).hide();
+                            if (modal.length) {
+                                bootstrap.Modal.getOrCreateInstance(modal.get(0)).hide();
+                            }
 
                             try {
                                 $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
@@ -297,17 +320,19 @@ window.nina = window.nina || {};
 
                             // A package upgrade replaces the code and assets used
                             // by this page; reload after the success notice is shown.
-                            if(form.hasClass('version-release')) {
+                            if(isVersionRelease) {
                                 window.setTimeout(function() {
                                     window.location.reload();
                                 }, 1200);
                             }
                         }
                         else {
+                            restoreVersionReleaseButton();
                             window.nina.notification.errorResponse(response);
                         }
                     },
                     error: function(response, text_response, xhr) {
+                        restoreVersionReleaseButton();
                         window.nina.notification.errorResponse(response, text_response, xhr);
                     }
                 });

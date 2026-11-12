@@ -3,6 +3,7 @@
 namespace MrJohnMain\Nina\Library;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
@@ -20,7 +21,30 @@ class VersionManager
     /**
      * Return the installed package version and the tags available upstream.
      */
+    private const CACHE_KEY = 'nina.version-manager.status';
+
+    /**
+     * Return the cached version information, building it once if necessary.
+     */
     public function status(): array
+    {
+        return Cache::rememberForever(self::CACHE_KEY, fn () => $this->buildStatus());
+    }
+
+    /**
+     * Rebuild the version information cache from composer.lock and Bitbucket.
+     */
+    public function refreshStatus(): array
+    {
+        Cache::forget(self::CACHE_KEY);
+
+        return $this->status();
+    }
+
+    /**
+     * Build the installed package details and available upstream releases.
+     */
+    private function buildStatus(): array
     {
         $lockPath = base_path('composer.lock');
 
@@ -225,6 +249,10 @@ class VersionManager
             throw new RuntimeException('Nina '.$tag.' was installed, but follow-up tasks need attention. '.implode(' ', $problems));
         }
 
+        // The Composer lockfile has changed; refresh the page data before
+        // returning so the next visit reflects the newly installed release.
+        $this->refreshStatus();
+
         return 'Nina has been upgraded to '.$tag.'. Database migrations and asset compilation completed successfully.';
     }
 
@@ -300,7 +328,20 @@ class VersionManager
 
     private function run(array $command, int $timeout): Process
     {
+        // The web-server account may not have a Unix home directory. Composer
+        // requires HOME/COMPOSER_HOME even when running non-interactively.
+        $composerHome = storage_path('app/composer');
+        File::ensureDirectoryExists($composerHome, 0755);
+
+        if (! is_writable($composerHome)) {
+            throw new RuntimeException('The Composer home directory is not writable: '.$composerHome);
+        }
+
         $process = new Process($command, base_path());
+        $process->setEnv([
+            'HOME' => $composerHome,
+            'COMPOSER_HOME' => $composerHome,
+        ]);
         $process->setTimeout($timeout);
         $process->run();
 

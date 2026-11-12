@@ -2,6 +2,8 @@
 
 namespace MrJohnMain\Nina\Traits;
 
+use Illuminate\Support\Facades\Schema;
+
 /**
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
@@ -18,7 +20,7 @@ trait Sequenced {
          */
         static::creating(function ($record) {
 
-            if(\Schema::hasColumn($record->getTable(), 'sequence') && !$record->sequence) {
+            if(Schema::hasColumn($record->getTable(), 'sequence') && !$record->sequence) {
                 $class = get_class($record);
                 $record->sequence = $class::max('sequence') + 1;
             }

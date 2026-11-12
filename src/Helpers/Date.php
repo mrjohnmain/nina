@@ -30,7 +30,7 @@ class Date {
         }
 
         if(is_string($date) || is_numeric($date)) {
-            $date = \Carbon::parse($date);
+            $date = Carbon::parse($date);
         }
 
         if(is_object($date)) {
@@ -57,7 +57,7 @@ class Date {
         }
 
         if(is_string($date) || is_numeric($date)) {
-            $date = \Carbon::parse($date);
+            $date = Carbon::parse($date);
         }
 
         if(is_object($date)) {
@@ -117,30 +117,10 @@ class Date {
      * @return \Carbon
      */
     public static function quarterForDate($start_at, $quarter_1) {
-        $quarter_1_start = self::quarterOneStartForYear($start_at->year, $quarter_1);
-        $quarter_2_start = self::quarterTwoStartForYear($start_at->year, $quarter_1);
-        $quarter_3_start = self::quarterThreeStartForYear($start_at->year, $quarter_1);
-        $quarter_4_start = self::quarterFourStartForYear($start_at->year, $quarter_1);
+        $quarter_index = self::quarterIndexForDate($start_at, $quarter_1);
+        $quarter_year = $start_at->month < $quarter_1 ? $start_at->year - 1 : $start_at->year;
 
-        $year = $start_at->year;
-
-        if($start_at->month < $quarter_1) {
-            $year--;
-        }
-
-        if($start_at->gte($quarter_1_start) && $start_at->lt($quarter_2_start)) {
-            return 'Q1 ' . $year;
-        }
-
-        if($start_at->gte($quarter_2_start) && $start_at->lt($quarter_3_start)) {
-            return 'Q2 ' . $year;
-        }
-
-        if($start_at->gte($quarter_3_start) && $start_at->lt($quarter_4_start)) {
-            return 'Q3 ' . $year;
-        }
-
-        return 'Q4 ' . $year;
+        return 'Q' . $quarter_index . ' ' . $quarter_year;
     }
 
     /**
@@ -150,29 +130,10 @@ class Date {
      * @return \Carbon
      */
     public static function startOfQuarter($start_at, $quarter_1) {
+        $quarter_year = $start_at->month < $quarter_1 ? $start_at->year - 1 : $start_at->year;
+        $quarter_index = self::quarterIndexForDate($start_at, $quarter_1);
 
-        $quarter_1_start = self::quarterOneStartForYear($start_at->year, $quarter_1);
-        $quarter_2_start = self::quarterTwoStartForYear($start_at->year, $quarter_1);
-        $quarter_3_start = self::quarterThreeStartForYear($start_at->year, $quarter_1);
-        $quarter_4_start = self::quarterFourStartForYear($start_at->year, $quarter_1);
-
-        if($start_at->month < $quarter_1) {
-            $year--;
-        }
-
-        if($start_at->gte($quarter_1_start) && $start_at->lt($quarter_2_start)) {
-            return $quarter_1_start;
-        }
-
-        if($start_at->gte($quarter_2_start) && $start_at->lt($quarter_3_start)) {
-            return $quarter_2_start;
-        }
-
-        if($start_at->gte($quarter_3_start) && $start_at->lt($quarter_4_start)) {
-            return $quarter_3_start;
-        }
-
-        return $quarter_4_start;
+        return self::quarterStartForYear($quarter_year, $quarter_1, $quarter_index);
     }
 
     /**
@@ -182,29 +143,17 @@ class Date {
      * @return \Carbon
      */
     public static function endOfQuarter($start_at, $quarter_1) {
-        $quarter_1_start = self::quarterOneStartForYear($start_at->year, $quarter_1);
-        $quarter_2_start = self::quarterTwoStartForYear($start_at->year, $quarter_1);
-        $quarter_3_start = self::quarterThreeStartForYear($start_at->year, $quarter_1);
-        $quarter_4_start = self::quarterFourStartForYear($start_at->year, $quarter_1);
+        $quarter_year = $start_at->month < $quarter_1 ? $start_at->year - 1 : $start_at->year;
+        $quarter_index = self::quarterIndexForDate($start_at, $quarter_1);
 
+        return self::quarterEndForYear($quarter_year, $quarter_1, $quarter_index);
+    }
 
-        if($start_at->lt($quarter_1_start)) {
-            return self::quarterOneEndForYear($start_at->year, $quarter_1);
-        }
+    /** Determine the fiscal quarter (1-4) containing a date. */
+    private static function quarterIndexForDate($date, $quarter_1) {
+        $month_offset = ($date->month - $quarter_1 + 12) % 12;
 
-        if($start_at->gte($quarter_1_start) && $start_at->lt($quarter_2_start)) {
-            return self::quarterOneEndForYear($start_at->year, $quarter_1);
-        }
-
-        if($start_at->gte($quarter_2_start) && $start_at->lt($quarter_3_start)) {
-            return self::quarterTwoEndForYear($start_at->year, $quarter_1);
-        }
-
-        if($start_at->gte($quarter_3_start) && $start_at->lt($quarter_4_start)) {
-            return self::quarterThreeEndForYear($start_at->year, $quarter_1);
-        }
-
-        return self::quarterFourEndForYear($start_at->year, $quarter_1);
+        return intdiv($month_offset, 3) + 1;
     }
 
     /**

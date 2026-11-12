@@ -2,66 +2,92 @@
 
 namespace MrJohnMain\Nina\Services;
 
-use Carbon\Carbon;
+use InvalidArgumentException;
 
 /**
- * @package NINA
- * @author John Main <john@johnmain.co.uk>
+ * Small music-theory helpers for calculating notes in a major scale and chord.
  */
-class Music {
+class Music
+{
+    private const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    private const MAJOR_SCALE_OFFSETS = [0, 2, 4, 5, 7, 9, 11];
+    private const FLAT_NOTES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
 
-    final static $notes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-    final static $tones = [2, 2, 1, 2, 2, 2, 1];
+    /** Backwards-compatible public note and major-scale tone lists. */
+    public static array $notes = self::NOTES;
+    public static array $tones = [2, 2, 1, 2, 2, 2, 1];
 
-    /**
-     * Get notes of a major chord
-     * @param string $chord The chord name
-     * @return array
-     */
-    public static function major(string $chord) {
-        //1st, 3rd, 5th
-        $root_index = array_search($chord);
-        $third = self::intervalOffset($chord, 3);
-        $fifth = self::intervalOffset($chord, 5);
-
-        return [$chord, $third, $fifth];
+    /** Return the root, major third and perfect fifth of a major chord. */
+    public static function major(string $chord): array
+    {
+        return [
+            self::normaliseNote($chord),
+            self::intervalOffset($chord, 3),
+            self::intervalOffset($chord, 5),
+        ];
     }
 
     /**
-     * Get notes of a major chord
-     * @param string $chord The chord name
-     * @return array
+     * Return the note at a one-based major-scale degree from the root.
+     *
+     * When $flattened is true, enharmonic notes are displayed using flats
+     * (for example, D-sharp is returned as E-flat). It does not lower the
+     * requested scale degree by a semitone.
      */
-    public static function intervalOffset(string $note, $interval, $flattened = false) {
-        //1st, 3rd, 5th
-        $root_index = array_search($chord, self::$notes);
+    public static function intervalOffset(string $note, int $interval, bool $flattened = false): string
+    {
+        $note = self::normaliseNote($note);
 
+        if ($interval < 1) {
+            throw new InvalidArgumentException('The interval must be a positive, one-based scale degree.');
+        }
 
-        $third = $root_index + self::toneToInterval($chord, 3);
-        $fifth = $root_index + self::toneToInterval($chord, 5);
-        $third = $root_index + self::toneToInterval()
+        $root = array_search($note, self::NOTES, true);
+        $scaleIndex = ($interval - 1) % 7;
+        $octaves = intdiv($interval - 1, 7);
+        $semitones = self::MAJOR_SCALE_OFFSETS[$scaleIndex] + (12 * $octaves);
+        $noteIndex = ($root + $semitones) % 12;
 
-        return [$chord, $third, $fifth];
+        return ($flattened ? self::FLAT_NOTES : self::NOTES)[$noteIndex];
     }
 
     /**
-     * Get notes of a major chord
-     * @param string $name The chord name
-     * @return array
+     * Return all seven notes in a major scale, starting with the root.
+     *
+     * $flattened controls enharmonic spelling, not the scale's pitches.
      */
-    public static function interval(string $starting_note, int $interval) {
-        
-        
+    public static function scale(string $root, bool $flattened = false): array
+    {
+        $notes = [];
+
+        for ($degree = 1; $degree <= 7; $degree++) {
+            $notes[] = self::intervalOffset($root, $degree, $flattened);
+        }
+
+        return $notes;
     }
 
-    /**
-     * Get notes of a major chord
-     * @param integer $tones Numer of tones
-     * @param integer $semitones Numer of semitones
-     * @return integer
-     */
-    public static function toneToInterval(int $tones = 0, int $semitones = 0) {
+    /** Alias for intervalOffset, retained as a concise public API. */
+    public static function interval(string $starting_note, int $interval, bool $flattened = false): string
+    {
+        return self::intervalOffset($starting_note, $interval, $flattened);
+    }
+
+    /** Convert whole tones and semitones to a semitone count. */
+    public static function toneToInterval(int $tones = 0, int $semitones = 0): int
+    {
         return ($tones * 2) + $semitones;
     }
 
+    private static function normaliseNote(string $note): string
+    {
+        $note = strtoupper(trim($note));
+        $note = str_replace(['DB', 'EB', 'GB', 'AB', 'BB'], ['C#', 'D#', 'F#', 'G#', 'A#'], $note);
+
+        if (! in_array($note, self::NOTES, true)) {
+            throw new InvalidArgumentException('Unknown musical note: '.$note);
+        }
+
+        return $note;
+    }
 }
