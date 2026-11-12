@@ -47,3 +47,20 @@ PHPUnit configuration files passed JSON/XML parsing. The PHPUnit suite itself
 could not be executed in this environment because Composer and the PDO SQLite
 extension are not installed. The GitHub Actions workflow runs it in a suitable
 PHP environment.
+
+
+## Deployment SSH and rollback fix
+
+- Composer child processes now receive the same `GIT_SSH_COMMAND` identity, known-hosts file and strict host-key checking used by Nina's Git library.
+- Git URL rewrite environment settings redirect legacy `git@bitbucket.org:` and `ssh://git@bitbucket.org/` URLs to `git@ssh.bitbucket.org:` without editing the host application's Composer files.
+- Empty `COMPOSER_BINARY` configuration now falls back to `composer`; invalid empty process commands are rejected with a useful error.
+- Rollback verifies Composer file restoration and records which rollback stage failed.
+- Added isolated unit tests for Composer's SSH environment and missing-key handling.
+
+
+## Deployment follow-up
+
+- Added a narrowly scoped Git `safe.directory` exception to the environment passed to Composer, covering the Nina checkout under the host application's `vendor` directory without changing global Git configuration.
+- Kept the Bitbucket SSH identity and legacy-host URL rewrites for Composer's Git subprocesses.
+- Added PHP CLI executable resolution for Artisan subprocesses, falling back to the executable found on `PATH` when the PHP runtime does not expose a usable `PHP_BINARY`. This also prevents rollback cache-clearing from attempting to launch an empty command.
+- Extended Git environment tests to assert the scoped safe-directory configuration.

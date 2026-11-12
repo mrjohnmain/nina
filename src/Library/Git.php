@@ -20,7 +20,7 @@ class Git
      * Override NINA_GIT_SSH_KEY in the environment if the key is stored
      * somewhere other than the default deployment location.
      */
-    protected static function remoteSshEnvironment(): array
+    public static function remoteSshEnvironment(): array
     {
         $key = env('NINA_GIT_SSH_KEY', '/etc/ssh/nina_bitbucket');
 
@@ -34,6 +34,36 @@ class Git
                 . ' -o UserKnownHostsFile=/etc/ssh/ssh_known_hosts'
                 . ' -o StrictHostKeyChecking=yes',
         ];
+    }
+
+    /**
+     * Environment shared with Composer's Git subprocesses.
+     *
+     * Composer reads repository URLs from composer.lock and may therefore
+     * still invoke the legacy bitbucket.org hostname. Rewrite that hostname
+     * for Git without modifying the host application's Composer files.
+     */
+    public static function composerEnvironment(?string $safeDirectory = null): array
+    {
+        $safeDirectory = $safeDirectory ? (realpath($safeDirectory) ?: $safeDirectory) : null;
+
+        $environment = self::remoteSshEnvironment() + [
+            'GIT_CONFIG_COUNT' => $safeDirectory ? '3' : '2',
+            'GIT_CONFIG_KEY_0' => 'url.git@ssh.bitbucket.org:.insteadOf',
+            'GIT_CONFIG_VALUE_0' => 'git@bitbucket.org:',
+            'GIT_CONFIG_KEY_1' => 'url.git@ssh.bitbucket.org:.insteadOf',
+            'GIT_CONFIG_VALUE_1' => 'ssh://git@bitbucket.org/',
+        ];
+
+        // Composer may install Nina from source. Git then refuses to operate
+        // inside vendor/ when that checkout is owned by a different account
+        // from the PHP process. Trust only this exact Nina package directory.
+        if ($safeDirectory) {
+            $environment['GIT_CONFIG_KEY_2'] = 'safe.directory';
+            $environment['GIT_CONFIG_VALUE_2'] = $safeDirectory;
+        }
+
+        return $environment;
     }
 
     /**

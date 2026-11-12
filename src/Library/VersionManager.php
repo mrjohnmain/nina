@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
+use Symfony\Component\Process\ExecutableFinder;
 use Symfony\Component\Process\Process;
 use Throwable;
 
@@ -171,7 +172,10 @@ class VersionManager
 
         $originalJson = File::get($composerJsonPath);
         $originalLock = File::get($composerLockPath);
-        $composer = env('COMPOSER_BINARY', 'composer');
+        $composer = trim((string) env('COMPOSER_BINARY', 'composer'));
+        if ($composer === '') {
+            $composer = 'composer';
+        }
 
         $composerData = json_decode($originalJson, true, 512, JSON_THROW_ON_ERROR);
         $requireSection = isset($composerData['require'][self::PACKAGE]) ? 'require' : null;
@@ -204,7 +208,7 @@ class VersionManager
                 '--no-progress',
                 '--prefer-dist',
                 '--no-scripts',
-            ], 900);
+            ], 900, true);
         } catch (Throwable $exception) {
             $rollbackDetail = $this->restorePreviousComposerState($composer, $originalJson, $originalLock);
             throw new RuntimeException(
@@ -222,12 +226,12 @@ class VersionManager
 
         // Composer scripts are disabled above, so clear Laravel's compiled
         // caches and rebuild its package manifest explicitly.
-        $clear = $this->run([PHP_BINARY, 'artisan', 'optimize:clear'], 120);
+        $clear = $this->run([$this->phpBinary(), 'artisan', 'optimize:clear'], 120);
         $discovery = $clear->isSuccessful()
-            ? $this->run([PHP_BINARY, 'artisan', 'package:discover', '--ansi'], 120)
+            ? $this->run([$this->phpBinary(), 'artisan', 'package:discover', '--ansi'], 120)
             : null;
         $migration = $discovery && $discovery->isSuccessful()
-            ? $this->run([PHP_BINARY, 'artisan', 'migrate', '--force'], 600)
+            ? $this->run([$this->phpBinary(), 'artisan', 'migrate', '--force'], 600)
             : null;
         $compile = $this->run(['/bin/bash', base_path('compile')], 1200);
 
@@ -260,8 +264,12 @@ class VersionManager
     /** Restore the original Composer files and reinstall the previous lockfile. */
     private function restorePreviousComposerState(string $composer, string $composerJson, string $composerLock): string
     {
-        File::put(base_path('composer.json'), $composerJson);
-        File::put(base_path('composer.lock'), $composerLock);
+        if (File::put(base_path('composer.json'), $composerJson) === false
+            || File::put(base_path('composer.lock'), $composerLock) === false) {
+            return 'Rollback could not restore composer.json and composer.lock; check application file permissions.';
+        }
+
+        $stage = 'starting Composer rollback';
 
         try {
             $rollback = $this->run([
@@ -271,16 +279,19 @@ class VersionManager
                 '--no-progress',
                 '--prefer-dist',
                 '--no-scripts',
-            ], 900);
+            ], 900, true);
 
             if (! $rollback->isSuccessful()) {
                 return 'Rollback also failed: '.$this->lastOutput($rollback);
             }
 
-            $clear = $this->run([PHP_BINARY, 'artisan', 'optimize:clear'], 120);
+            $stage = 'clearing Laravel caches after rollback';
+            $clear = $this->run([$this->phpBinary(), 'artisan', 'optimize:clear'], 120);
+            $stage = 'refreshing Laravel package discovery after rollback';
             $rediscover = $clear->isSuccessful()
-                ? $this->run([PHP_BINARY, 'artisan', 'package:discover', '--ansi'], 120)
+                ? $this->run([$this->phpBinary(), 'artisan', 'package:discover', '--ansi'], 120)
                 : null;
+            $stage = 'rebuilding assets after rollback';
             $compile = $this->run(['/bin/bash', base_path('compile')], 1200);
 
             $detail = '';
@@ -295,7 +306,12 @@ class VersionManager
 
             return $detail;
         } catch (Throwable $exception) {
-            return 'Rollback could not complete: '.$exception->getMessage();
+            Log::error('Nina version rollback failed.', [
+                'stage' => $stage,
+                'exception' => $exception,
+            ]);
+
+            return 'Rollback could not complete while '.$stage.': '.$exception->getMessage();
         }
     }
 
@@ -326,7 +342,25 @@ class VersionManager
         return $tags;
     }
 
-    private function run(array $command, int $timeout): Process
+    /**
+     * Resolve the PHP CLI executable used for Artisan subprocesses.
+     *
+     * PHP_BINARY is normally populated, but some embedded PHP runtimes expose
+     * an empty value. Falling back to PATH avoids constructing an empty
+     * Symfony Process command during both upgrade and rollback.
+     */
+    private function phpBinary(): string
+    {
+        $binary = defined('PHP_BINARY') ? trim((string) PHP_BINARY) : '';
+
+        if ($binary !== '' && is_file($binary) && is_executable($binary)) {
+            return $binary;
+        }
+
+        return (new ExecutableFinder())->find('php') ?: 'php';
+    }
+
+    private function run(array $command, int $timeout, bool $composer = false): Process
     {
         // The web-server account may not have a Unix home directory. Composer
         // requires HOME/COMPOSER_HOME even when running non-interactively.
@@ -337,11 +371,24 @@ class VersionManager
             throw new RuntimeException('The Composer home directory is not writable: '.$composerHome);
         }
 
-        $process = new Process($command, base_path());
-        $process->setEnv([
+        if (! isset($command[0]) || ! is_string($command[0]) || trim($command[0]) === '') {
+            throw new RuntimeException('Cannot start the subprocess because its executable name is empty. Check the PHP and Composer executable configuration.');
+        }
+
+        $environment = [
             'HOME' => $composerHome,
             'COMPOSER_HOME' => $composerHome,
-        ]);
+        ];
+
+        if ($composer) {
+            $environment = array_merge(
+                $environment,
+                Git::composerEnvironment(base_path('vendor/'.self::PACKAGE))
+            );
+        }
+
+        $process = new Process($command, base_path());
+        $process->setEnv($environment);
         $process->setTimeout($timeout);
         $process->run();
 
