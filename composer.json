@@ -97,5 +97,8 @@
     "scripts": {
         "test": "@php vendor/bin/phpunit",
         "test-coverage": "@php vendor/bin/phpunit --coverage-text"
-    }
+    },
+    "bin": [
+        "bin/nina"
+    ]
 }

@@ -64,3 +64,10 @@ PHP environment.
 - Kept the Bitbucket SSH identity and legacy-host URL rewrites for Composer's Git subprocesses.
 - Added PHP CLI executable resolution for Artisan subprocesses, falling back to the executable found on `PATH` when the PHP runtime does not expose a usable `PHP_BINARY`. This also prevents rollback cache-clearing from attempting to launch an empty command.
 - Extended Git environment tests to assert the scoped safe-directory configuration.
+
+## Composer-installed Nina command runner
+
+- Added `bin/nina` and registered it through Composer's `bin` configuration, so consuming applications receive `vendor/bin/nina` automatically.
+- The runner locates the Laravel application, forwards Artisan arguments and exit status, and runs under the configured service account (`NINA_CLI_USER`, default `_www`). It supports overrides for the project root, HOME and Composer home.
+- Documented installation and use in the package README. No Composer lifecycle hook or automatic privileged command was added.
+- Hardened SSH-key resolution by preferring an explicitly exported `NINA_GIT_SSH_KEY`, clearing PHP's filesystem stat cache before checking it, and reporting whether the file or readability check failed.

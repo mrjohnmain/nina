@@ -1,0 +1,126 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Run a Nina Artisan command as the application's service account.
+ *
+ * Usage: vendor/bin/nina nina:version-cache
+ */
+
+function ninaProjectRoot(): ?string
+{
+    $configured = getenv('NINA_PROJECT_DIR');
+
+    if ($configured !== false && trim($configured) !== '') {
+        $root = realpath($configured);
+
+        return $root !== false && is_file($root.'/artisan') ? $root : null;
+    }
+
+    // Prefer the caller's working directory, but also support invocation from
+    // outside the project by walking up from this Composer-installed binary.
+    foreach ([getcwd(), __DIR__] as $start) {
+        $directory = $start;
+
+        while ($directory && $directory !== dirname($directory)) {
+            if (is_file($directory.'/artisan') && is_file($directory.'/composer.json')) {
+                return realpath($directory) ?: $directory;
+            }
+
+            $directory = dirname($directory);
+        }
+    }
+
+    return null;
+}
+
+function ninaCurrentUser(): ?string
+{
+    if (function_exists('posix_geteuid') && function_exists('posix_getpwuid')) {
+        $account = posix_getpwuid(posix_geteuid());
+
+        return $account['name'] ?? null;
+    }
+
+    $user = getenv('USER');
+
+    return $user !== false && $user !== '' ? $user : null;
+}
+
+function ninaFail(string $message, int $status = 1): void
+{
+    fwrite(STDERR, $message.PHP_EOL);
+    exit($status);
+}
+
+$arguments = array_slice($argv, 1);
+
+if ($arguments === [] || in_array($arguments[0], ['-h', '--help'], true)) {
+    fwrite(STDOUT, "Nina command runner\n\nUsage: vendor/bin/nina <artisan-command> [arguments...]\n\nExample:\n  vendor/bin/nina nina:version-cache\n\nEnvironment:\n  NINA_CLI_USER       Unix account to run Artisan as (default: _www)\n  NINA_PROJECT_DIR    Laravel project root (auto-detected by default)\n  NINA_CLI_HOME       HOME for the command (default: /tmp)\n  NINA_COMPOSER_HOME  Composer home (default: <project>/storage/app/composer)\n");
+    exit($arguments === [] ? 2 : 0);
+}
+
+$projectRoot = ninaProjectRoot();
+
+if ($projectRoot === null) {
+    ninaFail('Could not locate the Laravel application root. Run this command from the project directory or set NINA_PROJECT_DIR.');
+}
+
+$targetUser = getenv('NINA_CLI_USER');
+$targetUser = $targetUser !== false && trim($targetUser) !== '' ? trim($targetUser) : '_www';
+$currentUser = ninaCurrentUser();
+
+if ($currentUser !== $targetUser) {
+    $id = @shell_exec('id -u '.escapeshellarg($targetUser).' 2>/dev/null');
+
+    if (!is_string($id) || trim($id) === '') {
+        ninaFail("The configured Nina CLI account '{$targetUser}' does not exist. Set NINA_CLI_USER to the web-server account used by this site.");
+    }
+
+    $sudo = trim((string) @shell_exec('command -v sudo 2>/dev/null'));
+
+    if ($sudo === '') {
+        ninaFail("Nina needs to run as '{$targetUser}', but sudo is not available. Run as that account or configure NINA_CLI_USER.");
+    }
+}
+
+$home = getenv('NINA_CLI_HOME');
+$home = $home !== false && trim($home) !== '' ? trim($home) : '/tmp';
+$composerHome = getenv('NINA_COMPOSER_HOME');
+$composerHome = $composerHome !== false && trim($composerHome) !== ''
+    ? trim($composerHome)
+    : $projectRoot.'/storage/app/composer';
+
+$command = [];
+if ($currentUser !== $targetUser) {
+    $command = ['sudo', '-u', $targetUser, '--'];
+}
+
+$command = array_merge($command, [
+    'env',
+    'HOME='.$home,
+    'COMPOSER_HOME='.$composerHome,
+    'PATH='.(getenv('PATH') ?: '/usr/local/bin:/usr/bin:/bin'),
+]);
+
+$sshKey = getenv('NINA_GIT_SSH_KEY');
+if ($sshKey !== false && trim($sshKey) !== '') {
+    $command[] = 'NINA_GIT_SSH_KEY='.trim($sshKey);
+}
+
+$command[] = PHP_BINARY;
+$command[] = 'artisan';
+$command = array_merge($command, $arguments);
+
+$process = @proc_open($command, [
+    0 => STDIN,
+    1 => STDOUT,
+    2 => STDERR,
+], $pipes, $projectRoot);
+
+if (!is_resource($process)) {
+    ninaFail('Unable to start the Laravel Artisan command.');
+}
+
+$status = proc_close($process);
+exit($status >= 0 ? $status : 1);

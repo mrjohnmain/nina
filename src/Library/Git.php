@@ -22,10 +22,23 @@ class Git
      */
     public static function remoteSshEnvironment(): array
     {
-        $key = env('NINA_GIT_SSH_KEY', '/etc/ssh/nina_bitbucket');
+        $key = getenv('NINA_GIT_SSH_KEY');
+        $key = $key !== false && trim($key) !== ''
+            ? trim($key)
+            : (string) env('NINA_GIT_SSH_KEY', '/etc/ssh/nina_bitbucket');
+
+        // PHP caches filesystem metadata. Clear it before checking a key that
+        // may have been created or had its permissions changed since an
+        // earlier filesystem check in this long-running Laravel process.
+        clearstatcache(true, $key);
 
         if (!is_file($key) || !is_readable($key)) {
-            throw new RuntimeException('The Nina updater SSH key is missing or unreadable: ' . $key);
+            throw new RuntimeException(sprintf(
+                'The Nina updater SSH key is missing or unreadable: %s (file: %s, readable: %s)',
+                $key,
+                is_file($key) ? 'yes' : 'no',
+                is_readable($key) ? 'yes' : 'no'
+            ));
         }
 
         return [
