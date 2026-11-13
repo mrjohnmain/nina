@@ -241,6 +241,13 @@ class VersionManager
      */
     public function upgrade(string $tag): string
     {
+        // Keep files created during this web request group-writable. Restore
+        // the PHP worker's original umask when the request shuts down.
+        $previousUmask = umask(0002);
+        register_shutdown_function(static function () use ($previousUmask): void {
+            umask($previousUmask);
+        });
+
         $status = $this->status();
         $selected = collect($status['tags'])->firstWhere('name', $tag);
 
@@ -282,9 +289,11 @@ class VersionManager
         $encodedJson = json_encode($composerData, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n";
         $temporaryJson = $composerJsonPath.'.nina-update.tmp';
 
-        if (File::put($temporaryJson, $encodedJson) === false || ! @rename($temporaryJson, $composerJsonPath)) {
+        if (File::put($temporaryJson, $encodedJson) === false
+            || ! @chmod($temporaryJson, 0664)
+            || ! @rename($temporaryJson, $composerJsonPath)) {
             @unlink($temporaryJson);
-            throw new RuntimeException("Unable to update composer.json. Check the application file permissions.");
+            throw new RuntimeException("Unable to update composer.json. Check that the web-server account and deployment account share write access to the application files.");
         }
 
         try {
@@ -484,7 +493,16 @@ class VersionManager
         $process = new Process($command, base_path());
         $process->setEnv($environment);
         $process->setTimeout($timeout);
-        $process->run();
+
+        // Preserve the shared group on files created by Composer, Artisan and
+        // the asset compiler. Parent directories are prepared with setgid by
+        // the Nina CLI permission preflight.
+        $previousUmask = umask(0002);
+        try {
+            $process->run();
+        } finally {
+            umask($previousUmask);
+        }
 
         return $process;
     }

@@ -54,19 +54,63 @@ function ninaFail(string $message, int $status = 1): void
 }
 
 /**
- * Repair ownership of the application directories written by Composer,
- * Laravel and the asset compiler before running Artisan as the service user.
- * Only known writable paths inside the project are considered.
+ * Return the Unix groups shared by the invoking account and the service account.
  */
-function ninaCorrectOwnership(string $projectRoot, string $targetUser, string $targetGroup, string $sudo): void
+function ninaSharedGroup(string $currentUser, string $targetUser): string
+{
+    $configured = getenv('NINA_SHARED_GROUP');
+
+    $groupsFor = static function (string $user): array {
+        $output = @shell_exec('id -Gn '.escapeshellarg($user).' 2>/dev/null');
+        return is_string($output) ? preg_split('/\s+/', trim($output), -1, PREG_SPLIT_NO_EMPTY) : [];
+    };
+
+    $currentGroups = $groupsFor($currentUser);
+    $targetGroups = $groupsFor($targetUser);
+    $commonGroups = array_values(array_intersect($currentGroups, $targetGroups));
+
+    if ($configured !== false && trim($configured) !== '') {
+        $group = trim($configured);
+        if (! in_array($group, $currentGroups, true) || ! in_array($group, $targetGroups, true)) {
+            ninaFail("The configured shared group '{$group}' must be a supplementary or primary group of both '{$currentUser}' and '{$targetUser}'. Add both accounts to it, then start a new login session.");
+        }
+        return $group;
+    }
+
+    // Prefer the service account's primary group when it is shared with the
+    // invoking account. This naturally selects `frankenphp` on the server or
+    // `staff` for the usual macOS _www setup, without hard-coding either.
+    $primaryGroup = @shell_exec('id -gn '.escapeshellarg($targetUser).' 2>/dev/null');
+    $primaryGroup = is_string($primaryGroup) ? trim($primaryGroup) : '';
+    if ($primaryGroup !== '' && in_array($primaryGroup, $commonGroups, true)) {
+        return $primaryGroup;
+    }
+
+    if ($commonGroups !== []) {
+        return $commonGroups[0];
+    }
+
+    ninaFail("'{$currentUser}' and '{$targetUser}' do not share a Unix group. Add the invoking account to the service account's group (or configure another shared group), start a new login session, and set NINA_SHARED_GROUP if automatic detection is ambiguous.");
+}
+
+/**
+ * Give both the developer and service accounts group write access to the
+ * application directories used by Composer, Laravel and the asset compiler.
+ * The shared group and setgid directories preserve access for newly-created
+ * files, regardless of which account runs a script.
+ */
+function ninaCorrectPermissions(string $projectRoot, string $sharedGroup, string $sudo): void
 {
     $relativePaths = [
+        'composer.json',
+        'composer.lock',
         'vendor',
         'storage/app/composer',
         'storage/framework',
         'storage/logs',
         'bootstrap/cache',
         'public/build',
+        'public/vendor/mrjohnmain',
         'node_modules',
     ];
 
@@ -92,35 +136,44 @@ function ninaCorrectOwnership(string $projectRoot, string $targetUser, string $t
         return;
     }
 
-    $command = array_merge([$sudo, 'chown', '-R', $targetUser.':'.$targetGroup], $paths);
-    $process = @proc_open($command, [
-        0 => STDIN,
-        1 => ['pipe', 'w'],
-        2 => ['pipe', 'w'],
-    ], $pipes, $projectRoot);
+    // Change group, not owner: files remain owned by the account that created
+    // them, while both accounts gain write access through the shared group.
+    $commands = [
+        array_merge([$sudo, 'chgrp', '-R', $sharedGroup], $paths),
+        array_merge([$sudo, 'chmod', '-R', 'g+rwX'], $paths),
+        array_merge([$sudo, 'find'], $paths, ['-type', 'd', '-exec', 'chmod', 'g+s', '{}', '+']),
+    ];
 
-    if (! is_resource($process)) {
-        ninaFail('Unable to start the ownership check. Run the command with sufficient permissions or repair the writable directory ownership manually.');
+    foreach ($commands as $command) {
+        $process = @proc_open($command, [
+            0 => STDIN,
+            1 => ['pipe', 'w'],
+            2 => ['pipe', 'w'],
+        ], $pipes, $projectRoot);
+
+        if (! is_resource($process)) {
+            ninaFail('Unable to start the shared-permissions repair. Run the command with sufficient permissions.');
+        }
+
+        $output = stream_get_contents($pipes[1]);
+        $error = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        $status = proc_close($process);
+
+        if ($status !== 0) {
+            $detail = trim((string) $error.' '.(string) $output);
+            ninaFail('Unable to repair shared group permissions for '.$sharedGroup.($detail !== '' ? ': '.$detail : '.'));
+        }
     }
 
-    $output = stream_get_contents($pipes[1]);
-    $error = stream_get_contents($pipes[2]);
-    fclose($pipes[1]);
-    fclose($pipes[2]);
-    $status = proc_close($process);
-
-    if ($status !== 0) {
-        $detail = trim((string) $error.' '.(string) $output);
-        ninaFail('Unable to correct application directory ownership for '.$targetUser.($detail !== '' ? ': '.$detail : '.'));
-    }
-
-    fwrite(STDOUT, 'Checked writable directory ownership for '.$targetUser.'.'.PHP_EOL);
+    fwrite(STDOUT, 'Repaired shared write permissions using group '.$sharedGroup.'.'.PHP_EOL);
 }
 
 $arguments = array_slice($argv, 1);
 
 if ($arguments === [] || in_array($arguments[0], ['-h', '--help'], true)) {
-    fwrite(STDOUT, "Nina command runner\n\nUsage: vendor/bin/nina <artisan-command> [arguments...]\n\nExample:\n  vendor/bin/nina nina:version-cache\n\nEnvironment:\n  NINA_CLI_USER       Unix account to run Artisan as (default: _www)\n  NINA_PROJECT_DIR    Laravel project root (auto-detected by default)\n  NINA_CLI_HOME       HOME for the command (default: /tmp)\n  NINA_COMPOSER_HOME  Composer home (default: <project>/storage/app/composer)\n  NINA_FIX_OWNERSHIP  Repair writable directory ownership before running (default: 1)\n");
+    fwrite(STDOUT, "Nina command runner\n\nUsage: vendor/bin/nina <artisan-command> [arguments...]\n\nExample:\n  vendor/bin/nina nina:version-cache\n\nEnvironment:\n  NINA_CLI_USER       Unix service account to run Artisan as (default: current account)\n  NINA_PROJECT_DIR    Laravel project root (auto-detected by default)\n  NINA_CLI_HOME       HOME for the command (default: /tmp)\n  NINA_COMPOSER_HOME  Composer home (default: <project>/storage/app/composer)\n  NINA_SHARED_GROUP   Shared group for developer and service-account write access (auto-detected from the service account's primary group when shared)\n  NINA_FIX_OWNERSHIP  Repair shared group permissions before running (default: 1)\n");
     exit($arguments === [] ? 2 : 0);
 }
 
@@ -131,7 +184,13 @@ if ($projectRoot === null) {
 }
 
 $targetUser = getenv('NINA_CLI_USER');
-$targetUser = $targetUser !== false && trim($targetUser) !== '' ? trim($targetUser) : '_www';
+$targetUser = $targetUser !== false && trim($targetUser) !== ''
+    ? trim($targetUser)
+    : ($currentUser ?? '');
+
+if ($targetUser === '') {
+    ninaFail('Unable to determine the current Unix account. Set NINA_CLI_USER explicitly.');
+}
 $currentUser = ninaCurrentUser();
 
 if ($currentUser !== $targetUser) {
@@ -147,14 +206,10 @@ if ($currentUser !== $targetUser) {
         ninaFail("Nina needs to run as '{$targetUser}', but sudo is not available. Run as that account or configure NINA_CLI_USER.");
     }
 
-    $group = trim((string) @shell_exec('id -gn '.escapeshellarg($targetUser).' 2>/dev/null'));
-    if ($group === '') {
-        ninaFail("Could not determine the primary group for '{$targetUser}'.");
-    }
-
     $fixOwnership = getenv('NINA_FIX_OWNERSHIP');
     if ($fixOwnership === false || ! in_array(strtolower(trim($fixOwnership)), ['0', 'false', 'no', 'off'], true)) {
-        ninaCorrectOwnership($projectRoot, $targetUser, $group, $sudo);
+        $sharedGroup = ninaSharedGroup($currentUser ?? '', $targetUser);
+        ninaCorrectPermissions($projectRoot, $sharedGroup, $sudo);
     }
 }
 
@@ -186,6 +241,8 @@ $command[] = PHP_BINARY;
 $command[] = 'artisan';
 $command = array_merge($command, $arguments);
 
+// Make files created by Artisan and its child processes group-writable.
+$previousUmask = umask(0002);
 $process = @proc_open($command, [
     0 => STDIN,
     1 => STDOUT,
@@ -193,8 +250,10 @@ $process = @proc_open($command, [
 ], $pipes, $projectRoot);
 
 if (!is_resource($process)) {
+    umask($previousUmask);
     ninaFail('Unable to start the Laravel Artisan command.');
 }
 
 $status = proc_close($process);
+umask($previousUmask);
 exit($status >= 0 ? $status : 1);
