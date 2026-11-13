@@ -194,7 +194,7 @@ window.nina = window.nina || {};
                         if(response.message)
                             window.nina.notification.errorNoticePopup(response.message);
                         if(response.responseJSON && response.responseJSON.message)
-                            window.nina.notification.errorNoticePopup(response.responseJSON.message);
+                            window.nina.notification.errorNoticePopup(response.responseJSON.message, persist);
                         else
                             window.nina.notification.errorNoticePopup('An error occurred');
                     }
@@ -239,7 +239,7 @@ window.nina = window.nina || {};
             return false;
         },
 
-        errorResponse: function errorResponse(response) {
+        errorResponse: function errorResponse(response, persist) {
             if(response.responseJSON) {
                 if(response.responseJSON.errors) {
                     var errors = [];
@@ -248,29 +248,43 @@ window.nina = window.nina || {};
                         errors = errors.concat(error_data);
                     });
 
-                    window.nina.notification.errorNoticePopup(errors);
+                    window.nina.notification.errorNoticePopup(errors, persist);
                 }
                 else if(response.responseJSON.message) {
-                    window.nina.notification.errorNoticePopup(response.responseJSON.message);
+                    window.nina.notification.errorNoticePopup(response.responseJSON.message, persist);
+                }
+                else {
+                    window.nina.notification.errorNoticePopup('The server returned an error without a message.', persist);
                 }
             }
             else if(response.responseText){
-                var response_object = JSON.parse(response.responseText)
+                var response_object;
+
+                try {
+                    response_object = JSON.parse(response.responseText);
+                }
+                catch (error) {
+                    response_object = response.responseText;
+                }
+
                 if (response_object instanceof Array) {
-                    window.nina.notification.errorNoticePopup(response_object.join());
+                    window.nina.notification.errorNoticePopup(response_object.join(), persist);
                 }
                 else if(response_object instanceof Object) {
-                    window.nina.notification.errorNoticePopup($.map(response_object, function(v) { return v; }));
+                    window.nina.notification.errorNoticePopup(
+                        response_object.message || $.map(response_object, function(v) { return v; }),
+                        persist
+                    );
                 }
                 else {
-                    window.nina.notification.errorNoticePopup(response_object);
+                    window.nina.notification.errorNoticePopup(response_object, persist);
                 }
             }
             else if(response.message) {
-                window.nina.notification.errorNoticePopup(response.message);
+                window.nina.notification.errorNoticePopup(response.message, persist);
             }
             else {
-                window.nina.notification.errorNoticePopup('An error occurred');
+                window.nina.notification.errorNoticePopup('An error occurred', persist);
             }
         },
 

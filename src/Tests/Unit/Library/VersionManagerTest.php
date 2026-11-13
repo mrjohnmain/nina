@@ -148,7 +148,7 @@ class VersionManagerTest extends TestCase
         $this->assertNull($status['local_changes_error']);
     }
 
-    public function test_discard_local_package_changes_removes_only_the_nina_vendor_checkout(): void
+    public function test_discard_local_package_changes_cleans_the_checkout_without_removing_nina(): void
     {
         $packagePath = base_path('vendor/mrjohnmain/nina');
         File::ensureDirectoryExists($packagePath);
@@ -160,12 +160,15 @@ class VersionManagerTest extends TestCase
         $this->runGit($packagePath, ['add', 'tracked.txt']);
         $this->runGit($packagePath, ['commit', '-m', 'Initial commit']);
         File::put($packagePath.'/tracked.txt', 'locally modified');
+        File::put($packagePath.'/untracked.txt', 'discard me');
 
         $manager = new VersionManager();
         $method = new \ReflectionMethod($manager, 'discardLocalPackageChanges');
 
         $this->assertTrue($method->invoke($manager));
-        $this->assertDirectoryDoesNotExist($packagePath);
+        $this->assertDirectoryExists($packagePath);
+        $this->assertSame('original', File::get($packagePath.'/tracked.txt'));
+        $this->assertFileDoesNotExist($packagePath.'/untracked.txt');
         $this->assertDirectoryExists(base_path('vendor/mrjohnmain'));
     }
 

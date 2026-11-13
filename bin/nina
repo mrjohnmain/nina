@@ -110,6 +110,7 @@ function ninaCorrectPermissions(string $projectRoot, string $sharedGroup, string
         'storage/logs',
         'bootstrap/cache',
         'public/build',
+        'public/vendor',
         'public/vendor/mrjohnmain',
         'node_modules',
     ];
@@ -138,10 +139,13 @@ function ninaCorrectPermissions(string $projectRoot, string $sharedGroup, string
 
     // Change group, not owner: files remain owned by the account that created
     // them, while both accounts gain write access through the shared group.
+    $prefix = $sudo !== '' ? [$sudo] : [];
     $commands = [
-        array_merge([$sudo, 'chgrp', '-R', $sharedGroup], $paths),
-        array_merge([$sudo, 'chmod', '-R', 'g+rwX'], $paths),
-        array_merge([$sudo, 'find'], $paths, ['-type', 'd', '-exec', 'chmod', 'g+s', '{}', '+']),
+        array_merge($prefix, ['chgrp', '-R', $sharedGroup], $paths),
+        // Ensure owner and group have read/write access. X adds directory
+        // traversal and preserves existing executable files.
+        array_merge($prefix, ['chmod', '-R', 'u+rwX,g+rwX'], $paths),
+        array_merge($prefix, ['find'], $paths, ['-type', 'd', '-exec', 'chmod', 'u+rwx,g+rwx,g+s', '{}', '+']),
     ];
 
     foreach ($commands as $command) {
@@ -183,6 +187,7 @@ if ($projectRoot === null) {
     ninaFail('Could not locate the Laravel application root. Run this command from the project directory or set NINA_PROJECT_DIR.');
 }
 
+$currentUser = ninaCurrentUser();
 $targetUser = getenv('NINA_CLI_USER');
 $targetUser = $targetUser !== false && trim($targetUser) !== ''
     ? trim($targetUser)
@@ -191,7 +196,6 @@ $targetUser = $targetUser !== false && trim($targetUser) !== ''
 if ($targetUser === '') {
     ninaFail('Unable to determine the current Unix account. Set NINA_CLI_USER explicitly.');
 }
-$currentUser = ninaCurrentUser();
 
 if ($currentUser !== $targetUser) {
     $id = @shell_exec('id -u '.escapeshellarg($targetUser).' 2>/dev/null');
@@ -199,18 +203,20 @@ if ($currentUser !== $targetUser) {
     if (!is_string($id) || trim($id) === '') {
         ninaFail("The configured Nina CLI account '{$targetUser}' does not exist. Set NINA_CLI_USER to the web-server account used by this site.");
     }
+}
 
-    $sudo = trim((string) @shell_exec('command -v sudo 2>/dev/null'));
+$fixOwnership = getenv('NINA_FIX_OWNERSHIP');
+if ($fixOwnership === false || ! in_array(strtolower(trim($fixOwnership)), ['0', 'false', 'no', 'off'], true)) {
+    $sharedGroup = ninaSharedGroup($currentUser ?? '', $targetUser);
+    $sudo = $currentUser !== $targetUser
+        ? trim((string) @shell_exec('command -v sudo 2>/dev/null'))
+        : '';
 
-    if ($sudo === '') {
-        ninaFail("Nina needs to run as '{$targetUser}', but sudo is not available. Run as that account or configure NINA_CLI_USER.");
+    if ($currentUser !== $targetUser && $sudo === '') {
+        ninaFail("Nina needs to repair shared permissions for '{$targetUser}', but sudo is not available. Run as an account with permission to change the application's group and modes.");
     }
 
-    $fixOwnership = getenv('NINA_FIX_OWNERSHIP');
-    if ($fixOwnership === false || ! in_array(strtolower(trim($fixOwnership)), ['0', 'false', 'no', 'off'], true)) {
-        $sharedGroup = ninaSharedGroup($currentUser ?? '', $targetUser);
-        ninaCorrectPermissions($projectRoot, $sharedGroup, $sudo);
-    }
+    ninaCorrectPermissions($projectRoot, $sharedGroup, $sudo);
 }
 
 $home = getenv('NINA_CLI_HOME');

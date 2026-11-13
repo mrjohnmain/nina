@@ -220,11 +220,28 @@ class VersionManager
         }
 
         $packagePath = base_path('vendor/'.self::PACKAGE);
+        $packagePath = realpath($packagePath) ?: $packagePath;
 
-        if (! File::deleteDirectory($packagePath) || File::exists($packagePath)) {
-            throw new RuntimeException(
-                'Nina has local changes, but its vendor directory could not be removed. Check its ownership and permissions.'
-            );
+        // Never remove the installed package directory. Cleaning only its
+        // Git working tree allows Composer to update it in place without
+        // deliberately leaving the application without Nina's code.
+        $commands = [
+            ['git', '-C', $packagePath, 'reset', '--hard', 'HEAD'],
+            ['git', '-C', $packagePath, 'clean', '-fdx'],
+        ];
+
+        foreach ($commands as $command) {
+            $process = new Process($command);
+            $process->setTimeout(120);
+            $process->run();
+
+            if (! $process->isSuccessful()) {
+                $detail = trim($process->getErrorOutput()."\n".$process->getOutput());
+                throw new RuntimeException(
+                    'Nina has local changes, but its checkout could not be cleaned safely. The installed package was left in place.'
+                    .($detail !== '' ? ' '.$detail : '')
+                );
+            }
         }
 
         Log::warning('Discarded uncommitted changes in the installed Nina package before upgrading.', [
@@ -232,6 +249,73 @@ class VersionManager
         ]);
 
         return true;
+    }
+
+    /**
+     * Copy the installed package before Composer is allowed to replace it.
+     * This is a recovery copy, not the live package directory.
+     */
+    private function backupInstalledPackage(): string
+    {
+        $packagePath = base_path('vendor/'.self::PACKAGE);
+
+        if (! File::isDirectory($packagePath)) {
+            throw new RuntimeException(
+                'The installed Nina package directory is missing. The upgrade was stopped before changing Composer files.'
+            );
+        }
+
+        $backupPath = storage_path('app/composer/nina-upgrade-backup-'.bin2hex(random_bytes(8)));
+        File::ensureDirectoryExists(dirname($backupPath), 0775);
+
+        if (! File::copyDirectory($packagePath, $backupPath)) {
+            throw new RuntimeException(
+                'The installed Nina package could not be backed up. The upgrade was stopped before Composer was run.'
+            );
+        }
+
+        return $backupPath;
+    }
+
+    /**
+     * Restore the previous installed package after a failed Composer update.
+     * Only Nina's own vendor directory is touched.
+     */
+    private function restoreInstalledPackageBackup(?string $backupPath): string
+    {
+        if (! $backupPath) {
+            return '';
+        }
+
+        if (! File::isDirectory($backupPath)) {
+            return 'The recovery copy of the previous Nina package is unavailable: '.$backupPath;
+        }
+
+        $packagePath = base_path('vendor/'.self::PACKAGE);
+
+        try {
+            if (File::isDirectory($packagePath) && ! File::deleteDirectory($packagePath)) {
+                throw new RuntimeException('The incomplete Nina package directory could not be removed.');
+            }
+
+            File::ensureDirectoryExists(dirname($packagePath), 0775);
+
+            if (! File::copyDirectory($backupPath, $packagePath)) {
+                throw new RuntimeException('The previous Nina package could not be copied back into vendor.');
+            }
+
+            File::deleteDirectory($backupPath);
+
+            return '';
+        } catch (Throwable $exception) {
+            Log::critical('Unable to restore the previous Nina package after a failed upgrade.', [
+                'package_path' => $packagePath,
+                'backup_path' => $backupPath,
+                'exception' => $exception,
+            ]);
+
+            return 'CRITICAL: the previous Nina package could not be restored automatically. Recovery copy: '.$backupPath.'. '.$exception->getMessage();
+        }
     }
 
     /**
@@ -296,11 +380,13 @@ class VersionManager
             throw new RuntimeException("Unable to update composer.json. Check that the web-server account and deployment account share write access to the application files.");
         }
 
+        $packageBackup = null;
+
         try {
-            // Composer's VcsDownloader refuses to update a modified source
-            // checkout. Discard only Nina's own vendor directory; Composer
-            // will populate it from the selected release.
+            // Discard local edits only inside Nina's checkout, then keep a
+            // separate recovery copy before Composer is allowed to replace it.
             $this->discardLocalPackageChanges();
+            $packageBackup = $this->backupInstalledPackage();
 
             $update = $this->run([
                 $composer,
@@ -314,8 +400,9 @@ class VersionManager
             ], 900, true);
         } catch (Throwable $exception) {
             $rollbackDetail = $this->restorePreviousComposerState($composer, $originalJson, $originalLock);
+            $packageRestoreDetail = $this->restoreInstalledPackageBackup($packageBackup);
             throw new RuntimeException(
-                'Composer could not complete the Nina update: '.$exception->getMessage().' '.$rollbackDetail,
+                'Composer could not complete the Nina update: '.$exception->getMessage().' '.$rollbackDetail.' '.$packageRestoreDetail,
                 previous: $exception
             );
         }
@@ -323,37 +410,52 @@ class VersionManager
         if (! $update->isSuccessful()) {
             $detail = $this->lastOutput($update);
             $detail .= ' '.$this->restorePreviousComposerState($composer, $originalJson, $originalLock);
+            $detail .= ' '.$this->restoreInstalledPackageBackup($packageBackup);
 
             throw new RuntimeException('Composer could not install Nina '.$tag.'. '.$detail);
         }
 
-        // Composer scripts are disabled above, so clear Laravel's compiled
-        // caches and rebuild its package manifest explicitly.
-        $clear = $this->run([$this->phpBinary(), 'artisan', 'optimize:clear'], 120);
-        $discovery = $clear->isSuccessful()
-            ? $this->run([$this->phpBinary(), 'artisan', 'package:discover', '--ansi'], 120)
-            : null;
-        $migration = $discovery && $discovery->isSuccessful()
-            ? $this->run([$this->phpBinary(), 'artisan', 'migrate', '--force'], 600)
-            : null;
-        $compile = $this->run(['/bin/bash', base_path('compile')], 1200);
+        // Composer installed the new package successfully; the recovery copy
+        // is no longer needed. Follow-up failures must leave this new package
+        // installed rather than rolling it back or removing it.
+        if ($packageBackup && File::isDirectory($packageBackup)) {
+            File::deleteDirectory($packageBackup);
+        }
 
-        if (! $clear->isSuccessful() || ! $discovery || ! $discovery->isSuccessful() || ($migration && ! $migration->isSuccessful()) || ! $compile->isSuccessful()) {
-            $problems = [];
-            if (! $clear->isSuccessful()) {
-                $problems[] = 'Clearing Laravel caches failed: '.$this->lastOutput($clear);
-            }
-            if ($discovery && ! $discovery->isSuccessful()) {
+        // Run follow-up tasks in order. Do not launch later tasks when an
+        // earlier prerequisite failed.
+        $problems = [];
+
+        $clear = $this->run([$this->phpBinary(), 'artisan', 'optimize:clear'], 120);
+        if (! $clear->isSuccessful()) {
+            $problems[] = 'Clearing Laravel caches failed: '.$this->lastOutput($clear);
+        }
+
+        if ($problems === []) {
+            $discovery = $this->run([$this->phpBinary(), 'artisan', 'package:discover', '--ansi'], 120);
+            if (! $discovery->isSuccessful()) {
                 $problems[] = 'Laravel package discovery failed: '.$this->lastOutput($discovery);
             }
-            if ($migration && ! $migration->isSuccessful()) {
+        }
+
+        if ($problems === []) {
+            $migration = $this->run([$this->phpBinary(), 'artisan', 'migrate', '--force'], 600);
+            if (! $migration->isSuccessful()) {
                 $problems[] = 'Database migrations failed: '.$this->lastOutput($migration);
             }
+        }
+
+        if ($problems === []) {
+            $compile = $this->run(['/bin/bash', base_path('compile')], 1200);
             if (! $compile->isSuccessful()) {
                 $problems[] = 'Asset compilation failed: '.$this->lastOutput($compile);
             }
+        }
 
-            throw new RuntimeException('Nina '.$tag.' was installed, but follow-up tasks need attention. '.implode(' ', $problems));
+        if ($problems !== []) {
+            throw new RuntimeException(
+                'Nina '.$tag.' was installed, but follow-up tasks need attention. '.implode(' ', $problems)
+            );
         }
 
         // The Composer lockfile has changed; refresh the page data before
@@ -394,17 +496,18 @@ class VersionManager
             $rediscover = $clear->isSuccessful()
                 ? $this->run([$this->phpBinary(), 'artisan', 'package:discover', '--ansi'], 120)
                 : null;
-            $stage = 'rebuilding assets after rollback';
-            $compile = $this->run(['/bin/bash', base_path('compile')], 1200);
 
             $detail = '';
             if (! $clear->isSuccessful()) {
                 $detail .= ' Clearing Laravel caches after rollback failed: '.$this->lastOutput($clear);
             } elseif ($rediscover && ! $rediscover->isSuccessful()) {
                 $detail .= ' Refreshing Laravel package discovery after rollback failed: '.$this->lastOutput($rediscover);
-            }
-            if (! $compile->isSuccessful()) {
-                $detail .= ' Rebuilding assets after rollback failed: '.$this->lastOutput($compile);
+            } else {
+                $stage = 'rebuilding assets after rollback';
+                $compile = $this->run(['/bin/bash', base_path('compile')], 1200);
+                if (! $compile->isSuccessful()) {
+                    $detail .= ' Rebuilding assets after rollback failed: '.$this->lastOutput($compile);
+                }
             }
 
             return $detail;
@@ -527,13 +630,32 @@ class VersionManager
 
     private function lastOutput(Process $process): string
     {
-        $output = trim($process->getErrorOutput()."\n".$process->getOutput());
+        $stderr = trim($process->getErrorOutput());
+        $stdout = trim($process->getOutput());
+        // Append stderr last so the diagnostic tail retains the actual
+        // compiler/copy error even when Vite's successful summary is at the
+        // end of stdout.
+        $output = trim(($stdout !== '' ? "STDOUT:\n".$stdout."\n" : '')
+            .($stderr !== '' ? "STDERR:\n".$stderr : ''));
+
         if ($output === '') {
-            return 'No further command output was provided.';
+            return 'No command output was provided. Exit code: '.(string) $process->getExitCode();
         }
 
-        $lines = preg_split('/\r?\n/', strip_tags($output));
+        Log::error('Nina upgrade subprocess failed.', [
+            'command' => $process->getCommandLine(),
+            'exit_code' => $process->getExitCode(),
+            'stderr' => $stderr,
+            'stdout' => $stdout,
+        ]);
 
-        return implode(' | ', array_slice(array_filter($lines), -6));
+        $lines = array_values(array_filter(
+            preg_split('/\r?\n/', strip_tags($output)),
+            static fn ($line) => trim($line) !== ''
+        ));
+
+        $tail = implode(' | ', array_slice($lines, -25));
+
+        return mb_strlen($tail) > 6000 ? mb_substr($tail, -6000) : $tail;
     }
 }

@@ -294,7 +294,16 @@ window.nina = window.nina || {};
                     data: form.serialize(),
                     success: function(response, text_response, xhr) {
                         if(xhr.status == 200 || response.success) {
-                            window.nina.notification.successNoticePopup(response.message);
+                            if (isVersionRelease) {
+                                restoreVersionReleaseButton();
+                                window.nina.notification.successNoticePopup(
+                                    response.message + ' Refresh this page to load the updated admin assets.',
+                                    true
+                                );
+                            }
+                            else {
+                                window.nina.notification.successNoticePopup(response.message);
+                            }
 
                             if(!modal.data('sub-modal')) {
                                 window.nina.notification.dirty = false;
@@ -318,22 +327,17 @@ window.nina = window.nina || {};
                                 });
                             }
 
-                            // A package upgrade replaces the code and assets used
-                            // by this page; reload after the success notice is shown.
-                            if(isVersionRelease) {
-                                window.setTimeout(function() {
-                                    window.location.reload();
-                                }, 1200);
-                            }
+                            // Keep the persistent success notice visible. The
+                            // administrator can reload deliberately after reading it.
                         }
                         else {
                             restoreVersionReleaseButton();
-                            window.nina.notification.errorResponse(response);
+                            window.nina.notification.errorResponse(response, isVersionRelease);
                         }
                     },
                     error: function(response, text_response, xhr) {
                         restoreVersionReleaseButton();
-                        window.nina.notification.errorResponse(response, text_response, xhr);
+                        window.nina.notification.errorResponse(response, isVersionRelease);
                     }
                 });
 

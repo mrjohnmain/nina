@@ -35,8 +35,8 @@ vendor/bin/nina nina:version-cache
 
 Composer exposes this executable automatically through the package's `bin`
 configuration. It locates the Laravel application and runs the requested
-Artisan command as the site's service account (by default `_www`), using
-`sudo` when necessary. If the web-server account has a different name, set
+Artisan command as the site's service account, using
+`sudo` when necessary. The default target is the account invoking the launcher. If the web-server account has a different name, set
 `NINA_CLI_USER` to the account used by the site's PHP/web service before running it. For example, on a server where the deployment account is `ec2-user` and the PHP service runs as `frankenphp`:
 
 ```bash
@@ -56,21 +56,21 @@ from the current directory or the installed binary location. `NINA_CLI_HOME`
 (default `/tmp`) and `NINA_COMPOSER_HOME` (default
 `storage/app/composer`) can override the corresponding runtime directories.
 
-When the launcher is run by a different account from the service account, it
-repairs shared group permissions for the application directories used by
-Composer, Laravel and the asset compiler before starting Artisan. It keeps each
+Before starting Artisan, the launcher repairs shared permissions for the
+application directories used by Composer, Laravel and the asset compiler. It keeps each
 file's existing owner, assigns a group shared by the developer and service
-accounts, grants that group read/write access (and execute access where already
-appropriate), and sets the setgid bit on directories so new files inherit the
+accounts, grants both the owner and shared group read/write access (and directory
+traversal; existing executable files remain executable), and sets the setgid bit on directories so new files inherit the
 shared group. This covers `composer.json`, `composer.lock`, `vendor`, the
 Composer cache, Laravel's framework and log directories, `bootstrap/cache`,
-`public/build`, `public/vendor/mrjohnmain`, and `node_modules`. The repair is
+`public/build`, `public/vendor`, `public/vendor/mrjohnmain`, and `node_modules`. The repair is
 limited to those paths inside the application; it does not change ownership of
 the whole project or uploaded application files. Set `NINA_SHARED_GROUP` to a
 group both accounts belong to if automatic detection is unsuitable. Set
-`NINA_FIX_OWNERSHIP=0` to disable this preflight. The launcher needs `sudo`
-permission to change group permissions and to run Artisan as the service
-account. Files created by the launcher and its child processes are created
+`NINA_FIX_OWNERSHIP=0` to disable this preflight. When the launcher is run by a different account from the service account, it
+needs `sudo` permission to change group permissions and to run Artisan as the
+service account. When run as the service account itself, it attempts the
+permission repair directly. Files created by the launcher and its child processes are created
 with a group-writable umask, allowing either account to work with them later.
 
 For commands run directly in a developer shell (rather than through the Nina
@@ -80,8 +80,7 @@ files remain group-writable too.
 Run the command as an account that can access the Nina repository's read-only
 SSH key and write to the host application's `storage` directory. It can also
 be scheduled from the host application's scheduler, for example once daily;
-when scheduled, run it directly as the service account so that `sudo` is not
-required (and ownership repair is skipped).
+when scheduled, run it as an account that can repair the shared permissions; if it runs as the service account, it attempts the repair directly or via `sudo` when available.
 
 During a web-triggered upgrade, the release form displays progress and disables
 its submit button. Composer is run with `HOME` and `COMPOSER_HOME` set to
