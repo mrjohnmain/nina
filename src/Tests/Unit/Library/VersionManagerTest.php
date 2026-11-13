@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\File;
 use MrJohnMain\Nina\Library\VersionManager;
 use MrJohnMain\Nina\Tests\TestCase;
 use RuntimeException;
+use Symfony\Component\Process\Process;
 
 class VersionManagerTest extends TestCase
 {
@@ -118,4 +119,66 @@ class VersionManagerTest extends TestCase
 
         (new VersionManager())->upgrade('99.99.99');
     }
+
+    public function test_status_warns_when_the_installed_nina_checkout_has_uncommitted_changes(): void
+    {
+        File::put(base_path('composer.lock'), json_encode([
+            'packages' => [[
+                'name' => 'mrjohnmain/nina',
+                'version' => '1.0.2',
+                'source' => ['url' => 'git@ssh.bitbucket.org:mrjohnmain/nina.git'],
+            ]],
+        ]));
+
+        $packagePath = base_path('vendor/mrjohnmain/nina');
+        File::ensureDirectoryExists($packagePath);
+        File::put($packagePath.'/tracked.txt', 'original');
+
+        $this->runGit($packagePath, ['init']);
+        $this->runGit($packagePath, ['config', 'user.name', 'Nina tests']);
+        $this->runGit($packagePath, ['config', 'user.email', 'nina-tests@example.invalid']);
+        $this->runGit($packagePath, ['add', 'tracked.txt']);
+        $this->runGit($packagePath, ['commit', '-m', 'Initial commit']);
+
+        File::put($packagePath.'/tracked.txt', 'locally modified');
+
+        $status = (new VersionManager())->refreshStatus();
+
+        $this->assertTrue($status['local_changes']);
+        $this->assertNull($status['local_changes_error']);
+    }
+
+    public function test_discard_local_package_changes_removes_only_the_nina_vendor_checkout(): void
+    {
+        $packagePath = base_path('vendor/mrjohnmain/nina');
+        File::ensureDirectoryExists($packagePath);
+        File::put($packagePath.'/tracked.txt', 'original');
+
+        $this->runGit($packagePath, ['init']);
+        $this->runGit($packagePath, ['config', 'user.name', 'Nina tests']);
+        $this->runGit($packagePath, ['config', 'user.email', 'nina-tests@example.invalid']);
+        $this->runGit($packagePath, ['add', 'tracked.txt']);
+        $this->runGit($packagePath, ['commit', '-m', 'Initial commit']);
+        File::put($packagePath.'/tracked.txt', 'locally modified');
+
+        $manager = new VersionManager();
+        $method = new \ReflectionMethod($manager, 'discardLocalPackageChanges');
+
+        $this->assertTrue($method->invoke($manager));
+        $this->assertDirectoryDoesNotExist($packagePath);
+        $this->assertDirectoryExists(base_path('vendor/mrjohnmain'));
+    }
+
+    private function runGit(string $directory, array $arguments): void
+    {
+        $process = new Process(array_merge(['git', '-C', $directory], $arguments));
+        $process->run();
+
+        $this->assertTrue(
+            $process->isSuccessful(),
+            trim($process->getErrorOutput() ?: $process->getOutput())
+        );
+    }
+
+
 }

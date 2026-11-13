@@ -29,7 +29,23 @@ class VersionManager
      */
     public function status(): array
     {
-        return Cache::rememberForever(self::CACHE_KEY, fn () => $this->buildStatus());
+        $status = Cache::rememberForever(self::CACHE_KEY, fn () => $this->buildStatus());
+
+        // Local checkout state is deliberately checked on every page load
+        // rather than being hidden in the long-lived remote-version cache.
+        $status['local_changes'] = false;
+        $status['local_changes_error'] = null;
+
+        try {
+            $status['local_changes'] = $this->hasUncommittedChanges();
+        } catch (Throwable $exception) {
+            $status['local_changes_error'] = $exception->getMessage();
+            Log::warning('Unable to check the installed Nina checkout for local changes.', [
+                'exception' => $exception,
+            ]);
+        }
+
+        return $status;
     }
 
     /**
@@ -146,6 +162,79 @@ class VersionManager
     }
 
     /**
+     * Check whether Composer's installed Nina source checkout has local changes.
+     *
+     * Distribution installs do not contain a .git directory and need no
+     * special handling. The safe.directory setting is scoped to this exact
+     * package path and does not change the host application's Git config.
+     */
+    private function hasUncommittedChanges(): bool
+    {
+        $packagePath = base_path('vendor/'.self::PACKAGE);
+
+        if (! File::isDirectory($packagePath)) {
+            return false;
+        }
+
+        if (! File::exists($packagePath.'/.git')) {
+            return false;
+        }
+
+        $packagePath = realpath($packagePath) ?: $packagePath;
+        $process = new Process([
+            'git',
+            '-C',
+            $packagePath,
+            'status',
+            '--porcelain',
+            '--untracked-files=all',
+        ]);
+        $process->setEnv([
+            'GIT_CONFIG_COUNT' => '1',
+            'GIT_CONFIG_KEY_0' => 'safe.directory',
+            'GIT_CONFIG_VALUE_0' => $packagePath,
+        ]);
+        $process->setTimeout(30);
+        $process->run();
+
+        if (! $process->isSuccessful()) {
+            $detail = trim($process->getErrorOutput() ?: $process->getOutput());
+            throw new RuntimeException(
+                'Unable to inspect the installed Nina checkout for local changes.'
+                .($detail !== '' ? ' '.$detail : '')
+            );
+        }
+
+        return trim($process->getOutput()) !== '';
+    }
+
+    /**
+     * Remove only Nina's modified vendor checkout so Composer can install a
+     * clean copy of the selected release. The host application's repository
+     * and all other vendor packages are left untouched.
+     */
+    private function discardLocalPackageChanges(): bool
+    {
+        if (! $this->hasUncommittedChanges()) {
+            return false;
+        }
+
+        $packagePath = base_path('vendor/'.self::PACKAGE);
+
+        if (! File::deleteDirectory($packagePath) || File::exists($packagePath)) {
+            throw new RuntimeException(
+                'Nina has local changes, but its vendor directory could not be removed. Check its ownership and permissions.'
+            );
+        }
+
+        Log::warning('Discarded uncommitted changes in the installed Nina package before upgrading.', [
+            'path' => $packagePath,
+        ]);
+
+        return true;
+    }
+
+    /**
      * Upgrade the Composer dependency to an exact, remotely advertised tag.
      * Composer scripts are deliberately disabled; migrations and the site's
      * compile script are then run explicitly and in a predictable order.
@@ -199,6 +288,11 @@ class VersionManager
         }
 
         try {
+            // Composer's VcsDownloader refuses to update a modified source
+            // checkout. Discard only Nina's own vendor directory; Composer
+            // will populate it from the selected release.
+            $this->discardLocalPackageChanges();
+
             $update = $this->run([
                 $composer,
                 'update',

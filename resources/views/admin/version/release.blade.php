@@ -9,6 +9,19 @@
                     {{ $statusError }}
                 </div>
             @elseif($status)
+                @if(!empty($status['local_changes']))
+                    <div class="alert alert-warning" role="alert">
+                        <strong>Local changes detected in the installed Nina package.</strong>
+                        These changes will be discarded automatically when you upgrade Nina. The rest of the site and its Git checkout will not be changed.
+                    </div>
+                @elseif(!empty($status['local_changes_error']))
+                    <div class="alert alert-warning" role="alert">
+                        <strong>Unable to check for local changes in the installed Nina package.</strong>
+                        {{ $status['local_changes_error'] }}
+                        The updater will check again before starting an upgrade.
+                    </div>
+                @endif
+
                 @if($status['remote_error'])
                     <div class="alert alert-danger" role="alert">
                         <strong>Unable to retrieve available tags:</strong> {{ $status['remote_error'] }}
