@@ -87,3 +87,19 @@ its submit button. Composer is run with `HOME` and `COMPOSER_HOME` set to
 `storage/app/composer`, avoiding failures when the web-server account has no
 Unix home directory. Ensure the host application's `storage` directory is
 writable by that account.
+
+
+## Frontend assets
+
+Nina-driven host applications use the shared `nina-config` build workflow. It
+combines Nina's frontend/admin JavaScript and Sass with the corresponding
+site-owned assets into two Vite entry points:
+
+- `nina-config/.generated/app.js`
+- `nina-config/.generated/admin.js`
+
+The generated files are created by `./compile` before Vite runs and should not
+be edited or committed. The package's default Blade layouts reference these
+entry points; custom host layouts should use the same paths. CSS is imported by
+the generated JavaScript entries, so Laravel's `@vite` directive emits the
+compiled stylesheets as well as the JavaScript.

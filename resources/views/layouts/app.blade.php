@@ -10,7 +10,7 @@
     <title>{{ $title ?? 'Home' }} | {{ config('app.name') }}</title>
 
     <!-- Scripts -->
-    @vite('resources/js/app.js')
+    @vite('nina-config/.generated/app.js')
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">

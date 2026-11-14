@@ -15,7 +15,7 @@
 
     <!-- Scripts -->
 
-    @vite('resources/js/admin.js')
+    @vite('nina-config/.generated/admin.js')
 
     <!-- Styles -->
 

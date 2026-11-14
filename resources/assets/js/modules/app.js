@@ -302,7 +302,7 @@ window.nina = window.nina || {};
                                 );
                             }
                             else {
-                                window.nina.notification.successNoticePopup(response.message);
+                                window.nina.notification.successNoticePopup(response.message, isVersionRelease);
                             }
 
                             if(!modal.data('sub-modal')) {

@@ -448,7 +448,7 @@ class VersionManager
         if ($problems === []) {
             $compile = $this->run(['/bin/bash', base_path('compile')], 1200);
             if (! $compile->isSuccessful()) {
-                $problems[] = 'Asset compilation failed: '.$this->lastOutput($compile);
+                $problems[] = 'The site compile script failed (check its reported stage): '.$this->lastOutput($compile);
             }
         }
 

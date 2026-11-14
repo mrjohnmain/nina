@@ -71,3 +71,10 @@ PHP environment.
 - The runner locates the Laravel application, forwards Artisan arguments and exit status, and runs under the configured service account (`NINA_CLI_USER`, default `_www`). It supports overrides for the project root, HOME and Composer home.
 - Documented installation and use in the package README. No Composer lifecycle hook or automatic privileged command was added.
 - Hardened SSH-key resolution by preferring an explicitly exported `NINA_GIT_SSH_KEY`, clearing PHP's filesystem stat cache before checking it, and reporting whether the file or readability check failed.
+
+
+## Shared Vite asset bundles
+
+- Nina's default frontend and admin layouts now load the generated `nina-config/.generated/app.js` and `nina-config/.generated/admin.js` entries.
+- The shared `nina-config` build combines Nina's app/admin JavaScript and Sass with each host site's matching assets, and Laravel's `@vite` directive emits the associated CSS automatically.
+- `frontend.scss` is now an additive stylesheet; the shared app bundle includes `app.scss` separately, avoiding a duplicate copy of the base Nina styles.

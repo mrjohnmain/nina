@@ -104,6 +104,9 @@ function ninaCorrectPermissions(string $projectRoot, string $sharedGroup, string
     $relativePaths = [
         'composer.json',
         'composer.lock',
+        'package.json',
+        'package-lock.json',
+        'database/migrations',
         'vendor',
         'storage/app/composer',
         'storage/framework',
