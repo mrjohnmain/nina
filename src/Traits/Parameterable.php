@@ -39,11 +39,13 @@ trait Parameterable
      */
     public function getParameter($key)
     {
-        if($parameter = $this->parameters()->where('key', $key)->first())
+        if($parameter = $this->parameters()->where('key', $key)->first()) {
             return $parameter;
+        }
 
-        if($this->exists)
+        if($this->exists) {
             return $this->parameters()->create(['key' => $key]);
+        }
 
         return new Parameter(['key' => $key]);
     }

@@ -202,14 +202,17 @@ class User extends Authenticatable
      */
     public function getTextLevelAttribute() {
         switch($this->level) {
-            case 0:
-                return 'Standard';
             case 1:
                 return 'Author';
             case 2:
                 return 'Admin';
             case 3:
                 return 'Super';
+            case 4:
+                return 'Mega';
+            case 0:
+            default:
+                return 'Standard';
         }
     }
 

@@ -20,8 +20,10 @@ class Parameter
 
             $config_file = base_path() . DIRECTORY_SEPARATOR . 'nina.json';
 
-            if(!is_file($config_file))
+            if(!is_file($config_file)) {
                 return null;
+            }
+
 
             self::$config = json_decode(file_get_contents($config_file));
         }
@@ -34,12 +36,15 @@ class Parameter
         $config = self::load();
 
         if(!empty($config->parameters) && !empty($config->parameters->{$parent->type})) {
+
             return collect($config->parameters->{$parent->type})->mapWithKeys(function($parameter, $key) use ($parent) {
 
-                if(!empty($parameter->input_source))
+                if(!empty($parameter->input_source)) {
                     $parameter->options = call_user_func($parameter->input_source, $parent);
-                else
+                }
+                else {
                     $parameter->options = [];
+                }
 
                 $parameter->value = $parent ? $parent->getParameterValue($key) : '';
 

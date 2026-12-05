@@ -75,7 +75,7 @@ trait Collatoral {
      */
     public function getLiveAttribute()
     {
-        return $this->active && $this->published_at->lte(now());
+        return $this->active && (!$this->published_at || $this->published_at->lte(now()));
     }
 
     /**
@@ -124,5 +124,13 @@ trait Collatoral {
      */
     public function isPost() {
         return $this->type == 'post';
+    }
+
+    /**
+     * Check if faq
+     * @return boolean
+     */
+    public function isFaq() {
+        return $this->type == 'faq';
     }
 }

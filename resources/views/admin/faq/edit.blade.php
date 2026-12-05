@@ -42,6 +42,8 @@
 
         @endif
 
+        @include('nina::common.parameter', ['record' => $faq])
+
         <div class="form-group mt-2 right">
             <div class="form-check form-switch">
                 {!! Form::hidden('active', 0) !!}

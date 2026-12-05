@@ -2,16 +2,6 @@
 
     <div class="widget-element">
 
-        <div class="widget-image-container">
-
-            <h3></h3>
-
-            <div class="widget-image">
-
-            </div>
-
-        </div>
-
         {!! NoCaptcha::renderJs() !!}
 
         {!! Form::open(['route' => ['widget.store', ['qr']], 'method' => 'qr', 'class' => 'form-submit widget-form', 'data-image' => 1]) !!}
@@ -67,8 +57,8 @@
 
             </div>
 
-            @if(config('app.env') != 'local')
-            
+            @if(!app()->isLocal())
+
                 <div class="form-group">
 
                     {!! NoCaptcha::display() !!}
@@ -92,6 +82,16 @@
             </div>
 
         {!! Form::close() !!}
+
+        <div class="widget-image-container">
+
+            <h3></h3>
+
+            <div class="widget-image">
+
+            </div>
+
+        </div>
 
     </div>
 

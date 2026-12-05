@@ -27,11 +27,11 @@ class Qr implements Widget {
      */
     public function process(Request $request) {
 
-        //if(config('app.env') != 'local') {
+        if(!app()->isLocal()) {
             if(!request()->validate(['g-recaptcha-response' => 'required|captcha'])) {
                 return false;
             }
-        //}
+        }
 
         $qr = new QrService();
 

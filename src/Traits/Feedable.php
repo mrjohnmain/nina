@@ -30,6 +30,14 @@ trait Feedable {
                     ->summary($this->abstract ?: $this->content)
                     ->updated($this->published_at ?: $this->updated_at)
                     ->link($this->category_url ?: $this->url)
-                    ->author($this->user ? $this->user->name : config('app.name'));
+                    ->authorName($this->user?->name ?? config('app.name'));
+    }
+
+    /*
+     * Get feed items
+     * @return \Collection
+     */
+    public static function feedItems() {
+        return self::live()->get();
     }
 }

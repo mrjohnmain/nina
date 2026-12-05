@@ -21,7 +21,9 @@ class ImageController extends Controller
     }
 
     public function thumbnail(Request $request, $parent_id, $image_id) {
+
         if($image = $this->getImage($image_id)) {
+
             if(!$this->checkParent($parent_id, $image))
                 abort(403);
 

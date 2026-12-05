@@ -8,3 +8,4 @@
 
 @include('nina::common.modal')
 @include('nina::common.login')
+@include('cookie-consent::index')
