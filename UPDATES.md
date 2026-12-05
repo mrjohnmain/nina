@@ -75,6 +75,6 @@ PHP environment.
 
 ## Shared Vite asset bundles
 
-- Nina's default frontend and admin layouts now load the generated `nina-config/.generated/app.js` and `nina-config/.generated/admin.js` entries.
+- Nina's default frontend and admin layouts now load the generated `resources/js/app.js` and `resources/js/nina-admin.js` entries.
 - The shared `nina-config` build combines Nina's app/admin JavaScript and Sass with each host site's matching assets, and Laravel's `@vite` directive emits the associated CSS automatically.
 - `frontend.scss` is now an additive stylesheet; the shared app bundle includes `app.scss` separately, avoiding a duplicate copy of the base Nina styles.
