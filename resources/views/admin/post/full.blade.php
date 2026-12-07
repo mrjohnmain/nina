@@ -72,18 +72,18 @@
     <div class="form-group text-center">
         {!! Form::hidden('active', 0) !!}
         <div class="form-check form-switch">
-{!! Form::checkbox('active', 1, $post->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
-<label class="form-check-label ms-2">Active</label>
-</div>
+            {!! Form::checkbox('active', 1, $post->active, ['class' => 'form-check-input', 'title' => 'Active', 'autocomplete' => 'off', 'role' => 'switch', 'aria-label' => 'Active']) !!}
+            <label class="form-check-label ms-2">Active</label>
+        </div>
     </div>
 
     <div class="form-group text-center">
         {!! Form::hidden('registered', 0) !!}
 
         <div class="form-check form-switch">
-{!! Form::checkbox('registered', 1, $post->registered, ['class' => 'form-check-input featured toggle-switch', 'role' => 'switch', 'aria-label' => 'Registered']) !!}
-<label class="form-check-label ms-2">Registered</label>
-</div>
+            {!! Form::checkbox('registered', 1, $post->registered, ['class' => 'form-check-input featured toggle-switch', 'role' => 'switch', 'aria-label' => 'Registered']) !!}
+            <label class="form-check-label ms-2">Registered</label>
+        </div>
     </div>
 
 @endsection
