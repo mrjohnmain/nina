@@ -63,7 +63,7 @@ window.nina = window.nina || {};
             });
 
             $(document).ajaxError(function(event, jqxhr, settings, exception) {
-                if(jqxhr.status == 401) {
+                if(jqxhr.status == 401 && $('#ajax-login').length > 0) {
                     bootstrap.Modal.getOrCreateInstance(document.querySelector('#ajax-login')).show();
                 }
                 else if(jqxhr.status == 403) {
