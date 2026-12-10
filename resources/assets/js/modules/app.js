@@ -261,6 +261,44 @@ window.nina = window.nina || {};
             /*
              * Handles ajax form submission
              */
+            function watchVersionUpgrade() {
+                var container = $('.version-upgrade-status');
+
+                if (!container.length) {
+                    return;
+                }
+
+                function poll() {
+                    fetch(container.data('url'), { headers: { Accept: 'application/json' } })
+                        .then(function(response) {
+                            // The status page is unavailable while the site is in maintenance mode
+                            return response.ok ? response.json() : null;
+                        })
+                        .then(function(state) {
+                            if (state && state.status && state.status !== 'queued' && state.status !== 'running') {
+                                window.location.reload();
+                                return;
+                            }
+
+                            if (state && state.step) {
+                                $('.version-release-step').text(state.step);
+                            }
+
+                            setTimeout(poll, 3000);
+                        })
+                        .catch(function() {
+                            setTimeout(poll, 3000);
+                        });
+                }
+
+                $('.version-release-progress').removeClass('d-none');
+                poll();
+            }
+
+            if (['queued', 'running'].indexOf($('.version-upgrade-status').data('status')) !== -1) {
+                watchVersionUpgrade();
+            }
+
             $('body').on('submit', '.ajax-form', function() {
                 var form = $(this);
                 var modal = form.parents('.modal');
@@ -269,16 +307,12 @@ window.nina = window.nina || {};
                 var originalButtonHtml = submitButton.html();
 
                 if (isVersionRelease) {
-                    if (submitButton.prop('disabled')) {
+                    if (submitButton.prop('disabled') || !window.confirm(submitButton.data('confirm'))) {
                         return false;
                     }
 
                     submitButton.prop('disabled', true)
                         .html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Upgrading Nina...');
-                    form.find('.version-release-progress').removeClass('d-none');
-                    window.nina.notification.waitingNoticePopup(
-                        'Nina is being upgraded. This may take several minutes; please keep this page open.'
-                    );
                 }
 
                 function restoreVersionReleaseButton() {
@@ -295,11 +329,7 @@ window.nina = window.nina || {};
                     success: function(response, text_response, xhr) {
                         if(xhr.status == 200 || response.success) {
                             if (isVersionRelease) {
-                                restoreVersionReleaseButton();
-                                window.nina.notification.successNoticePopup(
-                                    response.message + ' Refresh this page to load the updated admin assets.',
-                                    true
-                                );
+                                watchVersionUpgrade();
                             }
                             else {
                                 window.nina.notification.successNoticePopup(response.message, isVersionRelease);

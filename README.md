@@ -82,11 +82,49 @@ SSH key and write to the host application's `storage` directory. It can also
 be scheduled from the host application's scheduler, for example once daily;
 when scheduled, run it as an account that can repair the shared permissions; if it runs as the service account, it attempts the repair directly or via `sudo` when available.
 
-During a web-triggered upgrade, the release form displays progress and disables
-its submit button. Composer is run with `HOME` and `COMPOSER_HOME` set to
-`storage/app/composer`, avoiding failures when the web-server account has no
-Unix home directory. Ensure the host application's `storage` directory is
-writable by that account.
+### How an upgrade runs
+
+The release page only records a request. The work is done by a job,
+`php artisan nina:upgrade`, so that it can outlast any web request. The job:
+
+1. takes a lock, so only one upgrade can ever run at a time
+2. refuses a symlinked development checkout
+3. backs up the installed package and Composer files
+4. enters maintenance mode, and installs the release with Composer
+5. publishes then runs migrations, then compiles the site's assets
+6. leaves maintenance mode, whether or not everything succeeded
+
+If Composer fails, the previous version is restored automatically. If the job is
+killed part way, the release page reports it, and this restores the previous
+version:
+
+```bash
+php artisan nina:upgrade --recover
+```
+
+The page follows progress while the site shows its maintenance page, and it is
+safe to close. `php artisan nina:upgrade 1.2.3` upgrades directly from a shell.
+
+### Who runs the job
+
+`NINA_UPGRADE_RUNNER` sets who runs it, and has two values:
+
+- `detached` (the default) starts the job from the web request, under the web
+  server's account. It needs no set-up, but that account must be able to write to
+  `vendor` and read the deploy key, which turns any file-write bug into running
+  code.
+- `scheduled` leaves the job to the deployment account's crontab. **This is the
+  recommended setting**, because the web server's account then needs neither:
+
+```cron
+* * * * * cd /path/to/site && php artisan nina:upgrade --pending >> /dev/null 2>&1
+```
+
+A request nobody picks up within an hour expires, and the page says so.
+
+Composer runs with `HOME` and `COMPOSER_HOME` set to `storage/app/composer`,
+avoiding failures when the account has no Unix home directory. Ensure the host
+application's `storage` directory is writable by that account.
 
 
 ## Frontend assets

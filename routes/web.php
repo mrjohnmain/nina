@@ -624,7 +624,9 @@ Route::group(['middleware' => ['web']], function() {
 
                 Route::get('version/release', 'Admin\VersionController@release')->name('version.release');
 
-                Route::post('version/release', 'Admin\VersionController@doRelease')->name('version.do-release');
+                Route::post('version/release', 'Admin\VersionController@doRelease')->name('version.do-release')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':5,1,nina-upgrade');
+
+                Route::get('version/status', 'Admin\VersionController@upgradeStatus')->name('version.status');
 
             });
 

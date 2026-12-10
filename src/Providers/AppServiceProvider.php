@@ -56,6 +56,7 @@ class AppServiceProvider extends ServiceProvider
                 \MrJohnMain\Nina\Console\Commands\GenerateSitemap::class,
                 \MrJohnMain\Nina\Console\Commands\Cache::class,
                 \MrJohnMain\Nina\Console\Commands\CacheNinaVersion::class,
+                \MrJohnMain\Nina\Console\Commands\Upgrade::class,
                 \MrJohnMain\Nina\Console\Commands\YouTube::class,
             ]);
         }

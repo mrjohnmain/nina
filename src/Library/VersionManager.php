@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
-use Symfony\Component\Process\ExecutableFinder;
+use Symfony\Component\Process\PhpExecutableFinder;
 use Symfony\Component\Process\Process;
 use Throwable;
 
@@ -24,12 +24,28 @@ class VersionManager
      */
     private const CACHE_KEY = 'nina.version-manager.status';
 
+    private const FAILED_LOOKUP_CACHE_SECONDS = 300;
+
+    public const RUNNER_DETACHED = 'detached';
+    public const RUNNER_SCHEDULED = 'scheduled';
+
     /**
      * Return the cached version information, building it once if necessary.
      */
     public function status(): array
     {
-        $status = Cache::rememberForever(self::CACHE_KEY, fn () => $this->buildStatus());
+        $status = Cache::get(self::CACHE_KEY);
+
+        if (! is_array($status)) {
+            $status = $this->buildStatus();
+
+            // A failed lookup is often temporary, so it should not stick until someone refreshes it
+            if (empty($status['remote_error'])) {
+                Cache::forever(self::CACHE_KEY, $status);
+            } else {
+                Cache::put(self::CACHE_KEY, $status, self::FAILED_LOOKUP_CACHE_SECONDS);
+            }
+        }
 
         // Local checkout state is deliberately checked on every page load
         // rather than being hidden in the long-lived remote-version cache.
@@ -232,6 +248,11 @@ class VersionManager
 
         foreach ($commands as $command) {
             $process = new Process($command);
+            $process->setEnv([
+                'GIT_CONFIG_COUNT' => '1',
+                'GIT_CONFIG_KEY_0' => 'safe.directory',
+                'GIT_CONFIG_VALUE_0' => $packagePath,
+            ]);
             $process->setTimeout(120);
             $process->run();
 
@@ -319,21 +340,66 @@ class VersionManager
     }
 
     /**
-     * Upgrade the Composer dependency to an exact, remotely advertised tag.
-     * Composer scripts are deliberately disabled; migrations and the site's
-     * compile script are then run explicitly and in a predictable order.
+     * Ask for an upgrade. The work happens in the nina:upgrade job, because it can
+     * outlast any web request, and a request killed part way would leave the site broken.
      */
-    public function upgrade(string $tag): string
+    public function requestUpgrade(string $tag, ?int $requestedBy = null): void
     {
-        // Keep files created during this web request group-writable. Restore
-        // the PHP worker's original umask when the request shuts down.
-        $previousUmask = umask(0002);
-        register_shutdown_function(static function () use ($previousUmask): void {
-            umask($previousUmask);
-        });
+        $state = new UpgradeState();
 
-        $status = $this->status();
-        $selected = collect($status['tags'])->firstWhere('name', $tag);
+        if ($state->isBusy()) {
+            throw new RuntimeException('An upgrade is already queued or running, or needs recovering first.');
+        }
+
+        $this->selectTag($tag);
+        $this->assertPackageCanBeReplaced();
+
+        $state->update([
+            'status' => UpgradeState::QUEUED,
+            'tag' => $tag,
+            'step' => null,
+            'message' => null,
+            'requested_by' => $requestedBy,
+            'requested_at' => time(),
+        ]);
+
+        if ($this->runner() === self::RUNNER_DETACHED) {
+            $this->launchJob($state->directory().'/job.log');
+        }
+    }
+
+    public function runner(): string
+    {
+        return config('nina.upgrade.runner', env('NINA_UPGRADE_RUNNER', self::RUNNER_DETACHED));
+    }
+
+    /**
+     * Start the job so that it carries on after this request finishes. No value
+     * from the request reaches this command, which reads the tag from the state file.
+     */
+    protected function launchJob(string $logPath): void
+    {
+        $command = sprintf(
+            'nohup %s artisan nina:upgrade --pending >> %s 2>&1 &',
+            escapeshellarg($this->phpBinary()),
+            escapeshellarg($logPath)
+        );
+
+        $process = Process::fromShellCommandline($command, base_path());
+        $process->setTimeout(10);
+        $process->run();
+
+        if (! $process->isSuccessful()) {
+            throw new RuntimeException('The upgrade job could not be started: '.$this->lastOutput($process));
+        }
+    }
+
+    /**
+     * @return array{name:string, composer_compatible:bool}
+     */
+    private function selectTag(string $tag): array
+    {
+        $selected = collect($this->status()['tags'])->firstWhere('name', $tag);
 
         if (! $selected) {
             throw new RuntimeException('That tag is no longer available in the Nina repository. Refresh the page and try again.');
@@ -343,20 +409,179 @@ class VersionManager
             throw new RuntimeException('The selected tag is not a Composer-compatible semantic version.');
         }
 
-        $composerJsonPath = base_path('composer.json');
-        $composerLockPath = base_path('composer.lock');
+        return $selected;
+    }
 
-        if (! File::exists($composerJsonPath) || ! File::exists($composerLockPath)) {
-            throw new RuntimeException('The application Composer files could not be found.');
+    /**
+     * A symlink means a development checkout, which cleaning or replacing would destroy.
+     */
+    private function assertPackageCanBeReplaced(): void
+    {
+        if (is_link(base_path('vendor/'.self::PACKAGE))) {
+            throw new RuntimeException('Nina is installed here as a symlink to a development checkout, so it cannot be upgraded from this site.');
+        }
+    }
+
+    /**
+     * Upgrade the Composer dependency to an exact, remotely advertised tag.
+     * Composer scripts are deliberately disabled; migrations and the site's
+     * compile script are then run explicitly and in a predictable order.
+     *
+     * @param  (callable(string): void)|null  $onStep  Told about each step as it starts
+     */
+    public function upgrade(string $tag, ?callable $onStep = null): string
+    {
+        $step = $onStep ?? static function (string $description): void {};
+
+        $previousUmask = umask(0002);
+
+        try {
+            $this->selectTag($tag);
+            $this->assertPackageCanBeReplaced();
+
+            $composerJsonPath = base_path('composer.json');
+            $composerLockPath = base_path('composer.lock');
+
+            if (! File::exists($composerJsonPath) || ! File::exists($composerLockPath)) {
+                throw new RuntimeException('The application Composer files could not be found.');
+            }
+
+            $composer = $this->composerBinary();
+            $encodedJson = $this->composerJsonRequiring($tag, File::get($composerJsonPath));
+
+            $step('Backing up the current version');
+            $packageBackup = $this->backupInstalledPackage();
+            $this->saveRecoveryFiles($packageBackup);
+
+            // From here a killed job can be undone by nina:upgrade --recover
+            $step('Entering maintenance mode');
+            $this->run([$this->phpBinary(), 'artisan', 'down', '--retry=60'], 60);
+
+            try {
+                return $this->installAndFinish($tag, $composer, $encodedJson, $packageBackup, $step);
+            } finally {
+                $step('Leaving maintenance mode');
+                $this->run([$this->phpBinary(), 'artisan', 'up'], 60);
+            }
+        } finally {
+            umask($previousUmask);
+        }
+    }
+
+    /**
+     * @param  callable(string): void  $step
+     */
+    private function installAndFinish(string $tag, string $composer, string $encodedJson, string $packageBackup, callable $step): string
+    {
+        $originalJson = $this->recoveryFile('composer.json');
+        $originalLock = $this->recoveryFile('composer.lock');
+
+        try {
+            $step('Installing Nina '.$tag);
+            $this->writeComposerJson($encodedJson);
+            $this->discardLocalPackageChanges();
+
+            $update = $this->run([
+                $composer,
+                'update',
+                self::PACKAGE,
+                '--with-dependencies',
+                '--no-interaction',
+                '--no-progress',
+                '--prefer-dist',
+                '--no-scripts',
+            ], 900, true);
+        } catch (Throwable $exception) {
+            $step('Restoring the previous version');
+            $rollbackDetail = $this->restorePreviousComposerState($composer, $originalJson, $originalLock);
+            $packageRestoreDetail = $this->restoreInstalledPackageBackup($packageBackup);
+            $this->discardRecoveryFiles();
+
+            throw new RuntimeException(
+                'Composer could not complete the Nina update: '.$exception->getMessage().' '.$rollbackDetail.' '.$packageRestoreDetail,
+                previous: $exception
+            );
         }
 
-        $originalJson = File::get($composerJsonPath);
-        $originalLock = File::get($composerLockPath);
-        $composer = trim((string) env('COMPOSER_BINARY', 'composer'));
-        if ($composer === '') {
-            $composer = 'composer';
+        if (! $update->isSuccessful()) {
+            $step('Restoring the previous version');
+            $detail = $this->lastOutput($update);
+            $detail .= ' '.$this->restorePreviousComposerState($composer, $originalJson, $originalLock);
+            $detail .= ' '.$this->restoreInstalledPackageBackup($packageBackup);
+            $this->discardRecoveryFiles();
+
+            throw new RuntimeException('Composer could not install Nina '.$tag.'. '.$detail);
         }
 
+        // Composer installed the new package successfully; the recovery copy
+        // is no longer needed. Follow-up failures must leave this new package
+        // installed rather than rolling it back or removing it.
+        if (File::isDirectory($packageBackup)) {
+            File::deleteDirectory($packageBackup);
+        }
+
+        $this->discardRecoveryFiles();
+
+        // New migrations must be published before they can run, so that the new
+        // code never runs against the old schema. Later steps need earlier ones.
+        $followUps = [
+            'Clearing Laravel caches' => [[$this->phpBinary(), 'artisan', 'optimize:clear'], 120],
+            'Refreshing package discovery' => [[$this->phpBinary(), 'artisan', 'package:discover', '--ansi'], 120],
+            'Publishing migrations' => [[$this->phpBinary(), 'artisan', 'vendor:publish', '--provider=MrJohnMain\\Nina\\Providers\\AppServiceProvider', '--force', '--tag=migrations'], 120],
+            'Running database migrations' => [[$this->phpBinary(), 'artisan', 'migrate', '--force'], 600],
+            'Compiling site assets' => [['/bin/bash', base_path('compile')], 1200],
+        ];
+
+        foreach ($followUps as $description => [$command, $timeout]) {
+            $step($description);
+            $process = $this->run($command, $timeout);
+
+            if (! $process->isSuccessful()) {
+                throw new RuntimeException(
+                    'Nina '.$tag.' was installed, but follow-up tasks need attention. '.$description.' failed: '.$this->lastOutput($process)
+                );
+            }
+        }
+
+        // The Composer lockfile has changed; refresh the page data before
+        // returning so the next visit reflects the newly installed release.
+        $this->refreshStatus();
+
+        return 'Nina has been upgraded to '.$tag.'. Database migrations and asset compilation completed successfully.';
+    }
+
+    /**
+     * Undo an upgrade that was killed part way, using what it saved before starting.
+     */
+    public function recover(): string
+    {
+        $recoveryPackage = $this->recoveryPath('package-backup');
+
+        if (! is_file($recoveryPackage)) {
+            $this->run([$this->phpBinary(), 'artisan', 'up'], 60);
+
+            return 'There was nothing to undo. Maintenance mode has been ended.';
+        }
+
+        $detail = $this->restorePreviousComposerState(
+            $this->composerBinary(),
+            $this->recoveryFile('composer.json'),
+            $this->recoveryFile('composer.lock')
+        );
+        $detail .= ' '.$this->restoreInstalledPackageBackup(trim((string) file_get_contents($recoveryPackage)));
+        $this->discardRecoveryFiles();
+        $this->run([$this->phpBinary(), 'artisan', 'up'], 60);
+
+        return trim('The previous version of Nina has been restored. '.$detail);
+    }
+
+    private function composerBinary(): string
+    {
+        return trim((string) config('nina.upgrade.composer-binary', env('COMPOSER_BINARY', 'composer'))) ?: 'composer';
+    }
+
+    private function composerJsonRequiring(string $tag, string $originalJson): string
+    {
         $composerData = json_decode($originalJson, true, 512, JSON_THROW_ON_ERROR);
         $requireSection = isset($composerData['require'][self::PACKAGE]) ? 'require' : null;
 
@@ -370,101 +595,47 @@ class VersionManager
 
         // Composer normalises a leading v on release tags (v1.2.3 -> 1.2.3).
         $composerData[$requireSection][self::PACKAGE] = $this->normaliseTag($tag);
-        $encodedJson = json_encode($composerData, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n";
+
+        return json_encode($composerData, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n";
+    }
+
+    private function writeComposerJson(string $encodedJson): void
+    {
+        $composerJsonPath = base_path('composer.json');
         $temporaryJson = $composerJsonPath.'.nina-update.tmp';
 
         if (File::put($temporaryJson, $encodedJson) === false
             || ! @chmod($temporaryJson, 0664)
             || ! @rename($temporaryJson, $composerJsonPath)) {
             @unlink($temporaryJson);
-            throw new RuntimeException("Unable to update composer.json. Check that the web-server account and deployment account share write access to the application files.");
+            throw new RuntimeException('Unable to update composer.json. Check that the web-server account and deployment account share write access to the application files.');
         }
-
-        $packageBackup = null;
-
-        try {
-            // Discard local edits only inside Nina's checkout, then keep a
-            // separate recovery copy before Composer is allowed to replace it.
-            $this->discardLocalPackageChanges();
-            $packageBackup = $this->backupInstalledPackage();
-
-            $update = $this->run([
-                $composer,
-                'update',
-                self::PACKAGE,
-                '--with-dependencies',
-                '--no-interaction',
-                '--no-progress',
-                '--prefer-dist',
-                '--no-scripts',
-            ], 900, true);
-        } catch (Throwable $exception) {
-            $rollbackDetail = $this->restorePreviousComposerState($composer, $originalJson, $originalLock);
-            $packageRestoreDetail = $this->restoreInstalledPackageBackup($packageBackup);
-            throw new RuntimeException(
-                'Composer could not complete the Nina update: '.$exception->getMessage().' '.$rollbackDetail.' '.$packageRestoreDetail,
-                previous: $exception
-            );
-        }
-
-        if (! $update->isSuccessful()) {
-            $detail = $this->lastOutput($update);
-            $detail .= ' '.$this->restorePreviousComposerState($composer, $originalJson, $originalLock);
-            $detail .= ' '.$this->restoreInstalledPackageBackup($packageBackup);
-
-            throw new RuntimeException('Composer could not install Nina '.$tag.'. '.$detail);
-        }
-
-        // Composer installed the new package successfully; the recovery copy
-        // is no longer needed. Follow-up failures must leave this new package
-        // installed rather than rolling it back or removing it.
-        if ($packageBackup && File::isDirectory($packageBackup)) {
-            File::deleteDirectory($packageBackup);
-        }
-
-        // Run follow-up tasks in order. Do not launch later tasks when an
-        // earlier prerequisite failed.
-        $problems = [];
-
-        $clear = $this->run([$this->phpBinary(), 'artisan', 'optimize:clear'], 120);
-        if (! $clear->isSuccessful()) {
-            $problems[] = 'Clearing Laravel caches failed: '.$this->lastOutput($clear);
-        }
-
-        if ($problems === []) {
-            $discovery = $this->run([$this->phpBinary(), 'artisan', 'package:discover', '--ansi'], 120);
-            if (! $discovery->isSuccessful()) {
-                $problems[] = 'Laravel package discovery failed: '.$this->lastOutput($discovery);
-            }
-        }
-
-        if ($problems === []) {
-            $migration = $this->run([$this->phpBinary(), 'artisan', 'migrate', '--force'], 600);
-            if (! $migration->isSuccessful()) {
-                $problems[] = 'Database migrations failed: '.$this->lastOutput($migration);
-            }
-        }
-
-        if ($problems === []) {
-            $compile = $this->run(['/bin/bash', base_path('compile')], 1200);
-            if (! $compile->isSuccessful()) {
-                $problems[] = 'The site compile script failed (check its reported stage): '.$this->lastOutput($compile);
-            }
-        }
-
-        if ($problems !== []) {
-            throw new RuntimeException(
-                'Nina '.$tag.' was installed, but follow-up tasks need attention. '.implode(' ', $problems)
-            );
-        }
-
-        // The Composer lockfile has changed; refresh the page data before
-        // returning so the next visit reflects the newly installed release.
-        $this->refreshStatus();
-
-        return 'Nina has been upgraded to '.$tag.'. Database migrations and asset compilation completed successfully.';
     }
 
+    /**
+     * Keep what recovery needs on disk, since a killed job loses anything in memory.
+     */
+    private function saveRecoveryFiles(string $packageBackup): void
+    {
+        File::put($this->recoveryPath('composer.json'), File::get(base_path('composer.json')));
+        File::put($this->recoveryPath('composer.lock'), File::get(base_path('composer.lock')));
+        File::put($this->recoveryPath('package-backup'), $packageBackup);
+    }
+
+    private function recoveryPath(string $name): string
+    {
+        return (new UpgradeState())->directory().'/recovery-'.$name;
+    }
+
+    private function recoveryFile(string $name): string
+    {
+        return File::get($this->recoveryPath($name));
+    }
+
+    private function discardRecoveryFiles(): void
+    {
+        File::delete([$this->recoveryPath('composer.json'), $this->recoveryPath('composer.lock'), $this->recoveryPath('package-backup')]);
+    }
 
     /** Restore the original Composer files and reinstall the previous lockfile. */
     private function restorePreviousComposerState(string $composer, string $composerJson, string $composerLock): string
@@ -557,16 +728,11 @@ class VersionManager
      */
     private function phpBinary(): string
     {
-        $binary = defined('PHP_BINARY') ? trim((string) PHP_BINARY) : '';
-
-        if ($binary !== '' && is_file($binary) && is_executable($binary)) {
-            return $binary;
-        }
-
-        return (new ExecutableFinder())->find('php') ?: 'php';
+        // Unlike PHP_BINARY, this avoids php-fpm, which cannot run Artisan
+        return (new PhpExecutableFinder())->find(false) ?: 'php';
     }
 
-    private function run(array $command, int $timeout, bool $composer = false): Process
+    protected function run(array $command, int $timeout, bool $composer = false): Process
     {
         // The web-server account may not have a Unix home directory. Composer
         // requires HOME/COMPOSER_HOME even when running non-interactively.

@@ -5,6 +5,7 @@ namespace MrJohnMain\Nina\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use MrJohnMain\Nina\Http\Requests\Version\Release;
+use MrJohnMain\Nina\Library\UpgradeState;
 use MrJohnMain\Nina\Library\VersionManager;
 use Throwable;
 
@@ -28,26 +29,32 @@ class VersionController extends Controller
         return view('nina::admin.version.release')
             ->with('title', 'Nina Version Manager')
             ->with('status', $status)
-            ->with('statusError', $statusError);
+            ->with('statusError', $statusError)
+            ->with('upgrade', (new UpgradeState())->current())
+            ->with('runner', $versions->runner());
     }
 
     /**
-     * Upgrade the Nina Composer dependency to a selected release tag.
+     * Ask for the Nina Composer dependency to be upgraded to a selected release tag.
      */
     public function doRelease(Release $request, VersionManager $versions)
     {
-        if (function_exists('set_time_limit')) {
-            @set_time_limit(0);
-        }
-
         try {
-            $message = $versions->upgrade($request->validated()['tag']);
+            $versions->requestUpgrade($request->validated()['tag'], $request->user()->id);
 
-            return $this->sendSuccess($message);
+            return $this->sendSuccess('The upgrade has been queued.');
         } catch (Throwable $exception) {
-            Log::error('Nina version upgrade failed.', ['exception' => $exception]);
+            Log::error('Nina version upgrade could not be queued.', ['exception' => $exception]);
 
             return $this->sendFailure($exception->getMessage(), 500);
         }
+    }
+
+    /**
+     * How the requested upgrade is getting on.
+     */
+    public function upgradeStatus(UpgradeState $state)
+    {
+        return response()->json($state->current() ?? ['status' => null]);
     }
 }

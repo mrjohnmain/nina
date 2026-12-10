@@ -25,7 +25,7 @@ class Git
         $key = getenv('NINA_GIT_SSH_KEY');
         $key = $key !== false && trim($key) !== ''
             ? trim($key)
-            : (string) env('NINA_GIT_SSH_KEY', '/etc/ssh/nina_bitbucket');
+            : (string) config('nina.upgrade.ssh-key', env('NINA_GIT_SSH_KEY', '/etc/ssh/nina_bitbucket'));
 
         // PHP caches filesystem metadata. Clear it before checking a key that
         // may have been created or had its permissions changed since an

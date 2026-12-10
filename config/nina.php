@@ -13,6 +13,15 @@ return [
         'email-verification' => false,
     ],
 
+    'upgrade' => [
+        // detached: the web account starts the job, and needs write access to vendor
+        // scheduled: run "artisan nina:upgrade --pending" every minute from the deployment
+        // account's crontab, so that the web account needs neither that access nor the SSH key
+        'runner' => env('NINA_UPGRADE_RUNNER', 'detached'),
+        'composer-binary' => env('COMPOSER_BINARY', 'composer'),
+        'ssh-key' => env('NINA_GIT_SSH_KEY', '/etc/ssh/nina_bitbucket'),
+    ],
+
     'content' => [
         // Removes scripts and event handlers from rich text when it is saved
         'sanitise' => true,

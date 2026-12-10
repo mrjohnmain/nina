@@ -9,6 +9,24 @@
                     {{ $statusError }}
                 </div>
             @elseif($status)
+                <div class="version-upgrade-status" data-url="{{ route('admin.version.status') }}" data-status="{{ $upgrade['status'] ?? '' }}" aria-live="polite">
+                    @if(($upgrade['status'] ?? null) === \MrJohnMain\Nina\Library\UpgradeState::SUCCEEDED)
+                        <div class="alert alert-success" role="alert">{{ $upgrade['message'] }}</div>
+                    @elseif(($upgrade['status'] ?? null) === \MrJohnMain\Nina\Library\UpgradeState::FAILED)
+                        <div class="alert alert-danger" role="alert"><strong>The last upgrade did not finish.</strong> {{ $upgrade['message'] }}</div>
+                    @elseif(($upgrade['status'] ?? null) === \MrJohnMain\Nina\Library\UpgradeState::EXPIRED)
+                        <div class="alert alert-warning" role="alert">The upgrade to {{ $upgrade['tag'] }} was never picked up. Check that the scheduled job is running under the deployment account.</div>
+                    @elseif(($upgrade['status'] ?? null) === \MrJohnMain\Nina\Library\UpgradeState::INTERRUPTED)
+                        <div class="alert alert-danger" role="alert"><strong>The upgrade to {{ $upgrade['tag'] }} was interrupted.</strong> Run <code>php artisan nina:upgrade --recover</code> on the server to restore the previous version.</div>
+                    @endif
+                </div>
+
+                @if($runner === \MrJohnMain\Nina\Library\VersionManager::RUNNER_DETACHED)
+                    <div class="alert alert-info" role="alert">
+                        Upgrades run under the web server's account, which needs write access to <code>vendor</code>. For better security, set <code>NINA_UPGRADE_RUNNER=scheduled</code> and run the job from the deployment account's crontab.
+                    </div>
+                @endif
+
                 @if(!empty($status['local_changes']))
                     <div class="alert alert-warning" role="alert">
                         <strong>Local changes detected in the installed Nina package.</strong>
@@ -83,7 +101,8 @@
                         <div class="card-body">
                             <div class="alert alert-info version-release-progress d-none" role="status" aria-live="polite">
                                 <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
-                                Nina is being upgraded. This may take several minutes; please keep this page open.
+                                Nina is being upgraded. This may take several minutes, and the site will show a maintenance page until it finishes. You can safely leave this page.
+                                <div class="small mt-1 version-release-step"></div>
                             </div>
                             <p class="mb-3">
                                 Select a tagged release. The site's Composer requirement and lockfile will be updated,
@@ -104,7 +123,7 @@
                             </div>
                         </div>
                         <div class="card-footer d-flex justify-content-end">
-                            <button type="submit" class="btn btn-primary" onclick="return window.confirm('This will update the Nina package, run database migrations and rebuild the site assets. Continue?')" {{ empty($status['tags']) || $status['remote_error'] ? 'disabled' : '' }}>
+                            <button type="submit" class="btn btn-primary" data-confirm="This will put the site into maintenance mode, update the Nina package, run database migrations and rebuild the site assets. Continue?" {{ empty($status['tags']) || $status['remote_error'] || in_array($upgrade['status'] ?? null, [\MrJohnMain\Nina\Library\UpgradeState::QUEUED, \MrJohnMain\Nina\Library\UpgradeState::RUNNING, \MrJohnMain\Nina\Library\UpgradeState::INTERRUPTED]) ? 'disabled' : '' }}>
                                 Upgrade Nina
                             </button>
                         </div>
