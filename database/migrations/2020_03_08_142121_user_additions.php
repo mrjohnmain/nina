@@ -13,11 +13,21 @@ class UserAdditions extends Migration
      */
     public function up()
     {
+        // A site can have added these itself, and this must not stop later migrations
         Schema::table('users', function (Blueprint $table) {
-            $table->boolean('author')->default(false)->after('remember_token');
-            $table->boolean('admin')->default(false)->after('author');
-            $table->boolean('active')->default(false)->after('admin');
-            $table->softDeletes();
+            // These were later replaced by the level column, so a site with that needs neither
+            if(!Schema::hasColumn('users', 'level')) {
+                $table->boolean('author')->default(false)->after('remember_token');
+                $table->boolean('admin')->default(false)->after('author');
+            }
+
+            if(!Schema::hasColumn('users', 'active')) {
+                $table->boolean('active')->default(false)->after('remember_token');
+            }
+
+            if(!Schema::hasColumn('users', 'deleted_at')) {
+                $table->softDeletes();
+            }
         });
     }
 

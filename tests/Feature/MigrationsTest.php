@@ -2,13 +2,32 @@
 
 namespace MrJohnMain\Nina\Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Facades\Schema;
 use MrJohnMain\Nina\Tests\FeatureTestCase;
 
 class MigrationsTest extends FeatureTestCase
 {
+    /**
+     * Schema changes commit on MySQL, so a test transaction cannot undo these tests,
+     * and each one rebuilds the database for itself and for whichever test follows.
+     */
+    protected function connectionsToTransact(): array
+    {
+        return [];
+    }
+
+    protected function tearDown(): void
+    {
+        RefreshDatabaseState::$migrated = false;
+
+        parent::tearDown();
+    }
+
     protected function setUp(): void
     {
+        RefreshDatabaseState::$migrated = false;
+
         parent::setUp();
 
         if (config('database.default') !== 'mysql') {
@@ -25,7 +44,7 @@ class MigrationsTest extends FeatureTestCase
     {
         $this->artisan('migrate:rollback', ['--step' => 1000])->run();
 
-        $tables = collect(Schema::getTables())->pluck('name')->reject(fn ($table) => in_array($table, ['migrations', 'sqlite_sequence']))->values()->all();
+        $tables = collect(Schema::getTables(\Illuminate\Support\Facades\DB::getDatabaseName()))->pluck('name')->reject(fn ($table) => in_array($table, ['migrations', 'sqlite_sequence']))->values()->all();
 
         $this->assertSame([], $tables);
     }

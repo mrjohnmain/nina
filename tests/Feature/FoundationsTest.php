@@ -213,7 +213,7 @@ class FoundationsTest extends FeatureTestCase
     {
         $undecided = [];
 
-        foreach (Schema::getTables() as $table) {
+        foreach (Schema::getTables(config('database.default') === 'mysql' ? DB::getDatabaseName() : null) as $table) {
             $name = $table['name'];
 
             foreach (['user_id', 'email', 'sender_id'] as $column) {
@@ -257,7 +257,9 @@ class FoundationsTest extends FeatureTestCase
         DB::table('host_records')->insert(['user_id' => $user->id]);
 
         Erasure::forUser($user);
+        $remaining = DB::table('host_records')->count();
+        Schema::drop('host_records');
 
-        $this->assertSame(0, DB::table('host_records')->count());
+        $this->assertSame(0, $remaining);
     }
 }
