@@ -12,6 +12,8 @@ use MrJohnMain\Nina\Observers\CategoryObserver;
 #[ObservedBy([CategoryObserver::class])]
 class Category extends Base
 {
+    protected const RECORD_TYPES = ['product' => Product::class, 'post' => Post::class, 'article' => Article::class];
+
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Editable;
     use \MrJohnMain\Nina\Traits\Orderable;
@@ -86,77 +88,13 @@ class Category extends Base
         return $this->belongsToMany(\MrJohnMain\Nina\Models\Product::class, 'product_categories');
     }
 
-    /**
-     * Live product relationship
-     */
-    public function liveProducts() {
-        return $this->products()->live();
-    }
 
-    /**
-     * Visible product relationship
-     */
-    public function visibleProducts() {
-        return $this->products()->visible();
-    }
 
-    /*
-     * Unregistered product relationship
-     */
-    public function unregisteredProducts() {
-        return $this->products()->unregistered();
-    }
 
-    /*
-     * Registered product relationship
-     */
-    public function registeredProducts() {
-        return $this->products()->registered();
-    }
 
-    /**
-     * Hierarchical product relationship
-     */
-    public function productsHierarchy($distinct = true) {
-        $query = Product::select('products.*')
-                            ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
-                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
 
-        return $distinct ? $query->distinct() : $query;
-    }
 
-    /**
-     * Live hierarchical product relationship
-     */
-    public function liveProductsHierarchy($distinct = true) {
-        $query = Product::live()->select('products.*')
-                            ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
-                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
 
-        return $distinct ? $query->distinct() : $query;
-    }
-
-    /**
-     * Visible hierarchical product relationship
-     */
-    public function visibleProductsHierarchy($distinct = true) {
-        $query = Product::visible()->select('products.*')
-                            ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
-                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-
-        return $distinct ? $query->distinct() : $query;
-    }
-
-    /**
-     * Unregistered hierarchical product relationship
-     */
-    public function unregisteredProductsHierarchy($distinct = true) {
-        $query = Product::unregistered()->select('products.*')
-                            ->join('product_categories', 'product_categories.product_id', '=', 'products.id')
-                            ->whereIn('product_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-
-        return $distinct ? $query->distinct() : $query;
-    }
 
     /**
      * Post relationship
@@ -165,77 +103,13 @@ class Category extends Base
         return $this->belongsToMany(\MrJohnMain\Nina\Models\Post::class, 'post_categories');
     }
 
-    /**
-     * Live post relationship
-     */
-    public function livePosts() {
-        return $this->posts()->live();
-    }
 
-    /**
-     * Visible post relationship
-     */
-    public function visiblePosts() {
-        return $this->posts()->visible();
-    }
 
-    /*
-     * Unregistered post relationship
-     */
-    public function unregisteredPosts() {
-        return $this->posts()->unregistered();
-    }
 
-    /*
-     * Registered post relationship
-     */
-    public function registeredPosts() {
-        return $this->posts()->registered();
-    }
 
-    /**
-     * Hierarchical post relationship
-     */
-    public function postsHierarchy($distinct = true) {
-        $query = Post::select('posts.*')
-                            ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
-                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
 
-        return $distinct ? $query->distinct() : $query;
-    }
 
-    /**
-     * Live hierarchical post relationship
-     */
-    public function livePostsHierarchy($distinct = true) {
-        $query = Post::live()->select('posts.*')
-                            ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
-                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
 
-        return $distinct ? $query->distinct() : $query;
-    }
-
-    /**
-     * Visible hierarchical post relationship
-     */
-    public function visiblePostsHierarchy($distinct = true) {
-        $query = Post::visible()->select('posts.*')
-                            ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
-                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-
-        return $distinct ? $query->distinct() : $query;
-    }
-
-    /**
-     * Unregistered hierarchical post relationship
-     */
-    public function unregisteredPostsHierarchy($distinct = true) {
-        $query = Post::unregistered()->select('posts.*')
-                            ->join('post_categories', 'post_categories.post_id', '=', 'posts.id')
-                            ->whereIn('post_categories.category_id', $this->descendants->pluck('id')->push($this->id));
-
-        return $distinct ? $query->distinct() : $query;
-    }
 
     /**
      * Article relationship
@@ -244,183 +118,17 @@ class Category extends Base
         return $this->belongsToMany(\MrJohnMain\Nina\Models\Article::class, 'article_categories');
     }
 
-    /**
-     * Live article relationship
-     */
-    public function liveArticles() {
-        return $this->articles()->live();
-    }
 
-    /**
-     * Visible article relationship
-     */
-    public function visibleArticles() {
-        return $this->articles()->visible();
-    }
 
-    /**
-     * Unregsistered article relationship
-     */
-    public function unregisteredArticles() {
-        return $this->articles()->unregistered();
-    }
 
-    /**
-     * Hierarchical article relationship
-     */
-    public function articlesHierarchy($distinct = true) {
-        $query = Article::select('articles.*')
-                            ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
-                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
 
-        return $distinct ? $query->distinct() : $query;
-    }
 
-    /**
-     * Live hierarchical article relationship
-     */
-    public function liveArticlesHierarchy($distinct = true) {
-        $query = Article::live()->select('articles.*')
-                            ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
-                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
 
-        return $distinct ? $query->distinct() : $query;
-    }
 
-    /**
-     * Visible hierarchical article relationship
-     */
-    public function visibleArticlesHierarchy($distinct = true) {
-        $query = Article::visible()->select('articles.*')
-                            ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
-                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
 
-        return $distinct ? $query->distinct() : $query;
-    }
 
-    /**
-     * Unregistered hierarchical article relationship
-     */
-    public function unregisteredArticlesHierarchy($distinct = true) {
-        $query = Article::unregistered()->select('articles.*')
-                            ->join('article_categories', 'article_categories.article_id', '=', 'articles.id')
-                            ->whereIn('article_categories.category_id', $this->descendants->pluck('id')->push($this->id));
 
-        return $distinct ? $query->distinct() : $query;
-    }
 
-    /**
-     * Display records relationship
-     * @param string $type Type
-     */
-    public function visibleRecords($type) {
-        switch ($type) {
-            case 'product':
-                return $this->visibleProducts();
-
-            case 'article':
-                return $this->visibleArticles();
-
-            case 'post':
-            default:
-                return $this->visiblePosts();
-        }
-    }
-
-    /**
-     * Display records relationship
-     * @param string $type Type
-     */
-    public function visibleRecordsHierarchy($type) {
-        switch ($type) {
-            case 'product':
-                return $this->visibleProductsHierarchy();
-
-            case 'article':
-                return $this->visibleArticlesHierarchy();
-
-            case 'post':
-            default:
-                return $this->visiblePostsHierarchy();
-        }
-    }
-
-    /**
-     * Display records relationship
-     * @param string $type Type
-     */
-    public function liveRecords($type) {
-        switch ($type) {
-            case 'product':
-                return $this->liveProducts();
-
-            case 'article':
-                return $this->liveArticles();
-
-            case 'post':
-            default:
-                return $this->livePosts();
-        }
-    }
-
-    /**
-     * Display records relationship
-     * @param string $type Type
-     */
-    public function liveRecordsHierarchy($type) {
-        switch ($type) {
-            case 'product':
-                return $this->liveProductsHierarchy();
-
-            case 'article':
-                return $this->liveArticlesHierarchy();
-
-            case 'post':
-            default:
-                return $this->livePostsHierarchy();
-        }
-    }
-    /**
-     * Unregistered records relationship
-     * @param string $type Type
-     */
-    public function unregisteredRecords($type) {
-        if($this->registered || $this->has_registered_parent) 
-            return $this->products()->whereNull('id'); //Effectively just a dummy query that will never produce records
-
-        switch ($type) {
-            case 'product':
-                return $this->unregisteredProducts();
-
-            case 'article':
-                return $this->unregisteredArticles();
-
-            case 'post':
-            default:
-                return $this->unregisteredPosts();
-        }
-    }
-
-    /**
-     * Unregistered records relationship
-     * @param string $type Type
-     */
-    public function unregisteredRecordsHierarchy($type) {
-        if($this->registered || $this->has_registered_parent) 
-            return $this->products()->whereNull('id'); //Effectively just a dummy query that will never produce records
-
-        switch ($type) {
-            case 'product':
-                return $this->unregisteredProductsHierarchy();
-
-            case 'article':
-                return $this->unregisteredArticlesHierarchy();
-
-            case 'post':
-            default:
-                return $this->unregisteredPostsHierarchy();
-        }
-    }
 
     /**
      * Parent relationship
@@ -463,14 +171,14 @@ class Category extends Base
      */
     public function getParentsAttribute() {
         $hierarchy = collect([]);
+        $seen = [$this->id];
+        $parent = $this->parent;
 
-        if($parent = $this->parent) {
+        // A cycle in the data must not hang the page
+        while($parent && !in_array($parent->id, $seen)) {
+            $seen[] = $parent->id;
             $hierarchy->prepend($parent);
-
-            while($parent) {
-                if($parent = $parent->parent)
-                    $hierarchy->prepend($parent);
-            }
+            $parent = $parent->parent;
         }
 
         return $hierarchy;
@@ -494,9 +202,35 @@ class Category extends Base
      * @return \Collection
      */
     public function getDescendantsAttribute() {
-        return $this->children->map(function($child) {
-            return $child->descendants->prepend($child);
-        })->flatten()->keyBy('id');
+        return self::whereIn('id', array_diff($this->subtreeIds(), [$this->id]))->get()->keyBy('id');
+    }
+
+    /**
+     * This category and everything below it
+     * @return array
+     */
+    public function subtreeIds() {
+        return self::subtreeOf($this->id, self::query()->pluck('parent_id', 'id')->all());
+    }
+
+    /**
+     * A category and everything below it, from a map of each category's parent
+     * @param integer $id Category ID
+     * @param array $parents Parent IDs by category ID
+     * @return array
+     */
+    protected static function subtreeOf($id, array $parents) {
+        $ids = [$id];
+
+        for($index = 0; $index < count($ids); $index++) {
+            foreach($parents as $child => $parent) {
+                if($parent == $ids[$index] && !in_array($child, $ids)) {
+                    $ids[] = $child;
+                }
+            }
+        }
+
+        return $ids;
     }
 
     /**
@@ -507,29 +241,8 @@ class Category extends Base
         return $this->parents->push($this)->pluck('reference')->implode('/');
     }
 
-    /**
-     * Check if article category
-     * @return boolean
-     */
-    public function isArticle() {
-        return $this->articles;
-    }
 
-    /**
-     * Check if product category
-     * @return boolean
-     */
-    public function isProduct() {
-        return $this->products;
-    }
 
-    /**
-     * Check if post category
-     * @return boolean
-     */
-    public function isPost() {
-        return $this->posts;
-    }
 
     /**
      * Check if type
@@ -607,34 +320,140 @@ class Category extends Base
         return $this->hierarchicalDescendantsForType($type, true);
     }
 
-    /*
-     * Cache
+    /**
+     * Records of a type directly in this category
+     * @param string $type product, post or article
+     * @param string|null [$scope=null] Scope to apply, such as visible or live
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function records($type, $scope = null) {
+        $query = $this->{\Str::plural($type)}();
+
+        return $scope ? $query->{$scope}() : $query;
+    }
+
+    /**
+     * Records of a type in this category or anything below it
+     * @param string $type product, post or article
+     * @param string|null [$scope=null] Scope to apply, such as visible or live
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function recordsHierarchy($type, $scope = null) {
+        $class = self::RECORD_TYPES[$type];
+        $query = $scope ? $class::{$scope}() : $class::query();
+
+        return $query->whereIn((new $class())->getTable() . '.id', function($records) use ($type) {
+            $records->select($type . '_id')->from($type . '_categories')->whereIn('category_id', $this->subtreeIds());
+        });
+    }
+
+    /**
+     * Recalculate everything derived from the tree holding this category
+     * @return void
      */
     public function cache() {
-        $registered = ($this->registered || $this->has_registered_parent);
+        $categories = self::query()->get()->keyBy('id');
+        $parents = $categories->map->parent_id->all();
+        $registered = self::effectivelyRegistered($categories, $parents);
 
-        $hierarchical_name = $this->parents->push($this)->pluck('name')->implode(' | ');
+        self::refreshRecordFlags($categories, $registered);
 
-        $data = [
-                    'hierarchical_name' => $hierarchical_name,
-                    'product_count' => $this->productsHierarchy(false)->count(),
-                    'post_count' => $this->postsHierarchy(false)->count(),
-                    'article_count' => $this->articlesHierarchy(false)->count(),
-                    'unregistered_live_product_count' => $registered ? 0 : $this->unregisteredProductsHierarchy(false)->count(),
-                    'unregistered_live_post_count' => $registered ? 0 : $this->unregisteredPostsHierarchy(false)->count(),
-                    'unregistered_live_article_count' => $registered ? 0 : $this->unregisteredArticlesHierarchy(false)->count(),
-                    'registered_live_product_count' => $this->liveProductsHierarchy(false)->count(),
-                    'registered_live_post_count' => $this->livePostsHierarchy(false)->count(),
-                    'registered_live_article_count' => $this->liveArticlesHierarchy(false)->count(),
-                ];
+        $root = $this->id;
 
-        static::withoutEvents(function() use ($data) {
-            $this->update($data);
-        });
+        for($seen = []; isset($parents[$root]) && !in_array($parents[$root], $seen); $root = $parents[$root]) {
+            $seen[] = $root;
+        }
 
-        foreach($this->children as $child) {
-            $child->cache();
+        foreach(self::subtreeOf($root, $parents) as $id) {
+            if($category = $categories->get($id)) {
+                $category->storeCachedValues(self::subtreeOf($id, $parents), $categories, $parents, in_array($id, $registered));
+            }
         }
     }
 
+    /**
+     * Refresh the flag that hides records from guests, for every record of every type
+     * @return void
+     */
+    public static function refreshRegisteredFlags() {
+        $categories = self::query()->get()->keyBy('id');
+
+        self::refreshRecordFlags($categories, self::effectivelyRegistered($categories, $categories->map->parent_id->all()));
+    }
+
+    /**
+     * Categories that are registered, or sit below one that is
+     * @param \Illuminate\Support\Collection $categories Categories by ID
+     * @param array $parents Parent IDs by category ID
+     * @return array
+     */
+    protected static function effectivelyRegistered($categories, array $parents) {
+        $registered = [];
+
+        foreach($categories->where('registered', true) as $category) {
+            $registered = array_merge($registered, self::subtreeOf($category->id, $parents));
+        }
+
+        return array_values(array_unique($registered));
+    }
+
+    /**
+     * Hide records in any active registered category, in bulk and without firing events.
+     * Inactive categories do not count, as they are not shown as a record's category.
+     * @param \Illuminate\Support\Collection $categories Categories by ID
+     * @param array $registered Registered category IDs
+     * @return void
+     */
+    protected static function refreshRecordFlags($categories, array $registered) {
+        $hiding = array_values(array_intersect($registered, $categories->where('active', true)->keys()->all()));
+
+        foreach(self::RECORD_TYPES as $type => $class) {
+            $table = (new $class())->getTable();
+            $hidden = \DB::table($type . '_categories')->select($type . '_id')->whereIn('category_id', $hiding);
+
+            \DB::table($table)->whereIn('id', $hidden)->where('registered_only', false)->update(['registered_only' => true]);
+            \DB::table($table)->whereNotIn('id', $hidden)->where('registered_only', true)->where('registered', false)->update(['registered_only' => false]);
+        }
+    }
+
+    /**
+     * @param array $subtree This category and everything below it
+     * @param \Illuminate\Support\Collection $categories Categories by ID
+     * @param array $parents Parent IDs by category ID
+     * @param boolean $registered Registered, itself or through a parent
+     * @return void
+     */
+    protected function storeCachedValues(array $subtree, $categories, array $parents, $registered) {
+        $names = [$this->name];
+        $seen = [$this->id];
+
+        for($id = $parents[$this->id] ?? null; $id && $categories->has($id) && !in_array($id, $seen); $id = $parents[$id] ?? null) {
+            $seen[] = $id;
+            array_unshift($names, $categories[$id]->name);
+        }
+
+        $this->hierarchical_name = implode(' | ', $names);
+
+        foreach(self::RECORD_TYPES as $type => $class) {
+            $table = (new $class())->getTable();
+            $live = "$table.active = 1 AND ($table.published_at IS NULL OR $table.published_at <= ?)";
+            $now = now()->toDateTimeString();
+
+            $counts = $class::query()
+                ->whereIn("$table.id", function($records) use ($type, $subtree) {
+                    $records->select($type . '_id')->from($type . '_categories')->whereIn('category_id', $subtree);
+                })
+                ->selectRaw("COUNT(*) AS total, COALESCE(SUM(CASE WHEN $live THEN 1 ELSE 0 END), 0) AS live, COALESCE(SUM(CASE WHEN $live AND $table.registered_only = 0 THEN 1 ELSE 0 END), 0) AS public", [$now, $now])
+                ->toBase()
+                ->first();
+
+            $this->{$type . '_count'} = (int) $counts->total;
+            $this->{'registered_live_' . $type . '_count'} = (int) $counts->live;
+            $this->{'unregistered_live_' . $type . '_count'} = $registered ? 0 : (int) $counts->public;
+        }
+
+        if($this->isDirty()) {
+            $this->saveQuietly();
+        }
+    }
 }

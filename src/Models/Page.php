@@ -40,10 +40,4 @@ class Page extends Base implements Collatoral
 
     protected $casts = ['published_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
 
-    /*
-     * Cache
-     */
-    public function cache() {
-        $this->update(['registered_only' => $this->registered]);
-    }
 }

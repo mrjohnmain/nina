@@ -52,7 +52,9 @@ trait Collatoral {
      */
     public function scopeLive($query)
     {
-        return $query->active()->where($this->getTable() . '.published_at', '<=', now());
+        return $query->active()->where(function($dates) {
+            $dates->whereNull($this->getTable() . '.published_at')->orWhere($this->getTable() . '.published_at', '<=', now());
+        });
     }
 
     /**
@@ -76,6 +78,19 @@ trait Collatoral {
     public function getLiveAttribute()
     {
         return $this->active && (!$this->published_at || $this->published_at->lte(now()));
+    }
+
+    /**
+     * Recalculate whether this is hidden from guests
+     * @return void
+     */
+    public function cache() {
+        $registered_only = method_exists($this, 'isRegisteredOnly') ? $this->isRegisteredOnly() : (bool) $this->registered;
+
+        if($registered_only != $this->registered_only) {
+            $this->registered_only = $registered_only;
+            $this->saveQuietly();
+        }
     }
 
     /**

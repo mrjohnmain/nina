@@ -16,6 +16,8 @@ use Spatie\Feed\Feedable;
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
+#[ObservedBy([\MrJohnMain\Nina\Observers\CategorisableObserver::class])]
+#[ObservedBy([\MrJohnMain\Nina\Observers\TaggableObserver::class])]
 #[ObservedBy([CollatoralObserver::class])]
 #[ObservedBy([FileableObserver::class])]
 #[ObservedBy([PurchasableObserver::class])]

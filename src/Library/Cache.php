@@ -21,9 +21,8 @@ class Cache
      */
     public static function categories() {
 
-        Category::cursor()->each(function($category) {
-            $category->cache();
-        });
+        // Each one recalculates its whole tree
+        Category::whereNull('parent_id')->get()->each->cache();
     }
 
     /*

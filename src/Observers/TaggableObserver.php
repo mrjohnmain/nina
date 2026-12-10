@@ -33,11 +33,11 @@ class TaggableObserver
                 return Tag::generate($tag_name);
             })->filter();
 
+            $previous = $record->tags()->get();
+
             $record->tags()->sync($tags->pluck('id'));
 
-            $tags->each(function($tag) {
-                \MrJohnMain\Nina\Jobs\Cache\Tag::dispatch($tag);
-            });
+            $previous->merge($tags)->unique('id')->each(fn($tag) => \MrJohnMain\Nina\Jobs\Cache\Recache::dispatch($tag));
         }
     }
 }

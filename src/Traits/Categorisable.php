@@ -73,31 +73,14 @@ trait Categorisable {
     }
 
     /*
-     * Check if registered only
+     * Check if registered only, which any registered category is enough to make it
      * @return boolean
      */
     public function isRegisteredOnly() {
-        if(!$this->active || $this->registered)
+        if($this->registered) {
             return true;
-
-        foreach($this->category_hierarchy as $category) {
-            if($category->registered)
-                return true;
         }
 
-        return false;
-    }
-
-    /*
-     * Cache
-     */
-    public function cache() {
-        static::withoutEvents(function() {
-            $this->update(['registered_only' => $this->isRegisteredOnly()]);
-        });
-
-        foreach($this->categories as $category) {
-            $category->cache();
-        }
+        return $this->displayCategories()->get()->contains(fn($category) => $category->registered || $category->has_registered_parent);
     }
 }
