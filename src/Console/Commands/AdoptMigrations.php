@@ -20,25 +20,27 @@ class AdoptMigrations extends Command
 
     public function handle(): int
     {
-        if (! Schema::hasTable('users')) {
-            $this->info('This database has no tables yet, so php artisan migrate is all it needs.');
-
-            return self::SUCCESS;
-        }
-
         $root = dirname(__DIR__, 3).'/database/migrations';
         $legacy = $this->names($root.'/legacy');
         $baseline = $this->names($root.'/baseline');
-        $ran = DB::table('migrations')->pluck('migration')->all();
-
-        $pending = array_values(array_diff($legacy, $ran));
         $copies = array_values(array_filter($legacy, fn ($name) => File::exists(database_path('migrations/'.$name.'.php'))));
 
-        if (! Migrations::onOldHistory()) {
-            $this->info('This database is already on the baseline.');
+        // These copies would run alongside the baseline and fail, whatever state the database is in
+        if (! Schema::hasTable('users') || ! Migrations::onOldHistory()) {
+            $this->info(Schema::hasTable('users')
+                ? 'This database is already on the baseline.'
+                : 'This database has no tables yet, so php artisan migrate is all it needs.');
+
+            if ($this->option('dry-run')) {
+                collect($copies)->each(fn ($name) => $this->line('  delete database/migrations/'.$name.'.php'));
+            } else {
+                File::delete(array_map(fn ($name) => database_path('migrations/'.$name.'.php'), $copies));
+            }
 
             return self::SUCCESS;
         }
+
+        $pending = array_values(array_diff($legacy, DB::table('migrations')->pluck('migration')->all()));
 
         $this->line(count($pending).' old migrations still need to run, and '.count($copies).' published copies will be removed.');
 

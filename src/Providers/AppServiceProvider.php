@@ -84,6 +84,7 @@ class AppServiceProvider extends ServiceProvider
                 \MrJohnMain\Nina\Console\Commands\AdoptMigrations::class,
                 \MrJohnMain\Nina\Console\Commands\PruneTasks::class,
                 \MrJohnMain\Nina\Console\Commands\Install::class,
+                \MrJohnMain\Nina\Console\Commands\MigrateData::class,
                 \MrJohnMain\Nina\Console\Commands\YouTube::class,
             ]);
         }

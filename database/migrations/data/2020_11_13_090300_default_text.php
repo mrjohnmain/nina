@@ -77,20 +77,6 @@ class DefaultText extends Migration
         ]);
 
         MrJohnMain\Nina\Models\Text::create([
-            'name' => 'Calendar Listing',
-            'reference' => 'calendar-index',
-            'content' => 'Your calendars',
-            'active' => true
-        ]);
-
-        MrJohnMain\Nina\Models\Text::create([
-            'name' => 'Basket Listing',
-            'reference' => 'basket-index',
-            'content' => 'Your shopping basket',
-            'active' => true
-        ]);
-
-        MrJohnMain\Nina\Models\Text::create([
             'name' => 'FAQ Listing',
             'reference' => 'faq-index',
             'content' => 'Frequently asked questions',

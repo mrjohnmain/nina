@@ -129,7 +129,7 @@ application's `storage` directory is writable by that account.
 
 ## Upgrading a site
 
-See [UPGRADING.md](UPGRADING.md).
+Run `php ../nina/bin/nina-upgrade --apply` from the site. See [UPGRADING.md](UPGRADING.md).
 
 ## Extending a site
 

@@ -51,6 +51,25 @@ class AdoptMigrationsTest extends FeatureTestCase
         $this->assertFalse(Schema::hasTable('users'));
     }
 
+    public function test_published_copies_are_removed_from_an_empty_database(): void
+    {
+        File::put(database_path('migrations/2020_10_13_080200_link_table.php'), '<?php');
+
+        $this->artisan('nina:adopt-migrations')->assertExitCode(0);
+
+        $this->assertFileDoesNotExist(database_path('migrations/2020_10_13_080200_link_table.php'));
+    }
+
+    public function test_published_copies_are_removed_from_a_database_on_the_baseline(): void
+    {
+        $this->artisan('migrate', ['--force' => true])->assertExitCode(0);
+        File::put(database_path('migrations/2020_10_13_080200_link_table.php'), '<?php');
+
+        $this->artisan('nina:adopt-migrations')->assertExitCode(0);
+
+        $this->assertFileDoesNotExist(database_path('migrations/2020_10_13_080200_link_table.php'));
+    }
+
     public function test_a_database_on_the_old_history_moves_to_the_baseline(): void
     {
         $this->buildLegacyDatabase();

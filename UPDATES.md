@@ -84,3 +84,5 @@ PHP environment.
 
 A major clean-up of security, data handling, migrations, the upgrader and the frontend. See
 [UPGRADING.md](UPGRADING.md) for how to move a site across, and what behaves differently.
+
+`bin/nina-upgrade --apply` now does the whole upgrade, and `php artisan migrate:data` is back.

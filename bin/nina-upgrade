@@ -2,12 +2,18 @@
 <?php
 
 /**
- * Prepares a site's own code for this version of Nina.
+ * Brings a site onto this version of Nina. It can be run from a shared checkout, as a site
+ * being upgraded may have no working vendor directory, and is safe to run repeatedly.
  *
- *   vendor/bin/nina-upgrade            Report what needs attention, changing nothing
- *   vendor/bin/nina-upgrade --apply    Also make the changes that are safe to automate
+ *   php ../nina/bin/nina-upgrade              Show what would happen, changing nothing
+ *   php ../nina/bin/nina-upgrade --apply      Do all of it
  *
- * See UPGRADING.md for the whole process, which this is one step of.
+ *   --path=DIR        The site, if it is not the current directory
+ *   --code-only       Only change the site's files: no Composer, database or build
+ *   --no-db-backup    Carry on without a database backup, if one is not possible
+ *
+ * Files are only deleted when they match a known stock copy. Everything else is kept and
+ * listed. See UPGRADING.md.
  */
 
 const SCANNED = ['app', 'resources/views', 'resources/js', 'resources/assets', 'routes', 'config', 'database/seeders', 'database/seeds'];
@@ -28,7 +34,6 @@ const CHECKS = [
     '/\b(?:products|posts|articles)Hierarchy\s*\(/' => 'Use recordsHierarchy($type).',
     '/Jobs\\\\Cache\\\\(?:Category|Tag|PublishDate|Collateral)\b/' => 'These merged into Jobs\Cache\Recache.',
     '/Helpers\\\\Cache\b/' => 'This class never existed. Use Library\Cache.',
-    '/migrate:data/' => 'Removed. Use php artisan nina:install for a new site.',
     '/vendor:publish[^\n]*migrations/' => 'Nina no longer publishes migrations.',
     '/\bLibrary\\\\Git\b|\bGit::(?:branches|tags|tag|current|commit|push|pushModule|pull|checkout|remoteUpdate|update)\b/' => 'These Git helpers were removed.',
     '/\bYouTube::|new\s+\\\\?(?:MrJohnMain\\\\Nina\\\\Library\\\\)?YouTube\b/' => 'Only YouTube::sync remains. Call the API with Laravel\'s Http client for anything else.',
@@ -39,132 +44,954 @@ const CHECKS = [
     '/\'name\'\s*=>\s*\'[^\']*min:5/' => 'Nina now accepts names of two characters, which you may want to match.',
 ];
 
-/** Nina now supplies these, so a site can usually drop its copy. */
-const REMOVABLE = [
-    'app/Http/Kernel.php', 'app/Console/Kernel.php', 'app/Exceptions/Handler.php', 'app/Base.php',
-    'app/Http/Middleware/Authenticate.php', 'app/Http/Middleware/CheckForMaintenanceMode.php', 'app/Http/Middleware/EncryptCookies.php',
-    'app/Http/Middleware/RedirectIfAuthenticated.php', 'app/Http/Middleware/TrimStrings.php', 'app/Http/Middleware/TrustProxies.php',
-    'app/Http/Middleware/VerifyCsrfToken.php', 'app/Http/Middleware/View.php', 'app/Providers/AuthServiceProvider.php',
-    'app/Providers/BladeServiceProvider.php', 'app/Providers/BroadcastServiceProvider.php', 'app/Providers/DataMigrationServiceProvider.php',
-    'app/Providers/EventServiceProvider.php', 'app/Providers/RouteServiceProvider.php', 'routes/api.php', 'routes/channels.php', 'routes/console.php',
-    'config/app.php', 'config/auth.php', 'config/broadcasting.php', 'config/cache.php', 'config/cookie-consent.php', 'config/database.php',
-    'config/feed.php', 'config/filesystems.php', 'config/hashing.php', 'config/logging.php', 'config/mail.php', 'config/queue.php',
-    'config/services.php', 'config/session.php', 'config/view.php', 'resources/lang/en/auth.php', 'resources/lang/en/pagination.php',
-    'resources/lang/en/passwords.php', 'resources/lang/en/validation.php', 'server.php',
+/** Nina supplies these. Each is deleted only if it matches a hash here, from tokens without comments. */
+const STOCK = [
+    'app/Http/Kernel.php' => ['5268d96941244c5e2e2369343bd4148f', '06905a4ef45fa7f509d9bd2f477d8d1a'],
+    'app/Console/Kernel.php' => ['f8317507df4cde8475d5641343bf0893'],
+    'app/Exceptions/Handler.php' => ['af7a0538cf04d32d6a9a39eca72f935a', 'fd721360b2d1ff71a64cad3665d7bd31'],
+    'app/Base.php' => ['67a526ffcbf264228bd091802b410548'],
+    'app/Http/Middleware/Authenticate.php' => ['f490b7bcae0b18e703a2b39bad247f3c'],
+    'app/Http/Middleware/CheckForMaintenanceMode.php' => ['255fd0bdcc6ce7c132e15c9f703ae037'],
+    'app/Http/Middleware/EncryptCookies.php' => ['fe509fa89742955874d33c67af0c57c7'],
+    'app/Http/Middleware/RedirectIfAuthenticated.php' => ['dcc00292146fc9abab76c4ada357718b', '89444b4de78cb60e4148dd978da6e765'],
+    'app/Http/Middleware/TrimStrings.php' => ['48718ca7c2149003189e520725c69f8e'],
+    'app/Http/Middleware/TrustProxies.php' => ['db016869b4ef924d55dfeceb5a280657', 'ee49a5f79ff3152a9b960ae05eb67895'],
+    'app/Http/Middleware/VerifyCsrfToken.php' => ['41c2e82c919583f68af6718da05cec21', '54e03e26e4ffd05b263de363206349b6'],
+    'app/Http/Middleware/View.php' => ['8e6e4d4e7f3720f1c148030727ea5f1d'],
+    'app/Providers/AuthServiceProvider.php' => ['05fa34dea6db2580efa8c15965c2972d'],
+    'app/Providers/BladeServiceProvider.php' => ['0b8c25d54e768f117e0c39a24a3eb8b4'],
+    'app/Providers/BroadcastServiceProvider.php' => ['5640cea5572cbeb2c5e26323dbf66b6c'],
+    'app/Providers/DataMigrationServiceProvider.php' => ['32a93c32e6b0d70cbfff8d2b74b83448'],
+    'app/Providers/EventServiceProvider.php' => ['f1fde601e72542185e9c7e16d93bc564'],
+    'app/Providers/RouteServiceProvider.php' => ['5e7135eeb46925dcc8d8dc2c6c1d1cd3'],
+    'routes/api.php' => ['8388fe567b42c8a958d1397f1ff25fbf', '5ef9c4aedbf9c7da394eb8956aa2ffb4'],
+    'routes/channels.php' => ['1c4456ea5888d52199c2d687b6b5de95', 'f6e767a7765928ac0f19b02cbc7b231e'],
+    'routes/console.php' => ['2d769ee91699b6d09ba43920fec6a8a5', '63573e26934ac56c6da92e750dc7dccb'],
+    'config/app.php' => ['113da7c1c6622e9ff9e106a3b898f19a', '776c8bf95599d5681536d812bcc41a51', 'b7798cd2b8dcbf5403b8d410fc15f1cc'],
+    'config/auth.php' => ['0322f68d5823fa163afd5a42a667bfee'],
+    'config/broadcasting.php' => ['b37d035e6a9aace11990683e16c86387'],
+    'config/cache.php' => ['20b82679b862cde1c02f24e74cfe96b1', '50b8ffedd72039b82bf65f9343791464'],
+    'config/cookie-consent.php' => ['25f17e4c0d15e3bb4d1c295f13714a81'],
+    'config/database.php' => ['7db33b3d14ec57722245c302d491b6f3', 'e2c0ba3e63a2ebb31ddaecb68fe0908a'],
+    'config/feed.php' => ['b56902f79aee9d3342e70ca36beed206', '05be793bcb2b4039f9b91fd28f37f9e7'],
+    'config/filesystems.php' => ['b1f648c5344d8dbb7843eb4227bc8827', '4790577c092291fc3351dbff7f516fc2'],
+    'config/hashing.php' => ['89a6decca84851a1cc86e9cdf93db577'],
+    'config/logging.php' => ['cef9e91acdc0965db09ecaf25a93e97f', 'e62e587b8dc89bf5724769fa65cfdd6a'],
+    'config/mail.php' => ['9b84d5941a31f81d4e66b9dda6ff6d4b', '560239e642ebbb98e7e41740a9e94d0f'],
+    'config/queue.php' => ['afea4e8c2af0ba4e279fb64eb4c48ab1', 'd66bbd671a98b81a39aaa75cbc27be3a', '4ffd7fccc41b2d76ad5ddd0686997a97'],
+    'config/services.php' => ['cf0b6504e2c8a6db6febc2c874b2b7a3'],
+    'config/session.php' => ['cd0b78e4b2db77b47618f52958b325c1', 'f8e64523f89f23e6164a40c719c5fb2a'],
+    'config/view.php' => ['9238f381e42b020a53388ef33132f997'],
+    'resources/lang/en/auth.php' => ['52c6a53775523a9258ee34d0be2fef4b'],
+    'resources/lang/en/pagination.php' => ['331a36f33d206daaf299b6767c88719b'],
+    'resources/lang/en/passwords.php' => ['709136c8b6e825842d10260331471c86', 'ae0349e5a27d3ab5af318a9d8811b4fc'],
+    'resources/lang/en/validation.php' => ['2da3380119836a1190f9a524fd1ae485', '8aa030becff665170be1370c77335ef2'],
+    'server.php' => ['85b09da7cde133a7f7d5154d0568a931'],
+    'bootstrap/app.php' => ['2e8d5cb8c3e3a38fd6600aa11c4d045d', '088cc1912bdb6ef1f89f613a388955b7'],
+    'app/Providers/HtmlServiceProvider.php' => ['6dbb5690e132d46aad37150d0312104f'],
+    'app/Database/Console/Migrations/MigrateDataCommand.php' => ['26e6b7324b7190a739d6a4248a85b755'],
+    'database/migrations/data/2020_03_13_151500_vat_rates.php' => ['b378ede42004cded56e22277b7cb4a5f'],
+    'database/migrations/data/2020_11_13_090300_default_text.php' => ['c66acdbf21f44255d20de365bb79cd7b'],
 ];
 
-/** Only worth saying when a site turns on the Content Security Policy. */
-const SCRIPT_WITHOUT_NONCE = '/<script(?![^>]*\bnonce=)/';
+const ONE_LINE_BOOTSTRAP = "<?php\n\nreturn \\MrJohnMain\\Nina\\Foundation\\Site::create(dirname(__DIR__));\n";
 
-$root = getcwd();
-$apply = in_array('--apply', $argv);
+const NINA_CONFIG_URL = 'git@ssh.bitbucket.org:mrjohnmain/nina-config.git';
 
-foreach ($argv as $argument) {
-    if (str_starts_with($argument, '--path=')) {
-        $root = rtrim(substr($argument, strlen('--path=')), '/');
-    }
-}
+/** The site's copy of each is replaced by a link into nina-config. */
+const MANAGED_FILES = ['composer.json', 'package.json', 'vite.config.js', 'compile', 'publish'];
+
+/** Links to scripts nina-config no longer has. */
+const RETIRED_LINKS = ['cu', 'release'];
+
+const GITIGNORED = [...MANAGED_FILES, '/.composer.local.json', '/.composer.local.lock'];
+
+const MINIMUM_PHP = '8.4.0';
+
+const MINIMUM_NODE = '22.12.0';
+
+const SASS_DIRECTORIES = ['resources/sass', 'resources/css', 'resources/assets'];
+
+const WELL_KNOWN_PASSWORD = '/Hash::make\(\s*[\'"]qwerty[\'"]/';
+
+const BUILD_ERROR_LENGTH = 1500;
+
+$options = getopt('', ['apply', 'path:', 'code-only', 'no-db-backup']);
+$root = rtrim($options['path'] ?? getcwd(), '/');
+$apply = isset($options['apply']);
+$codeOnly = isset($options['code-only']);
+$ninaRoot = dirname(__DIR__);
+$attention = [];
 
 if (! is_file($root.'/artisan')) {
     fwrite(STDERR, "Run this from the root of a Nina site.\n");
     exit(1);
 }
 
-$findings = [];
-$withoutNonce = [];
-$renamed = [];
+umask(0002);
+echo $apply ? "Upgrading $root\n" : "Nothing will be changed. Run with --apply to do all of this.\n";
 
-foreach (SCANNED as $directory) {
-    if (! is_dir($root.'/'.$directory)) {
-        continue;
+/** Runs a command in the site, returning its status and output. */
+function run(array $command, array $env = []): array
+{
+    global $root;
+
+    $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes, $root, array_merge(getenv(), $env));
+    $output = stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+
+    return [proc_close($process), trim($output)];
+}
+
+function heading(string $text): void
+{
+    echo "\n== $text\n";
+}
+
+function stopWith(string $message, string $detail = ''): never
+{
+    global $snapshot;
+
+    fwrite(STDERR, "\nStopped: $message\n".($detail ? substr($detail, -4000)."\n" : ''));
+
+    if (! empty($snapshot)) {
+        fwrite(STDERR, "Your files as they were are saved at $snapshot. Running this again is safe.\n");
     }
 
-    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/'.$directory, FilesystemIterator::SKIP_DOTS)) as $file) {
-        $path = $file->getPathname();
-        $relative = substr($path, strlen($root) + 1);
+    exit(1);
+}
 
-        // Generated, or a copy of what this script is looking for
-        if (! preg_match('/\.(php|js|mjs|ts|vue)$/', $path) || str_contains($relative, 'resources/js/nina-') || str_contains($relative, 'views/vendor/')) {
+function attention(string $advice, array $places = []): void
+{
+    global $attention;
+
+    $attention[$advice] = array_merge($attention[$advice] ?? [], $places);
+}
+
+function isTracked(string $relative): bool
+{
+    return run(['git', 'ls-files', '--error-unmatch', '--', $relative])[0] === 0;
+}
+
+function isGitRepository(): bool
+{
+    global $root;
+
+    return file_exists($root.'/.git');
+}
+
+function fingerprint(string $source): string
+{
+    $kept = '';
+
+    foreach (token_get_all($source) as $token) {
+        if (! is_array($token)) {
+            $kept .= $token;
+        } elseif (! in_array($token[0], [T_COMMENT, T_DOC_COMMENT, T_WHITESPACE])) {
+            $kept .= $token[1];
+        }
+    }
+
+    return md5($kept);
+}
+
+function envValues(): array
+{
+    global $root;
+
+    $values = [];
+
+    foreach (is_file($root.'/.env') ? file($root.'/.env', FILE_IGNORE_NEW_LINES) : [] as $line) {
+        if (preg_match('/^\s*([A-Z0-9_]+)\s*=\s*(.*)$/', $line, $match)) {
+            $values[$match[1]] = trim($match[2], " \t\"'");
+        }
+    }
+
+    return $values;
+}
+
+function checkTools(): void
+{
+    global $codeOnly;
+
+    heading('Checking this machine');
+    $problems = [];
+
+    if (version_compare(PHP_VERSION, MINIMUM_PHP, '<')) {
+        $problems[] = 'PHP '.MINIMUM_PHP.' or newer is needed, and this is '.PHP_VERSION.'.';
+    }
+
+    foreach ($codeOnly ? [] : ['composer', 'node', 'npm'] as $tool) {
+        if (run(['/bin/sh', '-c', 'command -v '.$tool])[0] !== 0) {
+            $problems[] = "$tool is not installed.";
+        }
+    }
+
+    if (! $codeOnly && ! $problems && version_compare(ltrim(run(['node', '-v'])[1], 'v'), MINIMUM_NODE, '<')) {
+        $problems[] = 'Node '.MINIMUM_NODE.' or newer is needed.';
+    }
+
+    if ($problems) {
+        stopWith(implode("\n", $problems));
+    }
+
+    echo "Ready.\n";
+}
+
+/** Saves every file, including uncommitted and untracked ones, without touching the working tree. */
+function saveFiles(string $stamp): ?string
+{
+    global $root;
+
+    if (! isGitRepository()) {
+        attention('This site is not in Git, so its files have not been saved. Copy it somewhere first.');
+
+        return null;
+    }
+
+    $index = tempnam(sys_get_temp_dir(), 'nina-upgrade');
+    $git = run(['git', 'rev-parse', '--git-path', 'index'])[1];
+    copy(str_starts_with($git, '/') ? $git : $root.'/'.$git, $index);
+    $env = ['GIT_INDEX_FILE' => $index];
+
+    $added = run(['git', 'add', '-A'], $env);
+    $tree = run(['git', 'write-tree'], $env);
+    $parent = run(['git', 'rev-parse', '-q', '--verify', 'HEAD']);
+    unlink($index);
+
+    if ($added[0] !== 0 || $tree[0] !== 0) {
+        stopWith('Your files could not be saved to Git.', $added[1].$tree[1]);
+    }
+
+    $commit = run(array_merge(['git', '-c', 'user.name=nina-upgrade', '-c', 'user.email=nina-upgrade@localhost', 'commit-tree', $tree[1]], $parent[0] === 0 ? ['-p', $parent[1]] : [], ['-m', 'Before nina-upgrade']));
+    $ref = 'refs/backup/nina-upgrade-'.$stamp;
+
+    if ($commit[0] !== 0 || run(['git', 'update-ref', $ref, $commit[1]])[0] !== 0) {
+        stopWith('Your files could not be saved to Git.', $commit[1]);
+    }
+
+    echo "Files saved to $ref.\n";
+
+    return $ref;
+}
+
+function saveDatabase(string $stamp): void
+{
+    global $root, $options;
+
+    $env = envValues();
+    $connection = $env['DB_CONNECTION'] ?? 'mysql';
+    $directory = $root.'/storage/app/nina-upgrade';
+    $target = $directory.'/'.$stamp.'.sql';
+    @mkdir($directory, 0770, true);
+
+    if ($connection === 'sqlite' && is_file($env['DB_DATABASE'] ?? '')) {
+        $saved = copy($env['DB_DATABASE'], $target);
+        $error = '';
+    } elseif (in_array($connection, ['mysql', 'mariadb']) && ! empty($env['DB_DATABASE'])) {
+        // Through the environment, as anything on the command line can be seen by other accounts
+        // Only MySQL has this. Without it, loading the backup on a server using GTIDs fails
+        $gtid = str_contains(run(['mysqldump', '--help'])[1], '--set-gtid-purged') ? ['--set-gtid-purged=OFF'] : [];
+        [$status, $error] = run(['mysqldump', ...$gtid, '--single-transaction', '--no-tablespaces', '--routines', '--host='.($env['DB_HOST'] ?? '127.0.0.1'), '--port='.($env['DB_PORT'] ?? '3306'), '--user='.($env['DB_USERNAME'] ?? 'root'), '--result-file='.$target, $env['DB_DATABASE']], ['MYSQL_PWD' => $env['DB_PASSWORD'] ?? '']);
+        $saved = $status === 0;
+    } else {
+        $saved = false;
+        $error = "There is no way to back up a $connection database here.";
+    }
+
+    if ($saved) {
+        chmod($target, 0600);
+        echo 'Database saved to '.substr($target, strlen($root) + 1).".\n";
+    } elseif (isset($options['no-db-backup'])) {
+        attention('The database was not backed up, as you asked.');
+    } else {
+        stopWith('The database could not be backed up. Fix this, or use --no-db-backup.', $error);
+    }
+}
+
+function setUpNinaConfig(): void
+{
+    global $root;
+
+    heading('Shared build files (nina-config)');
+
+    if (! is_file($root.'/nina-config/composer.json')) {
+        $registered = is_file($root.'/.gitmodules') && str_contains(file_get_contents($root.'/.gitmodules'), 'nina-config');
+        [$status, $output] = run($registered
+            ? ['git', 'submodule', 'update', '--init', 'nina-config']
+            : ['git', 'submodule', 'add', NINA_CONFIG_URL, 'nina-config']);
+
+        if ($status !== 0) {
+            stopWith('nina-config could not be fetched.', $output);
+        }
+    } elseif (trim(run(['git', '-C', 'nina-config', 'status', '--porcelain'])[1]) !== '') {
+        attention('nina-config has uncommitted changes, so was not updated.');
+    } elseif (run(['git', '-C', 'nina-config', 'pull', '--ff-only', 'origin', 'master'])[0] !== 0) {
+        attention('nina-config could not be updated from its remote, so is being used as it is.');
+    }
+
+    $shared = json_decode(file_get_contents($root.'/nina-config/composer.json'), true)['require'] ?? [];
+
+    foreach (MANAGED_FILES as $file) {
+        $path = $root.'/'.$file;
+
+        if (is_link($path) && readlink($path) === 'nina-config/'.$file || ! file_exists($root.'/nina-config/'.$file)) {
             continue;
         }
 
-        $contents = file_get_contents($path);
-        $updated = strtr($contents, RENAMES);
+        // A site needing packages of its own cannot share this file, so moves to Nina's version in place
+        if ($file === 'composer.json' && is_file($path) && ! is_link($path)) {
+            $own = json_decode(file_get_contents($path), true);
+            $extra = array_diff_key($own['require'] ?? [], $shared);
 
-        if ($updated !== $contents) {
-            $renamed[] = $relative;
-
-            if ($apply) {
-                file_put_contents($path, $updated);
-                $contents = $updated;
+            if ($extra) {
+                $own['require'] = array_merge($own['require'], array_intersect_key($shared, $own['require']));
+                file_put_contents($path, json_encode($own, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n");
+                attention('composer.json was kept, as the site needs packages nina-config does not have. Versions it shares were updated.', array_keys($extra));
+                continue;
             }
         }
 
-        foreach (explode("\n", $contents) as $index => $line) {
-            foreach (CHECKS as $pattern => $advice) {
-                if (preg_match($pattern, $line)) {
-                    $findings[$advice][] = $relative.':'.($index + 1);
+        if ($file === 'package.json' && is_file($path) && ! is_link($path)) {
+            $own = json_decode(file_get_contents($path), true);
+            $sharedPackage = json_decode(file_get_contents($root.'/nina-config/package.json'), true);
+            $dropped = array_diff_key(($own['dependencies'] ?? []) + ($own['devDependencies'] ?? []), ($sharedPackage['dependencies'] ?? []) + ($sharedPackage['devDependencies'] ?? []));
+
+            if ($dropped) {
+                attention('These npm packages are not in nina-config. Add any the site still uses to nina-config/package.json.', array_keys($dropped));
+            }
+        }
+
+        if (isTracked($file)) {
+            run(['git', 'rm', '--cached', '-q', '--', $file]);
+        }
+
+        if (file_exists($path) || is_link($path)) {
+            unlink($path);
+        }
+
+        symlink('nina-config/'.$file, $path);
+        echo "Linked $file\n";
+    }
+
+    $ignored = is_file($root.'/.gitignore') ? file($root.'/.gitignore', FILE_IGNORE_NEW_LINES) : [];
+    $missing = array_diff(GITIGNORED, $ignored);
+
+    if ($missing) {
+        file_put_contents($root.'/.gitignore', "\n# Nina managed files\n".implode("\n", $missing)."\n", FILE_APPEND);
+    }
+}
+
+function updateComposer(): void
+{
+    global $root;
+
+    heading('Installing Nina');
+
+    // A symlink means this is a development site, with Composer's local manifest beside it
+    $env = is_link($root.'/vendor/mrjohnmain/nina') && is_file($root.'/.composer.local.json') ? ['COMPOSER' => '.composer.local.json'] : [];
+
+    // Without scripts, as the site's post-update hook would migrate before the database has been adopted
+    [$status, $output] = run(['composer', 'update', 'mrjohnmain/nina', '--with-all-dependencies', '--no-scripts', '--no-interaction'], $env);
+
+    if ($status !== 0) {
+        stopWith('Composer could not install this version of Nina.', $output);
+    }
+
+    echo "Done.\n";
+}
+
+function sitePhpFiles(array $excluding): array
+{
+    global $root;
+
+    $files = [];
+
+    foreach (['app', 'config', 'routes', 'bootstrap', 'database', 'resources/views', 'tests'] as $directory) {
+        if (! is_dir($root.'/'.$directory)) {
+            continue;
+        }
+
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/'.$directory, FilesystemIterator::SKIP_DOTS)) as $file) {
+            $relative = substr($file->getPathname(), strlen($root) + 1);
+
+            if ($file->getExtension() === 'php' && ! str_starts_with($relative, 'bootstrap/cache/') && ! in_array($relative, $excluding)) {
+                $files[] = $relative;
+            }
+        }
+    }
+
+    return $files;
+}
+
+/** The class a file in app/ defines, which nothing kept can be allowed to depend on. */
+function classIn(string $relative): ?string
+{
+    return str_starts_with($relative, 'app/') ? 'App\\'.str_replace('/', '\\', substr($relative, 4, -4)) : null;
+}
+
+/** Stock files, less any that something the site has kept still needs. */
+function removableFiles(): array
+{
+    global $root;
+
+    $removable = array_values(array_filter(array_keys(STOCK), fn ($file) => ! str_starts_with($file, 'database/') && is_file($root.'/'.$file) && in_array(fingerprint(file_get_contents($root.'/'.$file)), STOCK[$file])));
+
+    do {
+        $removed = false;
+        $kept = array_map(fn ($file) => file_get_contents($root.'/'.$file), sitePhpFiles($removable));
+
+        foreach ($removable as $index => $file) {
+            foreach ($kept as $source) {
+                if (refersTo($source, $file)) {
+                    unset($removable[$index]);
+                    $removed = true;
+                    break;
+                }
+            }
+        }
+    } while ($removed);
+
+    return array_values($removable);
+}
+
+/** By its full name, by its short name from the same namespace, or by the path of the file. */
+function refersTo(string $source, string $file): bool
+{
+    if (str_contains($source, $file)) {
+        return true;
+    }
+
+    $class = classIn($file);
+
+    if (! $class) {
+        return false;
+    }
+
+    $separator = strrpos($class, '\\');
+    $namespace = substr($class, 0, $separator);
+    $short = substr($class, $separator + 1);
+
+    return preg_match('/(?<![\w\\\\])\\\\?'.preg_quote($class, '/').'\b/', $source)
+        || (preg_match('/^\s*namespace\s+'.preg_quote($namespace, '/').'\s*;/m', $source) && preg_match('/(?<![\w\\\\$>:])'.preg_quote($short, '/').'\b/', $source));
+}
+
+function configSnapshot(): ?array
+{
+    $script = 'require "vendor/autoload.php"; $a = require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); echo json_encode(array_combine(array_slice($argv, 1), array_map(fn ($k) => config($k), array_slice($argv, 1))), JSON_PARTIAL_OUTPUT_ON_ERROR);';
+    [$status, $output] = run(array_merge(['php', '-d', 'display_errors=stderr', '-r', $script, '--', 'app.name', 'app.env', 'app.url', 'app.timezone', 'app.locale', 'auth.providers.users.model', 'auth.passwords.users.table', 'database.default', 'cache.default', 'queue.default', 'mail.default', 'mail.from.address', 'session.driver', 'session.lifetime', 'filesystems.default', 'logging.default']));
+    $values = $status === 0 ? json_decode(substr($output, (int) strpos($output, '{')), true) : null;
+
+    return is_array($values) ? $values : null;
+}
+
+function bootstrapIsStock(): bool
+{
+    global $root;
+
+    return in_array(fingerprint(file_get_contents($root.'/bootstrap/app.php')), STOCK['bootstrap/app.php']);
+}
+
+function changeCode(): void
+{
+    global $root, $apply, $ninaRoot, $deleted;
+
+    heading('Site code');
+    $renamed = [];
+
+    foreach (SCANNED as $directory) {
+        if (! is_dir($root.'/'.$directory)) {
+            continue;
+        }
+
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/'.$directory, FilesystemIterator::SKIP_DOTS)) as $file) {
+            $path = $file->getPathname();
+            $relative = substr($path, strlen($root) + 1);
+
+            // Generated, or a copy of what this script is looking for
+            if (! preg_match('/\.(php|js|mjs|ts|vue)$/', $path) || str_contains($relative, 'resources/js/nina-') || str_contains($relative, 'views/vendor/')) {
+                continue;
+            }
+
+            $contents = file_get_contents($path);
+            $updated = strtr($contents, RENAMES);
+
+            if ($updated !== $contents) {
+                $renamed[] = $relative;
+
+                if ($apply) {
+                    file_put_contents($path, $updated);
+                    $contents = $updated;
                 }
             }
 
-            if (preg_match(SCRIPT_WITHOUT_NONCE, $line)) {
-                $withoutNonce[] = $relative.':'.($index + 1);
+            foreach (explode("\n", $contents) as $index => $line) {
+                foreach (CHECKS as $pattern => $advice) {
+                    if (preg_match($pattern, $line)) {
+                        attention($advice, [$relative.':'.($index + 1)]);
+                    }
+                }
             }
+        }
+    }
+
+    report('Renamed Collatoral to Collateral in', 'Would rename Collatoral to Collateral in', $renamed);
+    removeRetiredLinks();
+    convertSass();
+    convertLayouts();
+    removeDataCopies();
+
+    $removable = removableFiles();
+    $kept = array_values(array_filter(array_keys(STOCK), fn ($file) => $file !== 'bootstrap/app.php' && ! str_starts_with($file, 'database/') && is_file($root.'/'.$file) && ! in_array($file, $removable)));
+    report('Deleted, as Nina supplies these', 'Would delete, as Nina supplies these', array_values(array_diff($removable, ['bootstrap/app.php'])));
+
+    if ($kept) {
+        echo "Kept, as the site has changed these or something it has kept needs them:\n";
+        array_map(fn ($file) => print("  $file\n"), $kept);
+    }
+
+    if ($apply) {
+        foreach (array_diff($removable, ['bootstrap/app.php']) as $file) {
+            $deleted[$file] = file_get_contents($root.'/'.$file);
+            unlink($root.'/'.$file);
+        }
+
+        removeEmptyDirectories();
+    }
+
+    if (is_file($root.'/bootstrap/app.php') && trim(file_get_contents($root.'/bootstrap/app.php')) !== trim(ONE_LINE_BOOTSTRAP)) {
+        if (! bootstrapIsStock()) {
+            attention('bootstrap/app.php was kept, as the site has changed it. Move what it holds to AppServiceProvider and config/nina.php, then replace it with the one line in UPGRADING.md.', ['bootstrap/app.php']);
+        } else {
+            echo $apply ? "Replaced bootstrap/app.php\n" : "Would replace bootstrap/app.php\n";
+
+            if ($apply) {
+                $deleted['bootstrap/app.php'] = file_get_contents($root.'/bootstrap/app.php');
+                file_put_contents($root.'/bootstrap/app.php', ONE_LINE_BOOTSTRAP);
+            }
+        }
+    }
+
+    // A cached provider or config list still names everything just removed
+    if ($apply) {
+        array_map('unlink', glob($root.'/bootstrap/cache/*.php') ?: []);
+    }
+
+    $legacy = array_map('basename', glob($ninaRoot.'/database/migrations/legacy/*.php') ?: []);
+    $clashing = array_filter(glob($root.'/database/migrations/*.php') ?: [], fn ($migration) => ! in_array(basename($migration), $legacy) && preg_match("/Schema::table\(\s*'users'/", file_get_contents($migration)));
+
+    if ($clashing) {
+        attention("These add to the users table. On a NEW install, Nina's baseline may already have the column, so wrap each addition in Schema::hasColumn. Existing databases are unaffected.", array_map(fn ($file) => substr($file, strlen($root) + 1), array_values($clashing)));
+    }
+
+    if (is_file($root.'/webpack.mix.js')) {
+        attention('webpack.mix.js is no longer used, and can go once anything it builds is under resources/.', ['webpack.mix.js']);
+    }
+}
+
+function removeRetiredLinks(): void
+{
+    global $root, $apply;
+
+    $retired = array_values(array_filter(RETIRED_LINKS, fn ($file) => is_link($root.'/'.$file)));
+    report('Removed links to retired scripts', 'Would remove links to retired scripts', $retired);
+
+    if ($apply) {
+        array_map(fn ($file) => unlink($root.'/'.$file), $retired);
+    }
+}
+
+function report(string $done, string $planned, array $files): void
+{
+    global $apply;
+
+    if ($files) {
+        echo($apply ? $done : $planned).":\n";
+        array_map(fn ($file) => print("  $file\n"), $files);
+    }
+}
+
+function removeEmptyDirectories(): void
+{
+    global $root;
+
+    foreach (['app/Http/Middleware', 'app/Exceptions', 'app/Console', 'app/Providers', 'resources/lang/en', 'resources/lang'] as $directory) {
+        if (is_dir($root.'/'.$directory) && count(array_diff(scandir($root.'/'.$directory), ['.', '..', '.DS_Store'])) === 0) {
+            @unlink($root.'/'.$directory.'/.DS_Store');
+            rmdir($root.'/'.$directory);
         }
     }
 }
 
-$usersMigrations = [];
-$legacy = array_map('basename', glob(dirname(__DIR__).'/database/migrations/legacy/*.php') ?: []);
+/** Webpack's ~ prefix means nothing to Vite, and an import of a package no longer installed stops the build. */
+function convertSass(): void
+{
+    global $root, $apply;
 
-foreach (glob($root.'/database/migrations/*.php') ?: [] as $migration) {
-    if (! in_array(basename($migration), $legacy) && preg_match("/Schema::table\(\s*'users'/", file_get_contents($migration))) {
-        $usersMigrations[] = substr($migration, strlen($root) + 1);
+    $packages = [];
+
+    if (is_file($root.'/nina-config/package.json')) {
+        $package = json_decode(file_get_contents($root.'/nina-config/package.json'), true);
+        $packages = array_keys(($package['dependencies'] ?? []) + ($package['devDependencies'] ?? []));
+    }
+
+    $changed = [];
+
+    foreach (SASS_DIRECTORIES as $directory) {
+        if (! is_dir($root.'/'.$directory)) {
+            continue;
+        }
+
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/'.$directory, FilesystemIterator::SKIP_DOTS)) as $file) {
+            if (! preg_match('/\.(scss|sass|css)$/', $file->getPathname())) {
+                continue;
+            }
+
+            $contents = file_get_contents($file->getPathname());
+            $updated = preg_replace('/(@(?:import|use|forward)\s+[\'"])~/', '$1', $contents);
+            $updated = preg_replace('/(url\(\s*[\'"]?)~/', '$1', $updated);
+
+            if ($packages) {
+                $updated = preg_replace_callback('/^[ \t]*@(?:import|use|forward)\s+[\'"]((?:@[^\/\'"]+\/)?[^\/\'"]+)\/[^\'"]*[\'"][^;\n]*;?[ \t]*$/m', function ($match) use ($packages, $root, $file) {
+                    $package = $match[1];
+                    $local = is_dir($file->getPath().'/'.$package) || is_dir($root.'/resources/sass/'.$package) || is_dir($root.'/resources/assets/sass/'.$package);
+
+                    return $local || in_array($package, $packages) || preg_match('/^(https?:|modules$|\.)/', $package) ? $match[0] : '// Removed by nina-upgrade, as nothing installs '.$package.': '.trim($match[0]);
+                }, $updated);
+            }
+
+            if ($updated !== $contents) {
+                $relative = substr($file->getPathname(), strlen($root) + 1);
+                $changed[] = $relative;
+
+                if ($apply) {
+                    file_put_contents($file->getPathname(), $updated);
+                }
+
+                if (str_contains($updated, '// Removed by nina-upgrade')) {
+                    attention('An import was removed from this stylesheet, as nothing installs that package. Add it to nina-config/package.json if the site still needs it.', [$relative]);
+                }
+            }
+        }
+    }
+
+    report('Updated stylesheet imports in', 'Would update stylesheet imports in', $changed);
+}
+
+/** Vite bundles everything under resources/ now, so tags for the old compiled files are dead links. */
+function convertLayouts(): void
+{
+    global $root, $apply;
+
+    $changed = [];
+    $directory = $root.'/resources/views';
+
+    if (! is_dir($directory)) {
+        return;
+    }
+
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS)) as $file) {
+        $path = $file->getPathname();
+
+        if (! str_ends_with($path, '.blade.php') || str_contains($path, '/views/vendor/')) {
+            continue;
+        }
+
+        $relative = substr($path, strlen($root) + 1);
+        $contents = file_get_contents($path);
+        $pattern = '/^[ \t]*<(?:link|script)\b[^>\n]*\{\{\s*(?:asset|mix)\(\s*[\'"](?:\/?vendor\/mrjohnmain\/nina\/)?(?:css|js)\/([\w.-]+)\.(?:css|js)[\'"]\s*\)\s*\}\}[^>\n]*>(?:\s*<\/script>)?[ \t]*\R/m';
+
+        $removed = 0;
+        $updated = preg_replace_callback($pattern, function ($match) use ($root, &$removed) {
+            $name = $match[1];
+            $bundled = in_array($name, ['app', 'frontend', 'vendor', 'admin']) || glob($root.'/resources/{js,sass,css}/'.$name.'.*', GLOB_BRACE);
+
+            if (! $bundled) {
+                return $match[0];
+            }
+
+            $removed++;
+
+            return "\0";
+        }, $contents);
+
+        if (! $removed) {
+            continue;
+        }
+
+        $vite = str_contains($relative, 'layouts/') && ! str_contains($contents, '@vite') ? "    @vite('resources/js/nina-app.js')\n" : '';
+        $updated = preg_replace("/\0/", $vite, $updated, 1);
+        $updated = str_replace("\0", '', $updated);
+        $changed[] = $relative;
+
+        if ($apply) {
+            file_put_contents($path, $updated);
+        }
+    }
+
+    report('Moved to the Vite bundle in', 'Would move to the Vite bundle in', $changed);
+}
+
+/** Nina now runs its own data migrations, and these would create a well-known password. */
+function removeDataCopies(): void
+{
+    global $root, $apply, $ninaRoot;
+
+    $removed = [];
+
+    foreach (['database/data', 'database/migrations/data'] as $directory) {
+        foreach (glob($root.'/'.$directory.'/*.php') ?: [] as $migration) {
+            $relative = substr($migration, strlen($root) + 1);
+            $ninaCopy = $ninaRoot.'/database/migrations/data/'.basename($migration);
+            $isStockCopy = is_file($ninaCopy) && in_array(fingerprint(file_get_contents($migration)), STOCK[$relative] ?? []);
+
+            if ($isStockCopy || preg_match(WELL_KNOWN_PASSWORD, file_get_contents($migration))) {
+                $removed[] = $relative;
+
+                if ($apply) {
+                    unlink($migration);
+                }
+            }
+        }
+    }
+
+    report('Deleted data migrations that Nina has replaced', 'Would delete data migrations that Nina has replaced', $removed);
+}
+
+function artisan(string ...$arguments): array
+{
+    return run(array_merge(['php', 'artisan'], $arguments));
+}
+
+function startSite(): array
+{
+    global $root;
+
+    $env = is_link($root.'/vendor/mrjohnmain/nina') && is_file($root.'/.composer.local.json') ? ['COMPOSER' => '.composer.local.json'] : [];
+    [$status, $output] = run(['composer', 'dump-autoload', '--no-scripts'], $env);
+
+    if ($status !== 0) {
+        stopWith('The autoloader could not be rebuilt.', $output);
+    }
+
+    return artisan('package:discover');
+}
+
+/** Something the scan could not see may have needed a deleted file, so that file comes back. */
+function refreshAutoloader(): void
+{
+    global $root, $deleted;
+
+    [$status, $output] = startSite();
+
+    if ($status === 0) {
+        return;
+    }
+
+    foreach ($deleted as $file => $contents) {
+        @mkdir(dirname($root.'/'.$file), 0775, true);
+        file_put_contents($root.'/'.$file, $contents);
+    }
+
+    array_map('unlink', glob($root.'/bootstrap/cache/*.php') ?: []);
+    [$retried, $retriedOutput] = startSite();
+
+    if ($retried !== 0) {
+        stopWith('The site does not start, with or without the files Nina supplies.', $retriedOutput);
+    }
+
+    attention('The site would not start without the stock files, so they were all put back. Fix this, then run this again.', [substr($output, 0, 400)]);
+}
+
+function compareConfig(?array $before): void
+{
+    $after = configSnapshot();
+
+    if ($before === null || $after === null) {
+        return;
+    }
+
+    $different = array_filter(array_keys($before), fn ($key) => ($before[$key] ?? null) != ($after[$key] ?? null));
+
+    if ($different) {
+        attention('These settings changed when the stock config files went. Set them in .env, or restore the file.', array_map(fn ($key) => $key.': '.json_encode($before[$key] ?? null).' is now '.json_encode($after[$key] ?? null), array_values($different)));
     }
 }
 
-echo $apply ? "Applied the automatic changes.\n\n" : "Nothing has been changed. Run with --apply to make the automatic changes.\n\n";
+function updateDatabase(): void
+{
+    heading('Database');
 
-if ($renamed) {
-    echo($apply ? 'Renamed Collatoral to Collateral in:' : 'Would rename Collatoral to Collateral in:')."\n";
-    array_map(fn ($file) => print("  $file\n"), $renamed);
-    echo "\n";
+    foreach ([['nina:adopt-migrations'], ['migrate', '--force']] as $command) {
+        [$status, $output] = artisan(...$command);
+
+        if ($status !== 0) {
+            stopWith('php artisan '.implode(' ', $command).' failed.', $output);
+        }
+
+        echo $output."\n";
+    }
+
+    $hasUsers = run(['php', '-r', 'require "vendor/autoload.php"; $a = require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); exit(Illuminate\Support\Facades\DB::table("users")->exists() ? 0 : 1);'])[0] === 0;
+
+    if ($hasUsers) {
+        // Rows these add may already exist, as sites have not always recorded them
+        [, $pending] = artisan('migrate:data', '--status');
+
+        if (preg_match_all('/^\s*(\d{4}_\d{2}_\d{2}_\d+_\w+)\b.*Pending\s*$/m', $pending, $names) && $names[1]) {
+            attention('This site has users, so these data migrations were not run in case they add duplicates. Check them, then run php artisan migrate:data.', array_values(array_unique($names[1])));
+        }
+    } else {
+        [$status, $output] = artisan('migrate:data', '--force');
+
+        if ($status !== 0) {
+            stopWith('php artisan migrate:data failed.', $output);
+        }
+
+        attention('This database is new. Create the first administrator with php artisan nina:install you@example.com');
+    }
+
+    foreach ([['cache:run'], ['optimize:clear']] as $command) {
+        [$status, $output] = artisan(...$command);
+
+        if ($status !== 0) {
+            attention('php artisan '.implode(' ', $command).' failed, and is worth running by hand. Files owned by the web server may need removing from storage/framework.', [substr($output, -300)]);
+        }
+    }
 }
 
-foreach ($findings as $advice => $places) {
-    echo $advice."\n";
-    array_map(fn ($place) => print("  $place\n"), array_unique($places));
-    echo "\n";
+function buildAssets(): void
+{
+    heading('Assets');
+    [$status, $output] = run(['./compile']);
+
+    if ($status !== 0) {
+        $start = preg_match('/^.*(?:\[sass\]|Error:|error during build).*$/m', $output, $match, PREG_OFFSET_CAPTURE) ? $match[0][1] : max(0, strlen($output) - BUILD_ERROR_LENGTH);
+        stopWith('The build failed. Fix what this names in the site, then run this again.', substr($output, $start, BUILD_ERROR_LENGTH));
+    }
+
+    echo "Built.\n";
 }
 
-if ($usersMigrations) {
-    echo "These add to the users table. On a NEW install, Nina's baseline may already have the column, so\n";
-    echo "wrap each addition in Schema::hasColumn. Existing databases are unaffected.\n";
-    array_map(fn ($file) => print("  $file\n"), $usersMigrations);
-    echo "\n";
+function verify(): void
+{
+    heading('Checking the site');
+
+    $script = 'require "vendor/autoload.php"; $a = require "bootstrap/app.php"; $k = $a->make(Illuminate\Contracts\Http\Kernel::class); $r = $k->handle(Illuminate\Http\Request::create($argv[1], "GET")); echo "STATUS:", $r->getStatusCode(), ":", isset($r->exception) ? $r->exception->getMessage() : "";';
+
+    foreach (['/health', '/'] as $url) {
+        [, $output] = run(['php', '-d', 'display_errors=stderr', '-r', $script, '--', rtrim(envValues()['APP_URL'] ?? 'http://localhost', '/').$url]);
+        $found = preg_match('/STATUS:(\d+):(.*)/s', $output, $match);
+        $status = $found ? (int) $match[1] : 0;
+        echo "$url returned ".($status ?: 'nothing')."\n";
+
+        $detail = substr($found ? $match[2] : $output, 0, 400);
+
+        if (str_contains($detail, 'Permission denied')) {
+            attention("$url could not be checked from this account, as the web server owns a file it needs. Check it in a browser.", [$detail]);
+        } elseif ($status >= 500 || $status === 0) {
+            attention("$url is failing, so the site needs looking at.", [$detail]);
+        }
+    }
+
+    if (artisan('route:list', '--json')[0] !== 0) {
+        attention('php artisan route:list failed, so a route names something that no longer exists.');
+    }
+
+    [$accountStatus, $accounts] = run(['php', '-r', 'require "vendor/autoload.php"; $a = require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); $db = Illuminate\Support\Facades\DB::table("users"); foreach ($db->whereNotNull("password")->where("level", ">", 1)->get(["email", "password"]) as $u) { if (Illuminate\Support\Facades\Hash::check("qwerty", $u->password)) echo "qwerty:", $u->email, "\n"; } foreach (Illuminate\Support\Facades\DB::table("users")->whereNull("password")->get(["email"]) as $u) { echo "nopassword:", $u->email, "\n"; }']);
+
+    if ($accountStatus !== 0) {
+        attention('Accounts could not be checked for the password qwerty or for no password, so check them by hand.', [substr($accounts, 0, 400)]);
+    }
+
+    if (preg_match_all('/^qwerty:(.+)$/m', $accounts, $match)) {
+        attention('SECURITY: these accounts have the password qwerty. Change them now.', $match[1]);
+    }
+
+    if (preg_match_all('/^nopassword:(.+)$/m', $accounts, $match)) {
+        attention('Until this release, a guest who knew the ID and email of an account with no password could claim it. Check each should exist.', $match[1]);
+    }
 }
 
-if ($withoutNonce) {
-    echo 'These '.count($withoutNonce)." scripts need a nonce before NINA_CSP can be set to enforce:\n";
-    echo "  <script nonce=\"{{ \\Illuminate\\Support\\Facades\\Vite::cspNonce() }}\">\n";
-    array_map(fn ($place) => print("  $place\n"), $withoutNonce);
-    echo "\n";
+function showChecks(): void
+{
+    global $root, $attention;
+
+    $env = envValues();
+
+    if (preg_match('/localhost|127\.0\.0\.1/', $env['APP_URL'] ?? '') && ($env['APP_ENV'] ?? '') === 'production') {
+        attention('APP_URL looks wrong for production, and requests for any other host are now refused.');
+    }
+
+    $withoutNonce = [];
+
+    foreach (['resources/views', 'resources/js', 'resources/assets'] as $directory) {
+        if (! is_dir($root.'/'.$directory)) {
+            continue;
+        }
+
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/'.$directory, FilesystemIterator::SKIP_DOTS)) as $file) {
+            if (preg_match('/\.(php|vue)$/', $file->getPathname()) && ! str_contains($file->getPathname(), 'views/vendor/')) {
+                foreach (explode("\n", file_get_contents($file->getPathname())) as $index => $line) {
+                    if (preg_match('/<script(?![^>]*\bnonce=)/', $line)) {
+                        $withoutNonce[] = substr($file->getPathname(), strlen($root) + 1).':'.($index + 1);
+                    }
+                }
+            }
+        }
+    }
+
+    heading('For you to check');
+
+    foreach ($attention as $advice => $places) {
+        echo $advice."\n";
+        array_map(fn ($place) => print("  $place\n"), array_values(array_unique($places)));
+        echo "\n";
+    }
+
+    if ($withoutNonce) {
+        echo 'Optional: these '.count($withoutNonce)." scripts need a nonce before NINA_CSP can be set to enforce:\n";
+        echo "  <script nonce=\"{{ \\Illuminate\\Support\\Facades\\Vite::cspNonce() }}\">\n";
+        array_map(fn ($place) => print("  $place\n"), $withoutNonce);
+        echo "\n";
+    }
+
+    $count = count($attention);
+    echo $count ? "$count things above need checking by hand. See UPGRADING.md.\n" : "Nothing needs changing by hand.\n";
 }
 
-$removable = array_values(array_filter(REMOVABLE, fn ($file) => is_file($root.'/'.$file)));
+$snapshot = null;
+$deleted = [];
 
-if ($removable) {
-    echo "Optional: Nina now supplies these. Check each holds nothing of the site's own, then delete it.\n";
-    echo "See 'Thinning a site' in UPGRADING.md, including the one-line bootstrap/app.php.\n";
-    array_map(fn ($file) => print("  $file\n"), $removable);
-    echo "\n";
+if ($apply) {
+    checkTools();
+
+    $stamp = date('Ymd-His');
+
+    if (! $codeOnly) {
+        heading('Saving the site as it is');
+        $snapshot = saveFiles($stamp);
+        saveDatabase($stamp);
+        setUpNinaConfig();
+        $before = configSnapshot();
+        updateComposer();
+    }
 }
 
-$env = is_file($root.'/.env') ? file_get_contents($root.'/.env') : '';
+changeCode();
 
-if (preg_match('/^APP_URL=.*(localhost|127\.0\.0\.1)/m', $env) && preg_match('/^APP_ENV=production/m', $env)) {
-    echo "APP_URL looks wrong for production, and requests for any other host are now refused.\n\n";
+if ($apply && ! $codeOnly) {
+    refreshAutoloader();
+    compareConfig($before);
+    updateDatabase();
+    buildAssets();
+    verify();
 }
 
-$attention = count($findings) + ($usersMigrations ? 1 : 0);
-echo $attention ? "$attention things above need checking by hand. See UPGRADING.md.\n" : "Nothing needs changing by hand.\n";
+showChecks();
+
+if ($snapshot) {
+    echo "\nTo go back: git checkout $snapshot -- . and restore storage/app/nina-upgrade/$stamp.sql\n";
+}
+
+exit(array_filter(array_keys($attention), fn ($advice) => str_contains($advice, 'is failing')) ? 1 : 0);

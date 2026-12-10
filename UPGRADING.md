@@ -1,59 +1,58 @@
 # Upgrading a site to Nina 2
 
-Allow about 15 minutes for a typical site. Do the first upgrade of each site from a shell,
-not the admin page: the release page on an older site runs the old upgrade code, which does
-not know about steps 3 to 5.
-
-## Steps
-
-**1. Back up the database**, and commit or stash anything in progress.
-
-**2. Update the package**
+One command does it, from the root of the site. Run it from the shared checkout, not from the
+site's `vendor`, as that may be an older version or not work at all.
 
 ```bash
-composer update mrjohnmain/nina --with-dependencies
+php ../nina/bin/nina-upgrade            # Shows what would happen, changing nothing
+php ../nina/bin/nina-upgrade --apply    # Does all of it
 ```
 
-Composer's `migrate` hook is safe here. The new migrations leave a database on the old
-history alone until step 4.
+It is safe to run again, including after fixing whatever stopped it. Use `--path=DIR` for a
+site elsewhere, `--code-only` to change only the site's files and `--no-db-backup` where a
+backup is not possible.
 
-**3. Prepare the site's code**
+## What it does
 
-```bash
-vendor/bin/nina-upgrade            # Reports what needs attention, changing nothing
-vendor/bin/nina-upgrade --apply    # Also makes the changes that are safe to automate
-```
+1. **Checks** PHP 8.4, Node 22.12, Composer and npm, before changing anything.
+2. **Saves your work.** Every file, including uncommitted and untracked ones, goes to the Git
+   ref `refs/backup/nina-upgrade-<time>`. The database goes to
+   `storage/app/nina-upgrade/<time>.sql`. It stops if the database cannot be saved.
+3. **Sets up `nina-config`**: adds or updates the submodule, links `composer.json`,
+   `package.json`, `vite.config.js`, `compile` and `publish` to it, adds them to `.gitignore`
+   and removes old links to `cu` and `release`. A `composer.json` needing extra packages is kept, and npm packages being
+   dropped are listed.
+4. **Installs Nina** with Composer, with scripts off so that nothing migrates too early.
+5. **Changes the site's code**:
+   - Renames `Collatoral` to `Collateral`.
+   - Removes Webpack's `~` from stylesheet imports, and any import of a package nothing installs.
+   - Replaces `asset('css/app.css')` and similar tags with `@vite`.
+   - Deletes each file Nina now supplies, only if it matches a known stock copy and nothing kept
+     refers to it. Anything else is kept and listed.
+   - Replaces `bootstrap/app.php` with the one line below, if it holds nothing of the site's own.
+   - Clears `bootstrap/cache`, which would otherwise still name what was deleted.
+6. **Compares the settings** that matter before and after, and lists any that changed.
+7. **Updates the database**: `nina:adopt-migrations`, `migrate`, `cache:run` and
+   `optimize:clear`. `migrate:data` only runs on a database with no users, as rows may already
+   exist elsewhere. On any other, what it would run is listed for you to check.
+8. **Builds** with `./compile`.
+9. **Checks the site**: `/`, `/health` and the routes, and looks for accounts with the password
+   `qwerty` or with no password.
 
-Each message says what to do. Work through them before going further.
+It ends with a list of what only you can decide. Commit the result once you are happy with it.
 
-**4. Move the database to the new migrations**
+## Data migrations
 
-```bash
-php artisan nina:adopt-migrations --dry-run
-php artisan nina:adopt-migrations
-```
+`php artisan migrate:data` runs everything in `database/data` and `database/migrations/data`, as
+well as Nina's own, and `--status` lists what has not run. Each runs once, and a site's file
+replaces one of Nina's of the same name. It
+refuses to run anything creating an account with the password `qwerty`, so use
+`php artisan nina:install you@example.com` to create an administrator.
 
-This runs any old migrations the site missed, records the database as being on the new
-baseline and deletes the copies Nina published into `database/migrations`. The site's own
-migrations are left alone. It is safe to run more than once. Commit the deleted files.
+## After upgrading
 
-**5. Bring everything up to date**
-
-```bash
-php artisan migrate --force
-php artisan cache:run         # Corrects category counts and which records guests can see
-php artisan optimize:clear
-./compile
-```
-
-**6. Check the site**
-
-- Run `SELECT id, level, email FROM users WHERE password IS NULL`. Until this release, a guest
-  who knew the ID and email address of one of these accounts could claim it. Decide whether
-  each should exist.
-- Look for an admin account with the password `qwerty`, which old installs created.
-- Log in, log out, open an admin page with an editor and save something.
-- `tests/browser/smoke.mjs` does much of this in a real browser, if you have Playwright.
+Log in, log out, open an admin page with an editor and save something. `tests/browser/smoke.mjs`
+does much of this in a real browser, if you have Playwright.
 
 ## What behaves differently
 
@@ -69,21 +68,19 @@ php artisan optimize:clear
 | Records with no publish date count as live, so now appear in listings as well as at their own address | Change `scopeLive` in `Traits/Collateral.php` to treat `published_at` as required |
 | A record in any registered category is hidden from guests, even if it is also in a public one | Change `isRegisteredOnly` in `Traits/Categorisable.php` |
 | A site's `config/nina.php` now gains every default it omits, so a component named in `.env` but missing from that file starts working | Remove the setting from `.env` |
-| Public pages no longer load DataTables, and pages load FullCalendar and TinyMCE on demand | See what `nina-upgrade` reports |
+| Public pages no longer load DataTables, and pages load FullCalendar and TinyMCE on demand | See what `nina-upgrade` lists |
 | Each component's tables are only created on sites using it. Turning one on later needs `php artisan migrate` | None |
 | Passport, Socialite, Pheanstalk, Browsershot, Disqus, the Google API client and DBAL are not installed | `composer require` them in the site |
 | PHP 8.4 is the minimum | None |
-| The `Collatoral` classes are now `Collateral` | `nina-upgrade --apply` handles it |
+| The `Collatoral` classes are now `Collateral` | `nina-upgrade` handles it |
 | Translation keys in Nina's views are now `nina::tooltip.*`, rather than the site's `tooltip.*` | Publish `resources/lang/vendor/nina` to change them |
 | Nina's `routes/api.php` and its `/api/user` route are gone, as the guard it needed no longer exists | Add the route to the site if it is used |
 | `/health` belongs to Nina, and a site's own route of that name wins | None |
 
-## Thinning a site
+## A site with a customised bootstrap/app.php
 
-Nina now supplies what every site used to copy, and all of this is optional: a site's own
-class or file always wins. `nina-upgrade` lists what can go.
-
-Replace `bootstrap/app.php` with:
+`bootstrap/app.php` is left alone if the site has changed it, as a site's `Application::configure()`
+can hold anything. Move what it holds, then replace it with:
 
 ```php
 <?php
@@ -91,22 +88,18 @@ Replace `bootstrap/app.php` with:
 return \MrJohnMain\Nina\Foundation\Site::create(dirname(__DIR__));
 ```
 
-Then delete anything in this table that holds nothing of the site's own:
-
-| Delete | Nina's replacement |
+| What it held | Where it goes |
 | --- | --- |
-| `app/Http/Kernel.php`, `app/Console/Kernel.php`, `app/Exceptions/Handler.php` | Its own versions. Add middleware aliases, and scheduled commands with `callAfterResolving(Schedule::class, ...)`, in the site's `AppServiceProvider` |
-| Stock classes in `app/Http/Middleware` | Its own versions. Set `nina.security.trusted-proxies`, `nina.security.csrf-except` and `nina.security.headers` for what they held |
-| Every provider but `AppServiceProvider` | `routes/web.php` loads automatically |
-| `routes/api.php`, `routes/channels.php`, `routes/console.php` | Nothing needed, unless they hold something real |
-| Every file in `config` but `nina.php` and the site's own | `config/site-defaults.php` and Laravel's defaults. `.env` values still apply, and `CACHE_DRIVER` and `MAIL_DRIVER` keep working |
-| `resources/lang/en/auth.php`, `pagination.php`, `passwords.php`, `validation.php` and `resources/lang/vendor` | Laravel's and the packages' own, whose wording is more recent |
-| `app/Base.php` | Extend `MrJohnMain\Nina\Models\SiteModel` |
-| `server.php` | `php artisan serve` no longer uses it |
+| CSRF exceptions | `nina.security.csrf-except` |
+| Trusted proxies | `nina.security.trusted-proxies` |
+| Middleware aliases, or scheduled commands with `callAfterResolving(Schedule::class, ...)` | The site's `AppServiceProvider` |
+| Other providers | Register them from the site's `AppServiceProvider` |
 
-Keep `config/nina.php` to only what the site changes, as it inherits everything else.
+Files kept because the site changed them work as before, since `Site::create` uses the site's own
+class wherever one exists. `config/nina.php` only needs what the site changes, as it inherits the
+rest.
 
-### Features to configure, rather than write
+## Features to configure, rather than write
 
 | Feature | How |
 | --- | --- |
@@ -142,9 +135,14 @@ php artisan nina:install you@example.com
 
 ## If it goes wrong
 
-Restore the code with `git checkout composer.lock database/migrations && composer install`, and
-then restore the database backup. Before step 4 nothing in the database has changed. After it,
-the schema only differs by the new indexes and any old migrations the site had missed, but the
-`migrations` table no longer matches the old code, which is why the backup is the way back.
+Restore the files from the ref the script printed, reinstall, and restore the database:
+
+```bash
+git checkout refs/backup/nina-upgrade-<time> -- .
+composer install --no-scripts
+mysql your_database < storage/app/nina-upgrade/<time>.sql
+```
+
+Files added by the upgrade stay until removed, and `git status` shows them.
 
 To stop on an interrupted upgrade from the admin page, run `php artisan nina:upgrade --recover`.
