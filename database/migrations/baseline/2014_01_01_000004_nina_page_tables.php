@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (\MrJohnMain\Nina\Library\Migrations::onOldHistory()) {
+            return;
+        }
+
         Schema::create('pages', function (Blueprint $table) {
             $table->increments('id');
             $table->string('identifier')->nullable();

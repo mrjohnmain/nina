@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (\MrJohnMain\Nina\Library\Migrations::onOldHistory()) {
+            return;
+        }
+
         Schema::create('baskets', function (Blueprint $table) {
             $table->increments('id');
             $table->unsignedInteger('user_id')->nullable();

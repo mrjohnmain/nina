@@ -527,6 +527,7 @@ class VersionManager
         $followUps = [
             'Clearing Laravel caches' => [[$this->phpBinary(), 'artisan', 'optimize:clear'], 120],
             'Refreshing package discovery' => [[$this->phpBinary(), 'artisan', 'package:discover', '--ansi'], 120],
+            'Moving off the old migrations' => [[$this->phpBinary(), 'artisan', 'nina:adopt-migrations'], 600],
             'Running database migrations' => [[$this->phpBinary(), 'artisan', 'migrate', '--force'], 600],
             'Compiling site assets' => [['/bin/bash', base_path('compile')], 1200],
         ];

@@ -80,35 +80,7 @@ PHP environment.
 - `frontend.scss` is now an additive stylesheet; the shared app bundle includes `app.scss` separately, avoiding a duplicate copy of the base Nina styles.
 
 
-## Security and structure update
+## Nina 2
 
-Sites should take this release as soon as possible. See the sections below before
-updating, because a few behaviours change.
-
-### Check on every site
-
-- `SELECT id, level, email FROM users WHERE password IS NULL`. Before this release any
-  of these accounts could be claimed by a guest who knew its ID and email address.
-- Look for the admin account made by `data/2020_03_07_143500_admin_user.php`, whose
-  password is `qwerty`.
-- Stored page content is only sanitised when next saved. Review anything an author
-  you do not fully trust has written.
-
-### What changes on updating
-
-- First-password links are now signed and last 7 days. Links already sent stop
-  working, and those people can use the forgotten password page instead.
-- Rich text loses scripts and event handlers when saved. Set `nina.content.sanitise`
-  to false on a site that relies on embedding them.
-- Deactivated users are logged out on their next request.
-- Request logs only record with the `log` component on.
-- A site's published `config/nina.php` now gains every default it omits, so a
-  component named in `.env` but missing from that file starts working.
-- Passport, Socialite, Pheanstalk, Browsershot, Disqus, the Google API client and
-  DBAL are no longer installed. A site using one must require it itself.
-- PHP 8.4 is now the minimum.
-
-### New options, all off by default
-
-`NINA_UPGRADE_RUNNER=scheduled`, `NINA_CSP=report-only`,
-`nina.routes.only-enabled-components` and `nina.registration.mode`. See the README.
+A major clean-up of security, data handling, migrations, the upgrader and the frontend. See
+[UPGRADING.md](UPGRADING.md) for how to move a site across, and what behaves differently.

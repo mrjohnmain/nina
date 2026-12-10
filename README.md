@@ -127,7 +127,20 @@ avoiding failures when the account has no Unix home directory. Ensure the host
 application's `storage` directory is writable by that account.
 
 
+## Upgrading a site
+
+See [UPGRADING.md](UPGRADING.md).
+
 ## Extending a site
+
+### Database tables
+
+Nina's migrations load from the package, with one baseline for each component in
+`database/migrations/baseline`, so a site only has the tables it uses and a release's
+migrations always run with that release. `database/migrations/legacy` holds the old history,
+for `nina:adopt-migrations` to bring existing databases up to date, and can go once every
+site has moved across.
+
 
 ### Configuration
 

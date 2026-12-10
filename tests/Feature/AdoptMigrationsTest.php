@@ -76,7 +76,27 @@ class AdoptMigrationsTest extends FeatureTestCase
 
         $this->artisan('migrate', ['--force' => true])->assertExitCode(0);
 
-        $this->assertSame(1, (int) DB::table('migrations')->distinct()->count('batch') > 0 ? 1 : 0);
+        $this->assertSame(0, DB::table('migrations')->where('migration', 'like', '2020_%')->count());
+    }
+
+    /** Composer runs migrate after updating, before anyone has had the chance to adopt. */
+    public function test_migrating_before_adopting_changes_nothing(): void
+    {
+        $this->buildLegacyDatabase();
+
+        $this->artisan('migrate', ['--force' => true])->assertExitCode(0);
+
+        $this->assertTrue(DB::table('migrations')->where('migration', '2020_10_13_080200_link_table')->exists());
+    }
+
+    public function test_adopting_after_migrating_still_works(): void
+    {
+        $this->buildLegacyDatabase();
+        $this->artisan('migrate', ['--force' => true])->assertExitCode(0);
+
+        $this->artisan('nina:adopt-migrations')->assertExitCode(0);
+
+        $this->assertFalse(DB::table('migrations')->where('migration', '2020_10_13_080200_link_table')->exists());
     }
 
     public function test_migrations_a_site_never_ran_are_run_first(): void

@@ -8,6 +8,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (\MrJohnMain\Nina\Library\Migrations::onOldHistory()) {
+            return;
+        }
+
         Schema::create('users', function (Blueprint $table) {
             $table->id('id');
             $table->string('name');

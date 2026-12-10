@@ -6,6 +6,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Schema;
+use MrJohnMain\Nina\Library\Migrations;
 
 /**
  * Moves a site whose database was built from Nina's published migrations onto the
@@ -19,7 +20,7 @@ class AdoptMigrations extends Command
 
     public function handle(): int
     {
-        if (! Schema::hasTable('migrations') || ! Schema::hasTable('users')) {
+        if (! Schema::hasTable('users')) {
             $this->info('This database has no tables yet, so php artisan migrate is all it needs.');
 
             return self::SUCCESS;
@@ -33,7 +34,7 @@ class AdoptMigrations extends Command
         $pending = array_values(array_diff($legacy, $ran));
         $copies = array_values(array_filter($legacy, fn ($name) => File::exists(database_path('migrations/'.$name.'.php'))));
 
-        if (count($pending) === count($legacy) && array_intersect($baseline, $ran)) {
+        if (! Migrations::onOldHistory()) {
             $this->info('This database is already on the baseline.');
 
             return self::SUCCESS;
@@ -59,7 +60,9 @@ class AdoptMigrations extends Command
             $batch = (int) DB::table('migrations')->max('batch') + 1;
 
             DB::table('migrations')->whereIn('migration', $legacy)->delete();
-            DB::table('migrations')->insert(array_map(fn ($name) => ['migration' => $name, 'batch' => $batch], $baseline));
+            $missing = array_diff($baseline, DB::table('migrations')->whereIn('migration', $baseline)->pluck('migration')->all());
+
+            DB::table('migrations')->insert(array_map(fn ($name) => ['migration' => $name, 'batch' => $batch], array_values($missing)));
         });
 
         File::delete(array_map(fn ($name) => database_path('migrations/'.$name.'.php'), $copies));

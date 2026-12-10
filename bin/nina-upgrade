@@ -1,0 +1,147 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Prepares a site's own code for this version of Nina.
+ *
+ *   vendor/bin/nina-upgrade            Report what needs attention, changing nothing
+ *   vendor/bin/nina-upgrade --apply    Also make the changes that are safe to automate
+ *
+ * See UPGRADING.md for the whole process, which this is one step of.
+ */
+
+const SCANNED = ['app', 'resources/views', 'resources/js', 'resources/assets', 'routes', 'config', 'database/seeders', 'database/seeds'];
+
+/** Safe to apply everywhere, as nothing else uses these names. */
+const RENAMES = ['Collatoral' => 'Collateral', 'collatoral' => 'collateral'];
+
+/** Each is a pattern, and what to do about a match. */
+const CHECKS = [
+    '/route\(\s*[\'"]logout[\'"]\s*\)/' => 'Logout is POST only. Add class "post-link" to the link, or submit a form.',
+    '/route\(\s*[\'"](?:admin\.)?help\.(?:close|reopen)[\'"]/' => 'Now POST only. Use class "post-link", or submit a form.',
+    '/route\(\s*[\'"]admin\.(?:search\.clear|category\.resync|registration-token\.resend|form\.field\.sort|form\.response\.(?:release|resend)|order\.(?:ship|charge|cancel|payment\.refund)|payment\.(?:charge|refund))[\'"]/' => 'Now POST only. Use class "ajax-link" or "post-link", or submit a form.',
+    '/\.(?:popover|modal|carousel|tooltip|dropdown|tab|collapse)\(\s*[\'"{]/' => 'Bootstrap 5 has no jQuery plugins here. Use bootstrap.Modal.getOrCreateInstance(element) and similar.',
+    '/\bnew\s+(?:FullCalendar\.)?Calendar\s*\(/' => 'The calendar library now loads on demand. Wrap this in window.nina.calendar().then(function() { ... }).',
+    '/\b(?:DataTable|dataTable)\b/' => 'DataTables only loads on admin pages. Outside them, import it from datatables.net-bs5 in your own script.',
+    '/\bwindow\.tinymce\b|\btinymce\.init\b/' => 'TinyMCE only loads on demand, on admin pages with a textarea.editor. Import tinymce yourself anywhere else.',
+    '/\b(?:visible|live|unregistered|registered)(?:Products|Posts|Articles|Records)(?:Hierarchy)?\s*\(/' => 'On Category, use records($type, $scope) or recordsHierarchy($type, $scope). Tag and PublishDate are unchanged.',
+    '/\b(?:products|posts|articles)Hierarchy\s*\(/' => 'Use recordsHierarchy($type).',
+    '/Jobs\\\\Cache\\\\(?:Category|Tag|PublishDate|Collateral)\b/' => 'These merged into Jobs\Cache\Recache.',
+    '/Helpers\\\\Cache\b/' => 'This class never existed. Use Library\Cache.',
+    '/migrate:data/' => 'Removed. Use php artisan nina:install for a new site.',
+    '/vendor:publish[^\n]*migrations/' => 'Nina no longer publishes migrations.',
+    '/\bLibrary\\\\Git\b|\bGit::(?:branches|tags|tag|current|commit|push|pushModule|pull|checkout|remoteUpdate|update)\b/' => 'These Git helpers were removed.',
+    '/\bYouTube::|new\s+\\\\?(?:MrJohnMain\\\\Nina\\\\Library\\\\)?YouTube\b/' => 'Only YouTube::sync remains. Call the API with Laravel\'s Http client for anything else.',
+    '/Services\\\\Music|Extensions\\\\FormBuilder|Models\\\\(?:Commit|Release|Subscription)\b|Observers\\\\RichTextObserver|Registration\\\\Reminder/' => 'This class was removed.',
+    '/\b(?:Passport|Socialite|Pheanstalk|Browsershot|Disqus|Doctrine\\\\DBAL|Google_Client|Google\\\\Client)\b/' => 'Nina no longer installs this package. Require it in the site if it is still used.',
+    '/Controllers\\\\(?:Admin\\\\)?(?:Article|Faq|Gallery|Media|Page|Post|Product|ImageModifier)\\\\(?:Image|File|Media|Category|Tag|PublishDate)Controller/' => 'These merged into Controllers\Record and Controllers\Admin\Record.',
+    '/\$user->admin\b/' => 'That column no longer exists. Use $user->isAdmin().',
+    '/\'name\'\s*=>\s*\'[^\']*min:5/' => 'Nina now accepts names of two characters, which you may want to match.',
+];
+
+/** Only worth saying when a site turns on the Content Security Policy. */
+const SCRIPT_WITHOUT_NONCE = '/<script(?![^>]*\bnonce=)/';
+
+$root = getcwd();
+$apply = in_array('--apply', $argv);
+
+foreach ($argv as $argument) {
+    if (str_starts_with($argument, '--path=')) {
+        $root = rtrim(substr($argument, strlen('--path=')), '/');
+    }
+}
+
+if (! is_file($root.'/artisan')) {
+    fwrite(STDERR, "Run this from the root of a Nina site.\n");
+    exit(1);
+}
+
+$findings = [];
+$withoutNonce = [];
+$renamed = [];
+
+foreach (SCANNED as $directory) {
+    if (! is_dir($root.'/'.$directory)) {
+        continue;
+    }
+
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/'.$directory, FilesystemIterator::SKIP_DOTS)) as $file) {
+        $path = $file->getPathname();
+        $relative = substr($path, strlen($root) + 1);
+
+        // Generated, or a copy of what this script is looking for
+        if (! preg_match('/\.(php|js|mjs|ts|vue)$/', $path) || str_contains($relative, 'resources/js/nina-') || str_contains($relative, 'views/vendor/')) {
+            continue;
+        }
+
+        $contents = file_get_contents($path);
+        $updated = strtr($contents, RENAMES);
+
+        if ($updated !== $contents) {
+            $renamed[] = $relative;
+
+            if ($apply) {
+                file_put_contents($path, $updated);
+                $contents = $updated;
+            }
+        }
+
+        foreach (explode("\n", $contents) as $index => $line) {
+            foreach (CHECKS as $pattern => $advice) {
+                if (preg_match($pattern, $line)) {
+                    $findings[$advice][] = $relative.':'.($index + 1);
+                }
+            }
+
+            if (preg_match(SCRIPT_WITHOUT_NONCE, $line)) {
+                $withoutNonce[] = $relative.':'.($index + 1);
+            }
+        }
+    }
+}
+
+$usersMigrations = [];
+$legacy = array_map('basename', glob(dirname(__DIR__).'/database/migrations/legacy/*.php') ?: []);
+
+foreach (glob($root.'/database/migrations/*.php') ?: [] as $migration) {
+    if (! in_array(basename($migration), $legacy) && preg_match("/Schema::table\(\s*'users'/", file_get_contents($migration))) {
+        $usersMigrations[] = substr($migration, strlen($root) + 1);
+    }
+}
+
+echo $apply ? "Applied the automatic changes.\n\n" : "Nothing has been changed. Run with --apply to make the automatic changes.\n\n";
+
+if ($renamed) {
+    echo($apply ? 'Renamed Collatoral to Collateral in:' : 'Would rename Collatoral to Collateral in:')."\n";
+    array_map(fn ($file) => print("  $file\n"), $renamed);
+    echo "\n";
+}
+
+foreach ($findings as $advice => $places) {
+    echo $advice."\n";
+    array_map(fn ($place) => print("  $place\n"), array_unique($places));
+    echo "\n";
+}
+
+if ($usersMigrations) {
+    echo "These add to the users table. On a NEW install, Nina's baseline may already have the column, so\n";
+    echo "wrap each addition in Schema::hasColumn. Existing databases are unaffected.\n";
+    array_map(fn ($file) => print("  $file\n"), $usersMigrations);
+    echo "\n";
+}
+
+if ($withoutNonce) {
+    echo 'These '.count($withoutNonce)." scripts need a nonce before NINA_CSP can be set to enforce:\n";
+    echo "  <script nonce=\"{{ \\Illuminate\\Support\\Facades\\Vite::cspNonce() }}\">\n";
+    array_map(fn ($place) => print("  $place\n"), $withoutNonce);
+    echo "\n";
+}
+
+$env = is_file($root.'/.env') ? file_get_contents($root.'/.env') : '';
+
+if (preg_match('/^APP_URL=.*(localhost|127\.0\.0\.1)/m', $env) && preg_match('/^APP_ENV=production/m', $env)) {
+    echo "APP_URL looks wrong for production, and requests for any other host are now refused.\n\n";
+}
+
+$attention = count($findings) + ($usersMigrations ? 1 : 0);
+echo $attention ? "$attention things above need checking by hand. See UPGRADING.md.\n" : "Nothing needs changing by hand.\n";

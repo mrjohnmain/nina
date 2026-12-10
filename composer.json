@@ -92,6 +92,7 @@
         "test-coverage": "@php vendor/bin/phpunit --coverage-text"
     },
     "bin": [
-        "bin/nina"
+        "bin/nina",
+        "bin/nina-upgrade"
     ]
 }
