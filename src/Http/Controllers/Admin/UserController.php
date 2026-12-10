@@ -17,7 +17,7 @@ class UserController extends Controller
         $request = resolve($this->getRequestClassName());
         $request->validated();
 
-        if(forward_static_call([$this->getClassName(), 'create'], $this->userInput($request))) {
+        if(\DB::transaction(fn() => forward_static_call([$this->getClassName(), 'create'], $this->userInput($request)))) {
             return $this->sendSuccess('The User has been created');
         }
 
@@ -39,7 +39,7 @@ class UserController extends Controller
             if($user->level > \Auth::user()->level)
                 return $this->sendFailure('You cannot edit any user with a higher admin level than yourself');
 
-            if($user->update($this->userInput($request))) {
+            if(\DB::transaction(fn() => $user->update($this->userInput($request)))) {
                 return $this->sendSuccess('The User has been updated');
             }
 

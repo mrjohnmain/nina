@@ -536,8 +536,7 @@ class Category extends Base
      * @return boolean
      */
     public function isType($type) {
-        $type = \Str::plural($type);
-        return $this->$type;
+        return (bool) $this->getAttribute(\Str::singular($type));
     }
 
     /**
@@ -594,7 +593,7 @@ class Category extends Base
                     return false;
             }
 
-            $child->nested = $child->hierarchicalDescendantsForType($type);
+            $child->nested = $child->hierarchicalDescendantsForType($type, $visible_only);
             return $child;
         })->filter();
     }

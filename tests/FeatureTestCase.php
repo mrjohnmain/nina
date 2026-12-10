@@ -44,7 +44,7 @@ abstract class FeatureTestCase extends TestCase
 
         $app['config']->set('auth.providers.users.model', User::class);
 
-        $app['config']->set('nina', require __DIR__.'/../../config/nina.php');
+        $app['config']->set('nina', require __DIR__.'/../config/nina.php');
         $app['config']->set('nina.auth.email-verification', true);
 
         foreach (array_keys($app['config']->get('nina.components')) as $component) {
@@ -54,7 +54,7 @@ abstract class FeatureTestCase extends TestCase
 
     protected function defineDatabaseMigrations(): void
     {
-        $this->loadMigrationsFrom(__DIR__.'/../../database/migrations');
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
     }
 
     protected function setUp(): void

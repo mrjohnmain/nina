@@ -10,6 +10,18 @@ class AjaxController extends \Controller
     use \MrJohnMain\Nina\Traits\Controller\JSON;
 
     /**
+     * Keep the session alive, and any messages it is holding
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function ping()
+    {
+        session()->reflash();
+
+        return response()->json('OK');
+    }
+
+    /**
      * Handle a login request to the application.
      *
      * @param  \Illuminate\Http\Request  $request

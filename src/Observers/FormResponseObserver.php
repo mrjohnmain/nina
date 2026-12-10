@@ -18,8 +18,12 @@ class FormResponseObserver
      */
     public function created(FormResponse $response)
     {
-        foreach (request()->field as $id => $value) {
-            $response->responseValues()->create(['form_field_id' => $id, 'value' => $value]);
+        $field_ids = $response->form ? $response->form->fields()->pluck('id')->all() : [];
+
+        foreach ((array) request()->field as $id => $value) {
+            if(in_array($id, $field_ids)) {
+                $response->responseValues()->create(['form_field_id' => $id, 'value' => $value]);
+            }
         }
 
         $response->blacklistOrSend();

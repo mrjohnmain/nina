@@ -112,6 +112,8 @@
 
                 <div class="tab-pane fade" id="form-blacklists" role="tabpanel" aria-labelledby="form-blacklist-tab">
 
+                    {!! Form::hidden('blacklist_submitted', 1) !!}
+
                     <ul class="blacklist-list list-unstyled">
 
                         @if($form->blacklists->isNotEmpty())

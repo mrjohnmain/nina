@@ -20,7 +20,10 @@ trait Parameterable
          */
         static::saved(function ($record)
         {
-            $record->saveParameters(request());
+            // Parameters hold admin settings such as limits, on models that others can save
+            if(\Auth::check() && \Auth::user()->isAdmin()) {
+                $record->saveParameters(request());
+            }
         });
     }
 
@@ -39,15 +42,7 @@ trait Parameterable
      */
     public function getParameter($key)
     {
-        if($parameter = $this->parameters()->where('key', $key)->first()) {
-            return $parameter;
-        }
-
-        if($this->exists) {
-            return $this->parameters()->create(['key' => $key]);
-        }
-
-        return new Parameter(['key' => $key]);
+        return $this->parameters()->where('key', $key)->first() ?: new Parameter(['key' => $key]);
     }
 
     /**
@@ -76,8 +71,7 @@ trait Parameterable
      */
     public function setParameter($key, $value)
     {
-        $parameter = $this->getParameter($key);
-        return $parameter->update(['value' => $value]);
+        return $this->parameters()->updateOrCreate(['key' => $key], ['value' => $value]);
     }
 
     /*

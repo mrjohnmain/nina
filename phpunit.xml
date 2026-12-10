@@ -9,8 +9,8 @@
          failOnWarning="true">
     <testsuites>
         <testsuite name="Nina package tests">
-            <directory suffix="Test.php">src/Tests/Unit</directory>
-            <directory suffix="Test.php">src/Tests/Feature</directory>
+            <directory suffix="Test.php">tests/Unit</directory>
+            <directory suffix="Test.php">tests/Feature</directory>
         </testsuite>
     </testsuites>
     <php>

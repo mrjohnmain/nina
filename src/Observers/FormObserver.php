@@ -18,6 +18,11 @@ class FormObserver
      */
     public function saved(Form $form)
     {
+        // The edit form always submits this, so anything else saving a form leaves them alone
+        if(!request()->has('blacklist_submitted')) {
+            return;
+        }
+
         $form->blacklists()->delete();
 
         if(request()->blacklist_pattern && is_array(request()->blacklist_pattern)) {

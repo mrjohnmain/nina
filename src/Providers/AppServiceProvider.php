@@ -4,7 +4,6 @@ namespace MrJohnMain\Nina\Providers;
 
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
-use Laravel\Passport\Passport;
 
 /**
  * @package NINA
@@ -20,8 +19,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         $base_dir = __DIR__ . '/../..';
-
-        Passport::enablePasswordGrant();
 
         Paginator::useBootstrapFive();
 
@@ -59,82 +56,11 @@ class AppServiceProvider extends ServiceProvider
                 \MrJohnMain\Nina\Console\Commands\GenerateSitemap::class,
                 \MrJohnMain\Nina\Console\Commands\Cache::class,
                 \MrJohnMain\Nina\Console\Commands\CacheNinaVersion::class,
-                \MrJohnMain\Nina\Console\Commands\Git::class,
                 \MrJohnMain\Nina\Console\Commands\YouTube::class,
             ]);
         }
 
         $this->loadTranslationsFrom(__DIR__ . '/../../resources/lang', 'nina');
-
-        //\MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\ArticleObserver::class);
-        //\MrJohnMain\Nina\Models\Basket::observe(\MrJohnMain\Nina\Observers\BasketObserver::class);
-        //\MrJohnMain\Nina\Models\Category::observe(\MrJohnMain\Nina\Observers\CategoryObserver::class);
-        //\MrJohnMain\Nina\Models\File::observe(\MrJohnMain\Nina\Observers\FileObserver::class);
-        //\MrJohnMain\Nina\Models\Form::observe(\MrJohnMain\Nina\Observers\FormObserver::class);
-        //\MrJohnMain\Nina\Models\Gallery::observe(\MrJohnMain\Nina\Observers\GalleryObserver::class);
-        //\MrJohnMain\Nina\Models\FormResponse::observe(\MrJohnMain\Nina\Observers\FormResponseObserver::class);
-        //\MrJohnMain\Nina\Models\Help::observe(\MrJohnMain\Nina\Observers\HelpObserver::class);
-        //\MrJohnMain\Nina\Models\HelpComment::observe(\MrJohnMain\Nina\Observers\HelpCommentObserver::class);
-        //\MrJohnMain\Nina\Models\Image::observe(\MrJohnMain\Nina\Observers\ImageObserver::class);
-        //\MrJohnMain\Nina\Models\Media::observe(\MrJohnMain\Nina\Observers\MediaObserver::class);
-        //\MrJohnMain\Nina\Models\Order::observe(\MrJohnMain\Nina\Observers\OrderObserver::class);
-        //\MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\PostObserver::class);
-        //\MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ProductObserver::class);
-        //\MrJohnMain\Nina\Models\RegistrationToken::observe(\MrJohnMain\Nina\Observers\RegistrationTokenObserver::class);
-        //\MrJohnMain\Nina\Models\Tag::observe(\MrJohnMain\Nina\Observers\TagObserver::class);
-        //\MrJohnMain\Nina\Models\User::observe(\MrJohnMain\Nina\Observers\UserObserver::class);
-
-        /*
-        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
-        \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
-        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\CategorisableObserver::class);
-
-        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\TaggableObserver::class);
-        \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\TaggableObserver::class);
-        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\TaggableObserver::class);
-
-        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
-        \MrJohnMain\Nina\Models\Faq::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
-        \MrJohnMain\Nina\Models\Form::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
-        \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
-        \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\MediableObserver::class);
-
-        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
-        \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
-        \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
-        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\CollatoralObserver::class);
-
-        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
-        \MrJohnMain\Nina\Models\Gallery::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
-        \MrJohnMain\Nina\Models\Media::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
-        \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
-        \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
-        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\ImageableObserver::class);
-
-        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
-        \MrJohnMain\Nina\Models\Faq::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
-        \MrJohnMain\Nina\Models\Form::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
-        \MrJohnMain\Nina\Models\Gallery::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
-        \MrJohnMain\Nina\Models\Media::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
-        \MrJohnMain\Nina\Models\Page::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
-        \MrJohnMain\Nina\Models\Post::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
-        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\IdentifiableObserver::class);
-
-        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\FileableObserver::class);
-        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\FileableObserver::class);
-
-        \MrJohnMain\Nina\Models\Article::observe(\MrJohnMain\Nina\Observers\PurchasableObserver::class);
-        \MrJohnMain\Nina\Models\Product::observe(\MrJohnMain\Nina\Observers\PurchasableObserver::class);
-
-
-        \MrJohnMain\Nina\Models\LogAccess::observe(\MrJohnMain\Nina\Observers\IpObserver::class);
-        \MrJohnMain\Nina\Models\LogActivity::observe(\MrJohnMain\Nina\Observers\IpObserver::class);
-        \MrJohnMain\Nina\Models\LogView::observe(\MrJohnMain\Nina\Observers\IpObserver::class);
-        \MrJohnMain\Nina\Models\FormResponse::observe(\MrJohnMain\Nina\Observers\IpObserver::class);
-
-        \MrJohnMain\Nina\Models\LogActivity::observe(\MrJohnMain\Nina\Observers\AgentObserver::class);
-        \MrJohnMain\Nina\Models\LogAccess::observe(\MrJohnMain\Nina\Observers\AgentObserver::class);
-        */
     }
 
     /**
@@ -155,7 +81,6 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Controller', 'Illuminate\Routing\Controller');
         $loader->alias('Article', \MrJohnMain\Nina\Library\Article::class);
         $loader->alias('Category', \MrJohnMain\Nina\Library\Category::class);
-        $loader->alias('Date', \MrJohnMain\Nina\Library\Date::class);
         $loader->alias('FAQ', \MrJohnMain\Nina\Library\FAQ::class);
         $loader->alias('Git', \MrJohnMain\Nina\Library\Git::class);
         $loader->alias('Information', \MrJohnMain\Nina\Library\Information::class);

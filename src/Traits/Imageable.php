@@ -192,7 +192,7 @@ trait Imageable {
      */
     public function getDimensionsAttribute() {
         if($image = $this->image) {
-            $image->dimensions;
+            return $image->dimensions;
         }
 
         return false;

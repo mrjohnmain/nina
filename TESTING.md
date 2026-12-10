@@ -34,21 +34,23 @@ composer test-coverage
 
 ## Test architecture
 
-- `src/Tests/TestCase.php` is the package-level Testbench base case.
-- `src/Tests/Unit/Helpers` covers date and registration-token helpers.
-- `src/Tests/Unit/Library` covers text/URL utilities and version-manager
+- `tests/TestCase.php` is the package-level Testbench base case.
+- `tests/Unit/Helpers` covers date and registration-token helpers.
+- `tests/Unit/Library` covers text/URL utilities and version-manager
   lockfile parsing, cache behaviour, and invalid upgrade requests.
-- `src/Tests/Unit/Localisation` covers currency formatting.
-- `src/Tests/Unit/Traits` checks the public API contracts of all 24 Nina traits.
-- `src/Tests/FeatureTestCase.php` boots Nina as a host application would, with
+- `tests/Unit/Localisation` covers currency formatting.
+- `tests/Unit/Traits` checks the public API contracts of all 24 Nina traits.
+- `tests/FeatureTestCase.php` boots Nina as a host application would, with
   its providers, routes and migrations.
-- `src/Tests/Feature/IntegrityTest.php` fails on routes, views and relations that
+- `tests/Feature/IntegrityTest.php` fails on routes, views and relations that
   point at things that no longer exist. It lists unfinished commerce code by name,
   so entries should be removed as that work is completed.
-- `src/Tests/Feature/PagesTest.php` visits every parameterless page as each kind of
+- `tests/Feature/PagesTest.php` visits every parameterless page as each kind of
   user.
-- `src/Tests/Feature/MigrationsTest.php` rolls back every migration, on MySQL only.
-- `src/Tests/Feature/SecurityTest.php` covers account, content and upload protections.
+- `tests/Feature/MigrationsTest.php` rolls back every migration, on MySQL only.
+- `tests/Feature/SecurityTest.php` covers account, content and upload protections.
+- `tests/Feature/DataIntegrityTest.php` covers saves that must not lose data, and
+  image processing against real image files.
 
 Unit tests do not run Nina's migrations or register its service providers, and
 database-backed unit tests use explicit SQLite schemas. Anything that crosses those

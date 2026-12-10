@@ -215,9 +215,7 @@ class Image
         $local_path = $this->path('pad') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->resize($width, $height, function($const) {
-                $const->aspectRatio();
-            })->resizeCanvas($width, $height, config('nina.image.background', 'ffffff'), 'center')->save($local_path, $quality);
+            $this->manager->read($this->image->path)->contain($width, $height, config('nina.image.background', 'ffffff'))->save($local_path, $quality);
         }
 
         if($output) {
@@ -242,7 +240,7 @@ class Image
         $local_path = $this->path('crop') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->fit($width, $height)->save($local_path, $quality);
+            $this->manager->read($this->image->path)->cover($width, $height)->save($local_path, $quality);
         }
 
         if($output) {
@@ -268,7 +266,6 @@ class Image
 
         if(!file_exists($local_path)) {
             $this->manager->read($this->image->path)->resize($width, $height)->save($local_path, $quality);
-            return url($local_path);
         }
 
         if($output) {
@@ -341,10 +338,7 @@ class Image
         $local_path = $this->path('max') . $this->image->basename . '_' . $width . '_' . $height . '.jpg';
 
         if(!file_exists($local_path)) {
-            $this->manager->read($this->image->path)->resize($width, $height, function($const) {
-                $const->aspectRatio();
-                $const->upsize();
-            })->save($local_path, $quality);
+            $this->manager->read($this->image->path)->scaleDown($width, $height)->save($local_path, $quality);
         }
 
         if($output) {

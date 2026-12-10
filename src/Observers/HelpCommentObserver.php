@@ -20,11 +20,13 @@ class HelpCommentObserver
      */
     public function created(HelpComment $help_comment)
     {
+        $help = $help_comment->help;
+
         if(\Auth::user()->isAdmin()) {
             $help->user->notify(new Comment($help));
         }
         else {
-            User::notifiable()->notify(new Comment($help));
+            User::notifiable()?->notify(new Comment($help));
         }
     }
 }

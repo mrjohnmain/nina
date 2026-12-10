@@ -18,7 +18,7 @@ class MediaObserver
      */
     public function saving(Media $media)
     {
-        while(!$media->reference || Media::findByReference($media->reference)) {
+        while(!$media->reference || (!$media->exists && Media::findByReference($media->reference))) {
             $media->reference = substr(md5(mt_rand()), 0, 8);
         }
     }

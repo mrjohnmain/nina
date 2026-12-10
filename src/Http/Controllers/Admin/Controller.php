@@ -144,7 +144,7 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
         $request = resolve($this->getRequestClassName());
         $request->validated();
 
-        if($record = forward_static_call([$this->getClassName(), 'create'], $request->all())) {
+        if($record = \DB::transaction(fn() => forward_static_call([$this->getClassName(), 'create'], $request->all()))) {
 
             if($request->ajax()) {
                 return $this->sendSuccess(\Str::singular($this->getCleanName()) . ' created');
@@ -172,7 +172,7 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
                 abort(403);
             }
 
-            if($record->update($request->all())) {
+            if(\DB::transaction(fn() => $record->update($request->all()))) {
 
                 if($request->ajax()) {
                     return $this->sendSuccess(\Str::singular($this->getCleanName()) . ' updated');

@@ -18,7 +18,7 @@ class ImageObserver
      */
     public function saving(Image $image)
     {
-        while(!$image->reference || Image::findByReference($image->reference)) {
+        while(!$image->reference || (!$image->exists && Image::findByReference($image->reference))) {
             $image->reference = substr(md5(mt_rand()), 0, 8);
         }
     }

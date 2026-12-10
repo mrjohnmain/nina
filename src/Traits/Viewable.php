@@ -33,8 +33,6 @@ trait Viewable {
             'user_id' => \Auth::id()
         ]);
 
-        return static::withoutEvents(function() {
-            return $this->update(['views' => $this->views + 1]);
-        });
+        return static::withoutEvents(fn() => static::withoutTimestamps(fn() => $this->increment('views')));
     }
 }

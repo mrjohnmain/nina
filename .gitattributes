@@ -1,0 +1,5 @@
+/tests export-ignore
+/phpunit.xml export-ignore
+/bitbucket-pipelines.yml export-ignore
+/TESTING.md export-ignore
+/UPDATES.md export-ignore

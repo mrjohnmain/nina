@@ -36,7 +36,7 @@ class IntegrityTest extends FeatureTestCase
     {
         $found = [];
 
-        foreach ((new Finder())->files()->in(__DIR__.'/../../../'.$path)->name('*.php')->exclude('Tests') as $file) {
+        foreach ((new Finder())->files()->in(__DIR__.'/../../'.$path)->name('*.php') as $file) {
             if (preg_match_all($pattern, $file->getContents(), $matches)) {
                 foreach ($matches[1] as $match) {
                     $found[$match][] = $file->getRelativePathname();
@@ -101,7 +101,7 @@ class IntegrityTest extends FeatureTestCase
     {
         $broken = [];
 
-        foreach ((new Finder())->files()->in(__DIR__.'/../../Models')->name('*.php') as $file) {
+        foreach ((new Finder())->files()->in(__DIR__.'/../../src/Models')->name('*.php') as $file) {
             $class = 'MrJohnMain\\Nina\\Models\\'.$file->getBasename('.php');
             $reflection = class_exists($class) ? new \ReflectionClass($class) : null;
 

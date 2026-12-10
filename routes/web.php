@@ -318,10 +318,7 @@ Route::group(['middleware' => ['web']], function() {
 
         Route::group(['prefix' => 'ajax', 'as' => 'ajax.'], function() {
 
-            Route::get('ping', ['as' => 'ping', function(\Request $request) {
-                session()->reflash();
-                return response()->json('OK');
-            }]);
+            Route::get('ping', 'Auth\AjaxController@ping')->name('ping');
         });
 
         Route::group(['prefix' => 'user'], function() {

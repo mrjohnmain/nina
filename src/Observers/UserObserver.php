@@ -41,19 +41,21 @@ class UserObserver
      */
     public function saved(User $user)
     {
-        $user->saveAddress(request());
-
-        $user->saveParameters(request());
+        // Users are also saved by logins, password resets and webhooks, which submit none of this
+        if(request()->has('line_1')) {
+            $user->saveAddress(request());
+        }
 
         if(\Auth::check() && \Auth::user()->isAdmin()) {
             $user->savePermissions(request());
+
+            if(request()->category_id && is_array(request()->category_id)) {
+                $user->categories()->sync(request()->category_id);
+            }
         }
 
         if($user->all_categories) {
             $user->categories()->detach();
-        }
-        elseif(request()->category_id && is_array(request()->category_id)) {
-            $user->categories()->sync(request()->category_id);
         }
     }
 
