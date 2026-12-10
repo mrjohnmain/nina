@@ -2,7 +2,7 @@
 
     <nav class="navbar navbar-expand-md">
 
-        <ul class="navbar-nav ml-auto">
+        <ul class="navbar-nav ms-auto">
 
             @include('nina::common.nav.link')
             

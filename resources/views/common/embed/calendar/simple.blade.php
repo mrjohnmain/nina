@@ -1,4 +1,4 @@
-<script type="text/javascript">
+<script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" type="text/javascript">
 
     document.addEventListener('DOMContentLoaded', function() {
 

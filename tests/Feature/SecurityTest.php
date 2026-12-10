@@ -271,6 +271,50 @@ class SecurityTest extends FeatureTestCase
         $client->postJson('/ajax/login', ['user_id' => $user->id, 'email' => $user->email, 'password' => 'x'])->assertTooManyRequests();
     }
 
+    public function test_no_content_security_policy_is_sent_by_default(): void
+    {
+        $this->assertFalse($this->get('/login')->headers->has('Content-Security-Policy-Report-Only'));
+    }
+
+    public function test_report_only_mode_sends_a_policy_that_blocks_nothing(): void
+    {
+        config(['nina.security.csp' => 'report-only']);
+
+        $this->assertStringContainsString("object-src 'none'", $this->get('/login')->headers->get('Content-Security-Policy-Report-Only'));
+    }
+
+    public function test_enforce_mode_sends_a_policy_that_blocks(): void
+    {
+        config(['nina.security.csp' => 'enforce']);
+
+        $this->assertTrue($this->get('/login')->headers->has('Content-Security-Policy'));
+    }
+
+    public function test_a_page_script_carries_the_policy_nonce(): void
+    {
+        config(['nina.security.csp' => 'enforce']);
+
+        $response = $this->withSession(['error' => 'A message'])->get('/login');
+        preg_match("/'nonce-([^']+)'/", $response->headers->get('Content-Security-Policy'), $nonce);
+
+        $this->assertStringContainsString('<script nonce="'.$nonce[1].'"', $response->getContent());
+    }
+
+    public function test_sites_can_add_to_the_policy(): void
+    {
+        config(['nina.security.csp' => 'enforce', 'nina.security.csp-additions' => ['script-src' => ['https://cdn.example.com']]]);
+
+        $this->assertStringContainsString('https://cdn.example.com', $this->get('/login')->headers->get('Content-Security-Policy'));
+    }
+
+    public function test_notices_cannot_break_out_of_their_script(): void
+    {
+        $html = $this->withSession(['error' => '`${alert(1)}</script><script>alert(2)//'])->get('/login')->getContent();
+
+        $this->assertStringNotContainsString('</script><script>alert(2)', $html);
+        $this->assertStringNotContainsString('Popup(`', $html);
+    }
+
     public function test_query_logging_is_not_left_on(): void
     {
         $this->assertFalse(\Illuminate\Support\Facades\DB::logging());

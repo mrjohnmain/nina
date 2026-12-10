@@ -3,12 +3,12 @@
 <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 p-3 static-top shadow">
 
     <!-- Sidebar Toggle (Topbar) -->
-    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle me-3">
         <i class="fa fa-bars"></i>
     </button>
 
     <!-- Topbar Search -->
-    {!! Form::open(['route' => ['admin.search.index'], 'method' => 'get', 'class' => 'd-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search']) !!}
+    {!! Form::open(['route' => ['admin.search.index'], 'method' => 'get', 'class' => 'd-none d-sm-inline-block d-flex align-items-center me-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search']) !!}
 
         <div class="input-group">
 
@@ -24,7 +24,7 @@
     {!! Form::close() !!}
 
     <!-- Topbar Navbar -->
-    <ul class="navbar-nav ml-auto">
+    <ul class="navbar-nav ms-auto">
 
         <!-- Nav Item - Search Dropdown (Visible Only XS) -->
         <li class="nav-item dropdown no-arrow d-sm-none">
@@ -36,7 +36,7 @@
             <!-- Dropdown - Messages -->
             <div class="dropdown-menu dropdown-menu-end p-3 shadow animated--grow-in" aria-labelledby="searchDropdown">
 
-                {!! Form::open(['route' => ['admin.search.index'], 'method' => 'get', 'class' => 'd-none d-sm-inline-block  mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search']) !!}
+                {!! Form::open(['route' => ['admin.search.index'], 'method' => 'get', 'class' => 'd-none d-sm-inline-block  me-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search']) !!}
 
                     <div class="input-group">
 
@@ -63,7 +63,7 @@
                 <a class="nav-link dropdown-toggle" href="#" id="new-order" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="fas fa-shopping-cart fa-fw"></i>
                     <!-- Counter - Orders -->
-                    <span class="badge badge-danger badge-counter">{{ \MrJohnMain\Nina\Models\Order::new()->count() }}</span>
+                    <span class="badge bg-danger badge-counter">{{ \MrJohnMain\Nina\Models\Order::new()->count() }}</span>
                 </a>
                 <!-- Dropdown - Orders -->
                 <div class="dropdown-list dropdown-menu dropdown-menu-end shadow animated--grow-in" aria-labelledby="new-order">
@@ -74,14 +74,14 @@
                     @foreach(\MrJohnMain\Nina\Models\Order::new()->ordered()->limit(10)->get() as $order)
 
                         <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.order.show', $order->id) }}">
-                            <div class="mr-3">
+                            <div class="me-3">
                                 <div class="icon-circle bg-primary">
                                     <i class="fas fa-file-alt text-white"></i>
                                 </div>
                             </div>
                             <div>
                                 <div class="small text-gray-500">{{ $order->created_at->format('d/m/Y H:i') }}</div>
-                                <span class="font-weight-bold">{{ $order->user->name }} ({{ $order->items()->count() . ' ' . str_plural('Product', $order->items()->count()) }})</span>
+                                <span class="fw-bold">{{ $order->user->name }} ({{ $order->items()->count() . ' ' . str_plural('Product', $order->items()->count()) }})</span>
                             </div>
                         </a>
 
@@ -101,7 +101,7 @@
                 <a class="nav-link dropdown-toggle" href="#" id="open-help" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <i class="fa fa-comments fa-fw"></i>
                     <!-- Counter - Help -->
-                    <span class="badge badge-danger badge-counter">{{ \MrJohnMain\Nina\Models\Help::open()->count() }}</span>
+                    <span class="badge bg-danger badge-counter">{{ \MrJohnMain\Nina\Models\Help::open()->count() }}</span>
                 </a>
 
                 <!-- Dropdown - Help -->
@@ -113,11 +113,11 @@
                     @foreach(\MrJohnMain\Nina\Models\Help::open()->ordered()->limit(10)->get() as $help)
 
                         <a class="dropdown-item d-flex align-items-center" href="#">
-                            <div class="dropdown-list-image mr-3">
+                            <div class="dropdown-list-image me-3">
                                 <img class="rounded-circle" src="https://source.unsplash.com/fn_BT9fwg_E/60x60" alt="">
                                 <div class="status-indicator bg-success"></div>
                             </div>
-                            <div class="font-weight-bold">
+                            <div class="fw-bold">
                                 <div class="text-truncate">{{ Str::limit($help->content, 6) }}</div>
                                 <div class="small text-gray-500">{{ $help->user->name }}</div>
                             </div>
@@ -137,18 +137,18 @@
         <!-- Nav Item - User Information -->
         <li class="nav-item dropdown no-arrow">
             <a class="nav-link dropdown-toggle" href="#" id="user-dropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <span class="mr-2 d-none d-lg-inline text-gray-600 small">{{ $user->name }}</span>
+                <span class="me-2 d-none d-lg-inline text-gray-600 small">{{ $user->name }}</span>
                 <i class="far fa-user fa-fw"></i>
             </a>
             <!-- Dropdown - User Information -->
             <div class="dropdown-menu dropdown-menu-end shadow animated--grow-in" aria-labelledby="user-dropdown">
                 <a class="dropdown-item modal-toggle" href="{{ route('user.edit') }}" title="{{ __('tooltip.menu.profile') }}">
-                    <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
+                    <i class="fas fa-user fa-sm fa-fw me-2 text-gray-400"></i>
                     {{ __('Profile') }}
                 </a>
                 <div class="dropdown-divider"></div>
                 <a class="dropdown-item" href="{{ route('logout') }}">
-                    <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                    <i class="fas fa-sign-out-alt fa-sm fa-fw me-2 text-gray-400"></i>
                     {{ __('Logout') }}
                 </a>
             </div>

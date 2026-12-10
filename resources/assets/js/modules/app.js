@@ -8,7 +8,6 @@ import autosize from 'autosize';
 import dayjs from 'dayjs';
 import TomSelect from 'tom-select';
 import flatpickr from 'flatpickr';
-import 'core-js/stable';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 window.$ = window.jQuery = $;

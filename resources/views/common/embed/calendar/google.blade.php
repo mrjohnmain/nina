@@ -1,4 +1,4 @@
-<script type="text/javascript">
+<script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" type="text/javascript">
 
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -24,7 +24,7 @@
 
                 @endif
 
-                $(info.el).popover({
+                new bootstrap.Popover(info.el, {
                     content: content,
                     placement: 'top'
                 });
@@ -45,7 +45,9 @@
 
         $('body').on('click', function (e) {
             if (!$(e.target).hasClass('event-toggle') && $(e.target).parents('.event-toggle').length == 0) {
-                $('.popover').popover('hide');
+                document.querySelectorAll('.fc-event').forEach(function(event) {
+                        bootstrap.Popover.getInstance(event)?.hide();
+                    });
             }
         });
     });

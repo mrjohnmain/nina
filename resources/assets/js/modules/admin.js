@@ -1,6 +1,5 @@
 import './sb-admin-5.js';
 import './sb-admin.js';
-import 'core-js/stable';
 import './calendar.js';
 
 import Dropzone from 'dropzone';

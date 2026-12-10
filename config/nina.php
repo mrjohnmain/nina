@@ -13,6 +13,14 @@ return [
         'email-verification' => false,
     ],
 
+    'security' => [
+        // off, report-only or enforce. Try report-only first, and watch the browser console
+        // on every kind of page, since a site's own inline scripts need a nonce to run
+        'csp' => env('NINA_CSP', 'off'),
+        // Added to the default policy, for example ['script-src' => ['https://example.com']]
+        'csp-additions' => [],
+    ],
+
     'routes' => [
         // Leaves routes for disabled components out altogether, rather than redirecting
         // them home, so that their wildcard URLs cannot catch a site's own routes

@@ -1,6 +1,5 @@
 import 'jquery-zoom';
 import 'jqcloud2';
-import 'core-js/stable';
 
 window.nina = window.nina || {};
 

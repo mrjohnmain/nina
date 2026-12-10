@@ -1,4 +1,3 @@
-import 'core-js/stable';
 import tinymce from 'tinymce';
 import 'tinymce/icons/default';
 import 'tinymce/themes/silver';

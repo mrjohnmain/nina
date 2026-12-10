@@ -1,5 +1,4 @@
 import './app.js';
-import 'core-js/stable';
 
 window.nina = window.nina || {};
 

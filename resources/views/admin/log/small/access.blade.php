@@ -46,7 +46,7 @@
         <div class="card-footer">
             <a href="{{ route('admin.log.access') }}">
                 View Full Log
-                <div class="float-end"><i class="fa fa-arrow-circle-end"></i></div>
+                <div class="float-end"><i class="fa fa-arrow-circle-right"></i></div>
             </a>
         </div>
     </div>

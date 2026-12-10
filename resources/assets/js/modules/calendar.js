@@ -1,4 +1,3 @@
-import 'core-js/stable';
 import dayjs from 'dayjs';
 import { Calendar } from 'fullcalendar';
 import themePlugin from 'fullcalendar/themes/classic';

@@ -4,7 +4,7 @@
 
     <div class="product-option-select-container input-group mb-3">
 
-        {!! Form::select('product_option_type_value_id[' . $product_option->id . ']', \MrJohnMain\Nina\Helpers\Product::optionTypeValues(), $product_option->product_option_type_value_id, ['placeholder' => 'Select...', 'class' => 'form-control custom-select', 'required' => 'required']) !!}
+        {!! Form::select('product_option_type_value_id[' . $product_option->id . ']', \MrJohnMain\Nina\Helpers\Product::optionTypeValues(), $product_option->product_option_type_value_id, ['placeholder' => 'Select...', 'class' => 'form-control form-select', 'required' => 'required']) !!}
 
         <div class="input-group-append">
             <button class="product-option-remove btn btn-outline-secondary bg-danger text-white" data-id="{{ $product_option->id }}"><i class="fa fa-trash"></i></button>

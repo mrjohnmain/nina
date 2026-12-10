@@ -189,3 +189,31 @@ input.hny {
 .form-check.form-switch.native-toggle .toggle-label {
     white-space: nowrap;
 }
+
+// Bootstrap 4 names that Bootstrap 5 dropped, kept for forms across Nina and sites' own views
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.input-group-append,
+.input-group-prepend {
+    display: flex;
+}
+
+.close {
+    background: transparent;
+    border: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    opacity: 0.6;
+    padding: 0;
+}
+
+.close:hover,
+.close:focus {
+    opacity: 1;
+}
+
+.sr-only {
+    @extend .visually-hidden;
+}

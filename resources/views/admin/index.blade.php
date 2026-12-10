@@ -52,7 +52,7 @@
                                     </div>
                                     <a href="{{ $menu['url'] }}">
                                         <div class="card-footer">
-                                            <span class="float-end"><i class="fa fa-arrow-circle-end"></i></span>
+                                            <span class="float-end"><i class="fa fa-arrow-circle-right"></i></span>
                                             View Details
                                         </div>
                                     </a>

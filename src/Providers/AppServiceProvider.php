@@ -38,6 +38,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Through the kernel, because anything that later syncs the kernel to the router drops middleware pushed there directly
         $kernel = $this->app->make(\Illuminate\Contracts\Http\Kernel::class);
+        $kernel->appendMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\ContentSecurityPolicy::class);
         $kernel->appendMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\EnsureActive::class);
         $kernel->appendMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\View::class);
         $kernel->appendMiddlewareToGroup('web', \Spatie\CookieConsent\CookieConsentMiddleware::class);

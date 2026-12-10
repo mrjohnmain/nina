@@ -2,15 +2,15 @@
 
     <div class="image-browse-container">
 
-        <script type="text/javascript">
+        <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" type="text/javascript">
 
             document.addEventListener('DOMContentLoaded', function() {
 
                 $('.carousel-trigger').on('click', function() {
 
-                    $('#modal-{{ $parent->identifier }}').modal('show');
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById('modal-{{ $parent->identifier }}')).show();
 
-                    $('#carousel-{{ $parent->identifier }}').carousel($(this).data('index'));
+                    bootstrap.Carousel.getOrCreateInstance(document.getElementById('carousel-{{ $parent->identifier }}')).to($(this).data('index'));
 
                 });
 
@@ -70,11 +70,11 @@
                             </div>
                             <a class="carousel-control-prev" data-bs-target="#carousel-{{ $parent->identifier }}" role="button" data-bs-slide="prev">
                                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="sr-only">Previous</span>
+                                <span class="visually-hidden">Previous</span>
                             </a>
                             <a class="carousel-control-next" data-bs-target="#carousel-{{ $parent->identifier }}" role="button" data-bs-slide="next">
                                 <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="sr-only">Next</span>
+                                <span class="visually-hidden">Next</span>
                             </a>
                         </div>
 
