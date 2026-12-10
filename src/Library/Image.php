@@ -53,6 +53,12 @@ class Image
      * @return resource
      */
     public static function render($image, $operation, $arguments = [], $output = true) {
+        foreach(['width', 'height'] as $dimension) {
+            if(isset($arguments[$dimension]) && (!ctype_digit((string) $arguments[$dimension]) || $arguments[$dimension] < 1 || $arguments[$dimension] > config('nina.image.max-dimension', 4000))) {
+                abort(404);
+            }
+        }
+
         if($image->hasFile()) {
             $image_renderer = new self($image);
 

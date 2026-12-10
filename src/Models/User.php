@@ -30,6 +30,11 @@ class User extends Authenticatable
     protected $guarded = ['id'];
 
     /**
+     * Columns that are never taken from a submitted form
+     */
+    public const PROTECTED_FROM_FORMS = ['id', 'remember_token', 'email_verified_at', 'stripe_id', 'pm_type', 'pm_last_four', 'trial_ends_at', 'deleted_at'];
+
+    /**
      * The attributes that should be hidden for arrays.
      *
      * @var array

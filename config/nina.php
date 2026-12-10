@@ -6,6 +6,16 @@ return [
 
     'media-for-images' => false,
 
+    'auth' => [
+        // How long the emailed link for setting a first password lasts
+        'password-link-days' => 7,
+    ],
+
+    'content' => [
+        // Removes scripts and event handlers from rich text when it is saved
+        'sanitise' => true,
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Enabled components
@@ -180,6 +190,11 @@ return [
     |--------------------------------------------------------------------------
     */
     'image' => [
+        // Largest width or height that can be requested through an image URL
+        'max-dimension' => 4000,
+        // How many image URLs missing from the cache one visitor can request
+        'new-sizes-per-minute' => 300,
+
         'background' => '#ffffff',
         'dimensions' => [
             'large' => [

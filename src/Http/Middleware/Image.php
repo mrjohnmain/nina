@@ -35,6 +35,13 @@ class Image
             }
         }
 
+        // Making a new size is expensive, and anyone can ask for one
+        if(\RateLimiter::tooManyAttempts('nina-image:' . $request->ip(), config('nina.image.new-sizes-per-minute', 300))) {
+            abort(429);
+        }
+
+        \RateLimiter::hit('nina-image:' . $request->ip());
+
         return $next($request);
     }
 }

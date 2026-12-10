@@ -17,6 +17,16 @@ class Util {
     }
 
     /**
+     * Parse text written by someone who is not trusted to write HTML
+     * @param string $text The text
+     * @param boolean [$use_br=true] Include linebreaks
+     * @return string
+     */
+    public static function parsePlainText($text, $use_br = true) {
+        return self::parse(str_replace('&#039;', "'", e((string) $text)), $use_br);
+    }
+
+    /**
      * Parse the indents, formatting and linebreaks within a piece of text
      * @param string $text The text
      * @param boolean [$use_br=true] Include linebreaks

@@ -24,7 +24,9 @@ class PasswordController extends Controller
 
             $view = view()->exists('auth.passwords.set') ? view('auth.passwords.set') : view('nina::auth.passwords.set');
 
-            return $view->with('user', $user)->with('title', 'Set Password');
+            return $view->with('user', $user)
+                        ->with('action', \URL::temporarySignedRoute('password.do-set', now()->addHour(), [$user->id]))
+                        ->with('title', 'Set Password');
         }
 
         abort(404);
@@ -36,13 +38,13 @@ class PasswordController extends Controller
      * @param  array  $data
      * @return \MrJohnMain\Nina\Models\User
      */
-    protected function doSet(PasswordRequest $request, $user_id)
+    public function doSet(PasswordRequest $request, $user_id)
     {
         if($user = User::find($user_id)) {
             if($user->password)
                 return redirect()->route('home')->with('message', 'That account has already been setup');
 
-            if($user->email != trim($request->email))
+            if($user->email != trim($request->email) || !$user->active)
                 return redirect()->back()->with('error', 'The email address does not match the user');
 
             $user->update(['password' => Hash::make($request->password)]);

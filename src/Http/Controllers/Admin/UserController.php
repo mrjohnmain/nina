@@ -8,6 +8,23 @@ use MrJohnMain\Nina\Http\Requests\User as UserRequest;
 class UserController extends Controller
 {
     /**
+     * Store a new user
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function store(Request $request)
+    {
+        $request = resolve($this->getRequestClassName());
+        $request->validated();
+
+        if(forward_static_call([$this->getClassName(), 'create'], $this->userInput($request))) {
+            return $this->sendSuccess('The User has been created');
+        }
+
+        return $this->sendFailure();
+    }
+
+    /**
      * Update the record
      *
      * @return \Illuminate\Contracts\Support\Renderable
@@ -22,12 +39,7 @@ class UserController extends Controller
             if($user->level > \Auth::user()->level)
                 return $this->sendFailure('You cannot edit any user with a higher admin level than yourself');
 
-            $input = $request->all();
-
-            if($request->password)
-                $input['password'] = \Hash::make($request->password);
-
-            if($user->update($input)) {
+            if($user->update($this->userInput($request))) {
                 return $this->sendSuccess('The User has been updated');
             }
 
@@ -35,6 +47,24 @@ class UserController extends Controller
         }
 
         abort(404);
+    }
+
+    /**
+     * Form input that is safe to write to a user
+     * @param \Illuminate\Http\Request $request Request
+     * @return array
+     */
+    protected function userInput($request)
+    {
+        $input = $request->except(\MrJohnMain\Nina\Models\User::PROTECTED_FROM_FORMS);
+
+        unset($input['password']);
+
+        if($request->password) {
+            $input['password'] = \Hash::make($request->password);
+        }
+
+        return $input;
     }
 
     /**

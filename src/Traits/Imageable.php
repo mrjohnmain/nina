@@ -47,7 +47,7 @@ trait Imageable {
                         $image->delete();
                 }
                 else {
-                    $path = config('nina.path.image.upload.' . $this->type) . DIRECTORY_SEPARATOR . $id;
+                    $path = config('nina.path.image.upload.' . $this->type) . DIRECTORY_SEPARATOR . basename($id);
 
                     if(file_exists($path)) {
                         unlink($path);
@@ -60,7 +60,7 @@ trait Imageable {
             collect($request->input('image-' . $this->type . '.' . $this->identifier))->each(function($filename) {
                 $image = new Image();
                 $image->type = $this->type;
-                $image->new_filename = $filename;
+                $image->new_filename = basename($filename);
                 $image->imageable_identifier = $this->identifier;
 
                 if($image->hasNewFile()) {

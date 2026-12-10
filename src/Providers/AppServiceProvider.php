@@ -25,8 +25,6 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::useBootstrapFive();
 
-        $this->loadRoutesFrom($base_dir . '/routes/web.php');
-
         $this->loadViewsFrom($base_dir . '/resources/views', 'nina');
 
         $this->publishes([

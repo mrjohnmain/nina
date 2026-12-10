@@ -23,6 +23,6 @@ class Password extends \MrJohnMain\Nina\Notifications\Base
                     ->greeting('Hi There')
                     ->line('You have been registered for an account on ' . config('app.name'))
                     ->line('Before you log in you must set up your password.')
-                    ->action('Click Here to Set Your Password and Login', route('password.set', [$notifiable->id]));
+                    ->action('Click Here to Set Your Password and Login', \URL::temporarySignedRoute('password.set', now()->addDays(config('nina.auth.password-link-days', 7)), [$notifiable->id]));
     }
 }

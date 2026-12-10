@@ -27,7 +27,7 @@
 
             @elseif($field->isTextarea())
 
-                {!! \MrJohnMain\Nina\Library\Util::parse($response->valueFor($field)) !!}
+                {!! \MrJohnMain\Nina\Library\Util::parsePlainText($response->valueFor($field)) !!}
 
             @else
 

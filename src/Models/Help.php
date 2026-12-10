@@ -17,6 +17,8 @@ class Help extends Base
     use \MrJohnMain\Nina\Traits\Contentable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
+    protected $plain_text_content = true;
+
     /**
      * Define the table name
      *

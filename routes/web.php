@@ -1,7 +1,5 @@
 <?php
 
-\DB::enableQueryLog();
-
 Route::feeds('feed');
 
 /*
@@ -24,12 +22,14 @@ Route::group(['middleware' => ['web']], function() {
     });
 
     Route::group(['prefix' => 'password', 'as' => 'password.'], function() {
-        Route::get('{id}/set', 'Auth\PasswordController@set')->name('set');
-        Route::post('{id}/do-set', 'Auth\PasswordController@doSet')->name('do-set');
+        Route::group(['middleware' => [\Illuminate\Routing\Middleware\ValidateSignature::class, \Illuminate\Routing\Middleware\ThrottleRequests::class . ':10,1,password-set']], function() {
+            Route::get('{id}/set', 'Auth\PasswordController@set')->name('set');
+            Route::post('{id}/do-set', 'Auth\PasswordController@doSet')->name('do-set');
+        });
     });
 
     Route::group(['prefix' => 'ajax', 'as' => 'ajax.'], function() {
-        Route::post('login', ['as' => 'login', 'uses' => 'Auth\AjaxController@login']);
+        Route::post('login', ['as' => 'login', 'uses' => 'Auth\AjaxController@login'])->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':5,1,ajax-login');
     });
 
     Route::any('logout', 'Auth\LoginController@logout');

@@ -44,7 +44,7 @@ trait Fileable {
             collect($request->input('file-' . $this->type . '.' . $this->identifier))->each(function($filename) {
                 $file = new File();
                 $file->type = $this->type;
-                $file->new_filename = $filename;
+                $file->new_filename = basename($filename);
 
                 if($file->hasNewFile()) {
                     $this->files()->save($file);

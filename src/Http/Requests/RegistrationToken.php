@@ -25,6 +25,7 @@ class RegistrationToken extends FormRequest
     {
         return [
             'email' => 'required|email',
+            'level' => 'sometimes|integer|min:0|max:' . (int) $this->user()->level,
         ];
     }
 

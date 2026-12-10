@@ -19,7 +19,7 @@ class RegistrationTokenObserver
     public function creating(RegistrationToken $registration_token)
     {
         while(!$registration_token->reference || RegistrationToken::getByReference($registration_token->reference)) {
-            $registration_token->reference = substr(md5(mt_rand()), 0, 8);
+            $registration_token->reference = \Illuminate\Support\Str::random(40);
         }
 
         $registration_token->user_id = 0;

@@ -10,7 +10,7 @@
 
                 <div class="card-body">
 
-                    {!! Form::open(['route' => ['password.do-set', $user->id], 'method' => 'POST', 'class' => 'password-set auth']) !!}
+                    {!! Form::open(['url' => $action, 'method' => 'POST', 'class' => 'password-set auth']) !!}
 
                         @csrf
 

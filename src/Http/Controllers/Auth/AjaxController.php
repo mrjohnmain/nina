@@ -27,18 +27,18 @@ class AjaxController extends \Controller
 
         if ($validator->fails()) {
             \MrJohnMain\Nina\Models\LogAccess::logFailure($user ?: $request->email, 'restore', 'Missing email / password');
-            return $this->sendFailure('Invalid email / password');
+            return $this->sendFailure('Unknown username / password');
         }
 
         if(!$user) {
             \MrJohnMain\Nina\Models\LogAccess::logFailure($request->email, 'restore', 'Unknown user ID');
-            return $this->sendFailure('Invalid request');
+            return $this->sendFailure('Unknown username / password');
         }
 
         if($user->email != trim($request->email)) {
             \MrJohnMain\Nina\Models\LogAccess::logFailure($user, 'restore', 'Different account');
 
-            return $this->sendFailure('That is not the same account with which you originally logged in');
+            return $this->sendFailure('Unknown username / password');
         }
 
         $credentials = ['email' => trim($request->email), 'password' => $request->password, 'active' => true];

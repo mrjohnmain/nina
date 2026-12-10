@@ -9,11 +9,52 @@ namespace MrJohnMain\Nina\Traits;
 trait Contentable {
 
     /*
+     * Parse content, escaping it when the model holds untrusted plain text
+     * @param string $text The text
+     * @param boolean [$use_br=true] Include linebreaks
+     * @return string
+     */
+    protected function parseContent($text, $use_br = true) {
+        $method = $this->plain_text_content ?? false ? 'parsePlainText' : 'parse';
+
+        return \MrJohnMain\Nina\Library\Util::$method($text, $use_br);
+    }
+
+    /*
+     * Clean HTML on its way to the database, unless it will be escaped when shown
+     * @param string|null $value The value
+     * @return string|null
+     */
+    protected function cleanContent($value) {
+        return $this->plain_text_content ?? false ? $value : \MrJohnMain\Nina\Library\Html::sanitise($value);
+    }
+
+    public function setContentAttribute($value) {
+        $this->attributes['content'] = $this->cleanContent($value);
+    }
+
+    public function setContent2Attribute($value) {
+        $this->attributes['content_2'] = $this->cleanContent($value);
+    }
+
+    public function setContent3Attribute($value) {
+        $this->attributes['content_3'] = $this->cleanContent($value);
+    }
+
+    public function setContent4Attribute($value) {
+        $this->attributes['content_4'] = $this->cleanContent($value);
+    }
+
+    public function setAbstractAttribute($value) {
+        $this->attributes['abstract'] = $this->cleanContent($value);
+    }
+
+    /*
      * Parsed content
      * @return string
      */
     public function getContentParsedAttribute() {
-        return \MrJohnMain\Nina\Library\Util::parse($this->content ?: $this->abstract);
+        return $this->parseContent($this->content ?: $this->abstract);
     }
 
     /*
@@ -21,7 +62,7 @@ trait Contentable {
      * @return string
      */
     public function getContent1ParsedAttribute() {
-        return \MrJohnMain\Nina\Library\Util::parse($this->content ?: $this->abstract);
+        return $this->parseContent($this->content ?: $this->abstract);
     }
 
     /*
@@ -29,7 +70,7 @@ trait Contentable {
      * @return string
      */
     public function getContent2ParsedAttribute() {
-        return \MrJohnMain\Nina\Library\Util::parse($this->content_2 ?: $this->content);
+        return $this->parseContent($this->content_2 ?: $this->content);
     }
 
     /*
@@ -37,7 +78,7 @@ trait Contentable {
      * @return string
      */
     public function getContent3ParsedAttribute() {
-        return \MrJohnMain\Nina\Library\Util::parse($this->content_3 ?: $this->content);
+        return $this->parseContent($this->content_3 ?: $this->content);
     }
 
     /*
@@ -45,7 +86,7 @@ trait Contentable {
      * @return string
      */
     public function getContent4ParsedAttribute() {
-        return \MrJohnMain\Nina\Library\Util::parse($this->content_4 ?: $this->content);
+        return $this->parseContent($this->content_4 ?: $this->content);
     }
 
     /*
@@ -53,7 +94,7 @@ trait Contentable {
      * @return string
      */
     public function getAbstractParsedAttribute() {
-        return \MrJohnMain\Nina\Library\Util::parse($this->abstract ?: $this->content);
+        return $this->parseContent($this->abstract ?: $this->content);
     }
 
     /*
@@ -61,7 +102,7 @@ trait Contentable {
      * @return string
      */
     public function getContentParsedSlimAttribute() {
-        return \MrJohnMain\Nina\Library\Util::parse($this->content ?: $this->abstract, false);
+        return $this->parseContent($this->content ?: $this->abstract, false);
     }
 
     /*
@@ -69,6 +110,6 @@ trait Contentable {
      * @return string
      */
     public function getAbstractParsedSlimAttribute() {
-        return \MrJohnMain\Nina\Library\Util::parse($this->abstract ?: $this->content, false);
+        return $this->parseContent($this->abstract ?: $this->content, false);
     }
 }
