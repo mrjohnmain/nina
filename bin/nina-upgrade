@@ -39,6 +39,20 @@ const CHECKS = [
     '/\'name\'\s*=>\s*\'[^\']*min:5/' => 'Nina now accepts names of two characters, which you may want to match.',
 ];
 
+/** Nina now supplies these, so a site can usually drop its copy. */
+const REMOVABLE = [
+    'app/Http/Kernel.php', 'app/Console/Kernel.php', 'app/Exceptions/Handler.php', 'app/Base.php',
+    'app/Http/Middleware/Authenticate.php', 'app/Http/Middleware/CheckForMaintenanceMode.php', 'app/Http/Middleware/EncryptCookies.php',
+    'app/Http/Middleware/RedirectIfAuthenticated.php', 'app/Http/Middleware/TrimStrings.php', 'app/Http/Middleware/TrustProxies.php',
+    'app/Http/Middleware/VerifyCsrfToken.php', 'app/Http/Middleware/View.php', 'app/Providers/AuthServiceProvider.php',
+    'app/Providers/BladeServiceProvider.php', 'app/Providers/BroadcastServiceProvider.php', 'app/Providers/DataMigrationServiceProvider.php',
+    'app/Providers/EventServiceProvider.php', 'app/Providers/RouteServiceProvider.php', 'routes/api.php', 'routes/channels.php', 'routes/console.php',
+    'config/app.php', 'config/auth.php', 'config/broadcasting.php', 'config/cache.php', 'config/cookie-consent.php', 'config/database.php',
+    'config/feed.php', 'config/filesystems.php', 'config/hashing.php', 'config/logging.php', 'config/mail.php', 'config/queue.php',
+    'config/services.php', 'config/session.php', 'config/view.php', 'resources/lang/en/auth.php', 'resources/lang/en/pagination.php',
+    'resources/lang/en/passwords.php', 'resources/lang/en/validation.php', 'server.php',
+];
+
 /** Only worth saying when a site turns on the Content Security Policy. */
 const SCRIPT_WITHOUT_NONCE = '/<script(?![^>]*\bnonce=)/';
 
@@ -134,6 +148,15 @@ if ($withoutNonce) {
     echo 'These '.count($withoutNonce)." scripts need a nonce before NINA_CSP can be set to enforce:\n";
     echo "  <script nonce=\"{{ \\Illuminate\\Support\\Facades\\Vite::cspNonce() }}\">\n";
     array_map(fn ($place) => print("  $place\n"), $withoutNonce);
+    echo "\n";
+}
+
+$removable = array_values(array_filter(REMOVABLE, fn ($file) => is_file($root.'/'.$file)));
+
+if ($removable) {
+    echo "Optional: Nina now supplies these. Check each holds nothing of the site's own, then delete it.\n";
+    echo "See 'Thinning a site' in UPGRADING.md, including the one-line bootstrap/app.php.\n";
+    array_map(fn ($file) => print("  $file\n"), $removable);
     echo "\n";
 }
 

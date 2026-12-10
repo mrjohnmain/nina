@@ -80,7 +80,7 @@
 
                 <!-- Nav Item - Information -->
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('admin.information.index') }}" title="{{ __('tooltip.menu.information') }}">
+                    <a class="nav-link" href="{{ route('admin.information.index') }}" title="{{ __('nina::tooltip.menu.information') }}">
                         <i class="fas fa-fw fa-scroll"></i>
                         <span>Site Information</span>
                     </a>

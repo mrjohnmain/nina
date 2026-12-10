@@ -21,7 +21,7 @@
                 </li>
 
                 <li>
-                    <a class="dropdown-item modal-toggle" data-bs-target="#remote-modal" href="{{ route('admin.qr.index') }}" title="{{ __('tooltip.menu.qr') }}">
+                    <a class="dropdown-item modal-toggle" data-bs-target="#remote-modal" href="{{ route('admin.qr.index') }}" title="{{ __('nina::tooltip.menu.qr') }}">
                         <i class="fas fa-cog fa-sm fa-fw me-2 text-gray-400"></i>
                         {{ __('Qr') }}
                     </a>
@@ -32,7 +32,7 @@
             @endif
 
             <li>
-                <a class="dropdown-item modal-toggle" data-bs-target="#remote-modal" href="{{ route('user.edit') }}" title="{{ __('tooltip.menu.profile') }}">
+                <a class="dropdown-item modal-toggle" data-bs-target="#remote-modal" href="{{ route('user.edit') }}" title="{{ __('nina::tooltip.menu.profile') }}">
                     <i class="fas fa-user fa-sm fa-fw me-2 text-gray-400"></i>
                     {{ __('Profile') }}
                 </a>

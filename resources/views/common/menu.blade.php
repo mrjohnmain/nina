@@ -17,13 +17,13 @@
             <ul class="navbar-nav ms-auto">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('home') }}" title="{{ __('tooltip.menu.home') }}">{{ __('Home') }}</a>
+                    <a class="nav-link" href="{{ route('home') }}" title="{{ __('nina::tooltip.menu.home') }}">{{ __('Home') }}</a>
                 </li>
 
                 @if(Route::has('category.index'))
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('category.index') }}" title="{{ __('tooltip.menu.category') }}">{{ __('Categories') }}</a>
+                    <a class="nav-link" href="{{ route('category.index') }}" title="{{ __('nina::tooltip.menu.category') }}">{{ __('Categories') }}</a>
                 </li>
 
                 @endif
@@ -31,7 +31,7 @@
                 @if(\MrJohnMain\Nina\Library\Component::use('faq'))
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('faq.index') }}" title="{{ __('tooltip.menu.faq') }}">{{ __('FAQs') }}</a>
+                        <a class="nav-link" href="{{ route('faq.index') }}" title="{{ __('nina::tooltip.menu.faq') }}">{{ __('FAQs') }}</a>
                     </li>
 
                 @endif
@@ -46,12 +46,12 @@
                     @if(\MrJohnMain\Nina\Library\Component::use('user'))
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('login') }}" title="{{ __('tooltip.menu.login') }}">{{ __('Login') }}</a>
+                            <a class="nav-link" href="{{ route('login') }}" title="{{ __('nina::tooltip.menu.login') }}">{{ __('Login') }}</a>
                         </li>
 
                         @if (Route::has('register'))
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ route('register') }}" title="{{ __('tooltip.menu.register') }}">{{ __('Register') }}</a>
+                                <a class="nav-link" href="{{ route('register') }}" title="{{ __('nina::tooltip.menu.register') }}">{{ __('Register') }}</a>
                             </li>
                         @endif
 
@@ -62,7 +62,7 @@
                     @if(Route::has('help.index'))
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('help.index') }}" title="{{ __('tooltip.menu.help') }}">{{ __('Help') }}</a>
+                        <a class="nav-link" href="{{ route('help.index') }}" title="{{ __('nina::tooltip.menu.help') }}">{{ __('Help') }}</a>
                     </li>
 
                     @endif
@@ -70,7 +70,7 @@
                     @if($user->isAdmin())
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.index') }}" title="{{ __('tooltip.menu.admin') }}">{{ __('Administration') }}</a>
+                            <a class="nav-link" href="{{ route('admin.index') }}" title="{{ __('nina::tooltip.menu.admin') }}">{{ __('Administration') }}</a>
                         </li>
 
                     @endif
@@ -78,7 +78,7 @@
                     @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('basket.index') }}" title="{{ __('tooltip.menu.basket') }}">{{ __('Basket') }}</a>
+                            <a class="nav-link" href="{{ route('basket.index') }}" title="{{ __('nina::tooltip.menu.basket') }}">{{ __('Basket') }}</a>
                         </li>
 
                     @endif
@@ -92,9 +92,9 @@
 
                             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
 
-                                <a class="dropdown-item modal-toggle" data-bs-target="#remote-modal" href="{{ route('user.edit') }}" title="{{ __('tooltip.menu.profile') }}">{{ __('Profile') }}</a>
+                                <a class="dropdown-item modal-toggle" data-bs-target="#remote-modal" href="{{ route('user.edit') }}" title="{{ __('nina::tooltip.menu.profile') }}">{{ __('Profile') }}</a>
 
-                                <a class="dropdown-item post-link" href="{{ route('logout') }}" title="{{ __('tooltip.menu.logout') }}">
+                                <a class="dropdown-item post-link" href="{{ route('logout') }}" title="{{ __('nina::tooltip.menu.logout') }}">
                                     {{ __('Logout') }}
                                 </a>
 

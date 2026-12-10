@@ -83,6 +83,24 @@ class UpgradeScriptTest extends TestCase
         $this->assertStringContainsString('2020_01_01_000000_mine.php', $this->run_script());
     }
 
+    public function test_it_lists_what_nina_now_supplies(): void
+    {
+        mkdir($this->site.'/config');
+        touch($this->site.'/config/mail.php');
+
+        $this->assertStringContainsString('config/mail.php', $this->run_script());
+    }
+
+    public function test_it_deletes_nothing_it_lists(): void
+    {
+        mkdir($this->site.'/config');
+        touch($this->site.'/config/mail.php');
+
+        $this->run_script('--apply');
+
+        $this->assertFileExists($this->site.'/config/mail.php');
+    }
+
     public function test_a_clean_site_is_told_so(): void
     {
         file_put_contents($this->site.'/app/Thing.php', '<?php class Thing {}');

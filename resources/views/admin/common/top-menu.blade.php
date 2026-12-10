@@ -142,7 +142,7 @@
             </a>
             <!-- Dropdown - User Information -->
             <div class="dropdown-menu dropdown-menu-end shadow animated--grow-in" aria-labelledby="user-dropdown">
-                <a class="dropdown-item modal-toggle" href="{{ route('user.edit') }}" title="{{ __('tooltip.menu.profile') }}">
+                <a class="dropdown-item modal-toggle" href="{{ route('user.edit') }}" title="{{ __('nina::tooltip.menu.profile') }}">
                     <i class="fas fa-user fa-sm fa-fw me-2 text-gray-400"></i>
                     {{ __('Profile') }}
                 </a>

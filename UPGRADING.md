@@ -74,6 +74,51 @@ php artisan optimize:clear
 | Passport, Socialite, Pheanstalk, Browsershot, Disqus, the Google API client and DBAL are not installed | `composer require` them in the site |
 | PHP 8.4 is the minimum | None |
 | The `Collatoral` classes are now `Collateral` | `nina-upgrade --apply` handles it |
+| Translation keys in Nina's views are now `nina::tooltip.*`, rather than the site's `tooltip.*` | Publish `resources/lang/vendor/nina` to change them |
+| Nina's `routes/api.php` and its `/api/user` route are gone, as the guard it needed no longer exists | Add the route to the site if it is used |
+| `/health` belongs to Nina, and a site's own route of that name wins | None |
+
+## Thinning a site
+
+Nina now supplies what every site used to copy, and all of this is optional: a site's own
+class or file always wins. `nina-upgrade` lists what can go.
+
+Replace `bootstrap/app.php` with:
+
+```php
+<?php
+
+return \MrJohnMain\Nina\Foundation\Site::create(dirname(__DIR__));
+```
+
+Then delete anything in this table that holds nothing of the site's own:
+
+| Delete | Nina's replacement |
+| --- | --- |
+| `app/Http/Kernel.php`, `app/Console/Kernel.php`, `app/Exceptions/Handler.php` | Its own versions. Add middleware aliases, and scheduled commands with `callAfterResolving(Schedule::class, ...)`, in the site's `AppServiceProvider` |
+| Stock classes in `app/Http/Middleware` | Its own versions. Set `nina.security.trusted-proxies`, `nina.security.csrf-except` and `nina.security.headers` for what they held |
+| Every provider but `AppServiceProvider` | `routes/web.php` loads automatically |
+| `routes/api.php`, `routes/channels.php`, `routes/console.php` | Nothing needed, unless they hold something real |
+| Every file in `config` but `nina.php` and the site's own | `config/site-defaults.php` and Laravel's defaults. `.env` values still apply, and `CACHE_DRIVER` and `MAIL_DRIVER` keep working |
+| `resources/lang/en/auth.php`, `pagination.php`, `passwords.php`, `validation.php` and `resources/lang/vendor` | Laravel's and the packages' own, whose wording is more recent |
+| `app/Base.php` | Extend `MrJohnMain\Nina\Models\SiteModel` |
+| `server.php` | `php artisan serve` no longer uses it |
+
+Keep `config/nina.php` to only what the site changes, as it inherits everything else.
+
+### Features to configure, rather than write
+
+| Feature | How |
+| --- | --- |
+| Open registration | `nina.registration.mode`, with `captcha` and `redirect` |
+| Email confirmation | Have `App\User` implement `MustVerifyEmail`, and set `nina.auth.email-verification`. An address changing needs confirming again automatically |
+| Closing accounts | `account` component. Set `nina.account.erase-tables`, and override `beforeClosing()` on `App\User` for anything more |
+| Plans and allowances | `nina.plans`, with `limit()`, `hasAllowance()` and `reserveUsage()` on the user |
+| Paid plans | `billing` component, with Stripe's settings. `pricing/index` and `account/show` views in the site replace the plain defaults |
+| Slow work | `RunsBackgroundTasks` in a controller, and a class listed in `nina.tasks.handlers`. Set `NINA_TASK_CONNECTION=background` and run a queue worker |
+| A guide | `guide` component, with pages in `nina.guide.pages` and views in `resources/views/guide` |
+| Health checks | `/health` is always there. Add to it with `Health::check()` |
+| A page layout | `@extends('nina::layouts.app')`, with a `head` section for fonts. It uses `common/menu` and `common/footer` from the site if they exist |
 
 ## What you may want to turn on
 

@@ -133,6 +133,10 @@ See [UPGRADING.md](UPGRADING.md).
 
 ## Extending a site
 
+A site should hold only what is unique to it. See "Thinning a site" in
+[UPGRADING.md](UPGRADING.md) for what Nina supplies, and what can be configured rather than
+written.
+
 ### Database tables
 
 Nina's migrations load from the package, with one baseline for each component in
