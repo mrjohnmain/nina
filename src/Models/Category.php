@@ -268,11 +268,11 @@ class Category extends Base
     }
 
     /**
-     * Check for collatoral
+     * Check for collateral
      * @param string [$type=null] Category type
      * @return boolean
      */
-    public function hasCollatoral($type) {
+    public function hasCollateral($type) {
 
         switch($type) {
             case 'product':
@@ -302,7 +302,7 @@ class Category extends Base
                 if(!$child->is_visible)
                     return false;
 
-                if(!$child->hasCollatoral($type))
+                if(!$child->hasCollateral($type))
                     return false;
             }
 

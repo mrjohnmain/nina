@@ -2,6 +2,6 @@
 
 namespace MrJohnMain\Nina\Http\Requests;
 
-class Gallery extends Collatoral
+class Gallery extends Collateral
 {
 }

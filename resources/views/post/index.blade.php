@@ -2,11 +2,11 @@
 
 @section('content')
 
-    <div class="collatoral-listing-container post-listing-container">
+    <div class="collateral-listing-container post-listing-container">
 
         @if($base_category ?? false)
 
-            <div class="collatoral-listing-header post-listing-header">
+            <div class="collateral-listing-header post-listing-header">
 
                 <h1>{{ $base_category->name }}</h1>
 
@@ -20,7 +20,7 @@
 
         @if(config('nina.display.post.listing.date') || config('nina.display.post.listing.category') || $posts->hasPages())
 
-            <div class="row collatoral-listing-metadata post-listing-metadata">
+            <div class="row collateral-listing-metadata post-listing-metadata">
 
                 @if(config('nina.display.post.listing.date'))
 

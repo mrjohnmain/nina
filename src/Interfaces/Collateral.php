@@ -6,7 +6,7 @@ namespace MrJohnMain\Nina\Interfaces;
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
-interface Collatoral
+interface Collateral
 {
     public function cache();
 }

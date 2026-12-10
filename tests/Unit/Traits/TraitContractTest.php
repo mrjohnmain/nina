@@ -15,7 +15,7 @@ class TraitContractTest extends TestCase
         return [
             'Active' => [$root.'Active', ['scopeActive', 'scopeInactive']],
             'Categorisable' => [$root.'Categorisable', ['displayCategories', 'hasCategory', 'isRegisteredOnly']],
-            'Collatoral' => [$root.'Collatoral', ['scopeVisible', 'scopeRegistered', 'scopeUnregistered', 'scopeLive', 'scopeNotLive']],
+            'Collateral' => [$root.'Collateral', ['scopeVisible', 'scopeRegistered', 'scopeUnregistered', 'scopeLive', 'scopeNotLive']],
             'Contentable' => [$root.'Contentable', ['getContentParsedAttribute', 'getAbstractParsedAttribute']],
             'Editable' => [$root.'Editable', ['isAuthorised', 'getCanEditAttribute', 'getCanDeleteAttribute']],
             'Featurable' => [$root.'Featurable', ['scopeFeatured', 'scopeUnfeatured']],

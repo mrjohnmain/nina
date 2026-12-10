@@ -2,6 +2,6 @@
 
 namespace MrJohnMain\Nina\Http\Requests;
 
-class Page extends Collatoral
+class Page extends Collateral
 {
 }

@@ -3,11 +3,11 @@
 namespace MrJohnMain\Nina\Models;
 
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
-use MrJohnMain\Nina\Interfaces\Collatoral;
+use MrJohnMain\Nina\Interfaces\Collateral;
 use MrJohnMain\Nina\Observers\MediableObserver;
 use MrJohnMain\Nina\Observers\CategorisableObserver;
 use MrJohnMain\Nina\Observers\TaggableObserver;
-use MrJohnMain\Nina\Observers\CollatoralObserver;
+use MrJohnMain\Nina\Observers\CollateralObserver;
 use MrJohnMain\Nina\Observers\ImageableObserver;
 use MrJohnMain\Nina\Observers\IdentifiableObserver;
 use MrJohnMain\Nina\Observers\PostObserver;
@@ -20,11 +20,11 @@ use Spatie\Feed\Feedable;
 #[ObservedBy([MediableObserver::class])]
 #[ObservedBy([CategorisableObserver::class])]
 #[ObservedBy([TaggableObserver::class])]
-#[ObservedBy([CollatoralObserver::class])]
+#[ObservedBy([CollateralObserver::class])]
 #[ObservedBy([ImageableObserver::class])]
 #[ObservedBy([IdentifiableObserver::class])]
 #[ObservedBy([PostObserver::class])]
-class Post extends Base implements Feedable, Collatoral
+class Post extends Base implements Feedable, Collateral
 {
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Ownable;
@@ -32,7 +32,7 @@ class Post extends Base implements Feedable, Collatoral
     use \MrJohnMain\Nina\Traits\Viewable;
     use \MrJohnMain\Nina\Traits\Mediable;
     use \MrJohnMain\Nina\Traits\Imageable;
-    use \MrJohnMain\Nina\Traits\Collatoral;
+    use \MrJohnMain\Nina\Traits\Collateral;
     use \MrJohnMain\Nina\Traits\Contentable;
     use \MrJohnMain\Nina\Traits\Identifiable;
     use \MrJohnMain\Nina\Traits\Categorisable;

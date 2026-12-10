@@ -27,9 +27,10 @@ class YouTube extends Command
      */
     public function handle()
     {
-        $all = $this->option('all');
-        $post = $this->option('post');
+        $changed = \MrJohnMain\Nina\Library\YouTube::sync($this->option('all'), $this->option('post'));
 
-        \MrJohnMain\Nina\Library\YouTube::sync($all, $post);
+        $this->info($changed . ' videos were new or changed.');
+
+        return self::SUCCESS;
     }
 }

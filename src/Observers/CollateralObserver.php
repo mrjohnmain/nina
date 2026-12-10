@@ -10,7 +10,7 @@ use MrJohnMain\Nina\Models\PublishDate;
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
-class CollatoralObserver
+class CollateralObserver
 {
     /**
      * Handle the record "saved" event.

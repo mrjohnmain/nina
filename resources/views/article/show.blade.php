@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="collatoral-show-container article-show-container">
+<div class="collateral-show-container article-show-container">
 
     <div class="row">
 

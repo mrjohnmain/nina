@@ -2,7 +2,7 @@
 
 namespace MrJohnMain\Nina\Http\Requests;
 
-class Collatoral extends Admin
+class Collateral extends Admin
 {
     /**
      * Determine if the user is authorized to make this request.

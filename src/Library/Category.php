@@ -141,7 +141,7 @@ class Category
             if(!$category->is_visible)
                 return false;
 
-            if(!$category->hasCollatoral($type))
+            if(!$category->hasCollateral($type))
                 return false;
 
             $category->nested = $category->visibleHierarchicalDescendantsForType($type);

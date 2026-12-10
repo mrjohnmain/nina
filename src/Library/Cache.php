@@ -45,9 +45,9 @@ class Cache
     }
 
     /*
-     * Recache all collatoral
+     * Recache all collateral
      */
-    public static function collatoral() {
+    public static function collateral() {
 
         Article::cursor()->each(function($article) {
             $article->cache();

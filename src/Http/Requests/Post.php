@@ -2,6 +2,6 @@
 
 namespace MrJohnMain\Nina\Http\Requests;
 
-class Post extends Collatoral
+class Post extends Collateral
 {
 }

@@ -1,6 +1,6 @@
 @if($product->activeAttributes()->count())
 
-    <div class="collatoral-attribute-container product-attribute-container">
+    <div class="collateral-attribute-container product-attribute-container">
 
         <ul>
 

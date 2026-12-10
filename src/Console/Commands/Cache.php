@@ -31,6 +31,6 @@ class Cache extends Command
         \MrJohnMain\Nina\Library\Cache::categories();
         \MrJohnMain\Nina\Library\Cache::tags();
         \MrJohnMain\Nina\Library\Cache::publishDates();
-        \MrJohnMain\Nina\Library\Cache::collatoral();
+        \MrJohnMain\Nina\Library\Cache::collateral();
     }
 }

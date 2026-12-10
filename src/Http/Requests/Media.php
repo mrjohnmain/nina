@@ -2,6 +2,6 @@
 
 namespace MrJohnMain\Nina\Http\Requests;
 
-class Media extends Collatoral
+class Media extends Collateral
 {
 }

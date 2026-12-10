@@ -24,6 +24,10 @@ return [
         'trusted-hosts' => [],
     ],
 
+    'youtube' => [
+        'api-key' => env('YOUTUBE_API_KEY'),
+    ],
+
     'feed' => [
         // How many of the latest records each feed lists
         'items' => 50,
