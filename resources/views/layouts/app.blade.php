@@ -1,32 +1,16 @@
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    @include('nina::common.head')
 
-    <!-- CSRF Token -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <title>{{ $title ?? 'Home' }} | {{ config('app.name') }}</title>
-
-    <!-- Scripts -->
-    @vite('resources/js/nina-app.js')
-
-    <!-- Fonts -->
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
-
-    <!-- Styles -->
-
-    <meta name="csrf-token" content="{{ csrf_token() }}">
+    @yield('head')
 
     @yield('assets')
-
 </head>
 <body class="{{ $body_class ?? '' }}">
     <div id="app">
 
-        @include('nina::common.menu')
+        @include(view()->exists('common.menu') ? 'common.menu' : 'nina::common.menu')
         @include('nina::common.notices')
 
         <main class="py-4">
@@ -34,7 +18,10 @@
         </main>
     </div>
 
-    @include('nina::common.footer')
+    @include(view()->exists('common.footer') ? 'common.footer' : 'nina::common.footer')
 
+    @include('nina::common.modal')
+
+    @include('nina::common.analytics')
 </body>
 </html>

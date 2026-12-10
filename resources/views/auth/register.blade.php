@@ -1,128 +1,77 @@
 @extends(view()->exists('layouts.app') ? 'layouts.app' : 'nina::layouts.app', ['body_class' => 'auth'])
 
+@section('assets')
+    @if(config('nina.registration.captcha') && empty($registration_token) && !app()->isLocal())
+        {!! NoCaptcha::renderJs() !!}
+    @endif
+@endsection
+
 @section('content')
 
-<div class="auth-container register-container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Register') }}</div>
+<div class="container auth-page">
+    <div class="card">
+        <div class="card-header"><h1>Create your account</h1></div>
 
-                <div class="card-body">
+        <div class="card-body">
 
-                    {!! Form::open(['route' => ['register'], 'method' => 'POST', 'class' => 'register auth']) !!}
+            {!! Form::open(['route' => ['register'], 'method' => 'POST', 'class' => 'register auth']) !!}
 
-                        @csrf
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input id="name" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
+                    @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
 
-                        <div class="form-group row">
-                            <label for="name" class="col-md-4 col-form-label text-md-end">{{ __('Name') }}</label>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email address</label>
 
-                            <div class="col-md-6">
-                                <input id="name" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
-
-                                @error('name')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        @if(!empty($registration_token))
-
-                            <div class="form-group row">
-                                <label for="name" class="col-md-4 col-form-label text-md-end">{{ __('Registration Code') }}</label>
-
-                                <div class="col-md-6">
-                                    <input id="name" type="text" class="form-control" name="reference" value="{{ $registration_token->reference }}" readonly>
-                                </div>
-                            </div>
-
-                            <div class="form-group row">
-                                <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('E-Mail Address') }}</label>
-
-                                <div class="col-md-6">
-                                    <input id="email" type="email" class="form-control" name="email" value="{{ $registration_token->email }}" readonly="">
-                                </div>
-                            </div>
-
-                        @else
-
-                            <div class="form-group row">
-                                <label for="name" class="col-md-4 col-form-label text-md-end">{{ __('Registration Code') }}</label>
-
-                                <div class="col-md-6">
-                                    <input id="name" type="text" class="form-control @error('reference') is-invalid @enderror" name="reference" value="{{ old('reference') }}" required autocomplete="reference" autofocus>
-
-                                    @error('reference')
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-                                    @enderror
-                                </div>
-                            </div>
-
-                            <div class="form-group row">
-                                <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('E-Mail Address') }}</label>
-
-                                <div class="col-md-6">
-                                    <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
-
-                                    @error('email')
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-                                    @enderror
-                                </div>
-                            </div>
-
+                    @if(!empty($registration_token))
+                        <input type="hidden" name="reference" value="{{ $registration_token->reference }}">
+                        <input id="email" type="email" class="form-control" name="email" value="{{ $registration_token->email }}" readonly>
+                        @error('reference')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                    @else
+                        @if(config('nina.registration.mode') !== 'open')
+                            <label for="reference" class="form-label">Registration code</label>
+                            <input id="reference" type="text" class="form-control @error('reference') is-invalid @enderror mb-2" name="reference" value="{{ old('reference') }}" required>
+                            @error('reference')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                         @endif
 
-                        <div class="form-group row">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
+                        <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
+                        <div class="form-text">We will send you a link to confirm this address.</div>
+                    @endif
 
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
-
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <label for="password-confirm" class="col-md-4 col-form-label text-md-end">{{ __('Confirm Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
-                            </div>
-                        </div>
-
-                        <div class="form-group row mb-0">
-                            <div class="col-md-6 offset-md-4">
-                                {!! Form::submit(__('Register'), ['class' => 'btn btn-primary']) !!}
-                            </div>
-                        </div>
-
-                    {!! Form::close() !!}
-
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">Information</div>
-
-                <div class="card-body">
-
-                    {!! __('nina::sidebar.auth.register') !!}
-
+                    @error('email')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                 </div>
 
-            </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password" minlength="8" aria-describedby="password-help">
+                    <div class="form-text" id="password-help">At least 8 characters.</div>
+                    @error('password')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                </div>
+
+                <div class="mb-3">
+                    <label for="password-confirm" class="form-label">Confirm password</label>
+                    <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
+                </div>
+
+                @if(config('nina.registration.captcha') && empty($registration_token) && !app()->isLocal())
+                    <div class="mb-3">
+                        {!! NoCaptcha::display() !!}
+                        @error('g-recaptcha-response')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                    </div>
+                @endif
+
+                @if(Route::has('legal.terms'))
+                <p class="form-text">By creating an account, you agree to our <a href="{{ route('legal.terms') }}">terms of use</a> and <a href="{{ route('legal.copyright') }}">copyright policy</a>. Our <a href="{{ route('legal.privacy') }}">privacy policy</a> explains how we use your data.</p>
+                @endif
+
+                <button type="submit" class="btn btn-primary">Create account</button>
+
+            {!! Form::close() !!}
+
+            <p class="auth-switch">Already have an account? <a href="{{ route('login') }}">Log in</a></p>
+
         </div>
     </div>
 </div>

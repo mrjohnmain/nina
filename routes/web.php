@@ -1,6 +1,11 @@
 <?php
 
-Route::feeds('feed');
+if(config('feed.feeds')) {
+    Route::feeds('feed');
+}
+
+// Outside the web group, so that it can still answer when sessions or the database cannot
+Route::get('health', 'HealthController@show')->name('health')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':60,1,health');
 
 /*
 |--------------------------------------------------------------------------
@@ -14,6 +19,26 @@ Route::feeds('feed');
 */
 
 Route::group(['middleware' => ['web']], function() {
+
+    \MrJohnMain\Nina\Library\Component::routes('billing', function() {
+        Route::get('pricing', 'BillingController@pricing')->name('pricing');
+
+        Route::group(['middleware' => ['auth', \Illuminate\Routing\Middleware\ThrottleRequests::class . ':10,1,billing']], function() {
+            Route::post('billing/checkout', 'BillingController@checkout')->name('billing.checkout')->middleware(\Illuminate\Auth\Middleware\EnsureEmailIsVerified::class);
+            Route::post('billing/portal', 'BillingController@portal')->name('billing.portal');
+        });
+    });
+
+    \MrJohnMain\Nina\Library\Component::routes('account', function() {
+        Route::group(['middleware' => ['auth']], function() {
+            Route::get('account', 'AccountController@show')->name('account');
+            Route::delete('account', 'AccountController@destroy')->name('account.destroy')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':5,1,account-close');
+        });
+    });
+
+    \MrJohnMain\Nina\Library\Component::routes('guide', function() {
+        Route::get('guide/{page?}', 'GuideController@show')->name('guide');
+    });
     
     Route::group(['middleware' => ['log']], function() {
 

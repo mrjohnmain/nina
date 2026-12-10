@@ -2,40 +2,24 @@
 
 @section('content')
 
-<div class="auth-container verify-container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Verify Your Email Address') }}</div>
+<div class="container auth-page">
+    <div class="card">
+        <div class="card-header"><h1>Confirm your email address</h1></div>
 
-                <div class="card-body">
-                    @if (session('resent'))
-                        <div class="alert alert-success" role="alert">
-                            {{ __('A fresh verification link has been sent to your email address.') }}
-                        </div>
-                    @endif
+        <div class="card-body">
 
-                    {{ __('Before proceeding, please check your email for a verification link.') }}
-                    {{ __('If you did not receive the email') }},
-                    <form class="d-inline" method="POST" action="{{ route('verification.resend') }}">
-                        @csrf
-                        <button type="submit" class="btn btn-link p-0 m-0 align-baseline">{{ __('click here to request another') }}</button>.
-                    </form>
-                </div>
-            </div>
-        </div>
+            @if(session('resent'))
+                <div class="alert alert-success" role="alert">A new link has been sent to your email address.</div>
+            @endif
 
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">Information</div>
+            <p>We have sent a confirmation link to <strong>{{ auth()->user()->email }}</strong>. Follow it to get started.</p>
 
-                <div class="card-body">
+            <p>If it has not arrived, check your spam folder or ask for another one.</p>
 
-                    {!! __('nina::sidebar.auth.verify') !!}
+            {!! Form::open(['route' => 'verification.resend', 'method' => 'POST']) !!}
+                <button type="submit" class="btn btn-primary">Send another link</button>
+            {!! Form::close() !!}
 
-                </div>
-
-            </div>
         </div>
     </div>
 </div>

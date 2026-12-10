@@ -8,6 +8,8 @@ return [
 
     'auth' => [
         // How long the emailed link for setting a first password lasts
+        // Where people go after logging in or registering
+        'home' => '/',
         'password-link-days' => 7,
         // Registers Laravel's email verification routes
         'email-verification' => false,
@@ -22,6 +24,45 @@ return [
         // Patterns for hosts other than the APP_URL domain and its subdomains. Requests for
         // anything else are refused, which stops forged hosts reaching password reset links
         'trusted-hosts' => [],
+        // Addresses of load balancers. Without this, every visitor appears to come from the
+        // balancer, and all of them share one set of rate limits
+        'trusted-proxies' => [],
+        // Paths that cannot send a CSRF token, and check something else instead
+        'csrf-except' => [],
+        'headers' => [
+            'X-Content-Type-Options' => 'nosniff',
+            'X-Frame-Options' => 'SAMEORIGIN',
+            'Referrer-Policy' => 'strict-origin-when-cross-origin',
+            'Permissions-Policy' => 'camera=(), microphone=(), geolocation=()',
+        ],
+    ],
+
+    'account' => [
+        'closed-message' => 'Your account has been deleted.',
+        // A site's own tables to clear when an account closes, each with a user_id column
+        'erase-tables' => [],
+    ],
+
+    'plans' => [
+        // Each with a name, price, limits and, for the paid one, stripe_price
+    ],
+
+    'billing' => [
+        'free-plan' => 'free',
+        'paid-plan' => 'pro',
+        // Lets an admin give one person a different limit, through a parameter of this name
+        'limit-overrides' => [],
+    ],
+
+    'head' => [
+        'locale' => 'en_GB',
+        'image' => 'images/logo/small.jpg',
+        'theme-colour' => '#ffffff',
+    ],
+
+    'guide' => [
+        // Each page's address and title, with its view at guide/{address}
+        'pages' => [],
     ],
 
     'youtube' => [
@@ -44,11 +85,15 @@ return [
         'mode' => 'invite',
         // Asks for a captcha when registering, outside the local environment
         'captcha' => false,
+        // Where people go after registering
+        'redirect' => '/',
     ],
 
     'log' => [
         // How many days to keep log rows when nina:prune-logs runs. Null keeps them for ever
         'retention-days' => null,
+        // A site's own log tables to clear on the same schedule
+        'tables' => [],
     ],
 
     'upgrade' => [
@@ -87,6 +132,9 @@ return [
         'purchase' => env('COMPONENT_PURCHASE', false),
         'gallery' => env('COMPONENT_GALLERY', false),
         'media' => env('COMPONENT_MEDIA', false),
+        'guide' => env('COMPONENT_GUIDE', false),
+        'account' => env('COMPONENT_ACCOUNT', false),
+        'billing' => env('COMPONENT_BILLING', false),
     ],
 
     /*

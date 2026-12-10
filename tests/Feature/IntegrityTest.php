@@ -32,6 +32,9 @@ class IntegrityTest extends FeatureTestCase
     /** Relations the unfinished commerce schema cannot support yet. */
     private const COMMERCE_RELATIONS = ['Order::items', 'Basket::items', 'VatRate::products', 'Voucher::orders', 'ProductAttributeType::values'];
 
+    /** Pages a site adds itself, which Nina only links to if they exist. */
+    private const OPTIONAL_SITE_ROUTES = ['legal.terms', 'legal.privacy', 'legal.copyright'];
+
     private function sources(string $path, string $pattern): array
     {
         $found = [];
@@ -89,7 +92,7 @@ class IntegrityTest extends FeatureTestCase
 
         foreach (['resources/views', 'src'] as $path) {
             foreach ($this->sources($path, "/\broute\(\s*'([\w.-]+)'/") as $name => $files) {
-                if (! str_ends_with($name, '.') && ! in_array($name, self::COMMERCE_ROUTES) && ! Route::has($name)) {
+                if (! str_ends_with($name, '.') && ! in_array($name, array_merge(self::COMMERCE_ROUTES, self::OPTIONAL_SITE_ROUTES)) && ! Route::has($name)) {
                     $missing[$name] = array_values(array_unique($files));
                 }
             }

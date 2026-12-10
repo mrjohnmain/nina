@@ -2,6 +2,8 @@
 
 namespace MrJohnMain\Nina\Providers;
 
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\ServiceProvider;
 
@@ -22,6 +24,10 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::useBootstrapFive();
 
+        \Laravel\Cashier\Cashier::useCustomerModel(\MrJohnMain\Nina\Helpers\User::model());
+
+        \Illuminate\Support\Facades\Event::listen(Registered::class, SendEmailVerificationNotification::class);
+
         $this->loadViewsFrom($base_dir . '/resources/views', 'nina');
 
         // The package's own copy has an inline script with no way to give it a CSP nonce
@@ -36,6 +42,10 @@ class AppServiceProvider extends ServiceProvider
         $this->publishes([
             $base_dir . '/resources/lang' => lang_path('vendor/nina'),
         ], 'lang');
+
+        if(config('nina.components.billing')) {
+            $this->loadMigrationsFrom(dirname((new \ReflectionClass(\Laravel\Cashier\Cashier::class))->getFileName(), 2) . '/database/migrations');
+        }
 
         foreach(glob($base_dir . '/database/migrations/baseline/*.php') as $migration) {
             preg_match('/_nina_(\w+)_tables\.php$/', $migration, $component);
@@ -90,11 +100,26 @@ class AppServiceProvider extends ServiceProvider
         // Deep, so that a site's published file gains every default it does not mention
         config(['nina' => array_replace_recursive(require __DIR__ . '/../../config/nina.php', config('nina', []))]);
 
+        foreach(require __DIR__ . '/../../config/site-defaults.php' as $file => $values) {
+            if(!is_file(config_path($file . '.php'))) {
+                foreach($values as $key => $value) {
+                    config([$file . '.' . $key => $value]);
+                }
+            }
+        }
+
 
         /*
          * Create aliases for the dependency.
          */
+        // Stripe's webhook should not exist on a site that takes no payments
+        if(!config('nina.components.billing')) {
+            \Laravel\Cashier\Cashier::ignoreRoutes();
+        }
+
         $loader = \Illuminate\Foundation\AliasLoader::getInstance();
+
+        $loader->alias('Eloquent', \Illuminate\Database\Eloquent\Model::class);
 
         $loader->alias('Carbon', 'Carbon\Carbon');
         $loader->alias('Controller', 'Illuminate\Routing\Controller');

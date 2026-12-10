@@ -31,7 +31,10 @@ class RegisterController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = RouteServiceProvider::HOME;
+    protected function redirectTo()
+    {
+        return config('nina.registration.redirect', '/');
+    }
 
     /**
      * Create a new controller instance.
@@ -91,7 +94,10 @@ class RegisterController extends Controller
                 $rules['g-recaptcha-response'] = ['required', 'captcha'];
             }
 
-            return Validator::make($data, $rules);
+            return Validator::make($data, $rules, [
+                'g-recaptcha-response.required' => 'Please confirm that you are not a robot',
+                'g-recaptcha-response.captcha' => 'Please confirm that you are not a robot',
+            ]);
         }
 
         $validator = Validator::make($data, [
@@ -145,7 +151,11 @@ class RegisterController extends Controller
         if($registration_token = RegistrationToken::getByReference($data['reference'])) {
 
             if($user = $registration_token->redeem($data['name'], $data['password'])) {
+                // The invitation reached them, which proves the address
+                $user->markEmailAsVerified();
+
                 LogAccess::logSuccess($user, 'register');
+
                 return $user;
             }
         }

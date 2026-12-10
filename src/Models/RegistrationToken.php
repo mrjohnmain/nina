@@ -116,7 +116,7 @@ class RegistrationToken extends Base
      */
     public function redeem($name, $password) {
 
-        $user = User::create([
+        $user = \MrJohnMain\Nina\Helpers\User::model()::create([
             'name' => $name,
             'email' => $this->email,
             'level' => $this->level,

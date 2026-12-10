@@ -31,6 +31,7 @@ class Erasure {
         'password_resets' => ['email'],
         'permissions' => ['user_id'],
         'registration_tokens' => ['email'],
+        'usage_events' => ['user_id'],
         'user_categories' => ['user_id'],
     ];
 
@@ -82,7 +83,7 @@ class Erasure {
      * @return array
      */
     public static function tables() {
-        return array_merge(self::TABLES, self::$registered);
+        return array_merge(self::TABLES, array_fill_keys(config('nina.account.erase-tables', []), ['user_id']), self::$registered);
     }
 
     /**
