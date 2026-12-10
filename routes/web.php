@@ -4,9 +4,6 @@ if(config('feed.feeds')) {
     Route::feeds('feed');
 }
 
-// Outside the web group, so that it can still answer when sessions or the database cannot
-Route::get('health', 'HealthController@show')->name('health')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':60,1,health');
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -34,6 +31,11 @@ Route::group(['middleware' => ['web']], function() {
             Route::get('account', 'AccountController@show')->name('account');
             Route::delete('account', 'AccountController@destroy')->name('account.destroy')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':5,1,account-close');
         });
+    });
+
+    Route::group(['middleware' => ['auth'], 'prefix' => 'task'], function() {
+        Route::get('{id}', 'BackgroundTaskController@show')->name('task.show')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':120,1,task');
+        Route::get('{id}/result', 'BackgroundTaskController@result')->name('task.result');
     });
 
     \MrJohnMain\Nina\Library\Component::routes('guide', function() {

@@ -46,6 +46,10 @@ class RouteServiceProvider extends ServiceProvider
      */
     public function map()
     {
+        // Outside the web group, so that it can still answer when sessions or the database cannot
+        Route::get('health', [\MrJohnMain\Nina\Http\Controllers\HealthController::class, 'show'])->name('health')
+             ->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':60,1,health');
+
         $this->mapWebRoutes();
 
         //

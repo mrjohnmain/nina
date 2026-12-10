@@ -20,9 +20,15 @@ trait Sequenced {
          */
         static::creating(function ($record) {
 
-            if(Schema::hasColumn($record->getTable(), 'sequence') && !$record->sequence) {
-                $class = get_class($record);
-                $record->sequence = $class::max('sequence') + 1;
+            if(\MrJohnMain\Nina\Library\Table::hasColumn($record, 'sequence') && !$record->sequence) {
+                // Set $sequence_parent to number records within their parent, rather than scanning every row
+                $query = $record::query();
+
+                if($record->sequence_parent ?? null) {
+                    $query->where($record->sequence_parent, $record->{$record->sequence_parent});
+                }
+
+                $record->sequence = $query->max('sequence') + 1;
             }
         });
     }

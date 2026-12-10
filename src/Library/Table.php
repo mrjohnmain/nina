@@ -30,8 +30,6 @@ class Table {
      * @return boolean
      */
     public static function hasColumn($record, $column) {
-        $columns = self::columns($record);
-
-        return array_search($column, $columns);
+        return in_array($column, self::columns($record));
     }
 }

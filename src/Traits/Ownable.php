@@ -18,7 +18,7 @@ trait Ownable {
          */
         static::creating(function ($record) {
 
-            if(\Schema::hasColumn($record->getTable(), 'user_id') && !isset($record->user_id)) {
+            if(\MrJohnMain\Nina\Library\Table::hasColumn($record, 'user_id') && !isset($record->user_id)) {
                 if (\Auth::check()) {
                     $record->user_id = \Auth::id();
                 }

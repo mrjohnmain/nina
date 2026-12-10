@@ -31,6 +31,14 @@ class Health {
     }
 
     /**
+     * Remove every added check
+     * @return void
+     */
+    public static function flush() {
+        self::$checks = [];
+    }
+
+    /**
      * Run every check
      * @return array Each name, with whether it passed
      */

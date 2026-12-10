@@ -16,6 +16,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('nina:prune-logs')->daily();
+        $schedule->command('nina:prune-tasks')->hourly();
         $schedule->command('queue:prune-failed', ['--hours' => self::FAILED_JOB_HOURS])->daily();
     }
 

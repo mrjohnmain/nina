@@ -37,6 +37,17 @@ return [
         ],
     ],
 
+    'tasks' => [
+        // sync does the work during the request. background needs a queue worker
+        'connection' => env('NINA_TASK_CONNECTION', 'sync'),
+        'queue' => 'background',
+        // For those on a plan with 'priority', if a worker listens to this first
+        'priority-queue' => 'background-priority',
+        'timeout' => 300,
+        // Each task type, and the class with a handle($task, $user) method that does the work
+        'handlers' => [],
+    ],
+
     'account' => [
         'closed-message' => 'Your account has been deleted.',
         // A site's own tables to clear when an account closes, each with a user_id column

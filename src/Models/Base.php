@@ -16,19 +16,6 @@ abstract class Base extends \Eloquent {
     protected $guarded = ['id'];
 
     /**
-     * Constructor sets fillable to all columns
-     * @param array [$attributes=[]] Attributes
-     */
-    public function __construct(array $attributes = []) {
-        $this->fillable = \MrJohnMain\Nina\Library\Table::columns($this);
-
-        $id_index = array_search('id', $this->fillable);
-        unset($this->fillable[$id_index]); //ID will never be fillable
-
-        parent::__construct($attributes);
-    }
-
-    /**
      * URL relationship
      */
     public function urls()
