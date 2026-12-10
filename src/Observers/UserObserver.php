@@ -30,7 +30,9 @@ class UserObserver
      */
     public function created(User $user)
     {
-        $user->notify(new \MrJohnMain\Nina\Notifications\User\Password());
+        if(!$user->password) {
+            $user->notify(new \MrJohnMain\Nina\Notifications\User\Password());
+        }
     }
 
     /**

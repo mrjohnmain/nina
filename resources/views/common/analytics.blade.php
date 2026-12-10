@@ -1,4 +1,4 @@
-@if($analytics = Setting::get('google-analytics'))
+@if(($analytics = Setting::get('google-analytics')) && (!config('cookie-consent.enabled') || request()->hasCookie(config('cookie-consent.cookie_name'))))
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script async src="//www.googletagmanager.com/gtag/js?id={{ $analytics }}"></script>

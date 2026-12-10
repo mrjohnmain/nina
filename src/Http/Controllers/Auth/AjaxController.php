@@ -2,7 +2,6 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Auth;
 
-use MrJohnMain\Nina\Models\User;
 use Illuminate\Http\Request;
 
 class AjaxController extends \Controller
@@ -35,7 +34,7 @@ class AjaxController extends \Controller
             'user_id' => 'required'
         ]);
 
-        $user = User::find($request->user_id);
+        $user = \MrJohnMain\Nina\Helpers\User::model()::find($request->user_id);
 
         if ($validator->fails()) {
             \MrJohnMain\Nina\Models\LogAccess::logFailure($user ?: $request->email, 'restore', 'Missing email / password');

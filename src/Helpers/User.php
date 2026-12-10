@@ -8,16 +8,32 @@ namespace MrJohnMain\Nina\Helpers;
  */
 class User
 {
+    /**
+     * The user model this site is configured to use
+     * @return string
+     */
+    public static function model() {
+        return config('auth.providers.users.model', \MrJohnMain\Nina\Models\User::class);
+    }
+
+    /**
+     * A new instance of the user model this site is configured to use
+     * @return \MrJohnMain\Nina\Models\User
+     */
+    public static function newModel() {
+        return app(self::model());
+    }
+
     /*
      * Get notifiable falling abck to any admin
      * @return \MrJohnMain\Nina\Models\User
      */
     public static function notifiable() {
-        if($user = \MrJohnMain\Nina\Models\User::active()->where('notifications', true)->first()) {
+        if($user = self::model()::active()->where('notifications', true)->first()) {
             return $user;
         }
 
-        return \MrJohnMain\Nina\Models\User::active()->where('level', '>', 1)->first();
+        return self::model()::active()->where('level', '>', 1)->first();
     }
 
     /*
@@ -25,12 +41,12 @@ class User
      * @return \MrJohnMain\Nina\Models\User
      */
     public static function notifiables() {
-        $users = \MrJohnMain\Nina\Models\User::active()->where('notifications', true)->get();
+        $users = self::model()::active()->where('notifications', true)->get();
 
         if($users->isNotEmpty()) {
             return $users;
         }
 
-        return \MrJohnMain\Nina\Models\User::active()->where('level', '>', 1)->get();
+        return self::model()::active()->where('level', '>', 1)->get();
     }
 }

@@ -1,0 +1,35 @@
+<?php
+
+namespace MrJohnMain\Nina\Console\Commands;
+
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
+class PruneLogs extends Command
+{
+    private const LOG_TABLES = ['log_access', 'log_activity', 'log_categories', 'log_urls', 'log_views', 'log_commands'];
+
+    protected $signature = 'nina:prune-logs {--days= : Keep this many days, instead of nina.log.retention-days}';
+
+    protected $description = 'Delete log rows older than the retention period';
+
+    public function handle(): int
+    {
+        $days = $this->option('days') ?? config('nina.log.retention-days');
+
+        if ($days === null) {
+            $this->info('No retention period is set, so nothing was deleted.');
+
+            return self::SUCCESS;
+        }
+
+        foreach (self::LOG_TABLES as $table) {
+            if (Schema::hasTable($table)) {
+                $this->line($table.': '.DB::table($table)->where('created_at', '<', now()->subDays((int) $days))->delete());
+            }
+        }
+
+        return self::SUCCESS;
+    }
+}

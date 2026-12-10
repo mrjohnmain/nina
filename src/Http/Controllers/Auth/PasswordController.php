@@ -3,7 +3,6 @@
 namespace MrJohnMain\Nina\Http\Controllers\Auth;
 
 use Illuminate\Http\Request;
-use MrJohnMain\Nina\Models\User;
 use MrJohnMain\Nina\Http\Requests\Password as PasswordRequest;
 use MrJohnMain\Nina\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Hash;
@@ -18,7 +17,7 @@ class PasswordController extends Controller
      */
     public function set(Request $request, $user_id)
     {
-        if($user = User::find($user_id)) {
+        if($user = \MrJohnMain\Nina\Helpers\User::model()::find($user_id)) {
             if($user->password)
                 return redirect()->route('login')->with('message', 'That account has already been setup');
 
@@ -40,7 +39,7 @@ class PasswordController extends Controller
      */
     public function doSet(PasswordRequest $request, $user_id)
     {
-        if($user = User::find($user_id)) {
+        if($user = \MrJohnMain\Nina\Helpers\User::model()::find($user_id)) {
             if($user->password)
                 return redirect()->route('home')->with('message', 'That account has already been setup');
 

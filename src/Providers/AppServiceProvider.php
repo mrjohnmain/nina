@@ -38,6 +38,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Through the kernel, because anything that later syncs the kernel to the router drops middleware pushed there directly
         $kernel = $this->app->make(\Illuminate\Contracts\Http\Kernel::class);
+        $kernel->appendMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\EnsureActive::class);
         $kernel->appendMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\View::class);
         $kernel->appendMiddlewareToGroup('web', \Spatie\CookieConsent\CookieConsentMiddleware::class);
 
@@ -57,6 +58,7 @@ class AppServiceProvider extends ServiceProvider
                 \MrJohnMain\Nina\Console\Commands\Cache::class,
                 \MrJohnMain\Nina\Console\Commands\CacheNinaVersion::class,
                 \MrJohnMain\Nina\Console\Commands\Upgrade::class,
+                \MrJohnMain\Nina\Console\Commands\PruneLogs::class,
                 \MrJohnMain\Nina\Console\Commands\YouTube::class,
             ]);
         }
@@ -71,7 +73,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $app = $this->app;
+        // Deep, so that a site's published file gains every default it does not mention
+        config(['nina' => array_replace_recursive(require __DIR__ . '/../../config/nina.php', config('nina', []))]);
+
 
         /*
          * Create aliases for the dependency.

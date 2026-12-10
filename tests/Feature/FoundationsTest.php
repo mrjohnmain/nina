@@ -1,0 +1,263 @@
+<?php
+
+namespace MrJohnMain\Nina\Tests\Feature;
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Schema;
+use MrJohnMain\Nina\Library\Erasure;
+use MrJohnMain\Nina\Models\LogAccess;
+use MrJohnMain\Nina\Models\User;
+use MrJohnMain\Nina\Notifications\User\Password;
+use MrJohnMain\Nina\Tests\FeatureTestCase;
+
+class HostUser extends User
+{
+    protected $table = 'users';
+
+    public static bool $saved = false;
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => static::$saved = true);
+    }
+}
+
+class FoundationsTest extends FeatureTestCase
+{
+    public function test_a_published_config_gains_new_defaults(): void
+    {
+        $this->assertSame(4000, config('nina.image.max-dimension'));
+    }
+
+    public function test_a_published_config_keeps_its_own_values(): void
+    {
+        config(['nina' => ['image' => ['max-dimension' => 123]]]);
+        (new \MrJohnMain\Nina\Providers\AppServiceProvider($this->app))->register();
+
+        $this->assertSame(123, config('nina.image.max-dimension'));
+    }
+
+    public function test_a_published_config_keeps_defaults_nested_beside_its_values(): void
+    {
+        config(['nina' => ['image' => ['max-dimension' => 123]]]);
+        (new \MrJohnMain\Nina\Providers\AppServiceProvider($this->app))->register();
+
+        $this->assertSame(600, config('nina.image.dimensions.preview.x'));
+    }
+
+    public function test_the_framework_resolves_the_configured_user_model(): void
+    {
+        config(['auth.providers.users.model' => HostUser::class]);
+
+        $this->assertInstanceOf(HostUser::class, \MrJohnMain\Nina\Helpers\User::newModel());
+    }
+
+    public function test_admin_user_saves_use_the_configured_user_model(): void
+    {
+        config(['auth.providers.users.model' => HostUser::class]);
+        HostUser::$saved = false;
+        $admin = $this->user(['level' => 3]);
+        $target = $this->user();
+
+        $this->actingAs($admin)
+            ->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class)
+            ->put('/admin/user/'.$target->id, ['id' => $target->id, 'name' => 'Updated Name', 'email' => $target->email]);
+
+        $this->assertTrue(HostUser::$saved);
+    }
+
+    public function test_a_new_user_with_a_password_is_not_sent_a_set_password_link(): void
+    {
+        Notification::fake();
+
+        $user = User::create(['name' => 'Has Password', 'email' => 'has@example.invalid', 'password' => 'hash', 'active' => true]);
+
+        Notification::assertNotSentTo($user, Password::class);
+    }
+
+    public function test_a_new_user_without_a_password_is_sent_a_set_password_link(): void
+    {
+        Notification::fake();
+
+        $user = User::create(['name' => 'No Password', 'email' => 'none@example.invalid', 'active' => true]);
+
+        Notification::assertSentTo($user, Password::class);
+    }
+
+    public function test_invitation_only_registration_requires_a_reference(): void
+    {
+        $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class)
+            ->post('/register', ['name' => 'New Person', 'email' => 'new@example.invalid', 'password' => 'A-Long-Password-1', 'password_confirmation' => 'A-Long-Password-1']);
+
+        $this->assertNull(User::where('email', 'new@example.invalid')->first());
+    }
+
+    public function test_open_registration_needs_no_reference(): void
+    {
+        config(['nina.registration.mode' => 'open']);
+        Notification::fake();
+
+        $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class)
+            ->post('/register', ['name' => 'New Person', 'email' => 'new@example.invalid', 'password' => 'A-Long-Password-1', 'password_confirmation' => 'A-Long-Password-1']);
+
+        $user = User::where('email', 'new@example.invalid')->first();
+
+        $this->assertSame(0, (int) $user->level);
+        Notification::assertNotSentTo($user, Password::class);
+    }
+
+    public function test_open_registration_ignores_a_submitted_level(): void
+    {
+        config(['nina.registration.mode' => 'open']);
+        Notification::fake();
+
+        $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class)
+            ->post('/register', ['name' => 'New Person', 'email' => 'new@example.invalid', 'password' => 'A-Long-Password-1', 'password_confirmation' => 'A-Long-Password-1', 'level' => 4]);
+
+        $this->assertSame(0, (int) User::where('email', 'new@example.invalid')->first()->level);
+    }
+
+    public function test_a_deactivated_user_loses_their_session(): void
+    {
+        $user = $this->user(['active' => false]);
+
+        $this->actingAs($user)->get('/user/edit')->assertRedirect();
+
+        $this->assertGuest();
+    }
+
+    public function test_an_active_user_keeps_their_session(): void
+    {
+        $user = $this->user();
+
+        $this->actingAs($user)->get('/user/edit')->assertOk();
+    }
+
+    public function test_requests_are_not_logged_with_the_log_component_off(): void
+    {
+        config(['nina.components.log' => false]);
+
+        $this->get('/');
+
+        $this->assertSame(0, DB::table('log_activity')->count());
+    }
+
+    public function test_requests_are_logged_with_the_log_component_on(): void
+    {
+        $this->get('/');
+
+        $this->assertSame(1, DB::table('log_activity')->count());
+    }
+
+    public function test_old_log_rows_can_be_pruned(): void
+    {
+        DB::table('log_activity')->insert([
+            ['path' => 'old', 'ip' => '127.0.0.1', 'created_at' => now()->subDays(100)],
+            ['path' => 'new', 'ip' => '127.0.0.1', 'created_at' => now()->subDays(10)],
+        ]);
+
+        $this->artisan('nina:prune-logs', ['--days' => 90])->assertExitCode(0);
+
+        $this->assertSame(['new'], DB::table('log_activity')->pluck('path')->all());
+    }
+
+    public function test_logs_are_not_pruned_without_a_retention_period(): void
+    {
+        DB::table('log_activity')->insert(['path' => 'old', 'ip' => '127.0.0.1', 'created_at' => now()->subDays(1000)]);
+
+        $this->artisan('nina:prune-logs')->assertExitCode(0);
+
+        $this->assertSame(1, DB::table('log_activity')->count());
+    }
+
+    public function test_analytics_wait_for_cookie_consent(): void
+    {
+        config(['cookie-consent.enabled' => true]);
+        \MrJohnMain\Nina\Models\Setting::create(['key' => 'google-analytics', 'value' => 'G-TEST']);
+
+        $this->assertStringNotContainsString('googletagmanager', view('nina::common.analytics')->render());
+    }
+
+    public function test_analytics_load_after_cookie_consent(): void
+    {
+        config(['cookie-consent.enabled' => true]);
+        \MrJohnMain\Nina\Models\Setting::create(['key' => 'google-analytics', 'value' => 'G-TEST']);
+        request()->cookies->set(config('cookie-consent.cookie_name'), '1');
+
+        $this->assertStringContainsString('googletagmanager', view('nina::common.analytics')->render());
+    }
+
+    public function test_a_guest_cannot_populate_the_image_cache_for_a_hidden_image(): void
+    {
+        $image = new \MrJohnMain\Nina\Models\Image(['type' => 'page', 'filename' => 'a.jpg', 'active' => false, 'reference' => 'r']);
+        $image->save();
+
+        $image->cache('/tmp/a.jpg');
+
+        $this->assertSame(0, DB::table('image_cache')->count());
+    }
+
+    public function test_a_signed_in_viewer_does_not_populate_the_shared_image_cache(): void
+    {
+        $image = new \MrJohnMain\Nina\Models\Image(['type' => 'page', 'filename' => 'a.jpg', 'active' => true, 'reference' => 'r']);
+        $image->save();
+        $this->actingAs($this->user());
+
+        $image->cache('/tmp/a.jpg');
+
+        $this->assertSame(0, DB::table('image_cache')->count());
+    }
+
+    public function test_every_column_holding_personal_data_has_an_erasure_decision(): void
+    {
+        $undecided = [];
+
+        foreach (Schema::getTables() as $table) {
+            $name = $table['name'];
+
+            foreach (['user_id', 'email', 'sender_id'] as $column) {
+                if (Schema::hasColumn($name, $column) && ! array_key_exists($name, Erasure::tables()) && ! array_key_exists($name, Erasure::KEPT)) {
+                    $undecided[] = $name.'.'.$column;
+                }
+            }
+        }
+
+        $this->assertSame([], $undecided);
+    }
+
+    public function test_erasure_removes_rows_linked_by_id_and_by_email(): void
+    {
+        $user = $this->user(['email' => 'gone@example.invalid']);
+        LogAccess::logFailure($user->email, 'restore', 'Bad password');
+        DB::table('log_activity')->insert(['user_id' => $user->id, 'path' => 'x', 'ip' => '127.0.0.1']);
+        DB::table('password_resets')->insert(['email' => $user->email, 'token' => 't']);
+
+        Erasure::forUser($user);
+
+        $this->assertSame(0, DB::table('log_access')->where('email', $user->email)->count() + DB::table('log_activity')->where('user_id', $user->id)->count() + DB::table('password_resets')->where('email', $user->email)->count());
+    }
+
+    public function test_erasure_leaves_other_users_alone(): void
+    {
+        $user = $this->user();
+        $other = $this->user();
+        DB::table('log_activity')->insert(['user_id' => $other->id, 'path' => 'x', 'ip' => '127.0.0.1']);
+
+        Erasure::forUser($user);
+
+        $this->assertSame(1, DB::table('log_activity')->where('user_id', $other->id)->count());
+    }
+
+    public function test_a_host_can_add_its_own_tables_to_erasure(): void
+    {
+        Schema::create('host_records', fn ($table) => $table->integer('user_id'));
+        Erasure::register('host_records');
+        $user = $this->user();
+        DB::table('host_records')->insert(['user_id' => $user->id]);
+
+        Erasure::forUser($user);
+
+        $this->assertSame(0, DB::table('host_records')->count());
+    }
+}

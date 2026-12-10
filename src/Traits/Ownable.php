@@ -30,7 +30,7 @@ trait Ownable {
      * User relationship
      */
     public function user() {
-        return $this->belongsTo(\MrJohnMain\Nina\Models\User::class);
+        return $this->belongsTo(\MrJohnMain\Nina\Helpers\User::model());
     }
 
     /*

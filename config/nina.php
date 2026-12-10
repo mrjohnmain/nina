@@ -13,6 +13,24 @@ return [
         'email-verification' => false,
     ],
 
+    'routes' => [
+        // Leaves routes for disabled components out altogether, rather than redirecting
+        // them home, so that their wildcard URLs cannot catch a site's own routes
+        'only-enabled-components' => false,
+    ],
+
+    'registration' => [
+        // invite: a registration token is required. open: anyone can register
+        'mode' => 'invite',
+        // Asks for a captcha when registering, outside the local environment
+        'captcha' => false,
+    ],
+
+    'log' => [
+        // How many days to keep log rows when nina:prune-logs runs. Null keeps them for ever
+        'retention-days' => null,
+    ],
+
     'upgrade' => [
         // detached: the web account starts the job, and needs write access to vendor
         // scheduled: run "artisan nina:upgrade --pending" every minute from the deployment

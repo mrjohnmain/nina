@@ -63,7 +63,7 @@ class LoginController extends Controller
     protected function attemptLogin(Request $request)
     {
         if($request->email && $request->password) {
-            if($user = \MrJohnMain\Nina\Models\User::where('email', $request->email)->first()) {
+            if($user = \MrJohnMain\Nina\Helpers\User::model()::where('email', $request->email)->first()) {
 
                 if(!$user->active) {
                     \MrJohnMain\Nina\Models\LogAccess::logFailure($user, 'login', 'User inactive');

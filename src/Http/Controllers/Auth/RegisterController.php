@@ -41,6 +41,7 @@ class RegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest');
+        $this->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':10,1,register')->only('register');
     }
 
     /**
@@ -79,6 +80,20 @@ class RegisterController extends Controller
      */
     protected function validator(array $data)
     {
+        if($this->isOpenRegistration($data)) {
+            $rules = [
+                'name' => ['required', 'string', 'max:255'],
+                'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+                'password' => ['required', 'string', 'min:8', 'confirmed'],
+            ];
+
+            if(config('nina.registration.captcha') && !app()->isLocal()) {
+                $rules['g-recaptcha-response'] = ['required', 'captcha'];
+            }
+
+            return Validator::make($data, $rules);
+        }
+
         $validator = Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
@@ -114,6 +129,19 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
+        if($this->isOpenRegistration($data)) {
+            $user = \MrJohnMain\Nina\Helpers\User::model()::create([
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'password' => \Illuminate\Support\Facades\Hash::make($data['password']),
+                'active' => true,
+            ]);
+
+            LogAccess::logSuccess($user, 'register');
+
+            return $user;
+        }
+
         if($registration_token = RegistrationToken::getByReference($data['reference'])) {
 
             if($user = $registration_token->redeem($data['name'], $data['password'])) {
@@ -123,6 +151,15 @@ class RegisterController extends Controller
         }
 
         return false;
+    }
+
+    /**
+     * Check for someone registering without an invitation, where that is allowed
+     * @param array $data Data
+     * @return boolean
+     */
+    protected function isOpenRegistration(array $data) {
+        return config('nina.registration.mode') === 'open' && empty($data['reference']);
     }
 
     /**

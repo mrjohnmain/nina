@@ -127,6 +127,48 @@ avoiding failures when the account has no Unix home directory. Ensure the host
 application's `storage` directory is writable by that account.
 
 
+## Extending a site
+
+### Configuration
+
+A site's published `config/nina.php` is merged over Nina's defaults at every level,
+so it only needs the values it changes, and gains new settings automatically.
+
+### Your own user model
+
+Set `auth.providers.users.model` to a class extending `MrJohnMain\Nina\Models\User`.
+Nina uses it throughout, through `MrJohnMain\Nina\Helpers\User::model()`.
+
+### Routes for only the components a site uses
+
+By default Nina registers every route, and those for disabled components redirect
+home. With `nina.routes.only-enabled-components` on they are not registered at all, so
+their wildcard URLs, such as `gallery/{gallery}`, cannot catch a site's own routes.
+
+Check a site's own views first: a link to a disabled component's route becomes an
+error, where it used to redirect home. Guard these with `Route::has()`.
+
+### Open registration
+
+`nina.registration.mode` is `invite` by default, where a registration token is
+required. `open` lets anyone register, and invitation links keep working.
+`nina.registration.captcha` then asks for a captcha outside the local environment.
+`nina.auth.email-verification` registers Laravel's email verification routes.
+
+### Closing accounts
+
+`MrJohnMain\Nina\Library\Erasure::forUser($user)` removes what an account leaves
+behind across Nina's tables, without deleting the account itself. A site adds its own
+tables with `Erasure::register('table')`. Nina's own test fails if a new table holding
+personal data is not either cleared or listed with a reason for keeping it.
+
+### Logs
+
+Request logging only runs with the `log` component on. `php artisan nina:prune-logs`
+removes rows older than `nina.log.retention-days`, and should be scheduled by any site
+keeping logs. The default keeps them for ever, so choose a period that matches your
+privacy policy.
+
 ## Frontend assets
 
 Nina-driven host applications use the shared `nina-config` build workflow. It

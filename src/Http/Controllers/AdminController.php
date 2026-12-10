@@ -36,7 +36,7 @@ class AdminController extends Controller
 
         if($search_term = session('search_term')) {
 
-            $users = \MrJohnMain\Nina\Models\User::where('name', 'like', '%' . $search_term . '%')
+            $users = \MrJohnMain\Nina\Helpers\User::model()::where('name', 'like', '%' . $search_term . '%')
                                         ->orWhere('email', 'like', '%' . $search_term . '%')
                                         ->orderby('name', 'asc')
                                         ->limit(50)

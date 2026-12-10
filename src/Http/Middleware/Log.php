@@ -22,7 +22,9 @@ class Log
      */
     public function handle($request, Closure $next)
     {
-        LogActivity::log();
+        if(\MrJohnMain\Nina\Library\Component::use('log')) {
+            LogActivity::log();
+        }
 
         return $next($request);
     }

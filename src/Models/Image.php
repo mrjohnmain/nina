@@ -99,6 +99,9 @@ class Image extends Base implements \MrJohnMain\Nina\Interfaces\Image {
      */
     public function cache($path)
     {
-        $this->caches()->create(['url' => request()->url(), 'path' => $path]);
+        // Cached images are served without any checks, so only those anyone could see
+        if(\Auth::guest() && $this->is_visible) {
+            $this->caches()->create(['url' => request()->url(), 'path' => $path]);
+        }
     }
 }

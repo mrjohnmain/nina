@@ -20,9 +20,13 @@
                     <a class="nav-link" href="{{ route('home') }}" title="{{ __('tooltip.menu.home') }}">{{ __('Home') }}</a>
                 </li>
 
+                @if(Route::has('category.index'))
+
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('category.index') }}" title="{{ __('tooltip.menu.category') }}">{{ __('Categories') }}</a>
                 </li>
+
+                @endif
 
                 @if(\MrJohnMain\Nina\Library\Component::use('faq'))
 
@@ -55,11 +59,15 @@
 
                 @else
 
+                    @if(Route::has('help.index'))
+
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('help.index') }}" title="{{ __('tooltip.menu.help') }}">{{ __('Help') }}</a>
                     </li>
 
-                    @if($user->admin)
+                    @endif
+
+                    @if($user->isAdmin())
 
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('admin.index') }}" title="{{ __('tooltip.menu.admin') }}">{{ __('Administration') }}</a>

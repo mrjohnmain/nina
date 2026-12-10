@@ -34,7 +34,7 @@ Route::group(['middleware' => ['web']], function() {
 
     Route::any('logout', 'Auth\LoginController@logout');
 
-    Route::group(['middleware' => ['component:faq']], function() {
+    \MrJohnMain\Nina\Library\Component::routes('faq', function() {
 
         Route::resource('faq', FaqController::class)->only(['index']);
 
@@ -58,7 +58,7 @@ Route::group(['middleware' => ['web']], function() {
 
     });
 
-    Route::group(['middleware' => ['component:gallery']], function() {
+    \MrJohnMain\Nina\Library\Component::routes('gallery', function() {
 
         Route::resource('gallery', GalleryController::class)->only(['index', 'show']);
 
@@ -84,7 +84,7 @@ Route::group(['middleware' => ['web']], function() {
 
     });
 
-    Route::group(['middleware' => ['component:media']], function() {
+    \MrJohnMain\Nina\Library\Component::routes('media', function() {
 
         Route::group(['prefix' => 'media', 'middleware' => ['image']], function() {
 
@@ -108,7 +108,7 @@ Route::group(['middleware' => ['web']], function() {
 
     });
 
-    Route::group(['middleware' => ['component:page']], function() {
+    \MrJohnMain\Nina\Library\Component::routes('page', function() {
 
         Route::group(['middleware' => ['log']], function() {
 
@@ -136,7 +136,7 @@ Route::group(['middleware' => ['web']], function() {
 
     });
 
-    Route::group(['middleware' => ['component:post']], function() {
+    \MrJohnMain\Nina\Library\Component::routes('post', function() {
 
         Route::group(['middleware' => ['log']], function() {
 
@@ -182,7 +182,7 @@ Route::group(['middleware' => ['web']], function() {
 
     });
 
-    Route::group(['middleware' => ['component:calendar']], function() {
+    \MrJohnMain\Nina\Library\Component::routes('calendar', function() {
 
         Route::group(['middleware' => ['log']], function() {
 
@@ -193,19 +193,19 @@ Route::group(['middleware' => ['web']], function() {
 
     });
 
-    Route::group(['middleware' => ['component:form']], function() {
+    \MrJohnMain\Nina\Library\Component::routes('form', function() {
 
         Route::post('widget/{reference}/{id?}', 'WidgetController@store')->name('widget.store');
 
     });
 
-    Route::group(['middleware' => ['component:category']], function() {
+    \MrJohnMain\Nina\Library\Component::routes('category', function() {
 
         Route::resource('category', CategoryController::class)->only(['index', 'show']);
 
     });
 
-    Route::group(['middleware' => ['component:product']], function() {
+    \MrJohnMain\Nina\Library\Component::routes('product', function() {
 
         Route::group(['prefix' => 'product'], function() {
 
@@ -259,7 +259,7 @@ Route::group(['middleware' => ['web']], function() {
         Route::resource('product.file', Product\FileController::class)->only(['show']);
     });
 
-    Route::group(['middleware' => ['component:article']], function() {
+    \MrJohnMain\Nina\Library\Component::routes('article', function() {
 
         Route::group(['prefix' => 'article'], function() {
 
@@ -305,7 +305,7 @@ Route::group(['middleware' => ['web']], function() {
         Route::resource('article.file', Article\FileController::class)->only(['show']);
     });
 
-    Route::group(['middleware' => ['component:commerce']], function() {
+    \MrJohnMain\Nina\Library\Component::routes('commerce', function() {
 
         Route::resource('basket', BasketController::class);
         Route::resource('basket.item', Basket\ItemController::class);
@@ -328,7 +328,7 @@ Route::group(['middleware' => ['web']], function() {
 
         Route::resource('user.address', User\AddressController::class);
 
-        Route::group(['middleware' => ['component:help']], function() {
+        \MrJohnMain\Nina\Library\Component::routes('help', function() {
 
             Route::get('help/{id}/close', 'HelpController@close')->name('help.close');
             Route::get('help/{id}/reopen', 'HelpController@reopen')->name('help.reopen');
@@ -350,21 +350,21 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('clear', 'Admin\SearchController@clear')->name('search.clear');
                 });
 
-                Route::group(['middleware' => ['component:text']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('text', function() {
 
                     Route::get('text/list', 'Admin\TextController@list')->name('text.list');
                     Route::get('text/data', 'Admin\TextController@data')->name('text.data');
                     Route::resource('text', Admin\TextController::class);
                 });
 
-                Route::group(['middleware' => ['component:link']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('link', function() {
 
                     Route::get('link/list', 'Admin\LinkController@list')->name('link.list');
                     Route::get('link/data', 'Admin\LinkController@data')->name('link.data');
                     Route::resource('link', Admin\LinkController::class);
                 });
 
-                Route::group(['middleware' => ['component:page']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('page', function() {
 
                     Route::get('page/list', 'Admin\PageController@list')->name('page.list');
                     Route::get('page/data', 'Admin\PageController@data')->name('page.data');
@@ -384,7 +384,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 });
 
-                Route::group(['middleware' => ['component:post']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('post', function() {
 
                     Route::get('post/quick', 'Admin\PostController@quick')->name('post.quick');
                     Route::get('post/list', 'Admin\PostController@list')->name('post.list');
@@ -403,7 +403,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 });
 
-                Route::group(['middleware' => ['component:article']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('article', function() {
 
                     Route::get('article/list', 'Admin\ArticleController@list')->name('article.list');
                     Route::get('article/data', 'Admin\ArticleController@data')->name('article.data');
@@ -421,7 +421,7 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('article.media', Admin\Article\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
                 });
 
-                Route::group(['middleware' => ['component:faq']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('faq', function() {
 
                     Route::get('faq/{id}/image/media', 'Admin\Faq\ImageController@media')->name('faq.image.media');
                     Route::post('faq/{id}/image/media', 'Admin\Faq\ImageController@storeMedia')->name('faq.image.storeMedia');
@@ -438,7 +438,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 });
 
-                Route::group(['middleware' => ['component:gallery']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('gallery', function() {
 
                     Route::get('gallery/list', 'Admin\GalleryController@list')->name('gallery.list');
                     Route::get('gallery/data', 'Admin\GalleryController@data')->name('gallery.data');
@@ -452,7 +452,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 });
 
-                Route::group(['middleware' => ['component:media']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('media', function() {
 
                     Route::get('media/list', 'Admin\MediaController@list')->name('media.list');
                     Route::get('media/data', 'Admin\MediaController@data')->name('media.data');
@@ -463,7 +463,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 });
 
-                Route::group(['middleware' => ['component:category']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('category', function() {
 
                     Route::get('category/resync', 'Admin\CategoryController@resync')->name('category.resync');
                     Route::get('category/list', 'Admin\CategoryController@list')->name('category.list');
@@ -488,14 +488,14 @@ Route::group(['middleware' => ['web']], function() {
                 Route::resource('image-modifier', Admin\ImageModifierController::class)->only(['index', 'store', 'show']);
                 Route::resource('image-modifier.image', Admin\ImageModifier\ImageController::class, ['only' => ['index', 'store']]);
 
-                Route::group(['middleware' => ['component:registration']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('registration', function() {
 
                     Route::get('registration-token/list', 'Admin\RegistrationTokenController@list')->name('registration-token.list');
                     Route::get('registration-token/{id}/resend', 'Admin\RegistrationTokenController@resend')->name('registration-token.resend');
                     Route::resource('registration-token', Admin\RegistrationTokenController::class);
                 });
 
-                Route::group(['middleware' => ['component:calendar']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('calendar', function() {
 
                     Route::get('calendar/list', 'Admin\CalendarController@list')->name('calendar.list');
                     Route::get('calendar/data', 'Admin\CalendarController@data')->name('calendar.data');
@@ -506,7 +506,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 });
 
-                Route::group(['middleware' => ['component:form']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('form', function() {
 
                     Route::get('form/list', 'Admin\FormController@list')->name('form.list');
                     Route::get('form/data', 'Admin\FormController@data')->name('form.data');
@@ -530,7 +530,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 });
 
-                Route::group(['middleware' => ['component:product']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('product', function() {
 
                     Route::get('product/list', 'Admin\ProductController@list')->name('product.list');
                     Route::get('product/data', 'Admin\ProductController@data')->name('product.data');
@@ -553,13 +553,13 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('product.file', Admin\Product\FileController::class, ['only' => ['index', 'store']]);
                 });
 
-                Route::group(['middleware' => ['component:purchase']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('purchase', function() {
 
                     Route::resource('purchase-url', Admin\PurchaseUrlController::class, ['only' => ['index', 'create', 'edit']]);
 
                 });
 
-                Route::group(['middleware' => ['component:commerce']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('commerce', function() {
 
                     Route::get('vat-rate/list', 'Admin\VatRateController@list')->name('vat-rate.list');
                     Route::get('vat-rate/data', 'Admin\VatRateController@data')->name('vat-rate.data');
@@ -586,7 +586,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 });
 
-                Route::group(['middleware' => ['component:help']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('help', function() {
 
                     Route::get('help/{id}/close', 'Admin\HelpController@close')->name('help.close');
                     Route::get('help/{id}/reopen', 'Admin\HelpController@reopen')->name('help.reopen');
@@ -596,7 +596,7 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('help.comment', Admin\Help\CommentController::class)->except(['index']);
                 });
 
-                Route::group(['middleware' => ['component:log']], function() {
+                \MrJohnMain\Nina\Library\Component::routes('log', function() {
 
                     Route::group(['prefix' => 'log', 'as' => 'log.'], function() {
                         Route::get('index', 'Admin\LogController@index')->name('index');
