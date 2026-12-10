@@ -103,7 +103,7 @@ class UpgradeTest extends FeatureTestCase
 
         $order = $this->versions->labels();
 
-        $this->assertSame(['down', 'composer-update', 'optimize:clear', 'package:discover', 'vendor:publish', 'migrate', 'compile', 'up'], $order);
+        $this->assertSame(['down', 'composer-update', 'optimize:clear', 'package:discover', 'migrate', 'compile', 'up'], $order);
     }
 
     public function test_the_previous_version_is_backed_up_before_composer_runs(): void
@@ -148,7 +148,7 @@ class UpgradeTest extends FeatureTestCase
             $this->assertStringContainsString('follow-up tasks', $exception->getMessage());
         }
 
-        $this->assertSame(['down', 'composer-update', 'optimize:clear', 'package:discover', 'vendor:publish', 'migrate', 'up'], $this->versions->labels());
+        $this->assertSame(['down', 'composer-update', 'optimize:clear', 'package:discover', 'migrate', 'up'], $this->versions->labels());
     }
 
     public function test_a_job_that_died_is_reported_as_interrupted(): void

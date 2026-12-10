@@ -32,9 +32,13 @@ class AppServiceProvider extends ServiceProvider
             $base_dir . '/resources/lang' => lang_path('vendor/nina'),
         ], 'lang');
 
-        $this->publishes([
-            $base_dir . '/database/migrations/' => database_path('migrations')
-        ], 'migrations');
+        foreach(glob($base_dir . '/database/migrations/baseline/*.php') as $migration) {
+            preg_match('/_nina_(\w+)_tables\.php$/', $migration, $component);
+
+            if($component[1] === 'core' || \MrJohnMain\Nina\Library\Component::enabled($component[1])) {
+                $this->loadMigrationsFrom($migration);
+            }
+        }
 
         $this->app->make(\Illuminate\Contracts\Http\Kernel::class)->prependMiddleware(\MrJohnMain\Nina\Http\Middleware\TrustHosts::class);
 
@@ -62,6 +66,8 @@ class AppServiceProvider extends ServiceProvider
                 \MrJohnMain\Nina\Console\Commands\CacheNinaVersion::class,
                 \MrJohnMain\Nina\Console\Commands\Upgrade::class,
                 \MrJohnMain\Nina\Console\Commands\PruneLogs::class,
+                \MrJohnMain\Nina\Console\Commands\AdoptMigrations::class,
+                \MrJohnMain\Nina\Console\Commands\Install::class,
                 \MrJohnMain\Nina\Console\Commands\YouTube::class,
             ]);
         }

@@ -91,7 +91,7 @@ The release page only records a request. The work is done by a job,
 2. refuses a symlinked development checkout
 3. backs up the installed package and Composer files
 4. enters maintenance mode, and installs the release with Composer
-5. publishes then runs migrations, then compiles the site's assets
+5. runs migrations, then compiles the site's assets
 6. leaves maintenance mode, whether or not everything succeeded
 
 If Composer fails, the previous version is restored automatically. If the job is

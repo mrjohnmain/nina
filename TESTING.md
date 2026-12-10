@@ -47,7 +47,9 @@ composer test-coverage
   so entries should be removed as that work is completed.
 - `tests/Feature/PagesTest.php` visits every parameterless page as each kind of
   user.
-- `tests/Feature/MigrationsTest.php` rolls back every migration, on MySQL only.
+- `tests/Feature/MigrationsTest.php` rolls back the baseline migrations.
+- `tests/Feature/AdoptMigrationsTest.php` moves a database built from the old migration
+  history onto the baseline, on MySQL only.
 - `tests/Feature/SecurityTest.php` covers account, content and upload protections.
 - `tests/Feature/DataIntegrityTest.php` covers saves that must not lose data, and
   image processing against real image files.

@@ -20,7 +20,6 @@ abstract class FeatureTestCase extends TestCase
             \MrJohnMain\Nina\Providers\AppServiceProvider::class,
             \MrJohnMain\Nina\Providers\RouteServiceProvider::class,
             \MrJohnMain\Nina\Providers\BladeServiceProvider::class,
-            \MrJohnMain\Nina\Providers\DataMigrationServiceProvider::class,
             \MrJohnMain\Html\HtmlServiceProvider::class,
             \Anhskohbo\NoCaptcha\NoCaptchaServiceProvider::class,
             \Spatie\CookieConsent\CookieConsentServiceProvider::class,
@@ -50,11 +49,6 @@ abstract class FeatureTestCase extends TestCase
         foreach (array_keys($app['config']->get('nina.components')) as $component) {
             $app['config']->set('nina.components.'.$component, true);
         }
-    }
-
-    protected function defineDatabaseMigrations(): void
-    {
-        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
     }
 
     protected function setUp(): void

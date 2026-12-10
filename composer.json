@@ -67,8 +67,7 @@
             "providers": [
                 "MrJohnMain\\Nina\\Providers\\AppServiceProvider",
                 "MrJohnMain\\Nina\\Providers\\RouteServiceProvider",
-                "MrJohnMain\\Nina\\Providers\\BladeServiceProvider",
-                "MrJohnMain\\Nina\\Providers\\DataMigrationServiceProvider"
+                "MrJohnMain\\Nina\\Providers\\BladeServiceProvider"
             ],
             "aliases": {}
         }

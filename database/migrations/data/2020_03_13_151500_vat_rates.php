@@ -13,6 +13,10 @@ class VatRates extends Migration
      */
     public function up()
     {
+        if(!Schema::hasTable('vat_rates')) {
+            return;
+        }
+
         MrJohnMain\Nina\Models\VatRate::create([
             'name' => '0%',
             'value' => 0

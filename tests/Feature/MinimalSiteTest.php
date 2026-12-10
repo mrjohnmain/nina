@@ -10,6 +10,26 @@ use MrJohnMain\Nina\Tests\FeatureTestCase;
  */
 class MinimalSiteTest extends FeatureTestCase
 {
+    /** This site has fewer tables than the rest, so it cannot share their database. */
+    protected function setUp(): void
+    {
+        \Illuminate\Foundation\Testing\RefreshDatabaseState::$migrated = false;
+
+        parent::setUp();
+    }
+
+    protected function tearDown(): void
+    {
+        \Illuminate\Foundation\Testing\RefreshDatabaseState::$migrated = false;
+
+        parent::tearDown();
+    }
+
+    protected function connectionsToTransact(): array
+    {
+        return [];
+    }
+
     protected function getEnvironmentSetUp($app): void
     {
         parent::getEnvironmentSetUp($app);

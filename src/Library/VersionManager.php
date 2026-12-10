@@ -522,12 +522,11 @@ class VersionManager
 
         $this->discardRecoveryFiles();
 
-        // New migrations must be published before they can run, so that the new
-        // code never runs against the old schema. Later steps need earlier ones.
+        // Later steps need earlier ones. The package's migrations load from the package
+        // itself, so a release's own migrations always run with that release.
         $followUps = [
             'Clearing Laravel caches' => [[$this->phpBinary(), 'artisan', 'optimize:clear'], 120],
             'Refreshing package discovery' => [[$this->phpBinary(), 'artisan', 'package:discover', '--ansi'], 120],
-            'Publishing migrations' => [[$this->phpBinary(), 'artisan', 'vendor:publish', '--provider=MrJohnMain\\Nina\\Providers\\AppServiceProvider', '--force', '--tag=migrations'], 120],
             'Running database migrations' => [[$this->phpBinary(), 'artisan', 'migrate', '--force'], 600],
             'Compiling site assets' => [['/bin/bash', base_path('compile')], 1200],
         ];

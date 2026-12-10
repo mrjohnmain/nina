@@ -1,0 +1,76 @@
+<?php
+
+namespace MrJohnMain\Nina\Console\Commands;
+
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Schema;
+
+/**
+ * Moves a site whose database was built from Nina's published migrations onto the
+ * baseline migrations that now load from the package.
+ */
+class AdoptMigrations extends Command
+{
+    protected $signature = 'nina:adopt-migrations {--dry-run : Report what would happen, changing nothing}';
+
+    protected $description = 'Move an existing database from Nina\'s old migrations to its baseline';
+
+    public function handle(): int
+    {
+        if (! Schema::hasTable('migrations') || ! Schema::hasTable('users')) {
+            $this->info('This database has no tables yet, so php artisan migrate is all it needs.');
+
+            return self::SUCCESS;
+        }
+
+        $root = dirname(__DIR__, 3).'/database/migrations';
+        $legacy = $this->names($root.'/legacy');
+        $baseline = $this->names($root.'/baseline');
+        $ran = DB::table('migrations')->pluck('migration')->all();
+
+        $pending = array_values(array_diff($legacy, $ran));
+        $copies = array_values(array_filter($legacy, fn ($name) => File::exists(database_path('migrations/'.$name.'.php'))));
+
+        if (count($pending) === count($legacy) && array_intersect($baseline, $ran)) {
+            $this->info('This database is already on the baseline.');
+
+            return self::SUCCESS;
+        }
+
+        $this->line(count($pending).' old migrations still need to run, and '.count($copies).' published copies will be removed.');
+
+        if ($this->option('dry-run')) {
+            collect($pending)->each(fn ($name) => $this->line('  run '.$name));
+            collect($copies)->each(fn ($name) => $this->line('  delete database/migrations/'.$name.'.php'));
+
+            return self::SUCCESS;
+        }
+
+        // The rest of the process assumes the final schema, so stop here if it is not reached
+        if ($pending && $this->call('migrate', ['--path' => $root.'/legacy', '--realpath' => true, '--force' => true]) !== self::SUCCESS) {
+            $this->error('The old migrations did not finish, so nothing else was changed.');
+
+            return self::FAILURE;
+        }
+
+        DB::transaction(function () use ($legacy, $baseline) {
+            $batch = (int) DB::table('migrations')->max('batch') + 1;
+
+            DB::table('migrations')->whereIn('migration', $legacy)->delete();
+            DB::table('migrations')->insert(array_map(fn ($name) => ['migration' => $name, 'batch' => $batch], $baseline));
+        });
+
+        File::delete(array_map(fn ($name) => database_path('migrations/'.$name.'.php'), $copies));
+
+        $this->info('This database is now on the baseline.');
+
+        return self::SUCCESS;
+    }
+
+    private function names(string $path): array
+    {
+        return array_map(fn ($file) => basename($file, '.php'), glob($path.'/*.php'));
+    }
+}

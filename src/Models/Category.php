@@ -348,6 +348,14 @@ class Category extends Base
     }
 
     /**
+     * The record types this site has, as each one's tables only exist if it uses it
+     * @return array
+     */
+    protected static function recordTypes() {
+        return once(fn() => array_filter(self::RECORD_TYPES, fn($class) => \Schema::hasTable((new $class())->getTable())));
+    }
+
+    /**
      * Recalculate everything derived from the tree holding this category
      * @return void
      */
@@ -407,7 +415,7 @@ class Category extends Base
     protected static function refreshRecordFlags($categories, array $registered) {
         $hiding = array_values(array_intersect($registered, $categories->where('active', true)->keys()->all()));
 
-        foreach(self::RECORD_TYPES as $type => $class) {
+        foreach(self::recordTypes() as $type => $class) {
             $table = (new $class())->getTable();
             $hidden = \DB::table($type . '_categories')->select($type . '_id')->whereIn('category_id', $hiding);
 
@@ -434,7 +442,7 @@ class Category extends Base
 
         $this->hierarchical_name = implode(' | ', $names);
 
-        foreach(self::RECORD_TYPES as $type => $class) {
+        foreach(self::recordTypes() as $type => $class) {
             $table = (new $class())->getTable();
             $live = "$table.active = 1 AND ($table.published_at IS NULL OR $table.published_at <= ?)";
             $now = now()->toDateTimeString();

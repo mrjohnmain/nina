@@ -29,10 +29,6 @@ class MigrationsTest extends FeatureTestCase
         RefreshDatabaseState::$migrated = false;
 
         parent::setUp();
-
-        if (config('database.default') !== 'mysql') {
-            $this->markTestSkipped('SQLite cannot drop indexed columns, so rollbacks are only checked on MySQL');
-        }
     }
 
     public function test_every_migration_can_be_rolled_back(): void

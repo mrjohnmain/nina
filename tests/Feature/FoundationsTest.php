@@ -238,6 +238,17 @@ class FoundationsTest extends FeatureTestCase
         $this->assertSame(0, DB::table('log_access')->where('email', $user->email)->count() + DB::table('log_activity')->where('user_id', $user->id)->count() + DB::table('password_resets')->where('email', $user->email)->count());
     }
 
+    public function test_erasure_removes_replies_to_their_tickets(): void
+    {
+        $user = $this->user();
+        $help = DB::table('help')->insertGetId(['user_id' => $user->id, 'name' => 'Ticket', 'content' => 'Text']);
+        DB::table('help_comments')->insert(['help_id' => $help, 'user_id' => $this->user()->id, 'content' => 'Reply']);
+
+        Erasure::forUser($user);
+
+        $this->assertSame(0, DB::table('help_comments')->count());
+    }
+
     public function test_erasure_leaves_other_users_alone(): void
     {
         $user = $this->user();

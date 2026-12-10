@@ -92,6 +92,11 @@ class Erasure {
      */
     public static function forUser($user) {
         DB::transaction(function() use ($user) {
+            // Replies to their tickets are part of those tickets, whoever wrote them
+            if(Schema::hasTable('help')) {
+                DB::table('help_comments')->whereIn('help_id', DB::table('help')->where('user_id', $user->id)->select('id'))->delete();
+            }
+
             foreach(self::tables() as $table => $columns) {
                 if(Schema::hasTable($table)) {
                     DB::table($table)->where(function($query) use ($columns, $user) {
