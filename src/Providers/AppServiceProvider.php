@@ -39,9 +39,12 @@ class AppServiceProvider extends ServiceProvider
             $base_dir . '/database/migrations/' => database_path('migrations')
         ], 'migrations');
 
+        // Through the kernel, because anything that later syncs the kernel to the router drops middleware pushed there directly
+        $kernel = $this->app->make(\Illuminate\Contracts\Http\Kernel::class);
+        $kernel->appendMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\View::class);
+        $kernel->appendMiddlewareToGroup('web', \Spatie\CookieConsent\CookieConsentMiddleware::class);
+
         $router = $this->app['router'];
-        $router->pushMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\View::class);
-        $router->pushMiddlewareToGroup('web', \Spatie\CookieConsent\CookieConsentMiddleware::class);
 
         $router->aliasMiddleware('component', \MrJohnMain\Nina\Http\Middleware\Component::class);
         $router->aliasMiddleware('author', \MrJohnMain\Nina\Http\Middleware\Author::class);

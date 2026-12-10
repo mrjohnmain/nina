@@ -27,7 +27,10 @@ class Qr {
 
         $path = ($local_path && file_exists(base_path($local_path))) ? $local_path : '/public/vendor/mrjohnmain/nina/images/logo/qr.png';
 
-        $this->qr->merge($path);
+        if(file_exists(base_path($path))) {
+            $this->qr->merge($path);
+        }
+
         return $this;
     }
 

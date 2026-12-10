@@ -40,7 +40,7 @@ class TraitContractTest extends TestCase
         ];
     }
 
-    /** @dataProvider traitContracts */
+    #[\PHPUnit\Framework\Attributes\DataProvider('traitContracts')]
     public function test_trait_exposes_its_documented_public_api(string $trait, array $methods): void
     {
         $reflection = new ReflectionClass($trait);

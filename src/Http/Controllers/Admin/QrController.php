@@ -29,7 +29,7 @@ class QrController extends Controller
     {
         $qr = new QrService();
 
-        return $qr->setLogo()->generate();
+        return $qr->setUrl($request->url ?? $request->headers->get('referer') ?? url('/'))->setLogo()->generate();
     }
 
     public function store(QrRequest $request)

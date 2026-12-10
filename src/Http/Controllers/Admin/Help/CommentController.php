@@ -10,22 +10,6 @@ use Illuminate\Http\Request;
 class CommentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
     /**
-     * Show the comment listing
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index(Request $request, $help_id)
-    {
-        if($help = Help::find($help_id)) {
-            return view('nina::admin.help.comment.index')
-                            ->with('title', $help->title . ' Layers')
-                            ->with('help', $help);
-        }
-
-        abort(404);
-    }
-
-    /**
      * Create a record
      *
      * @return \Illuminate\Contracts\Support\Renderable

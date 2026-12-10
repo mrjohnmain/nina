@@ -66,9 +66,9 @@ class Forms extends Migration
      */
     public function down()
     {
-        Schema::dropColumn('forms');
-        Schema::dropColumn('form_fields');
-        Schema::dropColumn('responses');
-        Schema::dropColumn('response_values');
+        Schema::dropIfExists('forms');
+        Schema::dropIfExists('form_fields');
+        Schema::dropIfExists('responses');
+        Schema::dropIfExists('response_values');
     }
 }

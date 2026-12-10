@@ -22,6 +22,16 @@ class ConfirmPasswordController extends Controller
     use ConfirmsPasswords;
 
     /**
+     * Display the password confirmation view.
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
+    public function showConfirmForm()
+    {
+        return view()->exists('auth.passwords.confirm') ? view('auth.passwords.confirm') : view('nina::auth.passwords.confirm');
+    }
+
+    /**
      * Where to redirect users when the intended url fails.
      *
      * @var string

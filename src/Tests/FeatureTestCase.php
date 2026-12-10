@@ -45,6 +45,7 @@ abstract class FeatureTestCase extends TestCase
         $app['config']->set('auth.providers.users.model', User::class);
 
         $app['config']->set('nina', require __DIR__.'/../../config/nina.php');
+        $app['config']->set('nina.auth.email-verification', true);
 
         foreach (array_keys($app['config']->get('nina.components')) as $component) {
             $app['config']->set('nina.components.'.$component, true);

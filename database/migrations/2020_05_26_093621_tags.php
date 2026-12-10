@@ -40,8 +40,8 @@ class Tags extends Migration
      */
     public function down()
     {
-        Schema::drop('tags');
-        Schema::drop('post_tags');
-        Schema::drop('article_tags');
+        Schema::dropIfExists('tags');
+        Schema::dropIfExists('post_tags');
+        Schema::dropIfExists('article_tags');
     }
 }

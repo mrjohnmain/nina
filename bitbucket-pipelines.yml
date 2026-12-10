@@ -1,0 +1,28 @@
+image: php:8.4-cli
+
+definitions:
+  services:
+    mysql:
+      image: mysql:8.4
+      variables:
+        MYSQL_DATABASE: nina_test
+        MYSQL_ROOT_PASSWORD: nina_test
+
+pipelines:
+  default:
+    - step:
+        name: Tests on SQLite and MySQL
+        caches:
+          - composer
+        services:
+          - mysql
+        script:
+          - apt-get update && apt-get install -y git unzip libpng-dev libjpeg-dev libzip-dev libsqlite3-dev
+          - docker-php-ext-configure gd --with-jpeg
+          - docker-php-ext-install gd pdo_mysql pdo_sqlite zip bcmath pcntl
+          - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+          - composer validate --no-check-lock --no-check-publish
+          - composer install --no-scripts --no-interaction --prefer-dist
+          - composer audit --no-dev
+          - vendor/bin/phpunit
+          - NINA_TEST_MYSQL_DATABASE=nina_test NINA_TEST_MYSQL_PASSWORD=nina_test vendor/bin/phpunit

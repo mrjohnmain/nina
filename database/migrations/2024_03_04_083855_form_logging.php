@@ -79,6 +79,10 @@ class FormLogging extends Migration
             $table->dropColumn('quick');
         });
 
-        Schema::drop('deployments');
+        Schema::dropIfExists('deployments');
+        Schema::dropIfExists('commits');
+        Schema::dropIfExists('releases');
+        Schema::dropIfExists('form_response_recipients');
+        Schema::dropIfExists('log_commands');
     }
 }

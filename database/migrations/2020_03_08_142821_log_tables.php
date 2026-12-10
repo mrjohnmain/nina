@@ -67,6 +67,7 @@ class LogTables extends Migration
     {
         Schema::dropIfExists('log_categories');
         Schema::dropIfExists('log_products');
+        Schema::dropIfExists('log_posts');
         Schema::dropIfExists('log_access');
     }
 }

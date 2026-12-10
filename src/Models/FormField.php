@@ -46,7 +46,7 @@ class FormField extends Base
      * Response value relationship
      */
     public function responseValues() {
-        return $this->hasMany(ResponseValue::class);
+        return $this->hasMany(FormResponseValue::class);
     }
 
     /*

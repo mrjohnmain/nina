@@ -16,7 +16,7 @@
 
                     <div class="main-image-container">
 
-                        @include('nina::common.gallery.embed-simple')
+                        @include('nina::gallery.embed-simple')
 
                     </div>
 

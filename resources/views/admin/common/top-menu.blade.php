@@ -71,7 +71,7 @@
                         New Orders
                     </label>
 
-                    @foreach(\MrJohnMain\Nina\Models\Order::new()->ordered()->limit(10) as $order)
+                    @foreach(\MrJohnMain\Nina\Models\Order::new()->ordered()->limit(10)->get() as $order)
 
                         <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.order.show', $order->id) }}">
                             <div class="mr-3">

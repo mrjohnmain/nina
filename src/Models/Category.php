@@ -69,7 +69,7 @@ class Category extends Base
      * User relationship
      */
     public function users() {
-        return $this->belongsToMany(User::class, 'registration_token_categories');
+        return $this->belongsToMany(User::class, 'user_categories');
     }
 
     /*

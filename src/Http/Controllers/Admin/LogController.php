@@ -5,7 +5,7 @@ namespace MrJohnMain\Nina\Http\Controllers\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
-class LogController extends \MrJohnMain\Nina\Http\Controllers\HelpController
+class LogController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
     /**
      * Show the main log page

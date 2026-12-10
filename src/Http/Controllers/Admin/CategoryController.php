@@ -50,9 +50,7 @@ class CategoryController extends Controller
      */
     public function resync(Request $request)
     {
-        Category::get()->each(function($category) {
-            \MrJohnMain\Nina\Helpers\Cache::category($category);
-        });
+        \MrJohnMain\Nina\Library\Cache::categories();
 
         return $this->sendSuccess('The Categories have been resynced');
     }

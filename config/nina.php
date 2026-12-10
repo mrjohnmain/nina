@@ -9,6 +9,8 @@ return [
     'auth' => [
         // How long the emailed link for setting a first password lasts
         'password-link-days' => 7,
+        // Registers Laravel's email verification routes
+        'email-verification' => false,
     ],
 
     'content' => [

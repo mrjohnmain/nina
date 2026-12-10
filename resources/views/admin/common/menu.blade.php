@@ -305,6 +305,8 @@
 
                 @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
 
+                    @if(Route::has('admin.shop.index'))
+
                     <!-- Nav Item - Shop -->
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('admin.shop.index') }}">
@@ -312,6 +314,8 @@
                             <span>{{ config('nina.sections.shop', 'Shops') }}</span>
                         </a>
                     </li>
+
+                    @endif
 
                     <!-- Nav Item - Finance Collapse Menu -->
                     <li class="nav-item">

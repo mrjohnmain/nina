@@ -35,7 +35,7 @@
 
                             <div class="menu-item col-xl-3 col-lg-4 col-md-6">
                                 <div class="card">
-                                    <div class="card-header bg-{{ $colors[$index++] }}">
+                                    <div class="card-header bg-{{ $colors[$index++ % count($colors)] }}">
                                         <div class="row">
                                             <div class="col-sm-3">
                                                 <a href="{{ $menu['url'] }}">

@@ -210,6 +210,9 @@ class CreateProductTables extends Migration
         Schema::dropIfExists('product_attributes');
         Schema::dropIfExists('product_categories');
         Schema::dropIfExists('product_options');
+        Schema::dropIfExists('product_attribute_types');
+        Schema::dropIfExists('product_option_types');
+        Schema::dropIfExists('product_option_type_values');
         Schema::dropIfExists('vat_rates');
     }
 }

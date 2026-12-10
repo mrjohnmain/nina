@@ -10,22 +10,6 @@ use Illuminate\Http\Request;
 class FieldController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
     /**
-     * Show the field dashboard
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index(Request $request, $form_id)
-    {
-        if($form = Form::find($form_id)) {
-            return view('nina::admin.form.field.index')
-                            ->with('title', $form->title)
-                            ->with('form', $form);
-        }
-
-        abort(404);
-    }
-
-    /**
      * Show the field listing
      *
      * @return \Illuminate\Contracts\Support\Renderable

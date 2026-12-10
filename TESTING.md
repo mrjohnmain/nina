@@ -20,8 +20,8 @@ composer install
 composer test
 ```
 
-The suite uses an in-memory SQLite connection and Laravel's array cache. Tests
-must not connect to a production database, external Git remote, or live Nina
+By default the suite uses an in-memory SQLite connection and Laravel's array cache.
+Tests must not connect to a production database, external Git remote, or live Nina
 installation. Version-manager tests use a deliberately missing SSH key so
 remote operations fail deterministically and can be asserted without network
 access.
@@ -40,14 +40,28 @@ composer test-coverage
   lockfile parsing, cache behaviour, and invalid upgrade requests.
 - `src/Tests/Unit/Localisation` covers currency formatting.
 - `src/Tests/Unit/Traits` checks the public API contracts of all 24 Nina traits.
+- `src/Tests/FeatureTestCase.php` boots Nina as a host application would, with
+  its providers, routes and migrations.
+- `src/Tests/Feature/IntegrityTest.php` fails on routes, views and relations that
+  point at things that no longer exist. It lists unfinished commerce code by name,
+  so entries should be removed as that work is completed.
+- `src/Tests/Feature/PagesTest.php` visits every parameterless page as each kind of
+  user.
+- `src/Tests/Feature/MigrationsTest.php` rolls back every migration, on MySQL only.
+- `src/Tests/Feature/SecurityTest.php` covers account, content and upload protections.
 
-The tests intentionally do not run Nina's entire migration history or register
-all of Nina's application service providers. That would turn unit tests into
-host-application integration tests and pull unrelated third-party services
-into the test bootstrap. Database-backed behaviour should be tested in focused
-feature tests using explicit SQLite schemas and the relevant Nina models.
+Unit tests do not run Nina's migrations or register its service providers, and
+database-backed unit tests use explicit SQLite schemas. Anything that crosses those
+layers belongs in a feature test extending `FeatureTestCase`.
 
 ## CI
 
-GitHub Actions runs `composer validate`, installs the package's dependencies,
-and runs the same `composer test` command on pushes and pull requests.
+Bitbucket Pipelines (`bitbucket-pipelines.yml`) validates `composer.json`, audits
+dependencies and runs the suite on both SQLite and MySQL for every push.
+
+To run against MySQL locally, point the suite at a database it can wipe. Never
+use one holding data you want to keep, because each test rebuilds its tables:
+
+```bash
+NINA_TEST_MYSQL_DATABASE=nina_test NINA_TEST_MYSQL_USERNAME=root vendor/bin/phpunit
+```

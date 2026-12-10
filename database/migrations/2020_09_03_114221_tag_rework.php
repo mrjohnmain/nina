@@ -46,5 +46,6 @@ class TagRework extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('product_tags');
     }
 }

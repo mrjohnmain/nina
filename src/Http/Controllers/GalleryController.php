@@ -18,7 +18,7 @@ class GalleryController extends Controller
         $view = view()->exists('gallery.index') ? view('gallery.index') : view('nina::gallery.index');
 
         return $view->with('title', config('nina.sections.gallery', 'Galleries'))
-                    ->with('galleries', Gallery::active());
+                    ->with('galleries', Gallery::active()->get());
     }
 
     /**

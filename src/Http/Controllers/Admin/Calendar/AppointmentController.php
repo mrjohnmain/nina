@@ -10,22 +10,6 @@ use Illuminate\Http\Request;
 class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
     /**
-     * Show the appointment dashboard
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index(Request $request, $calendar_id)
-    {
-        if($calendar = Calendar::find($calendar_id)) {
-            return view('nina::admin.calendar.appointment.index')
-                            ->with('title', $calendar->title)
-                            ->with('calendar', $calendar);
-        }
-
-        abort(404);
-    }
-
-    /**
      * Show the appointment listing
      *
      * @return \Illuminate\Contracts\Support\Renderable

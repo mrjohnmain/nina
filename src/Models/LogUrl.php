@@ -19,6 +19,6 @@ class LogUrl extends Base
      * URL relationship
      */
     public function url() {
-        return $this->belongsTo(Url::class)->withTrashed();
+        return $this->belongsTo(Url::class);
     }
 }

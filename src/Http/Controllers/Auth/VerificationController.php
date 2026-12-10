@@ -22,6 +22,19 @@ class VerificationController extends Controller
     use VerifiesEmails;
 
     /**
+     * Show the email verification notice.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function show(\Illuminate\Http\Request $request)
+    {
+        return $request->user()->hasVerifiedEmail()
+                        ? redirect($this->redirectPath())
+                        : (view()->exists('auth.verify') ? view('auth.verify') : view('nina::auth.verify'));
+    }
+
+    /**
      * Where to redirect users after verification.
      *
      * @var string

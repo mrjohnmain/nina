@@ -16,7 +16,7 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index(Request $request) {
-        return view('nina::admin..' . $this->getRouteName() . '.index')
+        return view('nina::admin.' . $this->getRouteName() . '.index')
                         ->with('title', \Str::plural($this->getCleanName()))
                         ->with('default_sort_column', $this->default_sort_column)
                         ->with('default_sort_direction', $this->default_sort_direction);
@@ -68,6 +68,11 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
 
         $view = $request->ajax() ? 'edit' : 'full';
 
+        // Entities edited in a modal have no full page, so go to the page that opens it
+        if(!view()->exists('nina::admin.' . $this->getRouteName() . '.' . $view)) {
+            return redirect()->route('admin.' . $this->getRouteName() . '.index');
+        }
+
         return view('nina::admin.' . $this->getRouteName() . '.' . $view)
                         ->with($this->getVariableName(), with(new $class()))
                         ->with('title', 'New ' . \Str::singular($this->getCleanName()));
@@ -85,6 +90,10 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
             }
 
             $view = $request->ajax() ? 'edit' : 'full';
+
+            if(!view()->exists('nina::admin.' . $this->getRouteName() . '.' . $view)) {
+                return redirect()->route('admin.' . $this->getRouteName() . '.index');
+            }
 
             return view('nina::admin.' . $this->getRouteName() . '.' . $view)
                         ->with($this->getVariableName(), $record)

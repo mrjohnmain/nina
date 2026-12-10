@@ -86,8 +86,6 @@ Route::group(['middleware' => ['web']], function() {
 
     Route::group(['middleware' => ['component:media']], function() {
 
-        Route::resource('media', MediaController::class);
-
         Route::group(['prefix' => 'media', 'middleware' => ['image']], function() {
 
             Route::get('{id}/thumbnail', 'MediaController@thumbnail')->name('media.thumbnail');
@@ -379,7 +377,7 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('page/{id}/image/media', 'Admin\Page\ImageController@media')->name('page.image.media');
                     Route::post('page/{id}/image/media', 'Admin\Page\ImageController@storeMedia')->name('page.image.storeMedia');
-                    Route::resource('page.image', Admin\Page\ImageController::class, ['only' => ['index', 'show', 'store']]);
+                    Route::resource('page.image', Admin\Page\ImageController::class, ['only' => ['index', 'store']]);
 
                     Route::get('page/{id}/media/data', 'Admin\Page\MediaController@data')->name('page.media.data');
                     Route::get('page/{id}/media/list', 'Admin\Page\MediaController@list')->name('page.media.list');
@@ -400,7 +398,7 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('post/{id}/image/media', 'Admin\Post\ImageController@media')->name('post.image.media');
                     Route::post('post/{id}/image/media', 'Admin\Post\ImageController@storeMedia')->name('post.image.storeMedia');
-                    Route::resource('post.image', Admin\Post\ImageController::class, ['only' => ['index', 'show', 'store']]);
+                    Route::resource('post.image', Admin\Post\ImageController::class, ['only' => ['index', 'store']]);
 
                     Route::get('post/{id}/media/data', 'Admin\Post\MediaController@data')->name('post.media.data');
                     Route::get('post/{id}/media/list', 'Admin\Post\MediaController@list')->name('post.media.list');
@@ -430,7 +428,7 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('faq/{id}/image/media', 'Admin\Faq\ImageController@media')->name('faq.image.media');
                     Route::post('faq/{id}/image/media', 'Admin\Faq\ImageController@storeMedia')->name('faq.image.storeMedia');
-                    Route::resource('faq.image', Admin\Faq\ImageController::class, ['only' => ['index', 'show', 'store']]);
+                    Route::resource('faq.image', Admin\Faq\ImageController::class, ['only' => ['index', 'store']]);
 
                     Route::get('faq/{id}/media/data', 'Admin\Faq\MediaController@data')->name('faq.media.data');
                     Route::get('faq/{id}/media/list', 'Admin\Faq\MediaController@list')->name('faq.media.list');
@@ -473,7 +471,6 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('category/resync', 'Admin\CategoryController@resync')->name('category.resync');
                     Route::get('category/list', 'Admin\CategoryController@list')->name('category.list');
                     Route::get('category/data', 'Admin\CategoryController@data')->name('category.data');
-                    Route::get('category/sort', 'Admin\CategoryController@sort')->name('category.sort');
                     Route::get('category/select/{type}', 'Admin\CategoryController@select')->name('category.select');
                     Route::resource('category', Admin\CategoryController::class);
 
@@ -492,7 +489,7 @@ Route::group(['middleware' => ['web']], function() {
                 Route::resource('user', Admin\UserController::class);
 
                 Route::resource('image-modifier', Admin\ImageModifierController::class)->only(['index', 'store', 'show']);
-                Route::resource('image-modifier.image', Admin\ImageModifier\ImageController::class, ['only' => ['index', 'show', 'store']]);
+                Route::resource('image-modifier.image', Admin\ImageModifier\ImageController::class, ['only' => ['index', 'store']]);
 
                 Route::group(['middleware' => ['component:registration']], function() {
 
@@ -508,7 +505,7 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('calendar', Admin\CalendarController::class);
 
                     Route::get('calendar/{id}/appointment/list', 'Admin\Calendar\AppointmentController@list')->name('calendar.appointment.list');
-                    Route::resource('calendar.appointment', Admin\Calendar\AppointmentController::class);
+                    Route::resource('calendar.appointment', Admin\Calendar\AppointmentController::class)->except(['index']);
 
                 });
 
@@ -520,7 +517,7 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('form/{id}/field/list', 'Admin\Form\FieldController@list')->name('form.field.list');
                     Route::any('form/{id}/field/sort', 'Admin\Form\FieldController@sort')->name('form.field.sort');
-                    Route::resource('form.field', Admin\Form\FieldController::class);
+                    Route::resource('form.field', Admin\Form\FieldController::class)->except(['index']);
 
                     Route::resource('form.blacklist', Admin\Form\BlacklistController::class)->only(['create']);
 
@@ -599,7 +596,7 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('help/{id}/download', 'Admin\HelpController@download')->name('help.download');
                     Route::resource('help', Admin\HelpController::class)->only(['index', 'show', 'destroy']);
                     Route::get('help/{help_id}/comment/{comment_id}/download', 'Admin\Help\CommentController@download')->name('help.comment.download');
-                    Route::resource('help.comment', Admin\Help\CommentController::class);
+                    Route::resource('help.comment', Admin\Help\CommentController::class)->except(['index']);
                 });
 
                 Route::group(['middleware' => ['component:log']], function() {
@@ -638,4 +635,4 @@ Route::group(['middleware' => ['web']], function() {
     });
 });
 
-Auth::routes();
+Auth::routes(['verify' => config('nina.auth.email-verification', false)]);

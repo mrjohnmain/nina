@@ -31,6 +31,7 @@
         "mrjohnmain/html": "^1.0",
         "mrjohnmain/tools": "^2.0",
         "pda/pheanstalk": "^4.0",
+        "simplesoftwareio/simple-qrcode": "^4.2",
         "spatie/browsershot": "^5.0",
         "spatie/laravel-cookie-consent": "^3.2",
         "spatie/laravel-feed": "^4.4",
