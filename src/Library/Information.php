@@ -15,10 +15,9 @@ class Information
      * @return string
      */
     public static function get($reference, $default = '') {
-        if($text = \MrJohnMain\Nina\Models\Information::where('reference', $reference)->where('active', true)->first())
-            return $text->content ?: $default;
+        $information = once(fn() => \MrJohnMain\Nina\Models\Information::where('active', true)->pluck('content', 'reference'));
 
-        return $default;
+        return $information->get($reference) ?: $default;
     }
 
     /*

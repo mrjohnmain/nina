@@ -10,6 +10,9 @@ use \MrJohnMain\Nina\Models\Image;
  */
 trait Imageable {
 
+    /** Read several times on most pages that show a record */
+    protected $first_image = false;
+
     /**
      * Image relationship
      */
@@ -39,6 +42,8 @@ trait Imageable {
      * @param \Request $request Request
      */
     public function saveImages($request) {
+
+        $this->first_image = false;
 
         if(is_array($request->input('image-' . $this->type . '-delete.' . $this->identifier))) {
             collect($request->input('image-' . $this->type . '-delete.' . $this->identifier))->each(function($id) {
@@ -75,7 +80,11 @@ trait Imageable {
      * @return \Image|false
      */
     public function getImageAttribute() {
-        return $this->images()->first();
+        if($this->first_image === false) {
+            $this->first_image = $this->images()->first();
+        }
+
+        return $this->first_image;
     }
 
     /*

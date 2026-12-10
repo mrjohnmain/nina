@@ -38,6 +38,6 @@ trait Feedable {
      * @return \Collection
      */
     public static function feedItems() {
-        return self::live()->get();
+        return self::live()->with('user')->orderByDesc('published_at')->limit(config('nina.feed.items', 50))->get();
     }
 }

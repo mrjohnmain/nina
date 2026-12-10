@@ -8,6 +8,9 @@ namespace MrJohnMain\Nina\Traits;
  */
 trait Image {
 
+    /** Width, height and dimensions all read the file */
+    protected $image_size = null;
+
     /**
      * New filename (pre-saving)
      *
@@ -282,7 +285,7 @@ trait Image {
      */
     public function getDimensionsAttribute() {
         if($this->hasFile()) {
-            return getimagesize($this->path());
+            return $this->image_size ??= getimagesize($this->path());
         }
 
         return false;

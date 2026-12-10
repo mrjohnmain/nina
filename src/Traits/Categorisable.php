@@ -8,6 +8,21 @@ namespace MrJohnMain\Nina\Traits;
  */
 trait Categorisable {
 
+    /** Read several times on most pages that show a record */
+    protected $first_display_category = false;
+
+    /*
+     * The first category to show this under, or null
+     * @return \MrJohnMain\Nina\Models\Category|null
+     */
+    protected function firstDisplayCategory() {
+        if($this->first_display_category === false) {
+            $this->first_display_category = $this->displayCategories()->first();
+        }
+
+        return $this->first_display_category;
+    }
+
     /*
      * Display category relationship
      */
@@ -29,7 +44,7 @@ trait Categorisable {
      * Display category relationship
      */
     public function getCategoryAttribute() {
-        return $this->displayCategories()->first();
+        return $this->firstDisplayCategory();
     }
 
     /**
@@ -37,7 +52,7 @@ trait Categorisable {
      * @return \Collection
      */
     public function getPathAttribute() {
-        if($category = $this->displayCategories()->first())
+        if($category = $this->firstDisplayCategory())
             return $category->path . '/' . $this->reference;
 
         return $this->reference;
@@ -48,7 +63,7 @@ trait Categorisable {
      * @return \Collection
      */
     public function getCategoryHierarchyAttribute() {
-        if($category = $this->displayCategories()->first()) {
+        if($category = $this->firstDisplayCategory()) {
             return $category->parents->push($category);
         }
 

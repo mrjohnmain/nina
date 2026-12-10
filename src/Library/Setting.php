@@ -14,8 +14,8 @@ class Setting
      * @return string|false
      */
     public static function get($key) {
-        $setting = \MrJohnMain\Nina\Models\Setting::where('key', $key)->first();
+        $settings = once(fn() => \MrJohnMain\Nina\Models\Setting::pluck('value', 'key'));
 
-        return $setting ? $setting->value : false;
+        return $settings->get($key, false);
     }
 }

@@ -24,6 +24,11 @@ return [
         'trusted-hosts' => [],
     ],
 
+    'feed' => [
+        // How many of the latest records each feed lists
+        'items' => 50,
+    ],
+
     'routes' => [
         // Leaves routes for disabled components out altogether, rather than redirecting
         // them home, so that their wildcard URLs cannot catch a site's own routes

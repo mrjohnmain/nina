@@ -26,10 +26,7 @@ class Text extends Base
      * @return string
      */
     public static function titleFromReference($reference) {
-        if($text = self::where('reference', $reference)->where('active', true)->first())
-            return $text->name;
-
-        return '';
+        return self::activeByReference()->get($reference)?->name ?? '';
     }
 
     /*
@@ -38,9 +35,14 @@ class Text extends Base
      * @return string
      */
     public static function textFromReference($reference) {
-        if($text = self::where('reference', $reference)->where('active', true)->first())
-            return $text->content;
+        return self::activeByReference()->get($reference)?->content ?? '';
+    }
 
-        return '';
+    /*
+     * Pages show many of these, so load them together, once a request
+     * @return \Illuminate\Support\Collection
+     */
+    protected static function activeByReference() {
+        return once(fn() => self::where('active', true)->get()->keyBy('reference'));
     }
 }
