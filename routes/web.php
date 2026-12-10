@@ -40,15 +40,7 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::group(['prefix' => 'image', 'middleware' => ['image']], function() {
 
-                Route::get('{parent_id}/{image_id}/thumbnail', 'Faq\ImageController@thumbnail')->name('faq.image.thumbnail');
-                Route::get('{parent_id}/{image_id}/full', 'Faq\ImageController@full')->name('faq.image.full');
-                Route::get('{parent_id}/{image_id}/large', 'Faq\ImageController@large')->name('faq.image.large');
-                Route::get('{parent_id}/{image_id}/preview', 'Faq\ImageController@preview')->name('faq.image.preview');
-                Route::get('{parent_id}/{image_id}/width/{width}', 'Faq\ImageController@width')->name('faq.image.width');
-                Route::get('{parent_id}/{image_id}/height/{height}', 'Faq\ImageController@height')->name('faq.image.height');
-                Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Faq\ImageController@scale')->name('faq.image.scale');
-                Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Faq\ImageController@pad')->name('faq.image.pad');
-                Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Faq\ImageController@crop')->name('faq.image.crop');
+                \MrJohnMain\Nina\Library\Component::imageRoutes('faq');
 
             });
 
@@ -66,15 +58,7 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::group(['prefix' => 'image', 'middleware' => ['image']], function() {
 
-                Route::get('{parent_id}/{image_id}/thumbnail', 'Gallery\ImageController@thumbnail')->name('gallery.image.thumbnail');
-                Route::get('{parent_id}/{image_id}/full', 'Gallery\ImageController@full')->name('gallery.image.full');
-                Route::get('{parent_id}/{image_id}/large', 'Gallery\ImageController@large')->name('gallery.image.large');
-                Route::get('{parent_id}/{image_id}/preview', 'Gallery\ImageController@preview')->name('gallery.image.preview');
-                Route::get('{parent_id}/{image_id}/width/{width}', 'Gallery\ImageController@width')->name('gallery.image.width');
-                Route::get('{parent_id}/{image_id}/height/{height}', 'Gallery\ImageController@height')->name('gallery.image.height');
-                Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Gallery\ImageController@scale')->name('gallery.image.scale');
-                Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Gallery\ImageController@pad')->name('gallery.image.pad');
-                Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Gallery\ImageController@crop')->name('gallery.image.crop');
+                \MrJohnMain\Nina\Library\Component::imageRoutes('gallery');
 
             });
 
@@ -90,15 +74,7 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::group(['prefix' => 'image'], function() {
 
-                Route::get('{parent_id}/{image_id}/thumbnail', 'Media\ImageController@thumbnail')->name('media.image.thumbnail');
-                Route::get('{parent_id}/{image_id}/full', 'Media\ImageController@full')->name('media.image.full');
-                Route::get('{parent_id}/{image_id}/large', 'Media\ImageController@large')->name('media.image.large');
-                Route::get('{parent_id}/{image_id}/preview', 'Media\ImageController@preview')->name('media.image.preview');
-                Route::get('{parent_id}/{image_id}/width/{width}', 'Media\ImageController@width')->name('media.image.width');
-                Route::get('{parent_id}/{image_id}/height/{height}', 'Media\ImageController@height')->name('media.image.height');
-                Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Media\ImageController@scale')->name('media.image.scale');
-                Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Media\ImageController@pad')->name('media.image.pad');
-                Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Media\ImageController@crop')->name('media.image.crop');
+                \MrJohnMain\Nina\Library\Component::imageRoutes('media');
 
             });
 
@@ -118,15 +94,7 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::group(['prefix' => 'image', 'middleware' => ['image']], function() {
 
-                Route::get('{parent_id}/{image_id}/thumbnail', 'Page\ImageController@thumbnail')->name('page.image.thumbnail');
-                Route::get('{parent_id}/{image_id}/full', 'Page\ImageController@full')->name('page.image.full');
-                Route::get('{parent_id}/{image_id}/large', 'Page\ImageController@large')->name('page.image.large');
-                Route::get('{parent_id}/{image_id}/preview', 'Page\ImageController@preview')->name('page.image.preview');
-                Route::get('{parent_id}/{image_id}/width/{width}', 'Page\ImageController@width')->name('page.image.width');
-                Route::get('{parent_id}/{image_id}/height/{height}', 'Page\ImageController@height')->name('page.image.height');
-                Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Page\ImageController@scale')->name('page.image.scale');
-                Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Page\ImageController@pad')->name('page.image.pad');
-                Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Page\ImageController@crop')->name('page.image.crop');
+                \MrJohnMain\Nina\Library\Component::imageRoutes('page');
 
             });
 
@@ -146,18 +114,18 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::group(['middleware' => ['log']], function() {
 
-                Route::get('category/{references}', 'Post\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('post.category.index');
+                Route::get('category/{references}', 'Record\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('post.category.index');
 
                 Route::group(['prefix' => 'tag'], function() {
 
-                    Route::get('data', 'Post\TagController@data')->name('post.tag.data');
-                    Route::get('{name}', 'Post\TagController@show')->name('post.tag.show');
+                    Route::get('data', 'Record\TagController@data')->name('post.tag.data');
+                    Route::get('{name}', 'Record\TagController@show')->name('post.tag.show');
 
                 });
 
                 Route::group(['prefix' => 'publish-date'], function() {
 
-                    Route::get('{name}', 'Post\PublishDateController@show')->name('post.publish-date.show');
+                    Route::get('{name}', 'Record\PublishDateController@show')->name('post.publish-date.show');
 
                 });
 
@@ -165,14 +133,7 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::group(['prefix' => 'image', 'middleware' => ['image']], function() {
 
-                Route::get('{parent_id}/{image_id}/full', 'Post\ImageController@full')->name('post.image.full');
-                Route::get('{parent_id}/{image_id}/large', 'Post\ImageController@large')->name('post.image.large');
-                Route::get('{parent_id}/{image_id}/preview', 'Post\ImageController@preview')->name('post.image.preview');
-                Route::get('{parent_id}/{image_id}/width/{width}', 'Post\ImageController@width')->name('post.image.width');
-                Route::get('{parent_id}/{image_id}/height/{height}', 'Post\ImageController@height')->name('post.image.height');
-                Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Post\ImageController@scale')->name('post.image.scale');
-                Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Post\ImageController@pad')->name('post.image.pad');
-                Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Post\ImageController@crop')->name('post.image.crop');
+                \MrJohnMain\Nina\Library\Component::imageRoutes('post');
 
             });
 
@@ -209,14 +170,14 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::group(['middleware' => ['log']], function() {
 
-                Route::get('category/{references}', 'Product\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.index');
+                Route::get('category/{references}', 'Record\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('product.category.index');
 
-                Route::get('tag/data', 'Product\TagController@data')->name('product.tag.data');
-                Route::get('tag/{name}', 'Product\TagController@show')->name('product.tag.show');
+                Route::get('tag/data', 'Record\TagController@data')->name('product.tag.data');
+                Route::get('tag/{name}', 'Record\TagController@show')->name('product.tag.show');
 
                 Route::group(['prefix' => 'publish-date'], function() {
 
-                    Route::get('{name}', 'Product\PublishDateController@show')->name('product.publish-date.show');
+                    Route::get('{name}', 'Record\PublishDateController@show')->name('product.publish-date.show');
 
                 });
 
@@ -229,21 +190,21 @@ Route::group(['middleware' => ['web']], function() {
                 Route::get('{id}/preview', 'ProductController@preview')->name('product.preview');
                 Route::get('{id}/thumbnail', 'ProductController@thumbnail')->name('product.thumbnail');
 
-                Route::get('{product_id}/image/{image_id}/full', 'Product\ImageController@full')->name('product.image.full');
-                Route::get('{product_id}/image/{image_id}/large', 'Product\ImageController@large')->name('product.image.large');
-                Route::get('{product_id}/image/{image_id}/preview', 'Product\ImageController@preview')->name('product.image.preview');
-                Route::get('{product_id}/image/{image_id}/thumbnail', 'Product\ImageController@thumbnail')->name('product.image.thumbnail');
+                Route::get('{product_id}/image/{image_id}/full', 'Record\ImageController@full')->name('product.image.full');
+                Route::get('{product_id}/image/{image_id}/large', 'Record\ImageController@large')->name('product.image.large');
+                Route::get('{product_id}/image/{image_id}/preview', 'Record\ImageController@preview')->name('product.image.preview');
+                Route::get('{product_id}/image/{image_id}/thumbnail', 'Record\ImageController@thumbnail')->name('product.image.thumbnail');
 
                 Route::get('{product_id}/option/{product_option_id}/image/{image_id}/full', 'Product\Option\ImageController@full')->name('product.option.image.full');
                 Route::get('{product_id}/option/{product_option_id}/image/{image_id}/large', 'Product\Option\ImageController@large')->name('product.option.image.large');
                 Route::get('{product_id}/option/{product_option_id}/image/{image_id}/preview', 'Product\Option\ImageController@preview')->name('product.option.image.preview');
                 Route::get('{product_id}/option/{product_option_id}/image/{image_id}/thumbnail', 'Product\Option\ImageController@thumbnail')->name('product.option.image.thumbnail');
 
-                Route::get('{parent_id}/{image_id}/width/{width}', 'Product\ImageController@width')->name('product.image.width');
-                Route::get('{parent_id}/{image_id}/height/{height}', 'Product\ImageController@height')->name('product.image.height');
-                Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Product\ImageController@scale')->name('product.image.scale');
-                Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Product\ImageController@pad')->name('product.image.pad');
-                Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Product\ImageController@crop')->name('product.image.crop');
+                Route::get('{parent_id}/{image_id}/width/{width}', 'Record\ImageController@width')->name('product.image.width');
+                Route::get('{parent_id}/{image_id}/height/{height}', 'Record\ImageController@height')->name('product.image.height');
+                Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Record\ImageController@scale')->name('product.image.scale');
+                Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Record\ImageController@pad')->name('product.image.pad');
+                Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Record\ImageController@crop')->name('product.image.crop');
 
             });
         });
@@ -254,7 +215,7 @@ Route::group(['middleware' => ['web']], function() {
 
         });
 
-        Route::resource('product.file', Product\FileController::class)->only(['show']);
+        Route::resource('product.file', Record\FileController::class)->only(['show']);
     });
 
     \MrJohnMain\Nina\Library\Component::routes('article', function() {
@@ -263,14 +224,14 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::group(['middleware' => ['log']], function() {
 
-                Route::get('category/{references}', 'Article\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.index');
+                Route::get('category/{references}', 'Record\CategoryController@index')->where('references','^[a-zA-Z0-9-_\/]+$')->name('article.category.index');
 
-                Route::get('tag/data', 'Article\TagController@data')->name('article.tag.data');
-                Route::get('tag/{name}', 'Article\TagController@show')->name('article.tag.show');
+                Route::get('tag/data', 'Record\TagController@data')->name('article.tag.data');
+                Route::get('tag/{name}', 'Record\TagController@show')->name('article.tag.show');
 
                 Route::group(['prefix' => 'publish-date'], function() {
 
-                    Route::get('{name}', 'Article\PublishDateController@show')->name('article.publish-date.show');
+                    Route::get('{name}', 'Record\PublishDateController@show')->name('article.publish-date.show');
 
                 });
 
@@ -280,16 +241,16 @@ Route::group(['middleware' => ['web']], function() {
 
                 Route::get('{id}/thumbnail', 'ArticleController@thumbnail')->name('article.thumbnail');
 
-                Route::get('{article_id}/image/{image_id}/full', 'Article\ImageController@full')->name('article.image.full');
-                Route::get('{article_id}/image/{image_id}/large', 'Article\ImageController@large')->name('article.image.large');
-                Route::get('{article_id}/image/{image_id}/preview', 'Article\ImageController@preview')->name('article.image.preview');
-                Route::get('{article_id}/image/{image_id}/thumbnail', 'Article\ImageController@thumbnail')->name('article.image.thumbnail');
+                Route::get('{article_id}/image/{image_id}/full', 'Record\ImageController@full')->name('article.image.full');
+                Route::get('{article_id}/image/{image_id}/large', 'Record\ImageController@large')->name('article.image.large');
+                Route::get('{article_id}/image/{image_id}/preview', 'Record\ImageController@preview')->name('article.image.preview');
+                Route::get('{article_id}/image/{image_id}/thumbnail', 'Record\ImageController@thumbnail')->name('article.image.thumbnail');
 
-                Route::get('{parent_id}/{image_id}/width/{width}', 'Article\ImageController@width')->name('article.image.width');
-                Route::get('{parent_id}/{image_id}/height/{height}', 'Article\ImageController@height')->name('article.image.height');
-                Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Article\ImageController@scale')->name('article.image.scale');
-                Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Article\ImageController@pad')->name('article.image.pad');
-                Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Article\ImageController@crop')->name('article.image.crop');
+                Route::get('{parent_id}/{image_id}/width/{width}', 'Record\ImageController@width')->name('article.image.width');
+                Route::get('{parent_id}/{image_id}/height/{height}', 'Record\ImageController@height')->name('article.image.height');
+                Route::get('{parent_id}/{image_id}/scale/{width}/{height}', 'Record\ImageController@scale')->name('article.image.scale');
+                Route::get('{parent_id}/{image_id}/pad/{width}/{height}', 'Record\ImageController@pad')->name('article.image.pad');
+                Route::get('{parent_id}/{image_id}/crop/{width}/{height}', 'Record\ImageController@crop')->name('article.image.crop');
 
             });
         });
@@ -300,7 +261,7 @@ Route::group(['middleware' => ['web']], function() {
 
         });
 
-        Route::resource('article.file', Article\FileController::class)->only(['show']);
+        Route::resource('article.file', Record\FileController::class)->only(['show']);
     });
 
     \MrJohnMain\Nina\Library\Component::routes('commerce', function() {
@@ -370,13 +331,13 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('page/full/{id}', 'Admin\PageController@fullEdit')->name('page.full.edit');
                     Route::resource('page', Admin\PageController::class);
 
-                    Route::get('page/{id}/image/media', 'Admin\Page\ImageController@media')->name('page.image.media');
-                    Route::post('page/{id}/image/media', 'Admin\Page\ImageController@storeMedia')->name('page.image.storeMedia');
-                    Route::resource('page.image', Admin\Page\ImageController::class, ['only' => ['index', 'store']]);
+                    Route::get('page/{id}/image/media', 'Admin\Record\ImageController@media')->name('page.image.media');
+                    Route::post('page/{id}/image/media', 'Admin\Record\ImageController@storeMedia')->name('page.image.storeMedia');
+                    Route::resource('page.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
 
-                    Route::get('page/{id}/media/data', 'Admin\Page\MediaController@data')->name('page.media.data');
-                    Route::get('page/{id}/media/list', 'Admin\Page\MediaController@list')->name('page.media.list');
-                    Route::resource('page.media', Admin\Page\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+                    Route::get('page/{id}/media/data', 'Admin\Record\MediaController@data')->name('page.media.data');
+                    Route::get('page/{id}/media/list', 'Admin\Record\MediaController@list')->name('page.media.list');
+                    Route::resource('page.media', Admin\Record\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
 
                     Route::get('page/section-count/{reference}', 'Admin\PageController@sectionCount')->name('page.section-count');
 
@@ -391,13 +352,13 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('post/full/{id}', 'Admin\PostController@fullEdit')->name('post.full.edit');
                     Route::resource('post', Admin\PostController::class);
 
-                    Route::get('post/{id}/image/media', 'Admin\Post\ImageController@media')->name('post.image.media');
-                    Route::post('post/{id}/image/media', 'Admin\Post\ImageController@storeMedia')->name('post.image.storeMedia');
-                    Route::resource('post.image', Admin\Post\ImageController::class, ['only' => ['index', 'store']]);
+                    Route::get('post/{id}/image/media', 'Admin\Record\ImageController@media')->name('post.image.media');
+                    Route::post('post/{id}/image/media', 'Admin\Record\ImageController@storeMedia')->name('post.image.storeMedia');
+                    Route::resource('post.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
 
-                    Route::get('post/{id}/media/data', 'Admin\Post\MediaController@data')->name('post.media.data');
-                    Route::get('post/{id}/media/list', 'Admin\Post\MediaController@list')->name('post.media.list');
-                    Route::resource('post.media', Admin\Post\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+                    Route::get('post/{id}/media/data', 'Admin\Record\MediaController@data')->name('post.media.data');
+                    Route::get('post/{id}/media/list', 'Admin\Record\MediaController@list')->name('post.media.list');
+                    Route::resource('post.media', Admin\Record\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
 
                 });
 
@@ -409,25 +370,25 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('article/full/{id}', 'Admin\ArticleController@fullEdit')->name('article.full.edit');
                     Route::resource('article', Admin\ArticleController::class);
 
-                    Route::get('article/{id}/image/media', 'Admin\Article\ImageController@media')->name('article.image.media');
-                    Route::post('article/{id}/image/media', 'Admin\Article\ImageController@storeMedia')->name('article.image.storeMedia');
-                    Route::resource('article.image', Admin\Article\ImageController::class, ['only' => ['index', 'store']]);
-                    Route::resource('article.file', Admin\Article\FileController::class, ['only' => ['index', 'store']]);
+                    Route::get('article/{id}/image/media', 'Admin\Record\ImageController@media')->name('article.image.media');
+                    Route::post('article/{id}/image/media', 'Admin\Record\ImageController@storeMedia')->name('article.image.storeMedia');
+                    Route::resource('article.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
+                    Route::resource('article.file', Admin\Record\FileController::class, ['only' => ['index', 'store']]);
 
-                    Route::get('article/{id}/media/data', 'Admin\Article\MediaController@data')->name('article.media.data');
-                    Route::get('article/{id}/media/list', 'Admin\Article\MediaController@list')->name('article.media.list');
-                    Route::resource('article.media', Admin\Article\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+                    Route::get('article/{id}/media/data', 'Admin\Record\MediaController@data')->name('article.media.data');
+                    Route::get('article/{id}/media/list', 'Admin\Record\MediaController@list')->name('article.media.list');
+                    Route::resource('article.media', Admin\Record\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('faq', function() {
 
-                    Route::get('faq/{id}/image/media', 'Admin\Faq\ImageController@media')->name('faq.image.media');
-                    Route::post('faq/{id}/image/media', 'Admin\Faq\ImageController@storeMedia')->name('faq.image.storeMedia');
-                    Route::resource('faq.image', Admin\Faq\ImageController::class, ['only' => ['index', 'store']]);
+                    Route::get('faq/{id}/image/media', 'Admin\Record\ImageController@media')->name('faq.image.media');
+                    Route::post('faq/{id}/image/media', 'Admin\Record\ImageController@storeMedia')->name('faq.image.storeMedia');
+                    Route::resource('faq.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
 
-                    Route::get('faq/{id}/media/data', 'Admin\Faq\MediaController@data')->name('faq.media.data');
-                    Route::get('faq/{id}/media/list', 'Admin\Faq\MediaController@list')->name('faq.media.list');
-                    Route::resource('faq.media', Admin\Faq\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+                    Route::get('faq/{id}/media/data', 'Admin\Record\MediaController@data')->name('faq.media.data');
+                    Route::get('faq/{id}/media/list', 'Admin\Record\MediaController@list')->name('faq.media.list');
+                    Route::resource('faq.media', Admin\Record\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
 
                     Route::get('faq/list', 'Admin\FaqController@list')->name('faq.list');
                     Route::get('faq/data', 'Admin\FaqController@data')->name('faq.data');
@@ -442,11 +403,11 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('gallery/data', 'Admin\GalleryController@data')->name('gallery.data');
 
                     Route::resource('gallery', Admin\GalleryController::class);
-                    Route::resource('gallery.image', Admin\Gallery\ImageController::class, ['only' => ['index', 'store']]);
+                    Route::resource('gallery.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
 
-                    Route::get('gallery/{id}/media/data', 'Admin\Gallery\MediaController@data')->name('gallery.media.data');
-                    Route::get('gallery/{id}/media/list', 'Admin\Gallery\MediaController@list')->name('gallery.media.list');
-                    Route::resource('gallery.media', Admin\Gallery\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+                    Route::get('gallery/{id}/media/data', 'Admin\Record\MediaController@data')->name('gallery.media.data');
+                    Route::get('gallery/{id}/media/list', 'Admin\Record\MediaController@list')->name('gallery.media.list');
+                    Route::resource('gallery.media', Admin\Record\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
 
                 });
 
@@ -457,7 +418,7 @@ Route::group(['middleware' => ['web']], function() {
                     Route::put('media/{id}/name', 'Admin\MediaController@name')->name('media.name');
 
                     Route::resource('media', Admin\MediaController::class);
-                    Route::resource('media.image', Admin\Media\ImageController::class, ['only' => ['index', 'store']]);
+                    Route::resource('media.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
 
                 });
 
@@ -484,7 +445,9 @@ Route::group(['middleware' => ['web']], function() {
                 Route::resource('user', Admin\UserController::class);
 
                 Route::resource('image-modifier', Admin\ImageModifierController::class)->only(['index', 'store', 'show']);
-                Route::resource('image-modifier.image', Admin\ImageModifier\ImageController::class, ['only' => ['index', 'store']]);
+                Route::group(['record_type' => 'modifier'], function() {
+                    Route::resource('image-modifier.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
+                });
 
                 \MrJohnMain\Nina\Library\Component::routes('registration', function() {
 
@@ -545,10 +508,10 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('product.option', Admin\Product\OptionController::class, ['only' => ['index', 'create', 'edit']]);
                     Route::resource('product.option.image', Admin\Product\Option\ImageController::class, ['only' => ['index', 'show', 'store']]);
 
-                    Route::get('product/{id}/image/media', 'Admin\Product\ImageController@media')->name('product.image.media');
-                    Route::post('product/{id}/image/media', 'Admin\Product\ImageController@storeMedia')->name('product.image.storeMedia');
-                    Route::resource('product.image', Admin\Product\ImageController::class, ['only' => ['index', 'store']]);
-                    Route::resource('product.file', Admin\Product\FileController::class, ['only' => ['index', 'store']]);
+                    Route::get('product/{id}/image/media', 'Admin\Record\ImageController@media')->name('product.image.media');
+                    Route::post('product/{id}/image/media', 'Admin\Record\ImageController@storeMedia')->name('product.image.storeMedia');
+                    Route::resource('product.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
+                    Route::resource('product.file', Admin\Record\FileController::class, ['only' => ['index', 'store']]);
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('purchase', function() {

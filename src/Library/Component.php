@@ -18,7 +18,27 @@ class Component {
             return;
         }
 
-        \Illuminate\Support\Facades\Route::group(['middleware' => ['component:' . $component]], $routes);
+        \Illuminate\Support\Facades\Route::group(['middleware' => ['component:' . $component], 'record_type' => $component], $routes);
+    }
+
+    /**
+     * Register the routes that serve a record's images at each size
+     * @param string $type Record type
+     * @return void
+     */
+    public static function imageRoutes($type) {
+        $route = fn($uri, $action) => \Illuminate\Support\Facades\Route::get('{parent_id}/{image_id}/' . $uri, 'Record\ImageController@' . $action)->name($type . '.image.' . $action);
+
+        foreach(['thumbnail', 'full', 'large', 'preview'] as $size) {
+            $route($size, $size);
+        }
+
+        $route('width/{width}', 'width');
+        $route('height/{height}', 'height');
+
+        foreach(['scale', 'pad', 'crop'] as $operation) {
+            $route($operation . '/{width}/{height}', $operation);
+        }
     }
 
     /**

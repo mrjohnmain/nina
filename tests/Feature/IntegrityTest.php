@@ -67,6 +67,22 @@ class IntegrityTest extends FeatureTestCase
         $this->assertSame([], $missing);
     }
 
+    public function test_shared_controllers_know_their_record_type_from_the_route(): void
+    {
+        $this->get('/post/tag/data')->assertOk();
+
+        $this->assertSame('post', Route::getRoutes()->getByName('post.tag.data')->getAction('record_type'));
+    }
+
+    public function test_every_record_type_has_every_image_size(): void
+    {
+        foreach (['faq', 'gallery', 'media', 'page', 'post'] as $type) {
+            foreach (['thumbnail', 'full', 'large', 'preview', 'width', 'height', 'scale', 'pad', 'crop'] as $size) {
+                $this->assertTrue(Route::has($type.'.image.'.$size), $type.'.image.'.$size);
+            }
+        }
+    }
+
     public function test_every_named_route_that_is_referenced_exists(): void
     {
         $missing = [];
