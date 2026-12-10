@@ -10,7 +10,7 @@
 
     <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" type="text/javascript">
 
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function() { window.nina.calendar().then(function() {
 
             @foreach($calendars as $calendar)
 
@@ -34,7 +34,7 @@
                 calendar{{ $calendar->id }}.render();
 
             @endforeach
-        });
+        }); });
 
     </script>
 

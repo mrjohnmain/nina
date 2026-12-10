@@ -3,11 +3,11 @@
 
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Start</th>
-                <th>End</th>
-                <th class="narrow">Active</th>
-                <th class="narrow" data-orderable="false"></th>
+                <th scope="col">Name</th>
+                <th scope="col">Start</th>
+                <th scope="col">End</th>
+                <th scope="col" class="narrow">Active</th>
+                <th scope="col" class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
 

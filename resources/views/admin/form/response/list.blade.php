@@ -64,21 +64,21 @@
 
         <thead>
             <tr>
-                <th>Date</th>
+                <th scope="col">Date</th>
 
                 @if($field = $form->activeFields()->first())
 
-                    <th>{{ $field->name }}</th>
+                    <th scope="col">{{ $field->name }}</th>
 
                 @else
 
-                    <th></th>
+                    <th scope="col"></th>
 
                 @endif
 
-                <th>IP</th>
-                <th class="narrow">Blacklist</th>
-                <th class="narrow"></th>
+                <th scope="col">IP</th>
+                <th scope="col" class="narrow">Blacklist</th>
+                <th scope="col" class="narrow"></th>
             </tr>
         </thead>
 

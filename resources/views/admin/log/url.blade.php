@@ -16,9 +16,9 @@
 
                         <thead>
                             <tr>
-                                <th>User</th>
-                                <th>URL</th>
-                                <th>Date</th>
+                                <th scope="col">User</th>
+                                <th scope="col">URL</th>
+                                <th scope="col">Date</th>
                             </tr>
                         </thead>
 

@@ -6,10 +6,10 @@
         <table class="table table-bordered admin-table">
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Symbol</th>
-                    <th>Exchange Rate</th>
-                    <th class="narrow" data-orderable="false">Active</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Symbol</th>
+                    <th scope="col">Exchange Rate</th>
+                    <th scope="col" class="narrow" data-orderable="false">Active</th>
                 </tr>
             </thead>
             <tfoot>

@@ -300,6 +300,15 @@ class SecurityTest extends FeatureTestCase
         $this->assertStringContainsString('<script nonce="'.$nonce[1].'"', $response->getContent());
     }
 
+    public function test_the_cookie_notice_script_carries_the_policy_nonce(): void
+    {
+        config(['nina.security.csp' => 'enforce']);
+
+        $html = view('cookie-consent::index')->render();
+
+        $this->assertStringContainsString('<script nonce=', $html);
+    }
+
     public function test_sites_can_add_to_the_policy(): void
     {
         config(['nina.security.csp' => 'enforce', 'nina.security.csp-additions' => ['script-src' => ['https://cdn.example.com']]]);

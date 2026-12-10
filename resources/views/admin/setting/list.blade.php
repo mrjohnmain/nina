@@ -4,10 +4,10 @@
     <table class="table table-bordered admin-table">
         <thead>
             <tr>
-                <th>Key</th>
-                <th>Type</th>
-                <th>Value</th>
-                <th class="narrow" data-orderable="false"></th>
+                <th scope="col">Key</th>
+                <th scope="col">Type</th>
+                <th scope="col">Value</th>
+                <th scope="col" class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
         <tfoot>

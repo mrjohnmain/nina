@@ -85,13 +85,13 @@
     <table class="table table-bordered table-articles">
         <thead>
             <tr>
-                <th>Title</th>
-                <th>Reference</th>
-                <th>Edited</th>
-                <th>Published</th>
-                <th class="narrow">Registered</th>
-                <th class="narrow">Active</th>
-                <th class="narrow" data-orderable="false"></th>
+                <th scope="col">Title</th>
+                <th scope="col">Reference</th>
+                <th scope="col">Edited</th>
+                <th scope="col">Published</th>
+                <th scope="col" class="narrow">Registered</th>
+                <th scope="col" class="narrow">Active</th>
+                <th scope="col" class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
         <tfoot>

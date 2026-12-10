@@ -6,9 +6,9 @@
         <table class="table table-bordered admin-table">
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th>Rate</th>
-                    <th>Active</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Rate</th>
+                    <th scope="col">Active</th>
                 </tr>
             </thead>
             <tfoot>

@@ -16,11 +16,11 @@
 
                         <thead>
                             <tr>
-                                <th>User</th>
-                                <th>Path</th>
-                                <th>Browser</th>
-                                <th>Platform</th>
-                                <th>Date</th>
+                                <th scope="col">User</th>
+                                <th scope="col">Path</th>
+                                <th scope="col">Browser</th>
+                                <th scope="col">Platform</th>
+                                <th scope="col">Date</th>
                             </tr>
                         </thead>
 

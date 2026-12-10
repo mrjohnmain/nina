@@ -89,10 +89,10 @@
         <table class="table table-bordered table-media" data-page-length="25" data-ajax="{{ route('admin.media.data') }}">
             <thead>
                 <tr>
-                    <th class="narrow"></th>
-                    <th>Name</th>
-                    <th class="narrow">Active</th>
-                    <th class="narrow" data-orderable="false"></th>
+                    <th scope="col" class="narrow"></th>
+                    <th scope="col">Name</th>
+                    <th scope="col" class="narrow">Active</th>
+                    <th scope="col" class="narrow" data-orderable="false"></th>
                 </tr>
             </thead>
             <tfoot>

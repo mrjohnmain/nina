@@ -1,6 +1,6 @@
 <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" type="text/javascript">
 
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function() { window.nina.calendar().then(function() {
 
         var calendar_element = document.getElementById('calendar');
 
@@ -22,7 +22,7 @@
         });
 
         calendar.render();
-    });
+    }); });
 
 </script>
 

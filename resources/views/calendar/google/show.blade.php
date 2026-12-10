@@ -11,7 +11,7 @@
     <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" type="text/javascript">
 
 
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function() { window.nina.calendar().then(function() {
 
             var calendar_element = document.getElementById('calendar');
 
@@ -34,6 +34,8 @@
 
                     @endif
 
+                    info.el.classList.add('nina-calendar-event');
+
                     new bootstrap.Popover(info.el, {
                         content: content,
                         placement: 'top'
@@ -55,12 +57,12 @@
 
             $('body').on('click', function (e) {
                 if (!$(e.target).hasClass('event-toggle') && $(e.target).parents('.event-toggle').length == 0) {
-                    document.querySelectorAll('.fc-event').forEach(function(event) {
+                    document.querySelectorAll('.nina-calendar-event').forEach(function(event) {
                         bootstrap.Popover.getInstance(event)?.hide();
                     });
                 }
             });
-        });
+        }); });
 
     </script>
 

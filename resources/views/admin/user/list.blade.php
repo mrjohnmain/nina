@@ -48,11 +48,11 @@
 
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th class="narrow">Level</th>
-                <th class="narrow">Active</th>
-                <th class="narrow" data-orderable="false"></th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col" class="narrow">Level</th>
+                <th scope="col" class="narrow">Active</th>
+                <th scope="col" class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
 

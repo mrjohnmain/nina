@@ -69,12 +69,12 @@
     <table class="table table-bordered table-pages" data-page-length="10" data-ajax="{{ route('admin.page.data') }}">
         <thead>
             <tr>
-                <th>Title</th>
-                <th>Reference</th>
-                <th>Edited</th>
-                <th class="narrow">Registered</th>
-                <th class="narrow">Active</th>
-                <th class="narrow" data-orderable="false"></th>
+                <th scope="col">Title</th>
+                <th scope="col">Reference</th>
+                <th scope="col">Edited</th>
+                <th scope="col" class="narrow">Registered</th>
+                <th scope="col" class="narrow">Active</th>
+                <th scope="col" class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
         <tfoot>

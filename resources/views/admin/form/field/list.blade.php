@@ -3,13 +3,13 @@
 
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Type</th>
-                <th class="narrow">Required</th>
-                <th class="narrow">Email</th>
-                <th class="narrow">Numeric</th>
-                <th class="narrow">Active</th>
-                <th class="narrow"></th>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col" class="narrow">Required</th>
+                <th scope="col" class="narrow">Email</th>
+                <th scope="col" class="narrow">Numeric</th>
+                <th scope="col" class="narrow">Active</th>
+                <th scope="col" class="narrow"></th>
             </tr>
         </thead>
 

@@ -46,10 +46,10 @@
     <table class="table table-bordered table-link" data-page-length="10" data-ajax="{{ route('admin.link.data') }}">
         <thead>
             <tr>
-                <th>Name</th>
-                <th>URL</th>
-                <th class="narrow">Active</th>
-                <th class="narrow" data-orderable="false"></th>
+                <th scope="col">Name</th>
+                <th scope="col">URL</th>
+                <th scope="col" class="narrow">Active</th>
+                <th scope="col" class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
         <tfoot>

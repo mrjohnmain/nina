@@ -1,6 +1,8 @@
 import './sb-admin-5.js';
 import './sb-admin.js';
-import './calendar.js';
+import DataTable from 'datatables.net-bs5';
+import 'datatables.net-responsive-bs5';
+import 'datatables.net-plugins/sorting/natural';
 
 import Dropzone from 'dropzone';
 import TomSelect from 'tom-select';
@@ -15,8 +17,12 @@ import 'jquery-ui/ui/widget';
 import 'jquery-ui/ui/widgets/mouse';
 import 'jquery-ui/ui/widgets/sortable';
 
+window.DataTable = DataTable;
+window.dataTable = DataTable;
+
+$.fn.dataTable.ext.errMode = (event, settings, techNote, message) => console.error(message);
+
 // TinyMCE core, theme, icons, model and configured plugins.
-import './tinymce.js';
 
 window.Dropzone = Dropzone;
 Dropzone.autoDiscover = false;
@@ -94,10 +100,7 @@ window.nina = window.nina || {};
 
             // TinyMCE 8 no longer uses the old jQuery integration. Initialise
             // each textarea through the supported tinymce.init({ target }) API.
-            const tinyMce = window.tinymce;
-            if (!tinyMce) {
-                console.error('TinyMCE has not been loaded. Check the admin layout script order.');
-            } else {
+            const startEditors = (tinyMce) => {
                 const editorPlugins = [
                     'advlist', 'anchor', 'autolink', 'charmap', 'code',
                     'directionality', 'emoticons', 'fullscreen', 'image',
@@ -134,11 +137,11 @@ window.nina = window.nina || {};
                 };
 
                 initialiseEditors('textarea.editor', {
-                    toolbar: 'print preview | undo redo | styles fontfamily fontsize | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image hr | code'
+                    toolbar: 'preview | undo redo | styles fontfamily fontsize | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image | code'
                 });
 
                 initialiseEditors('textarea.editor-image', (textarea) => ({
-                    toolbar: 'print preview | undo redo | styles fontfamily fontsize | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image hr | code',
+                    toolbar: 'preview | undo redo | styles fontfamily fontsize | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | forecolor backcolor emoticons | media link image | code',
                     automatic_uploads: true,
                     images_upload_url: textarea.dataset.url,
                     images_reuse_filename: true,
@@ -149,12 +152,12 @@ window.nina = window.nina || {};
 
                 initialiseEditors('textarea.editor-minimal', {
                     height: 380,
-                    toolbar: 'styles | fontsize | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image hr'
+                    toolbar: 'styles | fontsize | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image'
                 });
 
                 initialiseEditors('textarea.editor-minimal-image', (textarea) => ({
                     height: 380,
-                    toolbar: 'styles | fontsize | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image hr',
+                    toolbar: 'styles | fontsize | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist | link image',
                     automatic_uploads: true,
                     images_upload_url: textarea.dataset.url,
                     images_reuse_filename: true,
@@ -162,6 +165,11 @@ window.nina = window.nina || {};
                     remove_script_host: false,
                     convert_urls: true
                 }));
+            };
+
+            // The editor is the admin area's largest library, and many pages have none
+            if (document.querySelector('textarea.editor, textarea.editor-image, textarea.editor-minimal, textarea.editor-minimal-image')) {
+                import('./tinymce.js').then(() => startEditors(window.tinymce));
             }
 
             // Flatpickr replaces the old Bootstrap Datepicker and Tempus Dominus widgets.

@@ -13,11 +13,11 @@
 
                     <thead>
                         <tr>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Action</th>
-                            <th>Date</th>
-                            <th>Success</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Action</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Success</th>
                         </tr>
                     </thead>
 

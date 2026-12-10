@@ -22,10 +22,6 @@ window.addEventListener("drop", function(e){
   e.preventDefault();
 },false);
 
-$.fn.dataTable.ext.errMode = function (e, settings, techNote, message ) {
-    //window.nina.notification.errorNoticePopup('Your session has timed-out. Please login again.');
-};
-
 $.fn.redraw = function() {
     return this.hide(0, function() {
         $(this).show();

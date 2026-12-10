@@ -16,10 +16,10 @@
 
                         <thead>
                             <tr>
-                                <th>User</th>
-                                <th>Type</th>
-                                <th>Record</th>
-                                <th>Date</th>
+                                <th scope="col">User</th>
+                                <th scope="col">Type</th>
+                                <th scope="col">Record</th>
+                                <th scope="col">Date</th>
                             </tr>
                         </thead>
 

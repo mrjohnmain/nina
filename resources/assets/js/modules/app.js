@@ -1,9 +1,6 @@
 import $ from 'jquery';
 import * as bootstrap from 'bootstrap';
 
-import DataTable from 'datatables.net-bs5';
-import 'datatables.net-responsive-bs5';
-import 'datatables.net-plugins/sorting/natural';
 import autosize from 'autosize';
 import dayjs from 'dayjs';
 import TomSelect from 'tom-select';
@@ -16,15 +13,13 @@ window.autosize = autosize;
 window.dayjs = dayjs;
 window.TomSelect = TomSelect;
 window.flatpickr = flatpickr;
-window.DataTable = DataTable;
-window.dataTable = DataTable;
 
 
 // These modules rely on the globals above and install the shared Nina helpers.
 import './global.js';
+import './accessibility.js';
 import './notification.js';
 import './control.js';
-import './calendar.js';
 
 window.nina = window.nina || {};
 
@@ -622,6 +617,9 @@ window.nina = window.nina || {};
         }
 
     }
+
+    // Most pages have no calendar, so its large library only loads on those that do
+    window.nina.calendar = () => import('./calendar.js');
 
     $(function () {
         window.nina.app.init();

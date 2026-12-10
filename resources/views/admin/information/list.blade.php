@@ -45,10 +45,10 @@
     <table class="table table-bordered table-information" data-page-length="10">
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Reference</th>
-                <th class="narrow">Active</th>
-                <th class="narrow" data-orderable="false"></th>
+                <th scope="col">Name</th>
+                <th scope="col">Reference</th>
+                <th scope="col" class="narrow">Active</th>
+                <th scope="col" class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
         <tfoot>

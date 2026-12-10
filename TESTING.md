@@ -58,6 +58,13 @@ Unit tests do not run Nina's migrations or register its service providers, and
 database-backed unit tests use explicit SQLite schemas. Anything that crosses those
 layers belongs in a feature test extending `FeatureTestCase`.
 
+## In a browser
+
+`tests/browser/smoke.mjs` drives a running site in Chrome, to catch what PHP tests cannot
+see: script errors, libraries that fail to load and page behaviour. Run it after changing
+JavaScript, and with `NINA_CSP=enforce` set on the site to check the Content Security Policy.
+The instructions are at the top of the file.
+
 ## CI
 
 Bitbucket Pipelines (`bitbucket-pipelines.yml`) validates `composer.json`, audits

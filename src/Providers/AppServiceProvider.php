@@ -24,6 +24,11 @@ class AppServiceProvider extends ServiceProvider
 
         $this->loadViewsFrom($base_dir . '/resources/views', 'nina');
 
+        // The package's own copy has an inline script with no way to give it a CSP nonce
+        if(!is_dir(resource_path('views/vendor/cookie-consent'))) {
+            view()->prependNamespace('cookie-consent', $base_dir . '/resources/views/vendor/cookie-consent');
+        }
+
         $this->publishes([
             $base_dir . '/config/nina.php' => config_path('nina.php'),
         ], 'config');

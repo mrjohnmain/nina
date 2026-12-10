@@ -75,12 +75,12 @@
     <table class="table table-bordered table-products" data-page-length="10" data-ajax="{{ route('admin.product.data') }}">
         <thead>
             <tr>
-                <th class="narrow"></th>
-                <th>Name</th>
-                <th>Category</th>
-                <th class="narrow">Featured</th>
-                <th class="narrow">Active</th>
-                <th class="narrow" data-orderable="false"></th>
+                <th scope="col" class="narrow"></th>
+                <th scope="col">Name</th>
+                <th scope="col">Category</th>
+                <th scope="col" class="narrow">Featured</th>
+                <th scope="col" class="narrow">Active</th>
+                <th scope="col" class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
         <tfoot>

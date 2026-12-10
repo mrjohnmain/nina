@@ -4,12 +4,12 @@
     <table class="table table-bordered admin-table">
         <thead>
             <tr>
-                <th>Date</th>
-                <th>Reference</th>
-                <th>User</th>
-                <th>Order</th>
-                <th>Amount</th>
-                <th>Charged</th>
+                <th scope="col">Date</th>
+                <th scope="col">Reference</th>
+                <th scope="col">User</th>
+                <th scope="col">Order</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Charged</th>
             </tr>
         </thead>
         <tfoot>

@@ -6,11 +6,11 @@
         <table class="table table-bordered admin-table">
             <thead>
                 <tr>
-                    <th>Email</th>
-                    <th>Code</th>
-                    <th>Sent At</th>
-                    <th>Expires At</th>
-                    <th class="narrow" data-orderable="false"></th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Code</th>
+                    <th scope="col">Sent At</th>
+                    <th scope="col">Expires At</th>
+                    <th scope="col" class="narrow" data-orderable="false"></th>
                 </tr>
             </thead>
             <tfoot>

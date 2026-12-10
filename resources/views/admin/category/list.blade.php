@@ -58,12 +58,12 @@
     <table class="table table-bordered table-categories" data-page-length="10" data-ajax="{{ route('admin.category.data') }}">
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Reference</th>
-                <th>Parents</th>
-                <th class="narrow">Registered</th>
-                <th class="narrow">Active</th>
-                <th class="narrow" data-orderable="false"></th>
+                <th scope="col">Name</th>
+                <th scope="col">Reference</th>
+                <th scope="col">Parents</th>
+                <th scope="col" class="narrow">Registered</th>
+                <th scope="col" class="narrow">Active</th>
+                <th scope="col" class="narrow" data-orderable="false"></th>
             </tr>
         </thead>
         <tfoot>
