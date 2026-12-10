@@ -24,7 +24,7 @@ class User extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|min:5',
+            'name' => 'required|min:2',
             'email' => 'required|email|unique:users,email,' . $this->id,
             'password' => 'nullable|confirmed|min:8',
             'level' => 'sometimes|integer|min:0|max:' . (int) \Auth::user()->level,

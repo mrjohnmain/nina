@@ -14,7 +14,7 @@ window.nina = window.nina || {};
                 var trigger = $(this);
 
                 window.nina.notification.confirmCallback('Are you sure you wish to close this ticket?', function() {
-                    window.location = trigger.attr('href');
+                    window.nina.app.postTo(trigger.attr('href'));
                 });
 
                 return false;
@@ -24,7 +24,7 @@ window.nina = window.nina || {};
                 var trigger = $(this);
 
                 window.nina.notification.confirmCallback('Are you sure you wish to reopen this ticket?', function() {
-                    window.location = trigger.attr('href');
+                    window.nina.app.postTo(trigger.attr('href'));
                 });
 
                 return false;

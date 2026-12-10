@@ -19,6 +19,9 @@ return [
         'csp' => env('NINA_CSP', 'off'),
         // Added to the default policy, for example ['script-src' => ['https://example.com']]
         'csp-additions' => [],
+        // Patterns for hosts other than the APP_URL domain and its subdomains. Requests for
+        // anything else are refused, which stops forged hosts reaching password reset links
+        'trusted-hosts' => [],
     ],
 
     'routes' => [

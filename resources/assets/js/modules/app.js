@@ -376,6 +376,12 @@ window.nina = window.nina || {};
             /*
              * Handles ajax link
              */
+            $(document).on('click', '.post-link', function() {
+                window.nina.app.postTo($(this).attr('href'));
+
+                return false;
+            });
+
             $(document).on('click', '.ajax-link', function() {
 
                 var trigger = $(this);
@@ -583,9 +589,20 @@ window.nina = window.nina || {};
             });
         },
 
+        /*
+         * Follow a link that changes something, which must be a POST so that
+         * another site cannot trigger it, and carry the CSRF token
+         */
+        postTo: function postTo(url) {
+            $('<form method="post" />').attr('action', url)
+                .append($('<input type="hidden" name="_token" />').val($('meta[name="csrf-token"]').attr('content')))
+                .appendTo('body')
+                .trigger('submit');
+        },
+
         triggerHandle: function triggerHandle(trigger) {
 
-            $.getJSON(trigger.attr('href'), function(response) {
+            $.post(trigger.attr('href'), function(response) {
 
                 if(response.success) {
 

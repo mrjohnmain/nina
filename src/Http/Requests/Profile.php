@@ -24,9 +24,15 @@ class Profile extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|min:5',
+            'name' => 'required|min:2',
             'email' => 'required|email|unique:users,email,'.\Auth::id(),
-            'password' => 'confirmed|min:8'
+            'password' => 'nullable|confirmed|min:8',
+            // A borrowed session should not be enough to take over the account for good
+            'current_password' => [
+                \Illuminate\Validation\Rule::requiredIf(fn() => $this->filled('password') || $this->email !== $this->user()->email),
+                'nullable',
+                'current_password',
+            ],
         ];
     }
 }

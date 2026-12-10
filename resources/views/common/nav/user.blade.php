@@ -41,7 +41,7 @@
             </li>
             <li>
 
-                <a class="dropdown-item" href="{{ route('logout') }}">
+                <a class="dropdown-item post-link" href="{{ route('logout') }}">
                     <i class="fas fa-sign-out-alt fa-sm fa-fw me-2 text-gray-400"></i>
                     {{ __('Logout') }}
                 </a>

@@ -36,6 +36,8 @@ class AppServiceProvider extends ServiceProvider
             $base_dir . '/database/migrations/' => database_path('migrations')
         ], 'migrations');
 
+        $this->app->make(\Illuminate\Contracts\Http\Kernel::class)->prependMiddleware(\MrJohnMain\Nina\Http\Middleware\TrustHosts::class);
+
         // Through the kernel, because anything that later syncs the kernel to the router drops middleware pushed there directly
         $kernel = $this->app->make(\Illuminate\Contracts\Http\Kernel::class);
         $kernel->appendMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\ContentSecurityPolicy::class);

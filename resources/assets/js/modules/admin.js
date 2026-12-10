@@ -1011,7 +1011,7 @@ window.nina = window.nina || {};
             });
 
             $('.core-search').on('click', '.clear', function(e) {
-                $.getJSON($(this).attr('href'), function() {
+                $.post($(this).attr('href'), function() {
                     $('.core-search .search-term').val('');
                     $('.core-search-container').empty();
                 })
@@ -1020,9 +1020,13 @@ window.nina = window.nina || {};
             });
 
             $('.registration-token-list').on('click', '.resend', function() {
+                var url = $(this).attr('href');
+
                 window.nina.notification.confirmCallback('Are you sure you wish to resend this registration token?', function() {
-                    window.nina.app.loadAjax($('.registration-token-list'));
-                }, $(this).attr('href'));
+                    $.post(url, function() {
+                        window.nina.app.loadAjax($('.registration-token-list'));
+                    });
+                });
 
                 return false;
             });

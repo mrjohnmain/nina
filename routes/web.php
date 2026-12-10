@@ -32,8 +32,6 @@ Route::group(['middleware' => ['web']], function() {
         Route::post('login', ['as' => 'login', 'uses' => 'Auth\AjaxController@login'])->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':5,1,ajax-login');
     });
 
-    Route::any('logout', 'Auth\LoginController@logout');
-
     \MrJohnMain\Nina\Library\Component::routes('faq', function() {
 
         Route::resource('faq', FaqController::class)->only(['index']);
@@ -195,7 +193,7 @@ Route::group(['middleware' => ['web']], function() {
 
     \MrJohnMain\Nina\Library\Component::routes('form', function() {
 
-        Route::post('widget/{reference}/{id?}', 'WidgetController@store')->name('widget.store');
+        Route::post('widget/{reference}/{id?}', 'WidgetController@store')->name('widget.store')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':10,1,widget');
 
     });
 
@@ -330,8 +328,8 @@ Route::group(['middleware' => ['web']], function() {
 
         \MrJohnMain\Nina\Library\Component::routes('help', function() {
 
-            Route::get('help/{id}/close', 'HelpController@close')->name('help.close');
-            Route::get('help/{id}/reopen', 'HelpController@reopen')->name('help.reopen');
+            Route::post('help/{id}/close', 'HelpController@close')->name('help.close');
+            Route::post('help/{id}/reopen', 'HelpController@reopen')->name('help.reopen');
             Route::get('help/{id}/download', 'HelpController@download')->name('help.download');
             Route::resource('help', HelpController::class)->only(['index', 'show', 'create', 'store', 'destroy']);
             Route::get('help/{help_id}/comment/{comment_id}/download', 'Help\CommentController@download')->name('help.comment.download');
@@ -347,7 +345,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 Route::group(['prefix' => 'search'], function() {
                     Route::any('/', 'Admin\SearchController@index')->name('search.index');
-                    Route::get('clear', 'Admin\SearchController@clear')->name('search.clear');
+                    Route::post('clear', 'Admin\SearchController@clear')->name('search.clear');
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('text', function() {
@@ -465,7 +463,7 @@ Route::group(['middleware' => ['web']], function() {
 
                 \MrJohnMain\Nina\Library\Component::routes('category', function() {
 
-                    Route::get('category/resync', 'Admin\CategoryController@resync')->name('category.resync');
+                    Route::post('category/resync', 'Admin\CategoryController@resync')->name('category.resync');
                     Route::get('category/list', 'Admin\CategoryController@list')->name('category.list');
                     Route::get('category/data', 'Admin\CategoryController@data')->name('category.data');
                     Route::get('category/select/{type}', 'Admin\CategoryController@select')->name('category.select');
@@ -491,7 +489,7 @@ Route::group(['middleware' => ['web']], function() {
                 \MrJohnMain\Nina\Library\Component::routes('registration', function() {
 
                     Route::get('registration-token/list', 'Admin\RegistrationTokenController@list')->name('registration-token.list');
-                    Route::get('registration-token/{id}/resend', 'Admin\RegistrationTokenController@resend')->name('registration-token.resend');
+                    Route::post('registration-token/{id}/resend', 'Admin\RegistrationTokenController@resend')->name('registration-token.resend');
                     Route::resource('registration-token', Admin\RegistrationTokenController::class);
                 });
 
@@ -513,7 +511,7 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('form', Admin\FormController::class);
 
                     Route::get('form/{id}/field/list', 'Admin\Form\FieldController@list')->name('form.field.list');
-                    Route::any('form/{id}/field/sort', 'Admin\Form\FieldController@sort')->name('form.field.sort');
+                    Route::post('form/{id}/field/sort', 'Admin\Form\FieldController@sort')->name('form.field.sort');
                     Route::resource('form.field', Admin\Form\FieldController::class)->except(['index']);
 
                     Route::resource('form.blacklist', Admin\Form\BlacklistController::class)->only(['create']);
@@ -521,8 +519,8 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('form/{id}/response/list', 'Admin\Form\ResponseController@list')->name('form.response.list');
                     Route::get('form/{id}/response/data', 'Admin\Form\ResponseController@data')->name('form.response.data');
 
-                    Route::get('form/{form_id}/response/{response_id}/release', 'Admin\Form\ResponseController@release')->name('form.response.release');
-                    Route::get('form/{form_id}/response/{response_id}/resend', 'Admin\Form\ResponseController@resend')->name('form.response.resend');
+                    Route::post('form/{form_id}/response/{response_id}/release', 'Admin\Form\ResponseController@release')->name('form.response.release');
+                    Route::post('form/{form_id}/response/{response_id}/resend', 'Admin\Form\ResponseController@resend')->name('form.response.resend');
 
                     Route::resource('form.response', Admin\Form\ResponseController::class)->only(['index', 'show', 'destroy']);
 
@@ -569,17 +567,17 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('currency/data', 'Admin\CurrencyController@data')->name('currency.data');
                     Route::resource('currency', Admin\CurrencyController::class);
 
-                    Route::get('order/{id}/ship', 'Admin\OrderController@ship')->name('order.ship');
-                    Route::get('order/{id}/charge', 'Admin\OrderController@charge')->name('order.charge');
-                    Route::get('order/{id}/cancel', 'Admin\OrderController@cancel')->name('order.cancel');
+                    Route::post('order/{id}/ship', 'Admin\OrderController@ship')->name('order.ship');
+                    Route::post('order/{id}/charge', 'Admin\OrderController@charge')->name('order.charge');
+                    Route::post('order/{id}/cancel', 'Admin\OrderController@cancel')->name('order.cancel');
                     Route::get('order/list', 'Admin\OrderController@list')->name('order.list');
                     Route::get('order/data', 'Admin\OrderController@data')->name('order.data');
-                    Route::get('order/{id}/payment/{payment_id}/refund', 'Admin\OrderController@cancel')->name('order.payment.refund');
+                    Route::post('order/{id}/payment/{payment_id}/refund', 'Admin\PaymentController@refund')->name('order.payment.refund');
                     Route::resource('order', Admin\OrderController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
                     Route::resource('order.payment', Admin\OrderController::class)->only(['index', 'show']);
 
-                    Route::get('payment/{id}/charge', 'Admin\PaymentController@charge')->name('payment.charge');
-                    Route::get('payment/{id}/refund', 'Admin\PaymentController@charge')->name('payment.refund');
+                    Route::post('payment/{id}/charge', 'Admin\PaymentController@charge')->name('payment.charge');
+                    Route::post('payment/{id}/refund', 'Admin\PaymentController@refund')->name('payment.refund');
                     Route::get('payment/list', 'Admin\PaymentController@list')->name('payment.list');
                     Route::get('payment/data', 'Admin\PaymentController@data')->name('payment.data');
                     Route::resource('payment', Admin\PaymentController::class);
@@ -588,8 +586,8 @@ Route::group(['middleware' => ['web']], function() {
 
                 \MrJohnMain\Nina\Library\Component::routes('help', function() {
 
-                    Route::get('help/{id}/close', 'Admin\HelpController@close')->name('help.close');
-                    Route::get('help/{id}/reopen', 'Admin\HelpController@reopen')->name('help.reopen');
+                    Route::post('help/{id}/close', 'Admin\HelpController@close')->name('help.close');
+                    Route::post('help/{id}/reopen', 'Admin\HelpController@reopen')->name('help.reopen');
                     Route::get('help/{id}/download', 'Admin\HelpController@download')->name('help.download');
                     Route::resource('help', Admin\HelpController::class)->only(['index', 'show', 'destroy']);
                     Route::get('help/{help_id}/comment/{comment_id}/download', 'Admin\Help\CommentController@download')->name('help.comment.download');

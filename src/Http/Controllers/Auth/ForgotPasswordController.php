@@ -20,6 +20,11 @@ class ForgotPasswordController extends Controller
 
     use SendsPasswordResetEmails;
 
+    public function __construct()
+    {
+        $this->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':5,1,password-email')->only('sendResetLinkEmail');
+    }
+
     /**
      * Display the form to request a password reset link.
      *

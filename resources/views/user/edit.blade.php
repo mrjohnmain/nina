@@ -40,6 +40,11 @@
 
         @endif
 
+        <div class="form-group">
+            <label for="current-password">Current Password <small class="text-muted">(needed to change your email address or password)</small></label>
+            {!! Form::password('current_password', ['class' => 'form-control ignore', 'id' => 'current-password', 'autocomplete' => 'current-password']) !!}
+        </div>
+
         <div class="password-container collapse" id="password-{{ $user->id }}">
 
             <div class="form-group">
