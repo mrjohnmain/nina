@@ -1,6 +1,6 @@
 {!! Form::open(['route' => $vat_rate->exists ? ['admin.vat-rate.update', $vat_rate->id] : ['admin.vat-rate.store'], 'method' => ($vat_rate->exists ? 'put' : 'post'), 'class' => 'vat-rate-update ajax-form', 'data-load' => '.vat-rate-list']) !!}
 
-    {!! Form::hidden('id', $vat_rate->id) !!
+    {!! Form::hidden('id', $vat_rate->id) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
@@ -25,7 +25,7 @@
 
             <label>Rate</label>
 
-            {!! Form::number('value', $vat_rate->value, ['placeholder' => 'Rate', 'class' => 'form-control', 'required' => 'required']) !!}
+            {!! Form::number('value', $vat_rate->value, ['placeholder' => 'Rate', 'class' => 'form-control', 'required' => 'required', 'step' => '0.01', 'min' => 0, 'max' => 100]) !!}
 
         </div>
 

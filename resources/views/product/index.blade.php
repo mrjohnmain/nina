@@ -2,7 +2,7 @@
 
 @section('content')
 
-    <div class="collateral-listing-container product-listing-container">
+    <div class="container collateral-listing-container product-listing-container">
 
         @if($base_category ?? false)
 

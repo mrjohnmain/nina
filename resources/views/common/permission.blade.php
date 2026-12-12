@@ -22,7 +22,7 @@
 
         <hr />
 
-        @foreach($module->permission_groups as $group => $permissions)
+        @foreach($config->permission_groups as $group => $permissions)
 
             <h5>{{ $group }}</h5>
 

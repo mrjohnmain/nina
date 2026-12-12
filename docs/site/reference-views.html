@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -85,10 +89,15 @@
 <li><code>admin.category.select</code></li>
 <li><code>admin.category.select.multi</code></li>
 <li><code>admin.category.select.parent</code></li>
+<li><code>admin.commerce.chart.bars</code></li>
+<li><code>admin.commerce.chart.columns</code></li>
+<li><code>admin.commerce.figure</code></li>
+<li><code>admin.commerce.index</code></li>
+<li><code>admin.commerce.setup</code></li>
+<li><code>admin.commerce.stock-status</code></li>
+<li><code>admin.commerce.to-send</code></li>
 <li><code>admin.common.footer</code></li>
-<li><code>admin.common.menu</code></li>
-<li><code>admin.common.sidebar</code></li>
-<li><code>admin.common.top-menu</code></li>
+<li><code>admin.common.header</code></li>
 <li><code>admin.currency.edit</code></li>
 <li><code>admin.currency.index</code></li>
 <li><code>admin.currency.list</code></li>
@@ -135,6 +144,7 @@
 <li><code>admin.media.list</code></li>
 <li><code>admin.order.index</code></li>
 <li><code>admin.order.list</code></li>
+<li><code>admin.order.show</code></li>
 <li><code>admin.page.edit</code></li>
 <li><code>admin.page.full</code></li>
 <li><code>admin.page.index</code></li>
@@ -154,6 +164,7 @@
 <li><code>admin.product-option-type.list</code></li>
 <li><code>admin.product-option-type.value.edit</code></li>
 <li><code>admin.product.attribute.edit</code></li>
+<li><code>admin.product.combination</code></li>
 <li><code>admin.product.edit</code></li>
 <li><code>admin.product.index</code></li>
 <li><code>admin.product.list</code></li>
@@ -171,6 +182,8 @@
 <li><code>admin.shop.edit</code></li>
 <li><code>admin.shop.index</code></li>
 <li><code>admin.shop.list</code></li>
+<li><code>admin.site.charts</code></li>
+<li><code>admin.site.show</code></li>
 <li><code>admin.tag.edit</code></li>
 <li><code>admin.text.edit</code></li>
 <li><code>admin.text.index</code></li>
@@ -185,6 +198,9 @@
 <li><code>admin.vat-rate.index</code></li>
 <li><code>admin.vat-rate.list</code></li>
 <li><code>admin.version.release</code></li>
+<li><code>admin.voucher.edit</code></li>
+<li><code>admin.voucher.index</code></li>
+<li><code>admin.voucher.list</code></li>
 </ul>
 <h2 id="article">article<a class="anchor" href="#article" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -207,6 +223,8 @@
 <h2 id="basket">basket<a class="anchor" href="#basket" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>basket.index</code></li>
+<li><code>basket.item</code></li>
+<li><code>basket.voucher</code></li>
 </ul>
 <h2 id="calendar">calendar<a class="anchor" href="#calendar" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -221,6 +239,17 @@
 <li><code>category.index</code></li>
 <li><code>category.show</code></li>
 </ul>
+<h2 id="checkout">checkout<a class="anchor" href="#checkout" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>checkout.address</code></li>
+<li><code>checkout.customer</code></li>
+<li><code>checkout.delivery</code></li>
+<li><code>checkout.extra</code></li>
+<li><code>checkout.index</code></li>
+<li><code>checkout.parameters</code></li>
+<li><code>checkout.summary</code></li>
+<li><code>checkout.totals</code></li>
+</ul>
 <h2 id="common">common<a class="anchor" href="#common" aria-label="Link to this section">#</a></h2>
 <ul>
 <li><code>common.analytics</code></li>
@@ -232,6 +261,7 @@
 <li><code>common.embed.category.all</code></li>
 <li><code>common.embed.category.inline</code></li>
 <li><code>common.embed.category.navigation</code></li>
+<li><code>common.embed.currency</code></li>
 <li><code>common.embed.file</code></li>
 <li><code>common.embed.galleries</code></li>
 <li><code>common.embed.gallery</code></li>
@@ -247,8 +277,10 @@
 <li><code>common.embed.posts</code></li>
 <li><code>common.embed.product</code></li>
 <li><code>common.embed.product.attribute</code></li>
+<li><code>common.embed.product.buy</code></li>
 <li><code>common.embed.product.option.display</code></li>
-<li><code>common.embed.product.option.edit</code></li>
+<li><code>common.embed.product.option.select</code></li>
+<li><code>common.embed.product.price</code></li>
 <li><code>common.embed.product.related</code></li>
 <li><code>common.embed.product.related.text</code></li>
 <li><code>common.embed.product.related.thumbnail</code></li>
@@ -264,8 +296,10 @@
 <li><code>common.menu</code></li>
 <li><code>common.modal</code></li>
 <li><code>common.nav.article</code></li>
+<li><code>common.nav.basket</code></li>
 <li><code>common.nav.calendar</code></li>
 <li><code>common.nav.category.parent</code></li>
+<li><code>common.nav.currency</code></li>
 <li><code>common.nav.link</code></li>
 <li><code>common.nav.page</code></li>
 <li><code>common.nav.post</code></li>
@@ -277,6 +311,16 @@
 <li><code>common.qr</code></li>
 <li><code>common.sidebar</code></li>
 <li><code>common.social</code></li>
+</ul>
+<h2 id="email">email<a class="anchor" href="#email" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>email.order.admin</code></li>
+<li><code>email.order.cancelled</code></li>
+<li><code>email.order.confirmation</code></li>
+<li><code>email.order.items</code></li>
+<li><code>email.order.processing</code></li>
+<li><code>email.order.refunded</code></li>
+<li><code>email.order.shipped</code></li>
 </ul>
 <h2 id="faq">faq<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -312,6 +356,16 @@
 <ul>
 <li><code>layouts.admin</code></li>
 <li><code>layouts.app</code></li>
+</ul>
+<h2 id="order">order<a class="anchor" href="#order" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>order.addresses</code></li>
+<li><code>order.details</code></li>
+<li><code>order.extra</code></li>
+<li><code>order.index</code></li>
+<li><code>order.parameters</code></li>
+<li><code>order.show</code></li>
+<li><code>order.status</code></li>
 </ul>
 <h2 id="page">page<a class="anchor" href="#page" aria-label="Link to this section">#</a></h2>
 <ul>
@@ -364,7 +418,7 @@
 
     <nav class="pager" aria-label="Previous and next page"><a class="previous" href="reference-tables.html"><span>Previous</span>Database tables</a></nav>
   </main>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#account">account</a></li><li class="level-2"><a href="#admin">admin</a></li><li class="level-2"><a href="#article">article</a></li><li class="level-2"><a href="#auth">auth</a></li><li class="level-2"><a href="#basket">basket</a></li><li class="level-2"><a href="#calendar">calendar</a></li><li class="level-2"><a href="#category">category</a></li><li class="level-2"><a href="#common">common</a></li><li class="level-2"><a href="#faq">faq</a></li><li class="level-2"><a href="#form">form</a></li><li class="level-2"><a href="#gallery">gallery</a></li><li class="level-2"><a href="#help">help</a></li><li class="level-2"><a href="#image">image</a></li><li class="level-2"><a href="#index">index</a></li><li class="level-2"><a href="#layouts">layouts</a></li><li class="level-2"><a href="#page">page</a></li><li class="level-2"><a href="#post">post</a></li><li class="level-2"><a href="#pricing">pricing</a></li><li class="level-2"><a href="#product">product</a></li><li class="level-2"><a href="#task">task</a></li><li class="level-2"><a href="#user">user</a></li><li class="level-2"><a href="#vendor">vendor</a></li><li class="level-2"><a href="#widget">widget</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#account">account</a></li><li class="level-2"><a href="#admin">admin</a></li><li class="level-2"><a href="#article">article</a></li><li class="level-2"><a href="#auth">auth</a></li><li class="level-2"><a href="#basket">basket</a></li><li class="level-2"><a href="#calendar">calendar</a></li><li class="level-2"><a href="#category">category</a></li><li class="level-2"><a href="#checkout">checkout</a></li><li class="level-2"><a href="#common">common</a></li><li class="level-2"><a href="#email">email</a></li><li class="level-2"><a href="#faq">faq</a></li><li class="level-2"><a href="#form">form</a></li><li class="level-2"><a href="#gallery">gallery</a></li><li class="level-2"><a href="#help">help</a></li><li class="level-2"><a href="#image">image</a></li><li class="level-2"><a href="#index">index</a></li><li class="level-2"><a href="#layouts">layouts</a></li><li class="level-2"><a href="#order">order</a></li><li class="level-2"><a href="#page">page</a></li><li class="level-2"><a href="#post">post</a></li><li class="level-2"><a href="#pricing">pricing</a></li><li class="level-2"><a href="#product">product</a></li><li class="level-2"><a href="#task">task</a></li><li class="level-2"><a href="#user">user</a></li><li class="level-2"><a href="#vendor">vendor</a></li><li class="level-2"><a href="#widget">widget</a></li></ul></nav>
 </div>
 <script src="search-index.js"></script>
 <script src="docs.js"></script>

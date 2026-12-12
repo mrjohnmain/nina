@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nina.json | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html" aria-current="page">nina.json</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>nina.json</h1>
+<p>A file in the site's root, for adding to the admin area. It needs no code for new fields and permissions, and very
+little for new pages and charts.</p>
+<p><strong>The admin area is the same on every site.</strong> A site adds to it here, and cannot change NINA's own pages: copies of
+admin views in <code>resources/views/vendor/nina</code> are ignored, as are copies of any other view while an admin page is using it.</p>
+<pre><code class="language-json">{
+    &quot;parameters&quot;: {},
+    &quot;permissions&quot;: {},
+    &quot;admin&quot;: {
+        &quot;pages&quot;: {},
+        &quot;charts&quot;: {}
+    }
+}
+</code></pre>
+<p><code>php artisan nina:doctor</code> says what is wrong with it, such as a page whose view does not exist. Changes take effect at once.</p>
+<h2 id="fields-on-records">Fields on records<a class="anchor" href="#fields-on-records" aria-label="Link to this section">#</a></h2>
+<p>Each field appears on the record's form, is checked when it is saved, and needs no migration:</p>
+<pre><code class="language-json">{
+    &quot;parameters&quot;: {
+        &quot;product&quot;: {
+            &quot;weight&quot;: { &quot;name&quot;: &quot;Weight in kg&quot;, &quot;type&quot;: &quot;number&quot; },
+            &quot;care&quot;: {
+                &quot;name&quot;: &quot;How to wash it&quot;,
+                &quot;type&quot;: &quot;select&quot;,
+                &quot;options&quot;: { &quot;hand&quot;: &quot;By hand&quot;, &quot;cool&quot;: &quot;In a cool wash&quot; },
+                &quot;help&quot;: &quot;Shown on the label&quot;
+            }
+        },
+        &quot;user&quot;: {
+            &quot;max_designs&quot;: { &quot;name&quot;: &quot;Max Number of Designs&quot;, &quot;type&quot;: &quot;number&quot; }
+        }
+    }
+}
+</code></pre>
+<p>Records that can have them are <code>article</code>, <code>calendar</code>, <code>category</code>, <code>faq</code>, <code>gallery</code>, <code>link</code>, <code>order</code>, <code>page</code>, <code>post</code>,
+<code>product</code>, <code>shop</code>, <code>user</code> and <code>voucher</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Its label</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>text</code>, <code>textarea</code>, <code>number</code>, <code>email</code>, <code>url</code>, <code>date</code>, <code>select</code> or <code>checkbox</code></td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td>Whether it has to be filled in. Not, unless it is <code>true</code></td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>What a <code>select</code> offers, as value and name</td>
+</tr>
+<tr>
+<td><code>input_source</code></td>
+<td>For options from your own code instead, as <code>App\\Fields::washes</code>. It is given the record</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>What it is until someone changes it</td>
+</tr>
+<tr>
+<td><code>help</code></td>
+<td>A line under it</td>
+</tr>
+<tr>
+<td><code>checkout</code></td>
+<td>On an <code>order</code>, asks the customer for it at the checkout. See below</td>
+</tr>
+<tr>
+<td><code>customer</code></td>
+<td>On an <code>order</code>, shows it to the customer once someone has filled it in</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-php">$product-&gt;getParameterValue('weight');    // Null if it has not been filled in
+$product-&gt;setParameter('weight', 2.5);
+
+MrJohnMain\Nina\Library\Parameter::shown($product);   // Those filled in, as ['How to wash it' =&gt; 'By hand']
+</code></pre>
+<p>Values are stored as text, up to 255 characters, or 5,000 for a <code>textarea</code>. Only administrators' changes are saved, and
+not authors'. Deleting a field from here leaves its values alone.</p>
+<h3 id="fields-on-orders">Fields on orders<a class="anchor" href="#fields-on-orders" aria-label="Link to this section">#</a></h3>
+<p>An order's fields are on its page in the admin area.</p>
+<pre><code class="language-json">{
+    &quot;parameters&quot;: {
+        &quot;order&quot;: {
+            &quot;gift_message&quot;: { &quot;name&quot;: &quot;Gift message&quot;, &quot;type&quot;: &quot;textarea&quot;, &quot;checkout&quot;: true },
+            &quot;tracking&quot;: { &quot;name&quot;: &quot;Tracking number&quot;, &quot;type&quot;: &quot;text&quot;, &quot;customer&quot;: true },
+            &quot;packed_by&quot;: { &quot;name&quot;: &quot;Packed by&quot;, &quot;type&quot;: &quot;text&quot; }
+        }
+    }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Asked at the checkout</th>
+<th>On the customer's order and emails</th>
+<th>In the admin area</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;checkout&quot;: true</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>&quot;customer&quot;: true</code></td>
+<td>No</td>
+<td>Yes, once filled in</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Neither</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>A tracking number saved before the order is marked as shipped is in the email that says so.</p>
+<h2 id="permissions">Permissions<a class="anchor" href="#permissions" aria-label="Link to this section">#</a></h2>
+<p>Named abilities, apart from levels, which are ticked for each person on their user form:</p>
+<pre><code class="language-json">{
+    &quot;permissions&quot;: {
+        &quot;run_workshop&quot;: &quot;Can run the workshop&quot;
+    },
+    &quot;permission_groups&quot;: {
+        &quot;Workshop&quot;: { &quot;order_wood&quot;: &quot;Can order wood&quot; }
+    }
+}
+</code></pre>
+<pre><code class="language-php">$user-&gt;hasPermission('run_workshop');
+\MrJohnMain\Nina\Library\Permission::usersWithPermission('run_workshop');
+</code></pre>
+<p>They let someone do something in your own code, or see your own pages. They do not change who can use NINA's.</p>
+<h2 id="pages">Pages<a class="anchor" href="#pages" aria-label="Link to this section">#</a></h2>
+<p>A page needs a view, which holds only its contents. NINA puts the admin area's layout, heading and menu around it:</p>
+<pre><code class="language-json">{
+    &quot;admin&quot;: {
+        &quot;pages&quot;: {
+            &quot;workshop&quot;: {
+                &quot;name&quot;: &quot;Workshop&quot;,
+                &quot;icon&quot;: &quot;hammer&quot;,
+                &quot;section&quot;: &quot;Making&quot;,
+                &quot;view&quot;: &quot;admin.workshop&quot;,
+                &quot;data&quot;: &quot;App\\Admin\\Workshop&quot;
+            }
+        }
+    }
+}
+</code></pre>
+<pre><code class="language-blade">{{-- resources/views/admin/workshop.blade.php --}}
+&lt;p&gt;{{ $waiting }} orders are waiting to be made.&lt;/p&gt;
+</code></pre>
+<pre><code class="language-php">namespace App\Admin;
+
+use MrJohnMain\Nina\Models\Order;
+
+class Workshop
+{
+    // What comes back is what the view is given
+    public function __invoke()
+    {
+        return ['waiting' =&gt; Order::new()-&gt;count()];
+    }
+}
+</code></pre>
+<p>It is at <code>/admin/site/workshop</code>, and in the menu.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>What the menu and heading call it</td>
+</tr>
+<tr>
+<td><code>view</code></td>
+<td>Its contents</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>A class with <code>__invoke()</code>, or <code>Class::method</code>, which returns an array for the view. Ask for anything from the container in its arguments</td>
+</tr>
+<tr>
+<td><code>route</code></td>
+<td>In place of <code>view</code>, the name of a route of your own. See below</td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td>The area it goes in. <code>Shop</code>, <code>Content</code>, <code>People</code> and <code>Site</code> are NINA's, and anything else makes an area of its own, which several pages can share. Otherwise it is This Site</td>
+</tr>
+<tr>
+<td><code>icon</code></td>
+<td>A <a href="https://fontawesome.com/search?ic=free">Font Awesome</a> solid icon, without its <code>fa-</code>, for an area of its own</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td>Who can use it: <code>author</code>, <code>admin</code>, <code>super</code> or <code>mega</code>. Otherwise it is <code>admin</code></td>
+</tr>
+<tr>
+<td><code>permission</code></td>
+<td>Also needs them to have this permission</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pages-with-forms-or-several-screens">Pages with forms, or several screens<a class="anchor" href="#pages-with-forms-or-several-screens" aria-label="Link to this section">#</a></h3>
+<p>Write ordinary routes and controllers, and give the menu the route to start from:</p>
+<pre><code class="language-php">// routes/web.php
+Route::group(['middleware' =&gt; ['auth', 'admin'], 'prefix' =&gt; 'admin', 'as' =&gt; 'admin.'], function() {
+    Route::resource('batch', Admin\BatchController::class)-&gt;only(['index', 'store']);
+});
+</code></pre>
+<pre><code class="language-json">{
+    &quot;admin&quot;: {
+        &quot;pages&quot;: {
+            &quot;batches&quot;: { &quot;name&quot;: &quot;Batches&quot;, &quot;icon&quot;: &quot;boxes-stacked&quot;, &quot;section&quot;: &quot;Making&quot;, &quot;route&quot;: &quot;admin.batch.index&quot; }
+        }
+    }
+}
+</code></pre>
+<p>Their views extend <code>nina::layouts.admin</code> and fill its <code>content</code> section. The layout shows <code>$title</code> as the heading, and puts a
+<code>sidebar-actions</code> section beside it, for buttons. The middleware decides who can use them. <code>level</code> and <code>permission</code> here
+only decide who sees the link. Choose addresses that are not NINA's, which are in the <a href="reference-routes.html">route reference</a>.</p>
+<h2 id="charts">Charts<a class="anchor" href="#charts" aria-label="Link to this section">#</a></h2>
+<p>Adds to the dashboard, or to the <a href="commerce.html#seeing-how-it-is-going">sales page</a>:</p>
+<pre><code class="language-json">{
+    &quot;admin&quot;: {
+        &quot;charts&quot;: {
+            &quot;vouchers&quot;: {
+                &quot;name&quot;: &quot;Orders using a voucher&quot;,
+                &quot;on&quot;: &quot;sales&quot;,
+                &quot;type&quot;: &quot;bars&quot;,
+                &quot;source&quot;: &quot;App\\Charts\\Vouchers&quot;
+            },
+            &quot;customers&quot;: { &quot;name&quot;: &quot;Customers&quot;, &quot;on&quot;: &quot;dashboard&quot;, &quot;type&quot;: &quot;figure&quot;, &quot;source&quot;: &quot;App\\Charts\\Vouchers::customers&quot; }
+        }
+    }
+}
+</code></pre>
+<pre><code class="language-php">namespace App\Charts;
+
+use MrJohnMain\Nina\Library\SalesReport;
+use MrJohnMain\Nina\Models\Order;
+
+class Vouchers
+{
+    // On the sales page, $report has the dates being shown
+    public function __invoke(SalesReport $report)
+    {
+        return Order::charged()
+            -&gt;whereNull('cancelled_at')
+            -&gt;whereNotNull('voucher_id')
+            -&gt;whereBetween('charged_at', [$report-&gt;from, $report-&gt;to])
+            -&gt;with('voucher')
+            -&gt;get()
+            -&gt;countBy('voucher.name')
+            -&gt;sortDesc()
+            -&gt;map(fn($count, $name) =&gt; ['label' =&gt; $name, 'value' =&gt; $count, 'shown' =&gt; $count . ' used'])
+            -&gt;values();
+    }
+
+    public static function customers()
+    {
+        return Order::charged()-&gt;distinct()-&gt;count('email');
+    }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Its heading</td>
+</tr>
+<tr>
+<td><code>on</code></td>
+<td><code>dashboard</code> or <code>sales</code>. Otherwise it is the dashboard</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>bars</code> to compare things, <code>columns</code> for change over time, or <code>figure</code> for one number. Otherwise it is bars</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>A class with <code>__invoke()</code>, or <code>Class::method</code>, which returns what to show</td>
+</tr>
+<tr>
+<td><code>prefix</code></td>
+<td>For <code>columns</code>, goes before the numbers on the axis, such as <code>£</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>bars</code> and <code>columns</code> want a list of marks:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td>What it is for, such as a name or a day</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>A number, which sets its size</td>
+</tr>
+<tr>
+<td><code>shown</code></td>
+<td>How to write the value. Otherwise it is the number</td>
+</tr>
+<tr>
+<td><code>note</code></td>
+<td>More about it. Optional</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>Where a bar's label leads. Optional</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>figure</code> is a number or some text. To compare it with the time before, return
+<code>['shown' =&gt; '42', 'figure' =&gt; [42, 38]]</code>.</p>
+<p>NINA draws them, so they match its own, work on a telephone and can be read as a table. If your code fails, the chart says
+that it could not be shown, the reason goes to the site's log, and the rest of the page carries on.</p>
+<p>For a chart on a page of your own, include <code>nina::admin.commerce.chart.bars</code> or <code>.columns</code> with a <code>name</code> and a collection of
+<code>marks</code>, each with a <code>label</code>, <code>value</code> and <code>shown</code>.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="admin.html"><span>Previous</span>The admin area</a><a class="next" href="security.html"><span>Next</span>Security</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#fields-on-records">Fields on records</a></li><li class="level-3"><a href="#fields-on-orders">Fields on orders</a></li><li class="level-2"><a href="#permissions">Permissions</a></li><li class="level-2"><a href="#pages">Pages</a></li><li class="level-3"><a href="#pages-with-forms-or-several-screens">Pages with forms, or several screens</a></li><li class="level-2"><a href="#charts">Charts</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

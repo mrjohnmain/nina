@@ -1,6 +1,6 @@
 {!! Form::open(['route' => $currency->exists ? ['admin.currency.update', $currency->id] : ['admin.currency.store'], 'method' => ($currency->exists ? 'put' : 'post'), 'class' => 'currency-update ajax-form', 'data-load' => '.currency-list']) !!}
 
-    {!! Form::hidden('id', $currency->id) !!
+    {!! Form::hidden('id', $currency->id) !!}
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
@@ -31,9 +31,17 @@
 
         <div class="form-group">
 
-            <label>Exchange Rate</label>
+            <label>Code</label>
 
-            {!! Form::number('exchange_rate', $currency->exchange_rate, ['placeholder' => 'Exchange Rate', 'class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
+            {!! Form::text('code', $currency->code, ['placeholder' => 'ISO code, such as GBP', 'class' => 'form-control', 'maxlength' => 3]) !!}
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Exchange Rate <small class="text-muted">(how many of these one {{ \MrJohnMain\Nina\Localisation\Currency::code() }} buys)</small></label>
+
+            {!! Form::number('exchange_rate', $currency->exists ? (float) $currency->exchange_rate : null, ['placeholder' => 'Exchange Rate', 'class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
 
         </div>
 

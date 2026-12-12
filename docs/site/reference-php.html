@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -65,6 +69,66 @@
 <h1>PHP reference</h1>
 <p>Generated from the code. Every class is in the <code>MrJohnMain\Nina</code> namespace, and only public methods are listed. Accessors such as <code>getLiveAttribute()</code> are read as <code>$record-&gt;live</code>.</p>
 <h2 id="libraries">Libraries<a class="anchor" href="#libraries" aria-label="Link to this section">#</a></h2>
+<h3 id="admincharts">AdminCharts<a class="anchor" href="#admincharts" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\AdminCharts</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::on($page, array $arguments = [])</code></td>
+<td>Those for a page, with what they show</td>
+</tr>
+<tr>
+<td><code>::problems($which, $chart)</code></td>
+<td>What is wrong with one</td>
+</tr>
+</tbody>
+</table>
+<h3 id="adminmenu">AdminMenu<a class="anchor" href="#adminmenu" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\AdminMenu</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::areas($user)</code></td>
+<td>What someone can use, with the page they are on marked</td>
+</tr>
+</tbody>
+</table>
+<h3 id="adminpages">AdminPages<a class="anchor" href="#adminpages" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\AdminPages</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::menu($user)</code></td>
+<td>Those someone can use, for the menu</td>
+</tr>
+<tr>
+<td><code>::find($key)</code></td>
+<td>One that has a view for NINA to show</td>
+</tr>
+<tr>
+<td><code>::allows($page, $user)</code></td>
+<td>Check if someone can use one</td>
+</tr>
+</tbody>
+</table>
 <h3 id="article">Article<a class="anchor" href="#article" aria-label="Link to this section">#</a></h3>
 <p><code>MrJohnMain\Nina\Library\Article</code></p>
 <table>
@@ -130,6 +194,38 @@
 <tr>
 <td><code>-&gt;delete()</code></td>
 <td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="basket">Basket<a class="anchor" href="#basket" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Basket</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::current()</code></td>
+<td>Their basket, if they have one</td>
+</tr>
+<tr>
+<td><code>::count()</code></td>
+<td>How many things are in their basket</td>
+</tr>
+<tr>
+<td><code>::add($product, $options = [], $quantity = 1)</code></td>
+<td>Add something to their basket, which is created if they have none</td>
+</tr>
+<tr>
+<td><code>::setQuantity($item, $quantity)</code></td>
+<td>Change how many of something there are</td>
+</tr>
+<tr>
+<td><code>::claim($user)</code></td>
+<td>Keep what someone chose before they logged in</td>
 </tr>
 </tbody>
 </table>
@@ -246,6 +342,74 @@
 <tr>
 <td><code>::visible($type = null)</code></td>
 <td>Nested visible categories</td>
+</tr>
+</tbody>
+</table>
+<h3 id="checkout">Checkout<a class="anchor" href="#checkout" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Checkout</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::countries()</code></td>
+<td>Where orders can be sent</td>
+</tr>
+<tr>
+<td><code>::deliveryMethods($country = null)</code></td>
+<td>How orders can be sent</td>
+</tr>
+<tr>
+<td><code>-&gt;place(BasketModel $basket, array $details, $delivery_method = null)</code></td>
+<td>Create an order from a basket, holding its stock. The basket stays until it is paid for</td>
+</tr>
+<tr>
+<td><code>-&gt;pay(Order $order)</code></td>
+<td>Start paying for an order that has just been placed</td>
+</tr>
+<tr>
+<td><code>-&gt;sync(Order $order)</code></td>
+<td>Ask Stripe how an order's payments are getting on, in case it has not told us</td>
+</tr>
+<tr>
+<td><code>-&gt;apply(Payment $payment, $session)</code></td>
+<td>Act on what Stripe says about a payment</td>
+</tr>
+<tr>
+<td><code>-&gt;fail(Payment $payment)</code></td>
+<td>A slow payment has failed after the customer finished</td>
+</tr>
+<tr>
+<td><code>-&gt;settle(Order $order, ?Payment $payment = null, $reference = null)</code></td>
+<td>Record that an order has been paid for, and tell everyone</td>
+</tr>
+<tr>
+<td><code>-&gt;charge(Order $order)</code></td>
+<td>Record that an order was paid for some other way, such as in person</td>
+</tr>
+<tr>
+<td><code>-&gt;ship(Order $order)</code></td>
+<td>Record that an order has been sent</td>
+</tr>
+<tr>
+<td><code>-&gt;cancel(Order $order)</code></td>
+<td>Cancel an order, returning what was paid and putting its stock back</td>
+</tr>
+<tr>
+<td><code>-&gt;abandon(Order $order)</code></td>
+<td>Give up on an order that has not been paid for</td>
+</tr>
+<tr>
+<td><code>-&gt;refund(Payment $payment, $amount = null, $tell = true)</code></td>
+<td>Return some or all of a payment</td>
+</tr>
+<tr>
+<td><code>-&gt;recordRefund(Payment $payment, $total)</code></td>
+<td>Record a refund that Stripe says has been made, perhaps from its dashboard</td>
 </tr>
 </tbody>
 </table>
@@ -521,6 +685,22 @@
 </tr>
 </tbody>
 </table>
+<h3 id="ordertotals">OrderTotals<a class="anchor" href="#ordertotals" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\OrderTotals</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::withVat($cost, $rate)</code></td>
+<td>A cost with VAT, if it was entered without</td>
+</tr>
+</tbody>
+</table>
 <h3 id="page">Page<a class="anchor" href="#page" aria-label="Link to this section">#</a></h3>
 <p><code>MrJohnMain\Nina\Library\Page</code></p>
 <table>
@@ -560,8 +740,24 @@
 <td>Load the config file</td>
 </tr>
 <tr>
+<td><code>::definitions($type)</code></td>
+<td>The fields a kind of record has</td>
+</tr>
+<tr>
 <td><code>::forParent($parent)</code></td>
-<td></td>
+<td>The fields a record has, with its values</td>
+</tr>
+<tr>
+<td><code>::rules($type, $parent = null, ?callable $filter = null)</code></td>
+<td>How to check what is sent for a kind of record</td>
+</tr>
+<tr>
+<td><code>::shown($parent, ?callable $filter = null)</code></td>
+<td>A record's fields as people read them, leaving out any that are empty</td>
+</tr>
+<tr>
+<td><code>::problems($type, array $parameters)</code></td>
+<td>What is wrong with the fields for a kind of record</td>
 </tr>
 </tbody>
 </table>
@@ -582,6 +778,42 @@
 <tr>
 <td><code>::usersWithPermission($key)</code></td>
 <td>Find users with permission</td>
+</tr>
+</tbody>
+</table>
+<h3 id="prices">Prices<a class="anchor" href="#prices" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Prices</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::currency()</code></td>
+<td>The currency the visitor has chosen, or the site's main one</td>
+</tr>
+<tr>
+<td><code>::available()</code></td>
+<td>The currencies a visitor can choose from, starting with the main one</td>
+</tr>
+<tr>
+<td><code>::choose($code)</code></td>
+<td>Change the visitor's currency</td>
+</tr>
+<tr>
+<td><code>::convert($cost, $currency = null)</code></td>
+<td>What a cost in the main currency comes to in another</td>
+</tr>
+<tr>
+<td><code>::display($price)</code></td>
+<td>A price as the visitor reads it</td>
+</tr>
+<tr>
+<td><code>::displayMinor($minor)</code></td>
+<td>The same, from their currency's smallest unit</td>
 </tr>
 </tbody>
 </table>
@@ -637,6 +869,46 @@
 </tr>
 </tbody>
 </table>
+<h3 id="salesreport">SalesReport<a class="anchor" href="#salesreport" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\SalesReport</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;figures()</code></td>
+<td>The main figures, each with what it was over the same length of time before</td>
+</tr>
+<tr>
+<td><code>-&gt;timeline()</code></td>
+<td>Sales for each day, week or month, including those with none</td>
+</tr>
+<tr>
+<td><code>-&gt;bestSellers($limit = 10)</code></td>
+<td>The products that sold most</td>
+</tr>
+<tr>
+<td><code>-&gt;mostViewed($limit = 10)</code></td>
+<td>The products people looked at most, leaving out robots</td>
+</tr>
+<tr>
+<td><code>-&gt;currencies()</code></td>
+<td>What each currency brought in</td>
+</tr>
+<tr>
+<td><code>-&gt;stock()</code></td>
+<td>How many there are of everything that can be bought, with the least first</td>
+</tr>
+<tr>
+<td><code>-&gt;toSend()</code></td>
+<td>Paid for, and still to be sent, with the oldest first</td>
+</tr>
+</tbody>
+</table>
 <h3 id="setting">Setting<a class="anchor" href="#setting" aria-label="Link to this section">#</a></h3>
 <p><code>MrJohnMain\Nina\Library\Setting</code></p>
 <table>
@@ -650,6 +922,70 @@
 <tr>
 <td><code>::get($key)</code></td>
 <td>Retrieve a setting</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sitefile">SiteFile<a class="anchor" href="#sitefile" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\SiteFile</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::data()</code></td>
+<td>Everything in it, or null if it is not there or is not valid</td>
+</tr>
+<tr>
+<td><code>::section($name)</code></td>
+<td>One part of it</td>
+</tr>
+<tr>
+<td><code>::run($source, array $arguments = [])</code></td>
+<td>Run something it names</td>
+</tr>
+<tr>
+<td><code>::canRun($source)</code></td>
+<td>Check that something it names is there to run</td>
+</tr>
+<tr>
+<td><code>::problems()</code></td>
+<td>What is wrong with it</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stripepayments">StripePayments<a class="anchor" href="#stripepayments" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\StripePayments</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;available()</code></td>
+<td>Whether Stripe has been set up. Without the webhook secret, anyone could forge a</td>
+</tr>
+<tr>
+<td><code>-&gt;start($payment, $success_url, $cancel_url)</code></td>
+<td>Start paying on a page hosted by Stripe</td>
+</tr>
+<tr>
+<td><code>-&gt;session($payment)</code></td>
+<td>How a payment is getting on</td>
+</tr>
+<tr>
+<td><code>-&gt;stop($payment)</code></td>
+<td>Stop a payment from being made</td>
+</tr>
+<tr>
+<td><code>-&gt;refund($payment, $amount)</code></td>
+<td>Return money</td>
 </tr>
 </tbody>
 </table>
@@ -806,6 +1142,34 @@
 </tbody>
 </table>
 <h2 id="helpers">Helpers<a class="anchor" href="#helpers" aria-label="Link to this section">#</a></h2>
+<h3 id="chart">Chart<a class="anchor" href="#chart" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Helpers\Chart</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::ceiling($largest)</code></td>
+<td>A round number to end an axis at, whose half is also round</td>
+</tr>
+<tr>
+<td><code>::share($value, $ceiling)</code></td>
+<td>How much of an axis a value takes up</td>
+</tr>
+<tr>
+<td><code>::compact($value)</code></td>
+<td>A number short enough for an axis</td>
+</tr>
+<tr>
+<td><code>::change($now, $before)</code></td>
+<td>How a figure has changed, as a percentage, such as up 12%</td>
+</tr>
+</tbody>
+</table>
 <h3 id="date">Date<a class="anchor" href="#date" aria-label="Link to this section">#</a></h3>
 <p><code>MrJohnMain\Nina\Helpers\Date</code></p>
 <table>
@@ -1735,7 +2099,7 @@
 </tr>
 <tr>
 <td><code>-&gt;saveParameters($request)</code></td>
-<td>Save permissions</td>
+<td>Save the fields that a form has sent</td>
 </tr>
 </tbody>
 </table>
@@ -2218,15 +2582,15 @@
 </tr>
 <tr>
 <td><code>Calendar</code></td>
-<td><code>Active</code>, <code>Ownable</code>, <code>Orderable</code>, <code>Contentable</code>, <code>Referenceable</code></td>
+<td><code>Parameterable</code>, <code>Active</code>, <code>Ownable</code>, <code>Orderable</code>, <code>Contentable</code>, <code>Referenceable</code></td>
 </tr>
 <tr>
 <td><code>Category</code></td>
-<td><code>Active</code>, <code>Editable</code>, <code>Orderable</code>, <code>Sequenced</code>, <code>Contentable</code></td>
+<td><code>Parameterable</code>, <code>Active</code>, <code>Editable</code>, <code>Orderable</code>, <code>Sequenced</code>, <code>Contentable</code></td>
 </tr>
 <tr>
 <td><code>Currency</code></td>
-<td><code>Active</code></td>
+<td><code>Active</code>, <code>Editable</code></td>
 </tr>
 <tr>
 <td><code>Faq</code></td>
@@ -2258,7 +2622,7 @@
 </tr>
 <tr>
 <td><code>Gallery</code></td>
-<td><code>Active</code>, <code>Ownable</code>, <code>Mediable</code>, <code>Imageable</code>, <code>Orderable</code>, <code>Contentable</code>, <code>Identifiable</code>, <code>Referenceable</code></td>
+<td><code>Parameterable</code>, <code>Active</code>, <code>Ownable</code>, <code>Mediable</code>, <code>Imageable</code>, <code>Orderable</code>, <code>Contentable</code>, <code>Identifiable</code>, <code>Referenceable</code></td>
 </tr>
 <tr>
 <td><code>Help</code></td>
@@ -2282,7 +2646,7 @@
 </tr>
 <tr>
 <td><code>Link</code></td>
-<td><code>Active</code>, <code>Editable</code>, <code>Sequenced</code></td>
+<td><code>Parameterable</code>, <code>Active</code>, <code>Editable</code>, <code>Sequenced</code></td>
 </tr>
 <tr>
 <td><code>LogAccess</code></td>
@@ -2314,7 +2678,7 @@
 </tr>
 <tr>
 <td><code>Order</code></td>
-<td><code>Ownable</code></td>
+<td><code>Parameterable</code>, <code>Ownable</code></td>
 </tr>
 <tr>
 <td><code>OrderItem</code></td>
@@ -2350,7 +2714,11 @@
 </tr>
 <tr>
 <td><code>ProductAttributeType</code></td>
-<td><code>Active</code>, <code>Orderable</code>, <code>Highlightable</code></td>
+<td><code>Active</code>, <code>Editable</code>, <code>Orderable</code>, <code>Highlightable</code></td>
+</tr>
+<tr>
+<td><code>ProductCombination</code></td>
+<td></td>
 </tr>
 <tr>
 <td><code>ProductOption</code></td>
@@ -2358,7 +2726,7 @@
 </tr>
 <tr>
 <td><code>ProductOptionType</code></td>
-<td><code>Active</code>, <code>Orderable</code>, <code>Highlightable</code></td>
+<td><code>Active</code>, <code>Editable</code>, <code>Orderable</code>, <code>Highlightable</code></td>
 </tr>
 <tr>
 <td><code>ProductOptionTypeValue</code></td>
@@ -2414,7 +2782,7 @@
 </tr>
 <tr>
 <td><code>VatRate</code></td>
-<td><code>Active</code></td>
+<td><code>Active</code>, <code>Editable</code></td>
 </tr>
 <tr>
 <td><code>Video</code></td>
@@ -2422,14 +2790,14 @@
 </tr>
 <tr>
 <td><code>Voucher</code></td>
-<td><code>Active</code></td>
+<td><code>Parameterable</code>, <code>Active</code>, <code>Editable</code></td>
 </tr>
 </tbody>
 </table>
 
     <nav class="pager" aria-label="Previous and next page"><a class="previous" href="reference-config.html"><span>Previous</span>Configuration file</a><a class="next" href="reference-tables.html"><span>Next</span>Database tables</a></nav>
   </main>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#libraries">Libraries</a></li><li class="level-3"><a href="#article">Article</a></li><li class="level-3"><a href="#backgroundtask">BackgroundTask</a></li><li class="level-3"><a href="#billing">Billing</a></li><li class="level-3"><a href="#cache">Cache</a></li><li class="level-3"><a href="#category">Category</a></li><li class="level-3"><a href="#component">Component</a></li><li class="level-3"><a href="#erasure">Erasure</a></li><li class="level-3"><a href="#faq">FAQ</a></li><li class="level-3"><a href="#file">File</a></li><li class="level-3"><a href="#health">Health</a></li><li class="level-3"><a href="#html">Html</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#information">Information</a></li><li class="level-3"><a href="#menu">Menu</a></li><li class="level-3"><a href="#page">Page</a></li><li class="level-3"><a href="#parameter">Parameter</a></li><li class="level-3"><a href="#permission">Permission</a></li><li class="level-3"><a href="#product">Product</a></li><li class="level-3"><a href="#publishdate">PublishDate</a></li><li class="level-3"><a href="#setting">Setting</a></li><li class="level-3"><a href="#table">Table</a></li><li class="level-3"><a href="#tag">Tag</a></li><li class="level-3"><a href="#text">Text</a></li><li class="level-3"><a href="#url">Url</a></li><li class="level-3"><a href="#util">Util</a></li><li class="level-3"><a href="#widget">Widget</a></li><li class="level-3"><a href="#youtube">YouTube</a></li><li class="level-2"><a href="#helpers">Helpers</a></li><li class="level-3"><a href="#date">Date</a></li><li class="level-3"><a href="#log">Log</a></li><li class="level-3"><a href="#product">Product</a></li><li class="level-3"><a href="#registrationtoken">RegistrationToken</a></li><li class="level-3"><a href="#user">User</a></li><li class="level-2"><a href="#model-traits">Model traits</a></li><li class="level-3"><a href="#active">Active</a></li><li class="level-3"><a href="#categorisable">Categorisable</a></li><li class="level-3"><a href="#collateral">Collateral</a></li><li class="level-3"><a href="#contentable">Contentable</a></li><li class="level-3"><a href="#editable">Editable</a></li><li class="level-3"><a href="#featurable">Featurable</a></li><li class="level-3"><a href="#feedable">Feedable</a></li><li class="level-3"><a href="#file">File</a></li><li class="level-3"><a href="#fileable">Fileable</a></li><li class="level-3"><a href="#hasplan">HasPlan</a></li><li class="level-3"><a href="#highlightable">Highlightable</a></li><li class="level-3"><a href="#identifiable">Identifiable</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#imageable">Imageable</a></li><li class="level-3"><a href="#mediable">Mediable</a></li><li class="level-3"><a href="#orderable">Orderable</a></li><li class="level-3"><a href="#ownable">Ownable</a></li><li class="level-3"><a href="#parameterable">Parameterable</a></li><li class="level-3"><a href="#permissionable">Permissionable</a></li><li class="level-3"><a href="#purchasable">Purchasable</a></li><li class="level-3"><a href="#referenceable">Referenceable</a></li><li class="level-3"><a href="#sequenced">Sequenced</a></li><li class="level-3"><a href="#super">Super</a></li><li class="level-3"><a href="#viewable">Viewable</a></li><li class="level-2"><a href="#controller-traits">Controller traits</a></li><li class="level-3"><a href="#category">Category</a></li><li class="level-3"><a href="#file">File</a></li><li class="level-3"><a href="#fileadmin">FileAdmin</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#imageadmin">ImageAdmin</a></li><li class="level-3"><a href="#media">Media</a></li><li class="level-3"><a href="#publishdate">PublishDate</a></li><li class="level-3"><a href="#tag">Tag</a></li><li class="level-2"><a href="#widgets">Widgets</a></li><li class="level-3"><a href="#form">Form</a></li><li class="level-3"><a href="#qr">Qr</a></li><li class="level-2"><a href="#interfaces">Interfaces</a></li><li class="level-3"><a href="#collateral">Collateral</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#widget">Widget</a></li><li class="level-2"><a href="#models">Models</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#libraries">Libraries</a></li><li class="level-3"><a href="#admincharts">AdminCharts</a></li><li class="level-3"><a href="#adminmenu">AdminMenu</a></li><li class="level-3"><a href="#adminpages">AdminPages</a></li><li class="level-3"><a href="#article">Article</a></li><li class="level-3"><a href="#backgroundtask">BackgroundTask</a></li><li class="level-3"><a href="#basket">Basket</a></li><li class="level-3"><a href="#billing">Billing</a></li><li class="level-3"><a href="#cache">Cache</a></li><li class="level-3"><a href="#category">Category</a></li><li class="level-3"><a href="#checkout">Checkout</a></li><li class="level-3"><a href="#component">Component</a></li><li class="level-3"><a href="#erasure">Erasure</a></li><li class="level-3"><a href="#faq">FAQ</a></li><li class="level-3"><a href="#file">File</a></li><li class="level-3"><a href="#health">Health</a></li><li class="level-3"><a href="#html">Html</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#information">Information</a></li><li class="level-3"><a href="#menu">Menu</a></li><li class="level-3"><a href="#ordertotals">OrderTotals</a></li><li class="level-3"><a href="#page">Page</a></li><li class="level-3"><a href="#parameter">Parameter</a></li><li class="level-3"><a href="#permission">Permission</a></li><li class="level-3"><a href="#prices">Prices</a></li><li class="level-3"><a href="#product">Product</a></li><li class="level-3"><a href="#publishdate">PublishDate</a></li><li class="level-3"><a href="#salesreport">SalesReport</a></li><li class="level-3"><a href="#setting">Setting</a></li><li class="level-3"><a href="#sitefile">SiteFile</a></li><li class="level-3"><a href="#stripepayments">StripePayments</a></li><li class="level-3"><a href="#table">Table</a></li><li class="level-3"><a href="#tag">Tag</a></li><li class="level-3"><a href="#text">Text</a></li><li class="level-3"><a href="#url">Url</a></li><li class="level-3"><a href="#util">Util</a></li><li class="level-3"><a href="#widget">Widget</a></li><li class="level-3"><a href="#youtube">YouTube</a></li><li class="level-2"><a href="#helpers">Helpers</a></li><li class="level-3"><a href="#chart">Chart</a></li><li class="level-3"><a href="#date">Date</a></li><li class="level-3"><a href="#log">Log</a></li><li class="level-3"><a href="#product">Product</a></li><li class="level-3"><a href="#registrationtoken">RegistrationToken</a></li><li class="level-3"><a href="#user">User</a></li><li class="level-2"><a href="#model-traits">Model traits</a></li><li class="level-3"><a href="#active">Active</a></li><li class="level-3"><a href="#categorisable">Categorisable</a></li><li class="level-3"><a href="#collateral">Collateral</a></li><li class="level-3"><a href="#contentable">Contentable</a></li><li class="level-3"><a href="#editable">Editable</a></li><li class="level-3"><a href="#featurable">Featurable</a></li><li class="level-3"><a href="#feedable">Feedable</a></li><li class="level-3"><a href="#file">File</a></li><li class="level-3"><a href="#fileable">Fileable</a></li><li class="level-3"><a href="#hasplan">HasPlan</a></li><li class="level-3"><a href="#highlightable">Highlightable</a></li><li class="level-3"><a href="#identifiable">Identifiable</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#imageable">Imageable</a></li><li class="level-3"><a href="#mediable">Mediable</a></li><li class="level-3"><a href="#orderable">Orderable</a></li><li class="level-3"><a href="#ownable">Ownable</a></li><li class="level-3"><a href="#parameterable">Parameterable</a></li><li class="level-3"><a href="#permissionable">Permissionable</a></li><li class="level-3"><a href="#purchasable">Purchasable</a></li><li class="level-3"><a href="#referenceable">Referenceable</a></li><li class="level-3"><a href="#sequenced">Sequenced</a></li><li class="level-3"><a href="#super">Super</a></li><li class="level-3"><a href="#viewable">Viewable</a></li><li class="level-2"><a href="#controller-traits">Controller traits</a></li><li class="level-3"><a href="#category">Category</a></li><li class="level-3"><a href="#file">File</a></li><li class="level-3"><a href="#fileadmin">FileAdmin</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#imageadmin">ImageAdmin</a></li><li class="level-3"><a href="#media">Media</a></li><li class="level-3"><a href="#publishdate">PublishDate</a></li><li class="level-3"><a href="#tag">Tag</a></li><li class="level-2"><a href="#widgets">Widgets</a></li><li class="level-3"><a href="#form">Form</a></li><li class="level-3"><a href="#qr">Qr</a></li><li class="level-2"><a href="#interfaces">Interfaces</a></li><li class="level-3"><a href="#collateral">Collateral</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#widget">Widget</a></li><li class="level-2"><a href="#models">Models</a></li></ul></nav>
 </div>
 <script src="search-index.js"></script>
 <script src="docs.js"></script>

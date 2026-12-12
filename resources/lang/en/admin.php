@@ -26,9 +26,13 @@ return [
     'help.index' => 'Help tickets submitted by users will appear here. You can also use this interface to make replies',
     'image-modifier.index' => 'Bulk modification of images for dimensions and/or file size',
 
+    'commerce.index' => 'Sales are orders that have been paid for and not cancelled, on the day they were paid for. Money is in the main currency, less anything refunded since.',
     'order.index' => 'All orders placed via the system will appear here',
+    'order.show' => 'Cancelling a paid order returns all of the money. Refunding returns some or all of it, and does not put stock back',
+    'voucher.index' => 'Vouchers are codes that take money off an order',
+    'shop.index' => 'Shops group products together',
     'payment.index' => 'Payments will be made against orders, and can be managed here',
-    'currency.index' => 'Currencies allow for products to be listed for other markets, with prices adjusted according to the exchange rate.',
+    'currency.index' => 'Costs are entered in the main currency. Customers can also choose any active currency here that has a code, and pay in it at its exchange rate. Rates do not change by themselves, so keep them up to date.',
     'vat-rate.index' => 'VAT Rates will be assigned to products and used in calculating total cost. It is important that rates are set correctly in line with tax law.',
 
     'product.index' => 'Products are containers for specific elements on the site. These can be items for sale, if using the e-commerce tools, or they can be used more generically as a way of presenting information with associated images, attributes, and options.',

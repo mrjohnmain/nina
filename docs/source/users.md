@@ -77,20 +77,8 @@ Changing an email address then needs confirming again, automatically. Protect ro
 
 ## Parameters
 
-Extra fields on a record, without a migration, defined in `nina.json`. They appear in the admin forms
-automatically for models using `Parameterable`, which include users.
-
-```json
-{
-    "parameters": {
-        "user": {
-            "max_designs": { "name": "Max Number of Designs", "type": "number", "required": false }
-        }
-    }
-}
-```
-
-The types include `number`, `textarea` and `checkbox`. See `nina::common.parameter` for the rest.
+Extra fields on a user, or any of most other records, without a migration. They are defined in
+[nina.json](nina-json.html#fields-on-records).
 
 ```php
 $user->getParameterValue('max_designs');
@@ -99,15 +87,8 @@ $user->setParameter('max_designs', 5);
 
 ## Permissions
 
-Named abilities, separate from levels, ticked for each user in `/admin/user`.
-
-```json
-{
-    "permissions": {
-        "full_access": "Full Access"
-    }
-}
-```
+Named abilities, separate from levels, ticked for each user in `/admin/user`. They are also defined in
+[nina.json](nina-json.html#permissions).
 
 ```php
 $user->hasPermission('full_access');
@@ -145,7 +126,7 @@ reason for keeping it.
 
 ## Addresses
 
-`/user/{user}/address` manages billing and delivery addresses. `$user->address_billing` and
+The profile form and the checkout both save a billing and a delivery address. `$user->address_billing` and
 `$user->address_delivery` return them.
 
 ## Who to notify

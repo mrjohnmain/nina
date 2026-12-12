@@ -40,6 +40,10 @@
 
                 @include('nina::common.nav.calendar')
 
+                @include('nina::common.nav.currency')
+
+                @include('nina::common.nav.basket')
+
                 <!-- Authentication Links -->
                 @guest
 
@@ -73,14 +77,6 @@
 
                     @endif
 
-                    @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
-
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('basket.index') }}" title="{{ __('nina::tooltip.menu.basket') }}">{{ __('Basket') }}</a>
-                        </li>
-
-                    @endif
-
 
                         <li class="nav-item dropdown">
                             <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
@@ -90,6 +86,10 @@
                             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
 
                                 <a class="dropdown-item modal-toggle" data-bs-target="#remote-modal" href="{{ route('user.edit') }}" title="{{ __('nina::tooltip.menu.profile') }}">{{ __('Profile') }}</a>
+
+                                @if(\MrJohnMain\Nina\Library\Component::use('commerce'))
+                                    <a class="dropdown-item" href="{{ route('order.index') }}" title="{{ __('nina::tooltip.menu.order') }}">{{ __('My Orders') }}</a>
+                                @endif
 
                                 <a class="dropdown-item post-link" href="{{ route('logout') }}" title="{{ __('nina::tooltip.menu.logout') }}">
                                     {{ __('Logout') }}

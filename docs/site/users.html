@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html" aria-current="page">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -187,28 +191,14 @@ the new user's level and categories. They last for <code>nina.registration-token
 </code></pre>
 <p>Changing an email address then needs confirming again, automatically. Protect routes with <code>verified</code>.</p>
 <h2 id="parameters">Parameters<a class="anchor" href="#parameters" aria-label="Link to this section">#</a></h2>
-<p>Extra fields on a record, without a migration, defined in <code>nina.json</code>. They appear in the admin forms
-automatically for models using <code>Parameterable</code>, which include users.</p>
-<pre><code class="language-json">{
-    &quot;parameters&quot;: {
-        &quot;user&quot;: {
-            &quot;max_designs&quot;: { &quot;name&quot;: &quot;Max Number of Designs&quot;, &quot;type&quot;: &quot;number&quot;, &quot;required&quot;: false }
-        }
-    }
-}
-</code></pre>
-<p>The types include <code>number</code>, <code>textarea</code> and <code>checkbox</code>. See <code>nina::common.parameter</code> for the rest.</p>
+<p>Extra fields on a user, or any of most other records, without a migration. They are defined in
+<a href="nina-json.html#fields-on-records">nina.json</a>.</p>
 <pre><code class="language-php">$user-&gt;getParameterValue('max_designs');
 $user-&gt;setParameter('max_designs', 5);
 </code></pre>
 <h2 id="permissions">Permissions<a class="anchor" href="#permissions" aria-label="Link to this section">#</a></h2>
-<p>Named abilities, separate from levels, ticked for each user in <code>/admin/user</code>.</p>
-<pre><code class="language-json">{
-    &quot;permissions&quot;: {
-        &quot;full_access&quot;: &quot;Full Access&quot;
-    }
-}
-</code></pre>
+<p>Named abilities, separate from levels, ticked for each user in <code>/admin/user</code>. They are also defined in
+<a href="nina-json.html#permissions">nina.json</a>.</p>
 <pre><code class="language-php">$user-&gt;hasPermission('full_access');
 \MrJohnMain\Nina\Library\Permission::usersWithPermission('full_access');
 </code></pre>
@@ -234,7 +224,7 @@ their password. It:</p>
 <p>NINA's tests fail if a new table of NINA's holding personal data is neither cleared nor listed with a
 reason for keeping it.</p>
 <h2 id="addresses">Addresses<a class="anchor" href="#addresses" aria-label="Link to this section">#</a></h2>
-<p><code>/user/{user}/address</code> manages billing and delivery addresses. <code>$user-&gt;address_billing</code> and
+<p>The profile form and the checkout both save a billing and a delivery address. <code>$user-&gt;address_billing</code> and
 <code>$user-&gt;address_delivery</code> return them.</p>
 <h2 id="who-to-notify">Who to notify<a class="anchor" href="#who-to-notify" aria-label="Link to this section">#</a></h2>
 <p><code>MrJohnMain\Nina\Helpers\User::notifiable()</code> and <code>notifiables()</code> find who should get notifications,

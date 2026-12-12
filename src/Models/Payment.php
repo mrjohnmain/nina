@@ -2,7 +2,7 @@
 
 namespace MrJohnMain\Nina\Models;
 
-use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use MrJohnMain\Nina\Localisation\Currency;
 
 /**
  * @package NINA
@@ -26,7 +26,7 @@ class Payment extends Base
      * Currency relationship
      */
     public function currency() {
-        return $this->belongsTo(Currency::class);
+        return $this->belongsTo(\MrJohnMain\Nina\Models\Currency::class)->withTrashed();
     }
 
     /**
@@ -51,19 +51,62 @@ class Payment extends Base
         return $query->whereNotNull('refunded_at');
     }
 
-    /*
-     * Charge
-     * @return boolean
+    /**
+     * Scope a query to only include those someone could be paying on Stripe's page.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @return \Illuminate\Database\Eloquent\Builder
      */
-    public function charge() {
-        return !$this->charged_at && $this->update(['charged_at' => now()]);
+    public function scopeAwaitingStripe($query)
+    {
+        return $query->where('provider', \MrJohnMain\Nina\Library\StripePayments::PROVIDER)->whereNotNull('provider_session')->whereNull('charged_at');
+    }
+
+    /**
+     * How it is getting on
+     * @return string
+     */
+    public function getStatusAttribute() {
+        return match(true) {
+            (bool) $this->refunded_at => 'Refunded',
+            $this->refunded > 0 => 'Partly refunded',
+            (bool) $this->charged_at => 'Paid',
+            (bool) $this->order?->cancelled_at => 'Not taken',
+            default => 'Awaiting payment',
+        };
     }
 
     /*
-     * Refund
+     * Record that this was paid some other way. Stripe says for itself when it has been paid
      * @return boolean
      */
-    public function refund() {
-        return $this->charged_at && !$this->refunded_at && $this->update(['refunded_at' => now()]);
+    public function charge() {
+        return !$this->provider && !$this->charged_at && $this->update(['charged_at' => now()]);
+    }
+
+    /**
+     * A cost in the smallest unit of this payment's currency
+     * @param float|string $cost Cost
+     * @return integer
+     */
+    public function minor($cost) {
+        return Currency::toMinor($cost, $this->currency);
+    }
+
+    /**
+     * Record how much has been returned in total. This never goes down, as Stripe's webhooks can arrive out of order
+     * @param integer $minor Amount in the payment's currency's smallest unit
+     * @return integer How much of it is new
+     */
+    public function recordRefund($minor) {
+        $before = $this->minor($this->refunded);
+        $refunded = max($minor, $before);
+
+        $this->update([
+            'refunded' => Currency::fromMinor($refunded, $this->currency),
+            'refunded_at' => $this->refunded_at ?: ($refunded >= $this->minor($this->cost) ? now() : null),
+        ]);
+
+        return $refunded - $before;
     }
 }

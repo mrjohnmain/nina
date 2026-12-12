@@ -75,7 +75,7 @@ trait Parameterable
     }
 
     /*
-     * Save permissions
+     * Save the fields that a form has sent
      * @param \Request $request Request
      */
     public function saveParameters($request) {

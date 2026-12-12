@@ -89,6 +89,15 @@ class SiteCommandsTest extends FeatureTestCase
         $this->artisan('nina:view', ['name' => 'not.a.view'])->assertExitCode(1);
     }
 
+    public function test_it_will_not_copy_the_admin_area(): void
+    {
+        foreach (['admin.post.index', 'layouts.admin'] as $view) {
+            $this->artisan('nina:view', ['name' => $view])->expectsOutputToContain('nina.json')->assertExitCode(1);
+        }
+
+        $this->artisan('nina:view', ['--list' => 'admin'])->doesntExpectOutputToContain('admin.');
+    }
+
     public function test_it_lists_views(): void
     {
         $this->artisan('nina:view', ['--list' => 'layouts'])->expectsOutput('layouts.app')->assertExitCode(0);

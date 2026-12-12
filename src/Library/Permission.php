@@ -10,25 +10,13 @@ use \MrJohnMain\Nina\Models\User;
  */
 class Permission
 {
-    protected static $config = null;
-
     /*
      * Load the config file
      * @return \stdClass
      */
     public static function load()
     {
-        if (!self::$config) {
-
-            $config_file = base_path() . DIRECTORY_SEPARATOR . 'nina.json';
-
-            if(!is_file($config_file))
-                return null;
-
-            self::$config = json_decode(file_get_contents($config_file));
-        }
-
-        return self::$config;
+        return SiteFile::data();
     }
 
     /*

@@ -8,22 +8,6 @@ use Illuminate\Support\Facades\Validator;
 class OptionController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
     /**
-     * Show the product option listing.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index(Request $request, $id)
-    {
-        if($product = \MrJohnMain\Nina\Models\Product::find($id)) {
-            return view('nina::admin.product.option.index')
-                        ->with('title', 'Product Options')
-                        ->with('product', $product);
-        }
-
-        abort(404);
-    }
-
-    /**
      * Create new product option
      *
      * @return \Illuminate\Contracts\Support\Renderable
@@ -50,7 +34,7 @@ class OptionController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function edit(Request $request, $product_id, $product_option_id)
     {
-        if($product = \MrJohnMain\Nina\Models\Product::find($id)) {
+        if($product = \MrJohnMain\Nina\Models\Product::find($product_id)) {
 
             if($product_option = $product->options()->where('product_options.id', $product_option_id)->first()) {
 

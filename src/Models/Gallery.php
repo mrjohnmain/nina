@@ -16,6 +16,7 @@ use MrJohnMain\Nina\Observers\GalleryObserver;
 #[ObservedBy([GalleryObserver::class])]
 class Gallery extends Base
 {
+    use \MrJohnMain\Nina\Traits\Parameterable;
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \MrJohnMain\Nina\Traits\Mediable;

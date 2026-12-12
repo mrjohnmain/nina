@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -660,93 +664,51 @@
 <td></td>
 </tr>
 <tr>
-<td>GET</td>
-<td><code>/basket/create</code></td>
-<td><code>basket.create</code></td>
-<td></td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/basket</code></td>
-<td><code>basket.store</code></td>
-<td></td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/basket/{basket}</code></td>
-<td><code>basket.show</code></td>
-<td></td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/basket/{basket}/edit</code></td>
-<td><code>basket.edit</code></td>
-<td></td>
-</tr>
-<tr>
-<td>PUT, PATCH</td>
-<td><code>/basket/{basket}</code></td>
-<td><code>basket.update</code></td>
-<td></td>
-</tr>
-<tr>
 <td>DELETE</td>
-<td><code>/basket/{basket}</code></td>
+<td><code>/basket</code></td>
 <td><code>basket.destroy</code></td>
 <td></td>
 </tr>
 <tr>
-<td>GET</td>
-<td><code>/basket/{basket}/item</code></td>
-<td><code>basket.item.index</code></td>
-<td></td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/basket/{basket}/item/create</code></td>
-<td><code>basket.item.create</code></td>
-<td></td>
-</tr>
-<tr>
 <td>POST</td>
-<td><code>/basket/{basket}/item</code></td>
+<td><code>/basket/item</code></td>
 <td><code>basket.item.store</code></td>
 <td></td>
 </tr>
 <tr>
-<td>GET</td>
-<td><code>/basket/{basket}/item/{item}</code></td>
-<td><code>basket.item.show</code></td>
-<td></td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/basket/{basket}/item/{item}/edit</code></td>
-<td><code>basket.item.edit</code></td>
-<td></td>
-</tr>
-<tr>
-<td>PUT, PATCH</td>
-<td><code>/basket/{basket}/item/{item}</code></td>
+<td>PUT</td>
+<td><code>/basket/item/{id}</code></td>
 <td><code>basket.item.update</code></td>
 <td></td>
 </tr>
 <tr>
 <td>DELETE</td>
-<td><code>/basket/{basket}/item/{item}</code></td>
+<td><code>/basket/item/{id}</code></td>
 <td><code>basket.item.destroy</code></td>
+<td></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/basket/voucher</code></td>
+<td><code>basket.voucher.store</code></td>
+<td></td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/basket/voucher</code></td>
+<td><code>basket.voucher.destroy</code></td>
+<td></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/currency</code></td>
+<td><code>currency.store</code></td>
 <td></td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/checkout</code></td>
 <td><code>checkout.index</code></td>
-<td></td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/checkout/create</code></td>
-<td><code>checkout.create</code></td>
 <td></td>
 </tr>
 <tr>
@@ -757,26 +719,26 @@
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/checkout/{checkout}</code></td>
-<td><code>checkout.show</code></td>
-<td></td>
+<td><code>/checkout/{reference}/complete</code></td>
+<td><code>checkout.complete</code></td>
+<td>ValidateSignature</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/checkout/{checkout}/edit</code></td>
-<td><code>checkout.edit</code></td>
-<td></td>
+<td><code>/checkout/{reference}/cancel</code></td>
+<td><code>checkout.cancel</code></td>
+<td>ValidateSignature</td>
 </tr>
 <tr>
-<td>PUT, PATCH</td>
-<td><code>/checkout/{checkout}</code></td>
-<td><code>checkout.update</code></td>
-<td></td>
+<td>GET</td>
+<td><code>/order</code></td>
+<td><code>order.index</code></td>
+<td>auth</td>
 </tr>
 <tr>
-<td>DELETE</td>
-<td><code>/checkout/{checkout}</code></td>
-<td><code>checkout.destroy</code></td>
+<td>GET</td>
+<td><code>/order/{reference}</code></td>
+<td><code>order.show</code></td>
 <td></td>
 </tr>
 </tbody>
@@ -792,6 +754,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>GET</td>
+<td><code>/admin/commerce</code></td>
+<td><code>admin.commerce.index</code></td>
+<td>auth, admin</td>
+</tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/vat-rate/list</code></td>
@@ -919,6 +887,12 @@
 <td>auth, admin</td>
 </tr>
 <tr>
+<td>PUT</td>
+<td><code>/admin/order/{id}/parameters</code></td>
+<td><code>admin.order.parameters</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
 <td>GET</td>
 <td><code>/admin/order/list</code></td>
 <td><code>admin.order.list</code></td>
@@ -946,24 +920,6 @@
 <td>GET</td>
 <td><code>/admin/order/{order}</code></td>
 <td><code>admin.order.show</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/order/{order}/edit</code></td>
-<td><code>admin.order.edit</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>PUT, PATCH</td>
-<td><code>/admin/order/{order}</code></td>
-<td><code>admin.order.update</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/admin/order/{order}</code></td>
-<td><code>admin.order.destroy</code></td>
 <td>auth, admin</td>
 </tr>
 <tr>
@@ -1010,38 +966,104 @@
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/admin/payment/create</code></td>
-<td><code>admin.payment.create</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/admin/payment</code></td>
-<td><code>admin.payment.store</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/admin/payment/{payment}</code></td>
 <td><code>admin.payment.show</code></td>
 <td>auth, admin</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/admin/payment/{payment}/edit</code></td>
-<td><code>admin.payment.edit</code></td>
+<td><code>/admin/voucher/list</code></td>
+<td><code>admin.voucher.list</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/voucher/data</code></td>
+<td><code>admin.voucher.data</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/voucher</code></td>
+<td><code>admin.voucher.index</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/voucher/create</code></td>
+<td><code>admin.voucher.create</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/voucher</code></td>
+<td><code>admin.voucher.store</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/voucher/{voucher}/edit</code></td>
+<td><code>admin.voucher.edit</code></td>
 <td>auth, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
-<td><code>/admin/payment/{payment}</code></td>
-<td><code>admin.payment.update</code></td>
+<td><code>/admin/voucher/{voucher}</code></td>
+<td><code>admin.voucher.update</code></td>
 <td>auth, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
-<td><code>/admin/payment/{payment}</code></td>
-<td><code>admin.payment.destroy</code></td>
+<td><code>/admin/voucher/{voucher}</code></td>
+<td><code>admin.voucher.destroy</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/shop/list</code></td>
+<td><code>admin.shop.list</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/shop/data</code></td>
+<td><code>admin.shop.data</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/shop</code></td>
+<td><code>admin.shop.index</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/shop/create</code></td>
+<td><code>admin.shop.create</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/shop</code></td>
+<td><code>admin.shop.store</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/shop/{shop}/edit</code></td>
+<td><code>admin.shop.edit</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>PUT, PATCH</td>
+<td><code>/admin/shop/{shop}</code></td>
+<td><code>admin.shop.update</code></td>
+<td>auth, admin</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/admin/shop/{shop}</code></td>
+<td><code>admin.shop.destroy</code></td>
 <td>auth, admin</td>
 </tr>
 </tbody>
@@ -1723,48 +1745,6 @@
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/user/{user}/address</code></td>
-<td><code>user.address.index</code></td>
-<td>auth</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/user/{user}/address/create</code></td>
-<td><code>user.address.create</code></td>
-<td>auth</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/user/{user}/address</code></td>
-<td><code>user.address.store</code></td>
-<td>auth</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/user/{user}/address/{address}</code></td>
-<td><code>user.address.show</code></td>
-<td>auth</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/user/{user}/address/{address}/edit</code></td>
-<td><code>user.address.edit</code></td>
-<td>auth</td>
-</tr>
-<tr>
-<td>PUT, PATCH</td>
-<td><code>/user/{user}/address/{address}</code></td>
-<td><code>user.address.update</code></td>
-<td>auth</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/user/{user}/address/{address}</code></td>
-<td><code>user.address.destroy</code></td>
-<td>auth</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/login</code></td>
 <td><code>login</code></td>
 <td>guest</td>
@@ -1864,6 +1844,12 @@
 <td>GET</td>
 <td><code>/admin</code></td>
 <td><code>admin.index</code></td>
+<td>auth, author</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/site/{key}</code></td>
+<td><code>admin.site.show</code></td>
 <td>auth, author</td>
 </tr>
 <tr>
@@ -3445,12 +3431,6 @@
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/admin/product/{product}/attribute</code></td>
-<td><code>admin.product.attribute.index</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/admin/product/{product}/attribute/create</code></td>
 <td><code>admin.product.attribute.create</code></td>
 <td>auth, admin</td>
@@ -3459,12 +3439,6 @@
 <td>GET</td>
 <td><code>/admin/product/{product}/attribute/{attribute}/edit</code></td>
 <td><code>admin.product.attribute.edit</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product/{product}/option</code></td>
-<td><code>admin.product.option.index</code></td>
 <td>auth, admin</td>
 </tr>
 <tr>

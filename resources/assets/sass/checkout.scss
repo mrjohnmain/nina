@@ -1,2 +1,11 @@
 @use 'variables' as *;
 
+.basket-quantity input {
+    max-width: 5rem;
+}
+
+.order-totals {
+    dt, dd {
+        margin-bottom: 0.25rem;
+    }
+}

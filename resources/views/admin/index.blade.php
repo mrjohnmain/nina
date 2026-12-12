@@ -2,8 +2,6 @@
 
 @section('content')
 
-    {? $index = 0 ?}
-
         <div class="tab-classic" role="tabpanel">
 
             <ul class="nav nav-tabs" role="tablist">
@@ -29,37 +27,22 @@
 
                 <div class="tab-pane fade show active " id="overview" role="tabpanel" aria-labelledby="overview-tab">
 
-                    <div class="row admin-menu">
+                    <div class="admin-tiles">
 
                         @foreach(Menu::dashboard() as $menu)
 
-                            <div class="menu-item col-xl-3 col-lg-4 col-md-6">
-                                <div class="card">
-                                    <div class="card-header bg-{{ $colors[$index++ % count($colors)] }}">
-                                        <div class="row">
-                                            <div class="col-sm-3">
-                                                <a href="{{ $menu['url'] }}">
-                                                    <i class="fa {{ $menu['icon'] }} fa-5x"></i>
-                                                </a>
-                                            </div>
-                                            <div class="col-sm-9 text-end">
-                                                <a href="{{ $menu['url'] }}">
-                                                    <div class="huge">{{ $menu['count'] }}</div>
-                                                    <div>{{ $menu['name'] }}</div>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <a href="{{ $menu['url'] }}">
-                                        <div class="card-footer">
-                                            <span class="float-end"><i class="fa fa-arrow-circle-right"></i></span>
-                                            View Details
-                                        </div>
-                                    </a>
-                                </div>
-                            </div>
+                            <a href="{{ $menu['url'] }}" class="admin-tile">
+                                <strong>{{ number_format($menu['count']) }}</strong>
+                                <span><i class="fa {{ $menu['icon'] }}" aria-hidden="true"></i>{{ $menu['name'] }}</span>
+                            </a>
 
                         @endforeach
+
+                    </div>
+
+                    <div class="row">
+
+                        @include('nina::admin.site.charts')
 
                     </div>
 

@@ -4,7 +4,6 @@
 
     <div class="card modifier-container">
 
-        <div class="card-header">{{ $title }}</div>
 
         <div class="card-body">
 

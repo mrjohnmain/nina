@@ -2,76 +2,64 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Basket;
 
+use MrJohnMain\Nina\Http\Requests\BasketItem as BasketItemRequest;
 use Illuminate\Http\Request;
+use MrJohnMain\Nina\Library\Basket;
+use MrJohnMain\Nina\Models\Product;
 
 class ItemController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
+    use \MrJohnMain\Nina\Traits\Controller\Purchases;
+
     /**
-     * Create a record
+     * Add a product to the basket
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\JsonResponse
      */
-    public function index(Request $request, $basket_id)
+    public function store(BasketItemRequest $request)
     {
-        if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
+        $product = Product::visible()->findOrFail($request->product_id);
+        $options = $product->activeOptions()->with('optionType', 'value')->findOrFail(array_values(array_unique($request->input('options', []))));
 
-            if(!$basket->authorised)
-                abort(403);
+        return $this->attemptPurchase($request, function() use ($request, $product, $options) {
+            Basket::add($product, $options, (int) $request->input('quantity', 1));
 
-            return view('nina::basket.basket-item.index')
-                            ->with('title', 'Baket Items')
-                            ->with('basket', $basket)
-                            ->with('basket_items', $basket->items);
-        }
-
-        abort(404);
+            return $this->basketResponse($request, $product->name . ' has been added to your basket');
+        });
     }
 
     /**
-     * Store a record
+     * Change how many there are, where none removes it
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\JsonResponse
      */
-    public function store(Request $request, $basket_id)
+    public function update(Request $request, $id)
     {
-        if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
+        $request->validate(['quantity' => 'required|integer|min:0']);
+        $item = $this->item($id);
 
-            if(!$basket->authorised)
-                abort(403);
+        return $this->attemptPurchase($request, function() use ($request, $item) {
+            $request->quantity > 0 ? Basket::setQuantity($item, (int) $request->quantity) : $item->delete();
 
-            $input = [
-                'content' => $request->content,
-            ];
-
-            if($basket_item = $basket->items()->create($input)) {
-                return redirect()->route('basket.show', $basket->id)->with('message', 'Ticket basket_item created');
-            }
-        }
-
-        abort(404);
+            return $this->basketResponse($request, 'Your basket has been updated');
+        });
     }
 
     /**
-     * Delete the record
+     * Remove something from the basket
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\JsonResponse
      */
-    public function destroy(Request $request, $basket_id, $basket_item_id)
+    public function destroy(Request $request, $id)
     {
-        if($basket = \MrJohnMain\Nina\Models\Basket::find($basket_id)) {
+        $this->item($id)->delete();
 
-            if($item = $basket->items->where('id', $basket_item_id)->first()) {
+        return $this->basketResponse($request, 'Your basket has been updated');
+    }
 
-                if(!$basket_item->authorised)
-                    abort(403);
-
-                $basket_item->delete();
-
-                return $this->sendSuccess('The basket_item has been deleted');
-            }
-
-        }
-
-        abort(404);
+    /** Only ever from the visitor's own basket */
+    private function item($id)
+    {
+        return Basket::current()?->items()->find($id) ?? abort(404);
     }
 }

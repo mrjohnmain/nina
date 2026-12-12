@@ -37,6 +37,7 @@ class ProductObserver
     {
         $product->saveAttributes(request());
         $product->saveOptions(request());
+        $product->saveCombinations(request());
         $product->saveRelated(request());
     }
 }

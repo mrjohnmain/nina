@@ -11,6 +11,9 @@ use MrJohnMain\Nina\Helpers\User;
 use MrJohnMain\Nina\Library\Billing;
 use MrJohnMain\Nina\Library\Component;
 use MrJohnMain\Nina\Library\Migrations;
+use MrJohnMain\Nina\Library\SiteFile;
+use MrJohnMain\Nina\Library\StripePayments;
+use MrJohnMain\Nina\Localisation\Currency;
 
 /**
  * Checks what most often goes wrong with a site, and says how to put each thing right.
@@ -103,6 +106,7 @@ class Doctor extends Command
         }
 
         $this->checkOwnership();
+        $this->checkSiteFile();
 
         File::exists(public_path('build/manifest.json'))
             ? $this->pass('Assets have been built')
@@ -111,6 +115,23 @@ class Doctor extends Command
         trim(File::get(base_path('bootstrap/app.php'))) === trim(File::get(__DIR__.'/../../../stubs/site/bootstrap/app.php'))
             ? $this->pass('bootstrap/app.php is NINA\'s one line')
             : $this->warning('bootstrap/app.php holds its own code.', 'See "A site with a customised bootstrap/app.php" in the upgrade guide.');
+    }
+
+    private function checkSiteFile(): void
+    {
+        $problems = SiteFile::problems();
+
+        foreach ($problems as $problem) {
+            $this->problem($problem, 'See "nina.json" in the documentation.');
+        }
+
+        if (! $problems) {
+            $this->pass('nina.json has nothing wrong with it');
+        }
+
+        if (is_dir(resource_path('views/vendor/nina/admin')) || is_file(resource_path('views/vendor/nina/layouts/admin.blade.php'))) {
+            $this->warning('The site has copies of admin views, which are ignored.', 'Delete them from resources/views/vendor/nina, and use nina.json to add to the admin area.');
+        }
     }
 
     /** Blade cannot refresh a compiled view another account owns, which fails the page. */
@@ -199,6 +220,20 @@ class Doctor extends Command
     {
         if (Component::use('billing') && ! app(Billing::class)->available()) {
             $this->warning('The billing component is on, but Stripe is not set up, so paid plans are not offered.', 'Set STRIPE_KEY, STRIPE_SECRET and STRIPE_WEBHOOK_SECRET, and stripe_price on the paid plan.');
+        }
+
+        if (Component::use('commerce')) {
+            if (! app(StripePayments::class)->available()) {
+                $this->warning('The commerce component is on, but Stripe is not set up, so nobody can pay.', 'Set STRIPE_KEY, STRIPE_SECRET and STRIPE_WEBHOOK_SECRET.');
+            }
+
+            if (in_array(Currency::code(), Currency::UNSUPPORTED)) {
+                $this->problem('Payments cannot be taken in '.Currency::code().'.', 'Change COMMERCE_CURRENCY.');
+            }
+
+            if (! Component::use('product')) {
+                $this->problem('The commerce component is on without products, so there is nothing to sell.', 'Run php artisan nina:component product --enable.');
+            }
         }
 
         if (config('nina.tasks.connection') === 'background' && ! Schema::hasTable('jobs')) {

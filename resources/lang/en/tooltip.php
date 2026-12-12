@@ -21,6 +21,8 @@ return [
         'post' => 'Blog Posts',
         'page' => 'Custom Site Pages',
         'help' => 'Ask for Help',
+        'basket' => 'View your basket',
+        'order' => 'View your orders',
         'admin' => 'Administration Area',
         'qr' => 'Generate QR Code',
         'profile' => 'View / edit your profile',

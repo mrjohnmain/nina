@@ -75,6 +75,8 @@
 
                     </div>
 
+                    @include('nina::common.parameter', ['record' => $gallery])
+
                 </div>
 
                 <div class="tab-pane fade" id="gallery-images" role="tabpanel" aria-labelledby="gallery-image-tab">

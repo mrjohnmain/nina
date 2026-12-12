@@ -1,6 +1,6 @@
 @extends('nina::layouts.admin')
 
-@section('sidebar-actions')
+@section('aside')
 
     <div class="form-group">
 

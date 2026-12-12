@@ -1,4 +1,5 @@
-@if($product->activeOptions()->count())
+{{-- Only lists them, for a product that is not being sold here --}}
+@if(!\MrJohnMain\Nina\Library\Component::use('commerce') && $product->activeOptions()->count())
 
     <div class="product-option-container">
 
@@ -8,7 +9,7 @@
 
                 <li>
 
-                    <label class="name">{{ $option->optionType->name }}</label> {{ $attribute->value->name }}
+                    <label class="name">{{ $option->optionType?->name }}</label> {{ $option->value?->name }}
 
                 </li>
 

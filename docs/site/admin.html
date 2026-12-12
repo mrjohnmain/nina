@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html" aria-current="page">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -63,8 +67,45 @@
   </nav>
   <main id="content" class="content">
 <h1>The admin area</h1>
-<p>At <code>/admin</code>, for users at level 1 and above. It has a dashboard, a menu and search. What is listed
-depends on the components that are on, and on the user's level.</p>
+<p>At <code>/admin</code>, for users at level 1 and above.</p>
+<h2 id="finding-your-way-around">Finding your way around<a class="anchor" href="#finding-your-way-around" aria-label="Link to this section">#</a></h2>
+<p>Areas are along the top, or along the bottom on a telephone, and each area's pages are in the bar below:</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home</td>
+<td>The dashboard, with a count of everything, and the site's own <a href="nina-json.html#charts">charts</a></td>
+</tr>
+<tr>
+<td>Shop</td>
+<td>Sales, orders, payments, products and their types, vouchers, shops, currencies and VAT</td>
+</tr>
+<tr>
+<td>Content</td>
+<td>Pages, posts, articles, FAQs, galleries, media, links, categories, site text, calendars and forms</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Users, invitations, help and form responses</td>
+</tr>
+<tr>
+<td>Site</td>
+<td>Short links, the image modifier, information, settings, the access log and updates</td>
+</tr>
+</tbody>
+</table>
+<p>People only see what their level and the site's components give them, and a site can add
+<a href="nina-json.html#pages">pages of its own</a>. A red number is what is waiting, such as orders to send.</p>
+<p>The moon or sun at the top changes between the dark and light themes. Until someone chooses, it follows their computer, and
+their choice is kept in that browser.</p>
+<p>Longer forms open below the navigation with every part on one page, and links to each. Leaving one with changes that have
+not been saved asks first.</p>
 <h2 id="standard-screens">Standard screens<a class="anchor" href="#standard-screens" aria-label="Link to this section">#</a></h2>
 <p>Most resources have the same parts:</p>
 <table>
@@ -99,41 +140,11 @@ depends on the components that are on, and on the user's level.</p>
 </table>
 <p>They are built on <code>MrJohnMain\Nina\Http\Controllers\Admin\Controller</code>, which provides <code>index</code>, <code>list</code>,
 <code>data</code> and <code>show</code>, and whose views are <code>nina::admin.{route name}.*</code>.</p>
-<h2 id="adding-your-own-screen">Adding your own screen<a class="anchor" href="#adding-your-own-screen" aria-label="Link to this section">#</a></h2>
-<p>A route, in the site's <code>routes/web.php</code>:</p>
-<pre><code class="language-php">Route::group(['middleware' =&gt; ['auth', 'admin'], 'prefix' =&gt; 'admin', 'as' =&gt; 'admin.'], function() {
-    Route::resource('report', Admin\ReportController::class)-&gt;only(['index']);
-});
-</code></pre>
-<p>A controller:</p>
-<pre><code class="language-php">namespace App\Http\Controllers\Admin;
-
-class ReportController extends \App\Http\Controllers\Controller
-{
-    public function index()
-    {
-        return view('admin.report.index')
-            -&gt;with('title', 'Reports')
-            -&gt;with('reports', \App\Report::latest()-&gt;paginate(20));
-    }
-}
-</code></pre>
-<p>And a view:</p>
-<pre><code class="language-blade">@extends('nina::layouts.admin')
-
-@section('content')
-    &lt;h1&gt;{{ $title }}&lt;/h1&gt;
-    {{ $reports-&gt;links() }}
-@endsection
-</code></pre>
-<p>Adding it to the menu means overriding the menu partial:</p>
-<pre><code class="language-bash">php artisan nina:view admin.common.menu
-</code></pre>
-<p>Copies do not gain later changes to NINA's version, so keep an eye on it when upgrading.</p>
-<h2 id="changing-a-screen">Changing a screen<a class="anchor" href="#changing-a-screen" aria-label="Link to this section">#</a></h2>
-<pre><code class="language-bash">php artisan nina:view --list=admin.post
-php artisan nina:view admin.post.index
-</code></pre>
+<h2 id="adding-to-it">Adding to it<a class="anchor" href="#adding-to-it" aria-label="Link to this section">#</a></h2>
+<p>A site can add <a href="nina-json.html#fields-on-records">fields</a>, <a href="nina-json.html#pages">pages</a> and
+<a href="nina-json.html#charts">charts</a>, all through its <code>nina.json</code>.</p>
+<p>It cannot change NINA's own admin pages, which are the same on every site, so that everyone who looks after one knows
+their way around the rest, and upgrading cannot break a copy. <code>nina:view</code> refuses to copy them.</p>
 <h2 id="who-can-see-what">Who can see what<a class="anchor" href="#who-can-see-what" aria-label="Link to this section">#</a></h2>
 <table>
 <thead>
@@ -166,9 +177,9 @@ php artisan nina:view admin.post.index
 <p><code>/admin/version/release</code>, for mega users, shows what is installed and installs new releases. See
 <a href="operations.html">Operations</a>.</p>
 
-    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="background-tasks.html"><span>Previous</span>Background tasks</a><a class="next" href="security.html"><span>Next</span>Security</a></nav>
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="background-tasks.html"><span>Previous</span>Background tasks</a><a class="next" href="nina-json.html"><span>Next</span>nina.json</a></nav>
   </main>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#standard-screens">Standard screens</a></li><li class="level-2"><a href="#adding-your-own-screen">Adding your own screen</a></li><li class="level-2"><a href="#changing-a-screen">Changing a screen</a></li><li class="level-2"><a href="#who-can-see-what">Who can see what</a></li><li class="level-2"><a href="#releases">Releases</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#finding-your-way-around">Finding your way around</a></li><li class="level-2"><a href="#standard-screens">Standard screens</a></li><li class="level-2"><a href="#adding-to-it">Adding to it</a></li><li class="level-2"><a href="#who-can-see-what">Who can see what</a></li><li class="level-2"><a href="#releases">Releases</a></li></ul></nav>
 </div>
 <script src="search-index.js"></script>
 <script src="docs.js"></script>

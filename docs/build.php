@@ -10,10 +10,14 @@ use MrJohnMain\Nina\Tests\FeatureTestCase;
 
 require __DIR__.'/../vendor/autoload.php';
 
+// Tests on MySQL build these pages too, and the tables page must not touch their database
+putenv('NINA_TEST_MYSQL_DATABASE');
+unset($_ENV['NINA_TEST_MYSQL_DATABASE'], $_SERVER['NINA_TEST_MYSQL_DATABASE']);
+
 const NAVIGATION = [
     'Start here' => ['index', 'getting-started', 'cli'],
     'Building a site' => ['templates', 'routing', 'configuration', 'frontend', 'extending'],
-    'Features' => ['components', 'content', 'users', 'forms-widgets', 'commerce', 'background-tasks', 'admin'],
+    'Features' => ['components', 'content', 'users', 'forms-widgets', 'shop', 'shop-recipes', 'commerce', 'billing', 'background-tasks', 'admin', 'nina-json'],
     'Running a site' => ['security', 'operations', 'upgrading', 'troubleshooting'],
     'Reference' => ['reference-routes', 'reference-config', 'reference-php', 'reference-tables', 'reference-views'],
 ];
@@ -92,17 +96,24 @@ function phpReferencePage(string $root): string
 
 function tablesPage(string $root): string
 {
-    $markdown = "# Database tables\n\nGenerated from NINA's baseline migrations. Each file below only runs on a site with that component on, except `core`, which always does.\n";
+    $markdown = "# Database tables\n\nGenerated from NINA's migrations. Each group below is only there on a site with that component on, except `core`, which always is.\n";
+    $app = (new class('docs') extends FeatureTestCase {})->createApplication();
+    $app->make(\Illuminate\Contracts\Console\Kernel::class)->call('migrate', ['--force' => true]);
+    $schema = $app['db']->connection()->getSchemaBuilder();
 
     foreach (glob($root.'/database/migrations/baseline/*.php') as $file) {
         preg_match('/_nina_(\w+)_tables\.php$/', $file, $component);
-        preg_match_all('/Schema::create\(\'(\w+)\'.*?\n        \}\);/s', file_get_contents($file), $tables, PREG_SET_ORDER);
+        $sources = file_get_contents($file).implode('', array_map('file_get_contents', glob($root.'/database/migrations/updates/'.$component[1].'/*.php')));
         $markdown .= "\n## {$component[1]}\n\n| Table | Columns |\n| --- | --- |\n";
 
-        foreach ($tables as [$body, $table]) {
-            preg_match_all('/\$table->(\w+)\(\s*\'(\w+)\'/', $body, $columns, PREG_SET_ORDER);
-            $names = array_map(fn ($column) => $column[2], array_filter($columns, fn ($column) => ! in_array($column[1], ['index', 'unique', 'foreign', 'primary'])));
-            $markdown .= "| `$table` | ".implode(', ', array_unique($names))." |\n";
+        // Every table's name is written out in the migrations of the component that creates it
+        preg_match_all("/'(\w+)'/", $sources, $names);
+
+        foreach (array_unique($names[1]) as $table) {
+            if ($schema->hasTable($table) && ! isset($seen[$table])) {
+                $seen[$table] = true;
+                $markdown .= "| `$table` | ".implode(', ', $schema->getColumnListing($table))." |\n";
+            }
         }
     }
 

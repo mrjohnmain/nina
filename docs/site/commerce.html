@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plans and billing | NINA Documentation</title>
+<title>Selling products | NINA Documentation</title>
 <link rel="stylesheet" href="docs.css">
 <script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html" aria-current="page">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html" aria-current="page">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -62,95 +66,241 @@
 
   </nav>
   <main id="content" class="content">
-<h1>Plans and billing</h1>
-<p>NINA has two separate ways of charging. Most sites want the first.</p>
+<h1>Selling products</h1>
+<p>Everything about the <code>commerce</code> component. To set one up from nothing, start with
+<a href="shop.html">Building a shop</a>, and for complete examples see <a href="shop-recipes.html">Shop recipes</a>. For subscriptions, see <a href="billing.html">Plans and billing</a>.</p>
+<h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-php">// config/nina.php
+'commerce' =&gt; [
+    'currency' =&gt; 'GBP',
+    'prices-include-vat' =&gt; true,
+    'countries' =&gt; ['GB' =&gt; 'United Kingdom', 'IE' =&gt; 'Ireland'],
+    'delivery' =&gt; [
+        'post' =&gt; ['name' =&gt; 'Royal Mail', 'cost' =&gt; 3.95, 'free-from' =&gt; 50],
+        'collect' =&gt; ['name' =&gt; 'Collect in person', 'cost' =&gt; 0],
+    ],
+    'delivery-vat' =&gt; 20,
+],
+</code></pre>
 <table>
 <thead>
 <tr>
-<th></th>
-<th><code>billing</code></th>
-<th><code>commerce</code></th>
+<th>Key</th>
+<th>What it does</th>
+<th>Default</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>For</td>
-<td>Subscriptions</td>
-<td>Selling items directly</td>
+<td><code>currency</code></td>
+<td>ISO code of the main currency, which every cost is entered in</td>
+<td><code>COMMERCE_CURRENCY</code>, then <code>GBP</code></td>
 </tr>
 <tr>
-<td>Payment</td>
-<td>Stripe, through Laravel Cashier</td>
-<td><strong>Not connected</strong>: charging only records a date, and moves no money</td>
+<td><code>prices-include-vat</code></td>
+<td>Whether the costs you enter include VAT. Customers always see prices with it</td>
+<td><code>true</code></td>
 </tr>
 <tr>
-<td>Parts</td>
-<td>Plans, allowances, Stripe checkout and portal</td>
-<td>Basket, orders, payments, VAT and currencies</td>
+<td><code>track-stock</code></td>
+<td>Stops more being sold than there are</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>guest-checkout</code></td>
+<td>Lets people buy without an account</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>max-quantity</code></td>
+<td>The most of one thing in an order</td>
+<td><code>99</code></td>
+</tr>
+<tr>
+<td><code>payment-minutes</code></td>
+<td>How long someone has to pay, while their stock is held. Stripe allows 30 minutes to a day</td>
+<td><code>60</code></td>
+</tr>
+<tr>
+<td><code>countries</code></td>
+<td>Where orders can go, as code and name. Only asked for if there are several</td>
+<td>United Kingdom</td>
+</tr>
+<tr>
+<td><code>delivery</code></td>
+<td>The ways of sending an order. Nothing is asked or charged if there are none</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>delivery-vat</code></td>
+<td>Percentage of VAT on delivery</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>low-stock</code></td>
+<td>How few are left before the sales page calls it low</td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>notifications</code></td>
+<td>The class for each email, or null to send nothing. See <a href="#changing-the-emails">Changing the emails</a></td>
+<td>NINA's</td>
 </tr>
 </tbody>
 </table>
-<h2 id="plans">Plans<a class="anchor" href="#plans" aria-label="Link to this section">#</a></h2>
-<p>A plan is a name, a price and limits, and works with or without Stripe. Everyone is on the free plan
-until paying.</p>
-<pre><code class="language-php">// config/nina.php
-'plans' =&gt; [
-    'free' =&gt; [
-        'name' =&gt; 'Free',
-        'price' =&gt; 0,
-        'limits' =&gt; [
-            'designs' =&gt; 3,
-            'exports_per_month' =&gt; 10,
-        ],
-    ],
-    'pro' =&gt; [
-        'name' =&gt; 'Pro',
-        'price' =&gt; 5,
-        'stripe_price' =&gt; env('STRIPE_PRICE'),
-        'limits' =&gt; [
-            'designs' =&gt; 100,
-            'exports_per_month' =&gt; null,   // No limit
-        ],
-        'priority' =&gt; true,                // Background tasks use the priority queue
-    ],
-],
-'billing' =&gt; [
-    'free-plan' =&gt; 'free',
-    'paid-plan' =&gt; 'pro',
-    'limit-overrides' =&gt; ['designs' =&gt; 'max_designs'],
-],
-</code></pre>
-<p>The displayed <code>price</code> is only for display. What people pay is set by the Stripe price, so keep the two
-in step.</p>
-<h2 id="using-limits">Using limits<a class="anchor" href="#using-limits" aria-label="Link to this section">#</a></h2>
-<p>Enforce them in the site's controllers.</p>
-<pre><code class="language-php">$user-&gt;plan();                          // The plan's array
-$user-&gt;onPaidPlan();
-$user-&gt;onGracePeriod();
-$user-&gt;limit('designs');                // A number, or null for no limit
-</code></pre>
-<p>For something done repeatedly, count it against a monthly allowance:</p>
-<pre><code class="language-php">$limit = $user-&gt;limit('exports_per_month');
-
-$user-&gt;hasAllowance('export', $limit);  // Can they do it?
-$user-&gt;usedThisMonth('export');         // How many so far?
-
-// Records it, locked so that two requests at once cannot both take the last one
-if (! $user-&gt;reserveUsage('export', $limit)) {
-    return back()-&gt;withError('You have used this month\'s exports.');
-}
-</code></pre>
-<p><code>limit-overrides</code> lets an admin give one person a different limit, through a
-<a href="users.html">parameter</a> of that name.</p>
-<h2 id="taking-payments">Taking payments<a class="anchor" href="#taking-payments" aria-label="Link to this section">#</a></h2>
+<p>Each way of delivering can have:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>What customers, orders and emails call it</td>
+</tr>
+<tr>
+<td><code>cost</code></td>
+<td>What it costs, in the main currency</td>
+</tr>
+<tr>
+<td><code>free-from</code></td>
+<td>Makes it free once this much is spent, after any discount</td>
+</tr>
+<tr>
+<td><code>countries</code></td>
+<td>Offers it only for these, as a list of codes. Everywhere if it has none</td>
+</tr>
+</tbody>
+</table>
+<p><code>nina.sections.product</code>, <code>.commerce</code>, <code>.voucher</code> and <code>.shop</code> rename those parts of the site and admin area.</p>
+<h2 id="selling-in-several-currencies">Selling in several currencies<a class="anchor" href="#selling-in-several-currencies" aria-label="Link to this section">#</a></h2>
+<p>Add each one at <code>/admin/currency</code>, with its ISO code, symbol and exchange rate, which is how many of it one of
+the main currency buys. Customers can then choose any active currency from the menu or the basket, and
+everything is shown, charged, emailed and refunded in it.</p>
+<ul>
+<li>Rates do not change by themselves, so keep them up to date. An order keeps the rate it was placed at.</li>
+<li>Costs, delivery and vouchers are only ever entered in the main currency.</li>
+<li>A currency without a code is not offered. An older site's currencies start without one, other than the pound.</li>
+<li>Once used for an order, a currency's code cannot be changed, as refunds are counted in it.</li>
+<li><code>BHD</code>, <code>ISK</code>, <code>JOD</code>, <code>KWD</code>, <code>OMR</code>, <code>TND</code> and <code>UGX</code> are refused, as Stripe counts them differently.</li>
+<li>Stripe converts what it pays out, unless the account has a bank account in that currency.</li>
+</ul>
+<p>Change the main currency only before there are any orders, as costs are not converted with it.</p>
+<h2 id="the-catalogue">The catalogue<a class="anchor" href="#the-catalogue" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>On a product's form</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Publish Date</td>
+<td>Hides it until then</td>
+</tr>
+<tr>
+<td>Active</td>
+<td>Hides it altogether when off</td>
+</tr>
+<tr>
+<td>Registered</td>
+<td>Only people who have logged in can see or buy it</td>
+</tr>
+<tr>
+<td>Featured</td>
+<td>Includes it in <code>Product::featured()</code></td>
+</tr>
+<tr>
+<td>Attributes</td>
+<td>Facts about it, such as what it is made of. Their types are shared, and those marked Highlight also show in listings</td>
+</tr>
+<tr>
+<td>Options</td>
+<td>What has to be chosen to buy it, such as a size</td>
+</tr>
+<tr>
+<td>Related</td>
+<td>Links it to others, both ways</td>
+</tr>
+<tr>
+<td>Shop</td>
+<td>Groups products, if there are any shops</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pricing-products">Pricing products<a class="anchor" href="#pricing-products" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>A product is not for sale if the least it could cost is 0. It is still shown, with no price or button. So one with a
+cost of 0 needs a cost on every option of at least one type.</li>
+<li>Give a product options to sell it in sizes, colours or both. Someone buying it chooses one of each type,
+and all of their choices are on the same line of the basket.</li>
+<li>An option with a cost is priced instead of the product, and one left at 0 costs the same. With several,
+each one's difference from the product is added up. So for a hat that costs £10, or £12 if it is large and
+£11.50 if it is red, a large red one is £13.50.</li>
+<li>Each option has its own quantity, and the product's is not used. The scarcest one chosen decides how many
+can be bought, and different lines share it.</li>
+</ul>
+<h3 id="stock-for-each-combination">Stock for each combination<a class="anchor" href="#stock-for-each-combination" aria-label="Link to this section">#</a></h3>
+<p>Counting each option cannot say that large red hats have run out while there are still other large ones and other
+red ones. To count them separately:</p>
 <ol>
-<li>Turn on the <code>billing</code> component, which adds its tables.</li>
-<li>Set <code>STRIPE_KEY</code>, <code>STRIPE_SECRET</code> and <code>STRIPE_WEBHOOK_SECRET</code>.</li>
-<li>Set <code>stripe_price</code> on the paid plan.</li>
-<li>Point a Stripe webhook at Cashier's <code>/stripe/webhook</code>.</li>
+<li>Save the product with its options, then open it again.</li>
+<li>On the Options tab, turn on <strong>Count stock for each combination</strong>.</li>
+<li>Enter how many there are of each. Those left at 0 are sold out.</li>
 </ol>
-<p><code>php artisan nina:doctor</code> warns if any of these is missing, and paid plans are not offered until
-they are all set.</p>
+<p>The options' own quantities are then not used. Once someone has chosen a size, the product's page rules out the
+colours that size has run out of.</p>
+<ul>
+<li>It needs two or more kinds of option, and up to 200 combinations.</li>
+<li>A new option's combinations start at 0, so fill them in after adding one.</li>
+<li>Prices still come from the options.</li>
+</ul>
+<p>Saving a product only changes the quantities you edited, so any sold while you had it open stay sold.</p>
+<h2 id="vat">VAT<a class="anchor" href="#vat" aria-label="Link to this section">#</a></h2>
+<p>Each product has a VAT rate, from <code>/admin/vat-rate</code>. Customers only ever see prices with VAT, and what it comes
+to is shown under each total, on the order and in its emails.</p>
+<ul>
+<li>If <code>prices-include-vat</code> is on, VAT is worked out from within the cost. Otherwise it is added to it.</li>
+<li>A discount is shared between the lines in proportion, and VAT is only counted on what is left.</li>
+<li>A product with no rate has no VAT.</li>
+<li>Each line of an order keeps the rate it was sold at.</li>
+</ul>
+<p>If you are not registered for VAT, give everything the 0% rate, and VAT is not mentioned anywhere.</p>
+<h2 id="vouchers">Vouchers<a class="anchor" href="#vouchers" aria-label="Link to this section">#</a></h2>
+<p>A voucher is a code that takes money off everything but delivery. Create them at <code>/admin/voucher</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td>What customers type, in capitals or not</td>
+</tr>
+<tr>
+<td>Discount</td>
+<td>A percentage, or an amount in the main currency, which is never more than is being spent</td>
+</tr>
+<tr>
+<td>From, until</td>
+<td>When it works. Leave either empty for no limit</td>
+</tr>
+<tr>
+<td>Most orders</td>
+<td>How many orders can use it, or 0 for any number</td>
+</tr>
+</tbody>
+</table>
+<p>A basket has one voucher at a time. An order uses it up as it is placed, and gives the use back if it is
+not paid for or is cancelled. Deleting one leaves the orders that used it alone.</p>
+<h2 id="what-a-customer-does">What a customer does<a class="anchor" href="#what-a-customer-does" aria-label="Link to this section">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -160,60 +310,423 @@ they are all set.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>/pricing</code></td>
-<td>Shows the plans. Replace it with <code>resources/views/pricing/index.blade.php</code></td>
+<td>A product's page</td>
+<td>Shows the price, and adds to the basket</td>
 </tr>
 <tr>
-<td><code>POST /billing/checkout</code></td>
-<td>Starts paying on a Stripe page. Needs a confirmed email address</td>
+<td><code>/basket</code></td>
+<td>Changes quantities, and adds a voucher</td>
 </tr>
 <tr>
-<td><code>POST /billing/portal</code></td>
-<td>Manages a subscription on a Stripe page</td>
+<td><code>/checkout</code></td>
+<td>Asks for their details, addresses and delivery</td>
+</tr>
+<tr>
+<td>Stripe's page</td>
+<td>Takes the payment. No card details reach the site</td>
+</tr>
+<tr>
+<td><code>/order/{reference}</code></td>
+<td>The order, for its owner, or anyone with the signed link from its email</td>
+</tr>
+<tr>
+<td><code>/order</code></td>
+<td>Everything a logged in user has ordered</td>
 </tr>
 </tbody>
 </table>
-<p>When an account closes, the subscription is cancelled at once. On a site without <code>billing</code>, Stripe's
-webhook route is not registered at all.</p>
-<h2 id="commerce">Commerce<a class="anchor" href="#commerce" aria-label="Link to this section">#</a></h2>
-<p>The <code>commerce</code> component holds records for selling directly.</p>
+<p>A guest's basket lasts as long as their session, and joins their own basket if they log in. The basket is
+kept until the order is paid for, so someone who gives up can carry on.</p>
+<h2 id="how-an-order-progresses">How an order progresses<a class="anchor" href="#how-an-order-progresses" aria-label="Link to this section">#</a></h2>
 <table>
 <thead>
 <tr>
-<th>Record</th>
-<th>Admin</th>
+<th>Status</th>
+<th>Meaning</th>
+<th>Column</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Orders, with items</td>
-<td><code>/admin/order</code></td>
+<td>Awaiting payment</td>
+<td>On Stripe's page. Stock is held</td>
+<td></td>
 </tr>
 <tr>
-<td>Payments</td>
-<td><code>/admin/payment</code></td>
+<td>Processing payment</td>
+<td>Finished, but paying by something slow such as a bank debit. The customer has been emailed</td>
+<td><code>ordered_at</code></td>
 </tr>
 <tr>
-<td>VAT rates</td>
-<td><code>/admin/vat-rate</code>, with default rates from <code>migrate:data</code></td>
+<td>Paid</td>
+<td>Ready to send. The customer and administrators have been emailed</td>
+<td><code>charged_at</code></td>
 </tr>
 <tr>
-<td>Currencies</td>
-<td><code>/admin/currency</code></td>
+<td>Shipped</td>
+<td>Sent, and the customer emailed</td>
+<td><code>shipped_at</code></td>
 </tr>
 <tr>
-<td>Shops, vouchers</td>
-<td>Models and tables only</td>
+<td>Refunded</td>
+<td>All of the money has been returned</td>
+<td></td>
+</tr>
+<tr>
+<td>Cancelled</td>
+<td>Given up on, run out of time, failed or cancelled. Stock and any voucher are given back</td>
+<td><code>cancelled_at</code></td>
 </tr>
 </tbody>
 </table>
-<p>The public side has a basket at <code>/basket</code> and a checkout page at <code>/checkout</code>, which only displays the
-basket. To take money, add a payment provider and override <code>checkout</code> in the site. See
-<a href="routing.html">Routing</a> and <a href="templates.html">Templates and views</a>.</p>
+<p>Stripe's webhook, the customer coming back and <code>php artisan nina:reconcile-orders</code> can each settle an order.
+Whichever is first does it, and the others change nothing. The command runs every ten minutes, to catch
+webhooks that were missed while a site was down.</p>
+<h2 id="seeing-how-it-is-going">Seeing how it is going<a class="anchor" href="#seeing-how-it-is-going" aria-label="Link to this section">#</a></h2>
+<p><code>/admin/commerce</code> is where to start each day. It shows, for the last 7 or 30 days, 13 weeks or 12 months:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it counts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td>Orders paid for and not cancelled, on the day they were paid for, less anything refunded since</td>
+</tr>
+<tr>
+<td>Orders, average order, items sold</td>
+<td>The same orders</td>
+</tr>
+<tr>
+<td>Refunded</td>
+<td>What has been returned on those orders</td>
+</tr>
+<tr>
+<td>Checkouts finished</td>
+<td>Of everyone who reached Stripe's page, how many paid or are paying by something slow</td>
+</tr>
+<tr>
+<td>Best sellers</td>
+<td>The ten products that sold most, by how many</td>
+</tr>
+<tr>
+<td>Most popular</td>
+<td>The ten whose pages were seen most, leaving out robots, with how many of each were sold</td>
+</tr>
+<tr>
+<td>Lowest stock</td>
+<td>The ten with least left now, wherever that is counted. See <code>low-stock</code></td>
+</tr>
+<tr>
+<td>Orders to send</td>
+<td>Paid for and not sent, with the oldest first</td>
+</tr>
+<tr>
+<td>Sales by currency</td>
+<td>Only if there has been more than one</td>
+</tr>
+</tbody>
+</table>
+<p>A site can add <a href="nina-json.html#charts">charts of its own</a> to it.</p>
+<p>Each figure is compared with the same length of time before. All money is in the main currency, at the rate each
+order was placed at. Days follow <code>app.timezone</code>. Page views come from the <code>log_views</code> table, which
+<code>nina:prune-logs</code> clears, so keep <code>nina.log.retention-days</code> longer than the time you want to look back over.</p>
+<h2 id="looking-after-orders">Looking after orders<a class="anchor" href="#looking-after-orders" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Admin page</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/admin/order</code></td>
+<td>Every order. The menu counts those paid for but not sent</td>
+</tr>
+<tr>
+<td><code>/admin/order/{id}</code></td>
+<td>One order, with buttons to ship, cancel and refund it</td>
+</tr>
+<tr>
+<td><code>/admin/payment</code></td>
+<td>Every payment</td>
+</tr>
+<tr>
+<td><code>/admin/voucher</code></td>
+<td>Discount codes, by amount or percentage, with dates and a limit on uses</td>
+</tr>
+<tr>
+<td><code>/admin/vat-rate</code>, <code>/admin/currency</code>, <code>/admin/shop</code></td>
+<td>The records behind them</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Cancelling</strong> a paid order first returns all of the money, and does nothing if Stripe refuses.
+A shipped order can only be refunded.</li>
+<li><strong>Refunding</strong> can return part of a payment, and more than once. It does not put stock back.</li>
+<li>A refund made in Stripe's dashboard is recorded and emailed too.</li>
+<li><strong>Mark as Paid</strong> is for an order your own code created, and takes no money. Orders from the checkout do not have it, as
+they are either paid for through Stripe or cancelled. See <a href="shop-recipes.html#take-payment-in-person">Take payment in person</a>.</li>
+</ul>
+<p>An order copies its prices, VAT, names and addresses, so later changes to a product or an account leave it
+alone. Orders are kept when an account closes, as they may be needed for tax.</p>
+<h2 id="changing-how-it-looks">Changing how it looks<a class="anchor" href="#changing-how-it-looks" aria-label="Link to this section">#</a></h2>
+<p>Replace a whole page with a view of the same name in the site, or one part of it with
+<code>php artisan nina:view NAME</code>. A part is the better choice, as the rest then gains NINA's improvements. See
+<a href="templates.html">Templates and views</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>In the site</th>
+<th>Its parts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A product</td>
+<td><code>product/show</code></td>
+<td><code>common.embed.product.price</code>, <code>.buy</code> and <code>.option.select</code></td>
+</tr>
+<tr>
+<td>Products</td>
+<td><code>product/index</code></td>
+<td><code>common.embed.product</code></td>
+</tr>
+<tr>
+<td>The basket</td>
+<td><code>basket/index</code></td>
+<td><code>basket.item</code>, <code>basket.voucher</code>, <code>checkout.totals</code></td>
+</tr>
+<tr>
+<td>The checkout</td>
+<td><code>checkout/index</code></td>
+<td><code>checkout.customer</code>, <code>.address</code>, <code>.delivery</code>, <code>.parameters</code>, <code>.extra</code>, <code>.summary</code>, <code>.totals</code></td>
+</tr>
+<tr>
+<td>An order</td>
+<td><code>order/show</code></td>
+<td><code>order.status</code>, <code>.details</code>, <code>.addresses</code>, <code>.parameters</code>, <code>.extra</code></td>
+</tr>
+<tr>
+<td>Orders</td>
+<td><code>order/index</code></td>
+<td></td>
+</tr>
+<tr>
+<td>The menu</td>
+<td><code>common/menu</code></td>
+<td><code>common.nav.basket</code>, <code>common.nav.currency</code></td>
+</tr>
+</tbody>
+</table>
+<p>A site that already has its own product page or menu needs these adding to it:</p>
+<pre><code class="language-blade">@include('nina::common.embed.product.buy')      {{-- The price, options and button --}}
+@include('nina::common.embed.product.price')    {{-- The price alone, for a listing --}}
+@include('nina::common.nav.basket')
+@include('nina::common.nav.currency')
+</code></pre>
+<p>Everything works without JavaScript. With it, the price follows the options chosen and the total follows the
+delivery. Keep the <code>product-*</code>, <code>checkout-*</code>, <code>order-total*</code> and <code>currency-form</code> classes, and the <code>data-</code>
+attributes beside them, for that to carry on in your own version.</p>
+<h2 id="changing-the-emails">Changing the emails<a class="anchor" href="#changing-the-emails" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sent when</th>
+<th>Template</th>
+<th>Key in <code>notifications</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An order is paid for</td>
+<td><code>email/order/confirmation</code></td>
+<td><code>confirmation</code></td>
+</tr>
+<tr>
+<td>A slow payment is on its way</td>
+<td><code>email/order/processing</code></td>
+<td><code>processing</code></td>
+</tr>
+<tr>
+<td>It is sent</td>
+<td><code>email/order/shipped</code></td>
+<td><code>shipped</code></td>
+</tr>
+<tr>
+<td>It is cancelled, or a slow payment fails</td>
+<td><code>email/order/cancelled</code></td>
+<td><code>cancelled</code></td>
+</tr>
+<tr>
+<td>Money is returned</td>
+<td><code>email/order/refunded</code></td>
+<td><code>refunded</code></td>
+</tr>
+<tr>
+<td>An order is paid for, to <a href="users.html#who-to-notify">whoever is notified</a></td>
+<td><code>email/order/admin</code></td>
+<td><code>admin</code></td>
+</tr>
+</tbody>
+</table>
+<p>They are sent during the request unless <code>QUEUE_CONNECTION_NOTIFICATION</code> says otherwise. Put your own at that path in
+<code>resources/views</code>, or copy NINA's with <code>nina:view email.order.confirmation</code>. They share
+<code>email.order.items</code>, which can only be replaced with <code>nina:view</code>. Print anything a customer typed with <code>{{ $order-&gt;plain($order-&gt;name) }}</code>, so
+that it cannot become a link.</p>
+<p>To change more than the words, extend NINA's class and name it in the config:</p>
+<pre><code class="language-php">'commerce' =&gt; ['notifications' =&gt; [
+    'confirmation' =&gt; \App\Notifications\OrderConfirmation::class,
+    'shipped' =&gt; null,
+]],
+</code></pre>
+<h2 id="asking-for-more-at-the-checkout">Asking for more at the checkout<a class="anchor" href="#asking-for-more-at-the-checkout" aria-label="Link to this section">#</a></h2>
+<p>Add it to orders in <a href="nina-json.html#fields-on-orders">nina.json</a>, with <code>&quot;checkout&quot;: true</code>. NINA then asks for it, checks it,
+and shows it on the order, in its emails and in the admin area. See
+<a href="shop-recipes.html#ask-for-a-gift-message">Ask for a gift message</a>.</p>
+<p>For anything else, <code>checkout.extra</code> is an empty part of the form and <code>order.extra</code> an empty part of the customer's page,
+and extending <code>MrJohnMain\Nina\Http\Requests\Checkout</code> checks and saves what is sent.</p>
+<h2 id="changing-how-it-works">Changing how it works<a class="anchor" href="#changing-how-it-works" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Bind your own class for</th>
+<th>To change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MrJohnMain\Nina\Library\OrderTotals</code></td>
+<td>How orders add up, such as <code>deliveryCost()</code> by weight</td>
+</tr>
+<tr>
+<td><code>MrJohnMain\Nina\Library\Checkout</code></td>
+<td>What happens at each step</td>
+</tr>
+<tr>
+<td><code>MrJohnMain\Nina\Library\SalesReport</code></td>
+<td>What the sales page counts</td>
+</tr>
+<tr>
+<td><code>MrJohnMain\Nina\Library\StripePayments</code></td>
+<td>What is sent to Stripe, and in <code>client()</code>, which account</td>
+</tr>
+</tbody>
+</table>
+<p>Bind them in <code>register()</code> in <code>app/Providers/AppServiceProvider.php</code>.
+<a href="shop-recipes.html#charge-for-delivery-by-weight">Charge for delivery by weight</a> is an example.</p>
+<p>Or listen for what happens. Each event has the <code>$order</code>, and <code>Refunded</code> also has the <code>$amount</code>:</p>
+<pre><code class="language-php">// boot() in app/Providers/AppServiceProvider.php
+use Illuminate\Support\Facades\Event;
+use MrJohnMain\Nina\Events\Order\Paid;
 
-    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="forms-widgets.html"><span>Previous</span>Forms and widgets</a><a class="next" href="background-tasks.html"><span>Next</span>Background tasks</a></nav>
+Event::listen(Paid::class, fn (Paid $event) =&gt; app(Warehouse::class)-&gt;send($event-&gt;order));
+</code></pre>
+<p>There are <code>Processing</code>, <code>Paid</code>, <code>Shipped</code>, <code>Cancelled</code> and <code>Refunded</code>. An exception in a listener is
+reported, and does not undo the payment. <a href="shop-recipes.html#send-orders-to-a-warehouse">Send orders to a warehouse</a> says
+when each happens, and how to use a queue.</p>
+<h2 id="using-it-from-code">Using it from code<a class="anchor" href="#using-it-from-code" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-php">use MrJohnMain\Nina\Library\Basket;
+use MrJohnMain\Nina\Library\Checkout;
+use MrJohnMain\Nina\Library\Prices;
+use MrJohnMain\Nina\Library\SalesReport;
+
+Basket::current();                       // The visitor's basket, or null
+Basket::add($product, $options, 2);      // Throws CheckoutException if it cannot be bought
+
+$product-&gt;optionGroups();                // Each type's options, one of which has to be chosen
+$product-&gt;priceFor($options);            // Including VAT, in the visitor's currency
+$product-&gt;stockFor($options);            // Null if stock is not tracked
+$product-&gt;combinationOf($options);       // Its ProductCombination, if it counts them
+
+Prices::currency();                      // The visitor's currency
+Prices::display($price);                 // Such as £12.50
+$order-&gt;display($order-&gt;cost);           // In the order's own currency
+
+$checkout = app(Checkout::class);
+$checkout-&gt;ship($order);
+$checkout-&gt;cancel($order);
+$checkout-&gt;refund($payment, 5.00);       // Or everything, with no amount
+
+app(SalesReport::class, ['range' =&gt; '12-months'])-&gt;figures();   // What the sales page shows, as [now, before]
+</code></pre>
+<p><code>Basket</code>, <code>Prices</code> and <code>Product</code> need no <code>use</code> in a view, where they are these libraries and not the models of the same
+name. <code>Basket::add()</code> and the checkout throw a
+<code>CheckoutException</code>, whose message is written to be shown to people.</p>
+<h3 id="the-records">The records<a class="anchor" href="#the-records" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>What it is</th>
+<th>Worth knowing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Product</code></td>
+<td>Something for sale</td>
+<td><code>options()</code>, <code>combinations()</code>, <code>vatRate()</code>, <code>shop()</code></td>
+</tr>
+<tr>
+<td><code>ProductOption</code></td>
+<td>One choice, such as large</td>
+<td><code>optionType()</code>, <code>value()</code>, <code>name</code> such as Size: Large</td>
+</tr>
+<tr>
+<td><code>Basket</code>, <code>BasketItem</code></td>
+<td>What someone has chosen</td>
+<td><code>totals()</code>, and an item's <code>problem</code> says why it cannot be bought</td>
+</tr>
+<tr>
+<td><code>Order</code></td>
+<td>A sale, with copies of its names, prices and addresses</td>
+<td><code>status</code>, <code>url</code>, <code>items()</code>, <code>payments()</code>, and <code>complete()</code>, <code>charged()</code>, <code>shipped()</code>, <code>cancelled()</code> and <code>new()</code> to find them</td>
+</tr>
+<tr>
+<td><code>OrderItem</code></td>
+<td>A line of one</td>
+<td><code>options()</code>, <code>product()</code>, <code>shop()</code></td>
+</tr>
+<tr>
+<td><code>Payment</code></td>
+<td>Money for one, through Stripe or not</td>
+<td><code>status</code>, <code>refunded</code></td>
+</tr>
+<tr>
+<td><code>Voucher</code>, <code>Currency</code>, <code>VatRate</code>, <code>Shop</code></td>
+<td>What they say</td>
+<td><code>Voucher::findByCode()</code>, <code>Currency::main()</code></td>
+</tr>
+</tbody>
+</table>
+<p>They are in <code>MrJohnMain\Nina\Models</code>, and their columns are in the <a href="reference-tables.html">table reference</a>.</p>
+<h3 id="from-a-script">From a script<a class="anchor" href="#from-a-script" aria-label="Link to this section">#</a></h3>
+<p>Every basket request can answer with JSON. See
+<a href="shop-recipes.html#use-the-basket-from-javascript">Use the basket from JavaScript</a>.</p>
+<h2 id="what-it-does-not-do">What it does not do<a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Pay several sellers.</strong> A shop only groups products, and all of the money goes to one Stripe account. Each
+line of an order does record its shop, so past sales can be told apart if that changes. Giving shops their
+own accounts would mean choosing the account in <code>StripePayments::client()</code>, splitting an order between
+shops, and checking webhooks from each.</li>
+<li><strong>Charge for delivery by weight</strong>, unless a site <a href="shop-recipes.html#charge-for-delivery-by-weight">adds it</a>.</li>
+<li><strong>Sale prices.</strong> There is no &quot;was&quot; price, or price that starts and ends by itself.</li>
+<li><strong>Vouchers for one person or product.</strong> They are for anyone with the code, on the whole order.</li>
+<li><strong>Orders by telephone.</strong> There is no form in the admin area to enter one.</li>
+<li><strong>Returns that customers start themselves.</strong></li>
+<li><strong>Fetch exchange rates.</strong> They are entered by hand.</li>
+</ul>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="shop-recipes.html"><span>Previous</span>Shop recipes</a><a class="next" href="billing.html"><span>Next</span>Plans and billing</a></nav>
   </main>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#plans">Plans</a></li><li class="level-2"><a href="#using-limits">Using limits</a></li><li class="level-2"><a href="#taking-payments">Taking payments</a></li><li class="level-2"><a href="#commerce">Commerce</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#settings">Settings</a></li><li class="level-2"><a href="#selling-in-several-currencies">Selling in several currencies</a></li><li class="level-2"><a href="#the-catalogue">The catalogue</a></li><li class="level-2"><a href="#pricing-products">Pricing products</a></li><li class="level-3"><a href="#stock-for-each-combination">Stock for each combination</a></li><li class="level-2"><a href="#vat">VAT</a></li><li class="level-2"><a href="#vouchers">Vouchers</a></li><li class="level-2"><a href="#what-a-customer-does">What a customer does</a></li><li class="level-2"><a href="#how-an-order-progresses">How an order progresses</a></li><li class="level-2"><a href="#seeing-how-it-is-going">Seeing how it is going</a></li><li class="level-2"><a href="#looking-after-orders">Looking after orders</a></li><li class="level-2"><a href="#changing-how-it-looks">Changing how it looks</a></li><li class="level-2"><a href="#changing-the-emails">Changing the emails</a></li><li class="level-2"><a href="#asking-for-more-at-the-checkout">Asking for more at the checkout</a></li><li class="level-2"><a href="#changing-how-it-works">Changing how it works</a></li><li class="level-2"><a href="#using-it-from-code">Using it from code</a></li><li class="level-3"><a href="#the-records">The records</a></li><li class="level-3"><a href="#from-a-script">From a script</a></li><li class="level-2"><a href="#what-it-does-not-do">What it does not do</a></li></ul></nav>
 </div>
 <script src="search-index.js"></script>
 <script src="docs.js"></script>

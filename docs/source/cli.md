@@ -53,10 +53,10 @@ php artisan nina:doctor
 | It checks | For |
 | --- | --- |
 | The application | PHP version, `APP_KEY`, and in production `APP_DEBUG`, `APP_URL` and mail |
-| Files | Writable directories, compiled views another account owns, built assets, `bootstrap/app.php` |
+| Files | Writable directories, compiled views another account owns, built assets, `bootstrap/app.php`, mistakes in `nina.json`, and copies of admin views, which are ignored |
 | The database | That it connects, pending migrations, the old migration history, pending data migrations |
 | Accounts | Staff with the password `qwerty`, and whether there is an administrator |
-| Components | Stripe's settings for `billing`, the jobs table for background tasks, captcha keys |
+| Components | Stripe's settings for `billing` and `commerce`, products to sell, the jobs table for background tasks, captcha keys |
 
 ### nina:component
 
@@ -73,7 +73,7 @@ If `config/nina.php` also sets the component, that wins over `.env`, and the com
 
 ### nina:view
 
-Copies one of NINA's views into the site, where it replaces NINA's own. See
+Copies one of NINA's views into the site, where it replaces NINA's own. The admin area's cannot be copied. See
 [Templates and views](templates.html).
 
 ```bash
@@ -131,11 +131,12 @@ php artisan nina:adopt-migrations
 ## Maintenance
 
 NINA's console kernel schedules `nina:prune-logs` and `queue:prune-failed` daily, and
-`nina:prune-tasks` hourly, so add Laravel's `schedule:run` to the crontab.
+`nina:prune-tasks` hourly, and on a site with `commerce`, `nina:reconcile-orders` every ten minutes. So add Laravel's `schedule:run` to the crontab.
 
 | Command | What it does |
 | --- | --- |
 | `php artisan nina:prune-logs` | Deletes log rows older than `nina.log.retention-days`. `--days=N` overrides it |
+| `php artisan nina:reconcile-orders` | Asks Stripe about orders that should have finished, settling those paid for and returning the stock of the rest. Also clears baskets guests left a month ago |
 | `php artisan nina:prune-tasks` | Removes background task results nobody collected, and work a crashed worker abandoned |
 
 ## Releases

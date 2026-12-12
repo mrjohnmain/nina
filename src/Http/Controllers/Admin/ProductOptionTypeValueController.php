@@ -15,7 +15,7 @@ class ProductOptionTypeValueController extends \MrJohnMain\Nina\Http\Controllers
      */
     public function create(Request $request)
     {
-        return view('nina::admin.product-option-type.value.create')
+        return view('nina::admin.product-option-type.value.edit')
                     ->with('product_option_type_value', new \MrJohnMain\Nina\Models\ProductOptionTypeValue);
     }
 }

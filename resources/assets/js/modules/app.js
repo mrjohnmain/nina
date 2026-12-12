@@ -351,6 +351,10 @@ window.nina = window.nina || {};
                                 });
                             }
 
+                            if(form.data('reload')) {
+                                window.location.reload();
+                            }
+
                             // Keep the persistent success notice visible. The
                             // administrator can reload deliberately after reading it.
                         }
@@ -609,8 +613,17 @@ window.nina = window.nina || {};
                         }
                         catch(e) {}
                     }
+
+                    if(trigger.data('reload')) {
+                        window.location.reload();
+                    }
                 }
                 else {
+                    window.nina.notification.errorResponse(response);
+                }
+            }).fail(function(response) {
+                // Other failures are already reported for every request
+                if(response.status == 422) {
                     window.nina.notification.errorResponse(response);
                 }
             });

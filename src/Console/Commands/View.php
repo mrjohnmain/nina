@@ -4,6 +4,7 @@ namespace MrJohnMain\Nina\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
+use MrJohnMain\Nina\Foundation\ViewFinder;
 
 /**
  * Copies one of NINA's views into the site, where it replaces NINA's own.
@@ -26,6 +27,7 @@ class View extends Command
         if ($this->option('list') !== null) {
             collect(File::allFiles($root))
                 ->map(fn ($file) => str_replace('/', '.', substr($file->getRelativePathname(), 0, -strlen('.blade.php'))))
+                ->reject(fn ($view) => ViewFinder::belongsToAdmin($view))
                 ->filter(fn ($view) => $this->option('list') === '.' || str_contains($view, $this->option('list')))
                 ->sort()
                 ->each(fn ($view) => $this->line($view));
@@ -37,6 +39,12 @@ class View extends Command
 
         if (! $name) {
             $this->error('Name a view, or use --list= to find one.');
+
+            return self::FAILURE;
+        }
+
+        if (ViewFinder::belongsToAdmin($name)) {
+            $this->error('The admin area is the same on every site. Add to it through nina.json instead, as "The admin area" in the documentation describes.');
 
             return self::FAILURE;
         }

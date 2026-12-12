@@ -8,22 +8,6 @@ use Illuminate\Support\Facades\Validator;
 class AttributeController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
     /**
-     * Show the product attribute listing.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index(Request $request, $id)
-    {
-        if($product = \MrJohnMain\Nina\Models\Product::find($id)) {
-            return view('nina::admin.product.attribute.index')
-                        ->with('title', 'Product Attributes')
-                        ->with('product', $product);
-        }
-
-        abort(404);
-    }
-
-    /**
      * Create new product attribute
      *
      * @return \Illuminate\Contracts\Support\Renderable
@@ -45,7 +29,7 @@ class AttributeController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function edit(Request $request, $product_id, $product_attribute_id)
     {
-        if($product = \MrJohnMain\Nina\Models\Product::find($id)) {
+        if($product = \MrJohnMain\Nina\Models\Product::find($product_id)) {
 
             if($product_attribute = $product->attributes()->where('product_attributes.id', $product_attribute_id)->first()) {
 

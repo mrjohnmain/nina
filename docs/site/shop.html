@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a shop | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="shop.html" aria-current="page">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Building a shop</h1>
+<p>This goes from an empty directory to a shop taking payments. What each part does in full is in
+<a href="commerce.html">Selling products</a>.</p>
+<h2 id="what-you-get">What you get<a class="anchor" href="#what-you-get" aria-label="Link to this section">#</a></h2>
+<p>People browse products, choose options such as a size and a colour, and pay in a choice of currencies on a page
+hosted by Stripe, with or without an account. You see sales, orders, payments and stock in the admin area, and
+send, cancel and refund orders there. Everyone is emailed at each step. None of it needs any code, and
+all of it can be changed.</p>
+<h2 id="1-create-the-site">1. Create the site<a class="anchor" href="#1-create-the-site" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-bash">php nina/bin/nina-new myshop \
+    --name=&quot;My Shop&quot; \
+    --url=http://myshop \
+    --components=product,commerce,text,page \
+    --admin=you@example.com
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Why a shop needs it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>product</code></td>
+<td>What you are selling. <code>commerce</code> does not work without it</td>
+</tr>
+<tr>
+<td><code>commerce</code></td>
+<td>The basket, checkout, orders and payments</td>
+</tr>
+<tr>
+<td><code>text</code>, <code>page</code></td>
+<td>Wording for the pages around them, such as your delivery and returns policy</td>
+</tr>
+<tr>
+<td><code>registration</code></td>
+<td>Only to invite people. To let anyone have an account, set <code>nina.registration.mode</code> to <code>open</code>, which does not need this</td>
+</tr>
+<tr>
+<td><code>account</code></td>
+<td>Lets people close their accounts. Their orders are kept, for tax</td>
+</tr>
+</tbody>
+</table>
+<p>For a site you already have, use <code>php artisan nina:component product --enable</code> and then the same for <code>commerce</code>,
+followed by <code>php artisan migrate:data</code> for the usual VAT rates.</p>
+<h2 id="2-say-how-it-sells">2. Say how it sells<a class="anchor" href="#2-say-how-it-sells" aria-label="Link to this section">#</a></h2>
+<p>Put only what differs from the <a href="commerce.html#settings">defaults</a> in <code>config/nina.php</code>:</p>
+<pre><code class="language-php">return [
+    'commerce' =&gt; [
+        'currency' =&gt; 'GBP',
+        'prices-include-vat' =&gt; true,
+        'countries' =&gt; ['GB' =&gt; 'United Kingdom', 'IE' =&gt; 'Ireland'],
+        'delivery' =&gt; [
+            'post' =&gt; ['name' =&gt; 'Royal Mail', 'cost' =&gt; 3.95, 'free-from' =&gt; 50],
+            'collect' =&gt; ['name' =&gt; 'Collect in person', 'cost' =&gt; 0],
+        ],
+        'delivery-vat' =&gt; 20,
+    ],
+];
+</code></pre>
+<p>Choose the currency before you take any orders, as costs are not converted if it changes.</p>
+<h2 id="3-add-what-you-are-selling">3. Add what you are selling<a class="anchor" href="#3-add-what-you-are-selling" aria-label="Link to this section">#</a></h2>
+<p>Log in at <code>/admin</code>, with the password that <code>nina-new</code> showed you.</p>
+<ol>
+<li><strong>VAT rates</strong> are under Finance. The usual ones are there already.</li>
+<li><strong>Categories</strong>, if you want them. Tick that they are for products.</li>
+<li><strong>Option types</strong>, under Products, if anything comes in sizes or colours. Add a type such as Size, and its values
+such as Small and Large on its Values tab. Types are shared by every product.</li>
+<li><strong>Products</strong>. On the Details tab, give each a name, quantity, cost and VAT rate, and turn on Active. On
+Options, add each size and colour it comes in. Pictures are on Images, and the description on Content.</li>
+</ol>
+<p>A product only has a price and a button once it is active, its publish date has come and it costs something. See
+<a href="commerce.html#pricing-products">Pricing products</a> for how options change the price, and
+<a href="commerce.html#stock-for-each-combination">Stock for each combination</a> to count large red ones apart from small
+blue ones.</p>
+<p>To load many products at once, use a <a href="extending.html">data migration</a>. Creating them in code works the same way:</p>
+<pre><code class="language-php">use MrJohnMain\Nina\Models\Product;
+use MrJohnMain\Nina\Models\ProductOptionType;
+use MrJohnMain\Nina\Models\VatRate;
+
+$size = ProductOptionType::create(['name' =&gt; 'Size', 'reference' =&gt; 'size', 'active' =&gt; true]);
+$large = $size-&gt;values()-&gt;create(['name' =&gt; 'Large', 'reference' =&gt; 'large', 'active' =&gt; true]);
+
+$hat = Product::create([
+    'name' =&gt; 'Hat',
+    'reference' =&gt; 'hat',
+    'cost' =&gt; 10,
+    'quantity' =&gt; 20,
+    'vat_rate_id' =&gt; VatRate::where('value', 20)-&gt;value('id'),
+    'active' =&gt; true,
+]);
+
+$hat-&gt;options()-&gt;create([
+    'product_option_type_id' =&gt; $size-&gt;id,
+    'product_option_type_value_id' =&gt; $large-&gt;id,
+    'cost' =&gt; 12,
+    'quantity' =&gt; 5,
+    'active' =&gt; true,
+]);
+</code></pre>
+<h2 id="4-sell-in-other-currencies">4. Sell in other currencies<a class="anchor" href="#4-sell-in-other-currencies" aria-label="Link to this section">#</a></h2>
+<p>Optional. Add each at <code>/admin/currency</code> with its code, symbol and exchange rate, and a choice appears in the menu and
+basket. See <a href="commerce.html#selling-in-several-currencies">Selling in several currencies</a>.</p>
+<h2 id="5-make-it-look-like-yours">5. Make it look like yours<a class="anchor" href="#5-make-it-look-like-yours" aria-label="Link to this section">#</a></h2>
+<p>Every page works as it is, in your site's layout and colours. The <a href="templates.html">layout</a> and
+<a href="frontend.html">styles</a> are the places to begin. After that, replace as little as you can:</p>
+<pre><code class="language-bash">php artisan nina:view --list=checkout       # Find a part
+php artisan nina:view checkout.summary      # Copy it into the site, to change
+</code></pre>
+<p><a href="commerce.html#changing-how-it-looks">Changing how it looks</a> lists every part of every page, and
+<a href="commerce.html#changing-the-emails">Changing the emails</a> every email. For the wording beside the basket, edit the
+Site Text called Basket Listing.</p>
+<p>Link to <code>/product</code> from your menu or home page, or list some there:</p>
+<pre><code class="language-blade">@foreach(Product::featured(4) as $product)
+    @include('nina::common.embed.product')
+@endforeach
+</code></pre>
+<h2 id="6-take-payments">6. Take payments<a class="anchor" href="#6-take-payments" aria-label="Link to this section">#</a></h2>
+<p>You need a <a href="https://stripe.com">Stripe</a> account. Start with its test keys, which take no real money.</p>
+<ol>
+<li>Put its keys in <code>.env</code>, as <code>STRIPE_KEY</code> and <code>STRIPE_SECRET</code>.</li>
+<li>Run <code>php artisan cashier:webhook</code> on the site itself, at an address Stripe can reach. It creates the webhook
+Stripe uses to say what has been paid, with the events this site needs.</li>
+<li>Copy the webhook's signing secret from Stripe's dashboard to <code>STRIPE_WEBHOOK_SECRET</code>.</li>
+<li>Run <code>php artisan config:clear</code>.</li>
+</ol>
+<p>Nobody can pay until both Stripe secrets are set. Without the webhook secret, anyone could claim to have
+paid, so webhooks are ignored.</p>
+<p>If you would rather make the webhook in Stripe's dashboard, send it to <code>/stripe/webhook</code> with these events:</p>
+<ul>
+<li><code>checkout.session.completed</code></li>
+<li><code>checkout.session.async_payment_succeeded</code></li>
+<li><code>checkout.session.async_payment_failed</code></li>
+<li><code>checkout.session.expired</code></li>
+<li><code>charge.refunded</code></li>
+</ul>
+<p>A site that already has a webhook for <code>billing</code> needs them added to it.</p>
+<h2 id="7-try-it-out">7. Try it out<a class="anchor" href="#7-try-it-out" aria-label="Link to this section">#</a></h2>
+<p>Use Stripe's test keys, and forward its webhooks to your machine with
+<a href="https://docs.stripe.com/stripe-cli">its command line tool</a>:</p>
+<pre><code class="language-bash">stripe listen --forward-to mysite.test/stripe/webhook
+</code></pre>
+<p>It prints a signing secret to use as <code>STRIPE_WEBHOOK_SECRET</code> meanwhile. Pay with card <code>4242 4242 4242 4242</code>,
+any future date and any three digits.</p>
+<p>To click through a shop with no Stripe account at all, NINA has a pretend one, with a page in place of Stripe's
+and a mailbox. It only needs the assets of a site that has been built:</p>
+<pre><code class="language-bash">cd ../nina &amp;&amp; composer install
+php tests/browser/shop-server.php ../mysite/public/build
+</code></pre>
+<p>It is at <code>http://127.0.0.1:8123/product</code>, with everything it would have emailed at <code>/pretend/mail</code>. Log in as
+<code>admin@example.invalid</code> or <code>customer@example.invalid</code>, with the password <code>correct-password</code>. It has a year of pretend
+orders for <code>/admin/commerce</code> to show. It needs a NINA checkout, as it is not in releases.</p>
+<p>Go all the way through at least once as a customer:</p>
+<table>
+<thead>
+<tr>
+<th>Do this</th>
+<th>And check that</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buy something as a guest</td>
+<td>The order says Paid, and you and the administrator are emailed</td>
+</tr>
+<tr>
+<td>Start paying, then go back</td>
+<td>The basket is still there, and the stock has returned</td>
+</tr>
+<tr>
+<td>Pay with <code>4000 0000 0000 9995</code></td>
+<td>Stripe says the card has insufficient funds, and there is no paid order</td>
+</tr>
+<tr>
+<td>Send the order at <code>/admin/order</code></td>
+<td>The customer is emailed</td>
+</tr>
+<tr>
+<td>Refund part of it</td>
+<td>Stripe's dashboard shows the refund, and the customer is emailed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-go-live">8. Go live<a class="anchor" href="#8-go-live" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Set <code>APP_ENV=production</code>, <code>APP_DEBUG=false</code> and <code>APP_URL</code>, which links in emails use. See <a href="operations.html">Operations</a>.</li>
+<li>Swap Stripe's test keys for its live ones, and <strong>make the webhook again</strong>, as test and live have their own.</li>
+<li>Set <code>MAIL_MAILER</code> and <code>MAIL_FROM_ADDRESS</code>, so that confirmations are sent and arrive.</li>
+<li>Add <code>schedule:run</code> to the crontab. Without it, stock is not returned when a webhook is missed.</li>
+<li>Choose who is told about orders, with <strong>Notifications</strong> on an administrator's user form. Otherwise it is every
+administrator. See <a href="users.html#who-to-notify">Users</a>.</li>
+<li>Write your delivery, returns and privacy pages, and link to them.</li>
+<li>Set <code>NINA_CSP</code>, if you can. See <a href="security.html">Security</a>.</li>
+<li>Run <code>php artisan nina:doctor</code>, and buy something real and refund it.</li>
+</ul>
+<h2 id="day-to-day">Day to day<a class="anchor" href="#day-to-day" aria-label="Link to this section">#</a></h2>
+<p><code>/admin/commerce</code> shows <a href="commerce.html#seeing-how-it-is-going">how it is going</a>: sales, what is popular, what is
+running out and what needs sending. <a href="commerce.html#looking-after-orders">Looking after orders</a> covers the rest.</p>
+<h2 id="going-further">Going further<a class="anchor" href="#going-further" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Charge for delivery by country or weight</td>
+<td><a href="shop-recipes.html#charge-for-delivery-by-country">Shop recipes</a></td>
+</tr>
+<tr>
+<td>Ask for a gift message, or anything else</td>
+<td><a href="shop-recipes.html#ask-for-a-gift-message">Shop recipes</a></td>
+</tr>
+<tr>
+<td>Give customers a tracking number</td>
+<td><a href="shop-recipes.html#give-customers-a-tracking-number">Shop recipes</a></td>
+</tr>
+<tr>
+<td>Add your own admin pages and charts</td>
+<td><a href="nina-json.html">nina.json</a></td>
+</tr>
+<tr>
+<td>Tell a warehouse or accounts package about each order</td>
+<td><a href="shop-recipes.html#send-orders-to-a-warehouse">Shop recipes</a></td>
+</tr>
+<tr>
+<td>Import products from an old shop</td>
+<td><a href="shop-recipes.html#import-many-products">Shop recipes</a></td>
+</tr>
+<tr>
+<td>Run a sale, give a discount or handle a return</td>
+<td><a href="shop-recipes.html#run-a-sale">Shop recipes</a></td>
+</tr>
+<tr>
+<td>Show products on your own pages, or use the basket from a script</td>
+<td><a href="shop-recipes.html#show-products-on-your-own-pages">Shop recipes</a></td>
+</tr>
+<tr>
+<td>Put your logo in emails</td>
+<td><a href="shop-recipes.html#put-your-logo-in-emails">Shop recipes</a></td>
+</tr>
+<tr>
+<td>Write tests</td>
+<td><a href="shop-recipes.html#test-your-shop">Shop recipes</a></td>
+</tr>
+<tr>
+<td>Know what it cannot do</td>
+<td><a href="commerce.html#what-it-does-not-do">Selling products</a></td>
+</tr>
+<tr>
+<td>Fix something</td>
+<td><a href="troubleshooting.html#selling">Troubleshooting</a></td>
+</tr>
+</tbody>
+</table>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="forms-widgets.html"><span>Previous</span>Forms and widgets</a><a class="next" href="shop-recipes.html"><span>Next</span>Shop recipes</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#what-you-get">What you get</a></li><li class="level-2"><a href="#1-create-the-site">1. Create the site</a></li><li class="level-2"><a href="#2-say-how-it-sells">2. Say how it sells</a></li><li class="level-2"><a href="#3-add-what-you-are-selling">3. Add what you are selling</a></li><li class="level-2"><a href="#4-sell-in-other-currencies">4. Sell in other currencies</a></li><li class="level-2"><a href="#5-make-it-look-like-yours">5. Make it look like yours</a></li><li class="level-2"><a href="#6-take-payments">6. Take payments</a></li><li class="level-2"><a href="#7-try-it-out">7. Try it out</a></li><li class="level-2"><a href="#8-go-live">8. Go live</a></li><li class="level-2"><a href="#day-to-day">Day to day</a></li><li class="level-2"><a href="#going-further">Going further</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -173,7 +177,7 @@ class Design extends \MrJohnMain\Nina\Models\SiteModel
 <tr>
 <td><code>Parameterable</code></td>
 <td></td>
-<td>Extra fields from <code>nina.json</code>. See <a href="users.html">Users and access</a></td>
+<td>Extra fields from <a href="nina-json.html#fields-on-records">nina.json</a></td>
 </tr>
 <tr>
 <td><code>Permissionable</code></td>
@@ -331,9 +335,12 @@ return new class extends Migration
 };
 </code></pre>
 <p>Do not create users in one, particularly with a known password. <code>nina:install</code> is for that.</p>
+<h2 id="selling">Selling<a class="anchor" href="#selling" aria-label="Link to this section">#</a></h2>
+<p>What a site can bind, listen for and replace is in <a href="commerce.html#changing-how-it-works">Selling products</a>, with
+complete examples in <a href="shop-recipes.html">Shop recipes</a>.</p>
 <h2 id="testing-a-site">Testing a site<a class="anchor" href="#testing-a-site" aria-label="Link to this section">#</a></h2>
-<p>Laravel's testing tools work as usual. Set <code>DB_CONNECTION=sqlite</code> and <code>DB_DATABASE=:memory:</code> in
-<code>phpunit.xml</code>, as a site's tests need no MySQL. NINA's <code>tests/browser/smoke.mjs</code> drives a running site
+<p>Laravel's testing tools work as usual, and a site's tests need no MySQL. A new site has none, and
+<a href="shop-recipes.html#test-your-shop">Test your shop</a> has a <code>phpunit.xml</code> and a first test to start from. NINA's <code>tests/browser/smoke.mjs</code> drives a running site
 in a real browser, for what PHP tests cannot see:</p>
 <pre><code class="language-bash">npm install --no-save playwright-core
 NINA_URL=http://mysite NINA_EMAIL=you@example.com NINA_PASSWORD=... node tests/browser/smoke.mjs
@@ -341,7 +348,7 @@ NINA_URL=http://mysite NINA_EMAIL=you@example.com NINA_PASSWORD=... node tests/b
 
     <nav class="pager" aria-label="Previous and next page"><a class="previous" href="frontend.html"><span>Previous</span>Frontend assets</a><a class="next" href="components.html"><span>Next</span>Components</a></nav>
   </main>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#the-service-provider">The service provider</a></li><li class="level-2"><a href="#models">Models</a></li><li class="level-3"><a href="#traits-to-add">Traits to add</a></li><li class="level-2"><a href="#your-own-user-model">Your own user model</a></li><li class="level-2"><a href="#controllers">Controllers</a></li><li class="level-2"><a href="#replacing-core-classes">Replacing core classes</a></li><li class="level-2"><a href="#migrations">Migrations</a></li><li class="level-2"><a href="#testing-a-site">Testing a site</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#the-service-provider">The service provider</a></li><li class="level-2"><a href="#models">Models</a></li><li class="level-3"><a href="#traits-to-add">Traits to add</a></li><li class="level-2"><a href="#your-own-user-model">Your own user model</a></li><li class="level-2"><a href="#controllers">Controllers</a></li><li class="level-2"><a href="#replacing-core-classes">Replacing core classes</a></li><li class="level-2"><a href="#migrations">Migrations</a></li><li class="level-2"><a href="#selling">Selling</a></li><li class="level-2"><a href="#testing-a-site">Testing a site</a></li></ul></nav>
 </div>
 <script src="search-index.js"></script>
 <script src="docs.js"></script>

@@ -9,9 +9,18 @@ namespace MrJohnMain\Nina\Models;
 class ProductOptionType extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Editable;
     use \MrJohnMain\Nina\Traits\Orderable;
     use \MrJohnMain\Nina\Traits\Highlightable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
+
+    /**
+     * Its form has its values on it
+     */
+    protected static function booted()
+    {
+        static::saved(fn($type) => $type->saveValues(request()));
+    }
 
     /*
      * Shop relationship
@@ -56,7 +65,7 @@ class ProductOptionType extends Base
     public function valuesForProduct(Product $product) {
         return $this->values()->select('product_option_type_values.*')
                                     ->join('product_options', 'product_options.product_option_type_value_id', '=', 'product_option_type_values.id')
-                                    ->where('product_options.id', $product->id);
+                                    ->where('product_options.product_id', $product->id);
     }
 
     /*
@@ -67,7 +76,7 @@ class ProductOptionType extends Base
     public function activeValuesForProduct($product) {
         return $this->activeValues()->select('product_option_type_values.*')
                                     ->join('product_options', 'product_options.product_option_type_value_id', '=', 'product_option_type_values.id')
-                                    ->where('product_options.id', $product->id)
+                                    ->where('product_options.product_id', $product->id)
                                     ->where('product_options.active', true);
     }
 
@@ -93,7 +102,7 @@ class ProductOptionType extends Base
                 $value = false;
 
                 if(is_numeric($id))
-                    $value = ProductOptionTypeValue::find($id);
+                    $value = $this->values()->find($id);
 
                 if(!$value)
                     $value = new ProductOptionTypeValue();

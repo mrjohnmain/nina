@@ -147,6 +147,8 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
     public function store(Request $request) {
         $request = resolve($this->getRequestClassName());
         $request->validated();
+        $class = $this->getClassName();
+        $this->validateParameters($request, new $class());
 
         if($record = \DB::transaction(fn() => forward_static_call([$this->getClassName(), 'create'], $request->all()))) {
 
@@ -175,6 +177,8 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
             if(!$this->canEdit($record)) {
                 abort(403);
             }
+
+            $this->validateParameters($request, $record);
 
             if(\DB::transaction(fn() => $record->update($request->all()))) {
 
@@ -210,6 +214,20 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
         }
 
         abort(404);
+    }
+
+    /**
+     * Check the fields that the site's nina.json adds, if the form had them
+     * @param \Illuminate\Http\Request $request Request
+     * @param \MrJohnMain\Nina\Models\Base $record Record
+     * @return void
+     */
+    protected function validateParameters($request, $record) {
+        if($request->has('parameters') && method_exists($record, 'parameters')) {
+            [$rules, $names] = \MrJohnMain\Nina\Library\Parameter::rules($record->type, $record);
+
+            $this->validate($request, $rules, [], $names);
+        }
     }
 
     /**

@@ -111,6 +111,9 @@
 
         @endif
 
+
+        @include('nina::common.parameter', ['record' => $category])
+
     </div>
     <div class="modal-footer">
 

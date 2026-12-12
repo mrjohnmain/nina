@@ -2,76 +2,44 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Admin\Order;
 
-use MrJohnMain\Nina\Models\Order;
-use MrJohnMain\Nina\Models\Payment;
-use MrJohnMain\Nina\Http\Requests\Payment as PaymentRequest;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
+use MrJohnMain\Nina\Library\Checkout;
+use MrJohnMain\Nina\Models\Order;
 
 class PaymentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
+    use \MrJohnMain\Nina\Traits\Controller\ChangesOrders;
+
     /**
-     * Show the order's payments
+     * An order's payments are on its own page
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function index($order_id)
     {
-        if($order = Order::find($order_id)) {
-            if(!view()->exists('nina::admin.order.payment.index')) {
-                return redirect()->route('admin.order.index');
-            }
-
-            return view('nina::admin.order.payment.index')
-                        ->with('title', 'Payments')
-                        ->with('order', $order)
-                        ->with('payments', $order->payments);
-        }
-
-        abort(404);
+        return redirect()->route('admin.order.show', Order::findOrFail($order_id)->id);
     }
 
     /**
-     * Show the record
+     * The same for one of them
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\RedirectResponse
      */
-    public function show(Request $request, $order_id, $payment_id)
+    public function show($order_id, $payment_id)
     {
-        if($order = Order::find($order_id)) {
-            if($payment = $order->payments->where('id', $payment_id)->first()) {
-                if(!view()->exists('nina::admin.order.payment.show')) {
-                    return redirect()->route('admin.order.index');
-                }
-
-                return view('nina::admin.order.payment.show')
-                            ->with('title', 'Payment ' . $payment->reference)
-                            ->with('order', $order)
-                            ->with('payment', $payment);
-            }
-        }
-
-        abort(404);
+        return redirect()->route('admin.order.show', Order::findOrFail($order_id)->payments()->findOrFail($payment_id)->order_id);
     }
 
     /**
-     * Refund one of the order's payments
+     * Refund some or all of one of the order's payments
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function refund(Request $request, $order_id, $payment_id)
+    public function refund(Request $request, Checkout $checkout, $order_id, $payment_id)
     {
-        if($order = Order::find($order_id)) {
-            if($payment = $order->payments->where('id', $payment_id)->first()) {
-                if($payment->refund())
-                    return $this->sendSuccess('Payment has been refunded');
+        $payment = Order::findOrFail($order_id)->payments()->findOrFail($payment_id);
+        $request->validate(['amount' => 'nullable|numeric|gt:0']);
 
-                return $this->sendFailure('Only a payment that has been taken, and not already refunded, can be refunded', 422);
-            }
-
-            return $this->sendFailure();
-        }
-
-        abort(404);
+        return $this->attemptChange(fn() => $checkout->refund($payment, $request->input('amount')), 'The payment has been refunded');
     }
 }

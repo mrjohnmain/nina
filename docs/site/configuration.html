@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -239,6 +243,10 @@ really changes. All of the defaults are in the <a href="reference-config.html">c
 <tr>
 <td><code>billing.limit-overrides</code></td>
 <td>Limits an admin can change for one person, through a parameter</td>
+</tr>
+<tr>
+<td><code>commerce.*</code></td>
+<td>How a shop sells, in <a href="commerce.html">Selling products</a></td>
 </tr>
 <tr>
 <td><code>account.closed-message</code></td>
@@ -457,7 +465,11 @@ really changes. All of the defaults are in the <a href="reference-config.html">c
 </tr>
 <tr>
 <td><code>STRIPE_KEY</code>, <code>STRIPE_SECRET</code>, <code>STRIPE_WEBHOOK_SECRET</code></td>
-<td>Paid plans</td>
+<td>Paid plans and selling products</td>
+</tr>
+<tr>
+<td><code>COMMERCE_CURRENCY</code></td>
+<td><code>nina.commerce.currency</code></td>
 </tr>
 <tr>
 <td><code>YOUTUBE_API_KEY</code></td>
@@ -466,22 +478,7 @@ really changes. All of the defaults are in the <a href="reference-config.html">c
 </tbody>
 </table>
 <h2 id="nina-json">nina.json<a class="anchor" href="#nina-json" aria-label="Link to this section">#</a></h2>
-<p>A file in the site's root, which defines extra fields on records and the permissions users can have.
-See <a href="users.html">Users and access</a>.</p>
-<pre><code class="language-json">{
-    &quot;parameters&quot;: {
-        &quot;user&quot;: {
-            &quot;max_designs&quot;: { &quot;name&quot;: &quot;Max Number of Designs&quot;, &quot;type&quot;: &quot;number&quot;, &quot;required&quot;: false }
-        },
-        &quot;post&quot;: {
-            &quot;price&quot;: { &quot;name&quot;: &quot;Price&quot;, &quot;type&quot;: &quot;number&quot;, &quot;required&quot;: false }
-        }
-    },
-    &quot;permissions&quot;: {
-        &quot;full_access&quot;: &quot;Full Access&quot;
-    }
-}
-</code></pre>
+<p>Adds fields, permissions, pages and charts to the admin area. It has <a href="nina-json.html">a page of its own</a>.</p>
 <h2 id="settings-stored-in-the-database">Settings stored in the database<a class="anchor" href="#settings-stored-in-the-database" aria-label="Link to this section">#</a></h2>
 <p>Two more kinds of setting are edited in the admin area, by people, rather than in files. See
 <a href="content.html">Content</a>.</p>

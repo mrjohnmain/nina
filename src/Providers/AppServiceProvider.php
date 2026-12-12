@@ -58,6 +58,24 @@ class AppServiceProvider extends ServiceProvider
         // Changes to tables after the baseline, which nina:adopt-migrations leaves to run on an adopted database
         $this->loadMigrationsFrom($base_dir . '/database/migrations/updates');
 
+        // Those for one component wait until it is on, as its tables do not exist before then
+        foreach(glob($base_dir . '/database/migrations/updates/*', GLOB_ONLYDIR) as $directory) {
+            if(\MrJohnMain\Nina\Library\Component::enabled(basename($directory))) {
+                $this->loadMigrationsFrom($directory);
+            }
+        }
+
+        if(config('nina.components.commerce')) {
+            \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Login::class, fn($event) => \MrJohnMain\Nina\Library\Basket::claim($event->user));
+            \Illuminate\Support\Facades\Event::listen(\Laravel\Cashier\Events\WebhookReceived::class, \MrJohnMain\Nina\Listeners\StripeWebhook::class);
+
+            // So that cashier:webhook asks Stripe for the events this site needs
+            config(['cashier.webhook.events' => array_values(array_unique(array_merge(
+                config('nina.components.billing') ? config('cashier.webhook.events', []) : [],
+                \MrJohnMain\Nina\Listeners\StripeWebhook::EVENTS
+            )))]);
+        }
+
         $this->app->make(\Illuminate\Contracts\Http\Kernel::class)->prependMiddleware(\MrJohnMain\Nina\Http\Middleware\TrustHosts::class);
 
         // Through the kernel, because anything that later syncs the kernel to the router drops middleware pushed there directly
@@ -86,6 +104,7 @@ class AppServiceProvider extends ServiceProvider
                 \MrJohnMain\Nina\Console\Commands\PruneLogs::class,
                 \MrJohnMain\Nina\Console\Commands\AdoptMigrations::class,
                 \MrJohnMain\Nina\Console\Commands\PruneTasks::class,
+                \MrJohnMain\Nina\Console\Commands\ReconcileOrders::class,
                 \MrJohnMain\Nina\Console\Commands\Install::class,
                 \MrJohnMain\Nina\Console\Commands\MigrateData::class,
                 \MrJohnMain\Nina\Console\Commands\Doctor::class,
@@ -106,6 +125,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register()
     {
+        $this->app->extend('view.finder', fn($finder, $app) => new \MrJohnMain\Nina\Foundation\ViewFinder($app['files'], $finder->getPaths(), $finder->getExtensions()));
+
         // Deep, so that a site's published file gains every default it does not mention
         config(['nina' => array_replace_recursive(require __DIR__ . '/../../config/nina.php', config('nina', []))]);
 
@@ -122,7 +143,7 @@ class AppServiceProvider extends ServiceProvider
          * Create aliases for the dependency.
          */
         // Stripe's webhook should not exist on a site that takes no payments
-        if(!config('nina.components.billing')) {
+        if(!config('nina.components.billing') && !config('nina.components.commerce')) {
             \Laravel\Cashier\Cashier::ignoreRoutes();
         }
 
@@ -133,12 +154,14 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Carbon', 'Carbon\Carbon');
         $loader->alias('Controller', 'Illuminate\Routing\Controller');
         $loader->alias('Article', \MrJohnMain\Nina\Library\Article::class);
+        $loader->alias('Basket', \MrJohnMain\Nina\Library\Basket::class);
         $loader->alias('Category', \MrJohnMain\Nina\Library\Category::class);
         $loader->alias('FAQ', \MrJohnMain\Nina\Library\FAQ::class);
         $loader->alias('Git', \MrJohnMain\Nina\Library\Git::class);
         $loader->alias('Information', \MrJohnMain\Nina\Library\Information::class);
         $loader->alias('Media', \MrJohnMain\Nina\Library\Media::class);
         $loader->alias('Menu', \MrJohnMain\Nina\Library\Menu::class);
+        $loader->alias('Prices', \MrJohnMain\Nina\Library\Prices::class);
         $loader->alias('Product', \MrJohnMain\Nina\Library\Product::class);
         $loader->alias('PublishDate', \MrJohnMain\Nina\Library\PublishDate::class);
         $loader->alias('Setting', \MrJohnMain\Nina\Library\Setting::class);

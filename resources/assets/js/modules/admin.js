@@ -1,5 +1,3 @@
-import './sb-admin-5.js';
-import './sb-admin.js';
 import DataTable from 'datatables.net-bs5';
 import 'datatables.net-responsive-bs5';
 import 'datatables.net-plugins/sorting/natural';
@@ -114,8 +112,8 @@ window.nina = window.nina || {};
                     plugins: editorPlugins,
                     invalid_elements: 'script',
                     font_size_formats: '8pt 9pt 10pt 11pt 12pt 13pt 14pt 15pt 16pt 17pt 18pt 20pt 22pt 24pt 36pt',
-                    skin: 'oxide',
-                    skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/oxide',
+                    skin: window.nina.layout.isDark() ? 'oxide-dark' : 'oxide',
+                    skin_url: '/vendor/mrjohnmain/nina/tinymce/skins/ui/' + (window.nina.layout.isDark() ? 'oxide-dark' : 'oxide'),
                     base_url: '/vendor/mrjohnmain/nina/tinymce',
                     height: 1000,
                     forced_root_block: 'p'

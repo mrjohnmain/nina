@@ -25,7 +25,7 @@ class VatRate extends FormRequest
     {
         return [
             'name' => 'required',
-            'value' => 'required',
+            'value' => 'required|numeric|min:0|max:100',
         ];
     }
 }

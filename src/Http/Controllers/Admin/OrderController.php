@@ -3,61 +3,63 @@
 namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
+use MrJohnMain\Nina\Library\Checkout;
 use MrJohnMain\Nina\Models\Order;
 
 class OrderController extends Controller
 {
+    use \MrJohnMain\Nina\Traits\Controller\ChangesOrders;
+
     protected $default_sort_column = 'ordered_at';
     protected $default_sort_direction = 'desc';
 
     /**
      * Ship the order
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function ship(Request $request, $order_id)
+    public function ship(Checkout $checkout, $order_id)
     {
-        if($order = Order::find($order_id)) {
-            if($order->ship())
-                return $this->sendSuccess('The Order has been shipped');
+        $order = Order::findOrFail($order_id);
 
-            return $this->sendFailure();
-        }
-
-        abort(404);
+        return $this->attemptChange(fn() => $checkout->ship($order), 'The order has been marked as shipped');
     }
 
     /**
-     * Charge the order
+     * Record that the order was paid for outside the site
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function charge(Request $request, $order_id)
+    public function charge(Checkout $checkout, $order_id)
     {
-        if($order = Order::find($order_id)) {
-            if($order->charge())
-                return $this->sendSuccess('Payment has been taken');
+        $order = Order::findOrFail($order_id);
 
-            return $this->sendFailure();
-        }
-
-        abort(404);
+        return $this->attemptChange(fn() => $checkout->charge($order), 'The order has been marked as paid');
     }
 
     /**
-     * Cancel the order
+     * Cancel the order, refunding anything paid
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function cancel(Request $request, $order_id)
+    public function cancel(Checkout $checkout, $order_id)
     {
-        if($order = Order::find($order_id)) {
-            if($order->cancel())
-                return $this->sendSuccess('Payment has been cancelled');
+        $order = Order::findOrFail($order_id);
 
-            return $this->sendFailure();
-        }
+        return $this->attemptChange(fn() => $checkout->cancel($order), 'The order has been cancelled');
+    }
 
-        abort(404);
+    /**
+     * Save the fields that the site's nina.json adds to orders
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function parameters(Request $request, $order_id)
+    {
+        $order = Order::findOrFail($order_id);
+        $this->validateParameters($request, $order);
+        $order->saveParameters($request);
+
+        return $this->sendSuccess('The details have been saved');
     }
 }

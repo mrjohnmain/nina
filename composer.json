@@ -90,6 +90,7 @@
     "scripts": {
         "test": "@php vendor/bin/phpunit",
         "test-coverage": "@php vendor/bin/phpunit --coverage-text",
+        "test-commerce-coverage": "@php vendor/bin/phpunit -c phpunit-commerce.xml --coverage-text",
         "docs": "@php docs/build.php"
     },
     "bin": [

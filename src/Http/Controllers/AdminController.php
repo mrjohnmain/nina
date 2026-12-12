@@ -21,8 +21,8 @@ class AdminController extends Controller
 
         return view('nina::admin.index')
                     ->with('title', 'Administration')
+                    ->with('charts', \MrJohnMain\Nina\Library\AdminCharts::on('dashboard'))
                     ->with('access_logs', \MrJohnMain\Nina\Helpers\Log::accessByUser())
-                    ->with('colors', ['red', 'orange', 'yellow', 'green', 'teal', 'cyan', 'blue', 'lilac', 'indigo', 'purple', 'pink', 'brown', 'black'])
                     ->with('search_term', session('search_term'))
                     ->with('search_data', $search_data)
                     ->with('has_search_data', $has_search_data);

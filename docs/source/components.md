@@ -20,7 +20,7 @@ the data alone. A site can test for one with `\MrJohnMain\Nina\Library\Component
 | [form](#form) | Forms built in the admin area | `forms` |
 | [product](#product) | A product catalogue | `products` |
 | [purchase](#purchase) | Links to buy products elsewhere | With `product` |
-| [commerce](#commerce) | Basket, orders and VAT | `baskets`, `orders` |
+| [commerce](#commerce) | Selling products through Stripe | `baskets`, `orders` |
 | [billing](#billing) | Paid plans through Stripe | `usage_events`, Cashier's |
 | [account](#account) | People closing their own accounts | |
 | [registration](#registration) | Invitations | `registration_tokens` |
@@ -130,19 +130,20 @@ Links for buying a product on other sites.
 
 ## commerce
 
-Records for selling directly: a basket, orders, payments, VAT rates and currencies.
+Selling products, with payment through Stripe. Needs [product](#product). See
+[Building a shop](shop.html), then [Selling products](commerce.html) and
+[Shop recipes](shop-recipes.html).
 
-> **No payment provider is connected.** The admin area's charge and refund buttons only record a
-> date, without moving any money, and the checkout page only shows the basket. A site selling directly needs to add its own
-> payment handling. For subscriptions, use [billing](#billing).
-
-- Public: `/basket`, `/basket/{basket}/item`, `/checkout`
-- Admin: `/admin/order`, `/admin/payment`, `/admin/vat-rate`, `/admin/currency`
+- Public: `/basket`, `/checkout`, `/order` and `/order/{reference}`
+- Admin: `/admin/commerce`, `/admin/order`, `/admin/payment`, `/admin/voucher`, `/admin/vat-rate`, `/admin/currency` and `/admin/shop`
+- Library: `Basket`, `Prices`, `Checkout` and `SalesReport`
+- Config: `nina.commerce`
+- Parts: guest checkout, several currencies, options, stock for each combination, vouchers, delivery, VAT, refunds and emails
 
 ## billing
 
 Paid plans through Stripe, using Laravel Cashier, with allowances for each plan. See
-[Plans and billing](commerce.html).
+[Plans and billing](billing.html).
 
 - Public: `/pricing`
 - Logged in: `POST /billing/checkout` and `POST /billing/portal`, both hosted by Stripe

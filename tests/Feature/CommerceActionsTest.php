@@ -161,17 +161,24 @@ class CommerceActionsTest extends FeatureTestCase
         $this->admin()->get(route('admin.order.index'))->assertOk()->assertSee($order->reference);
     }
 
+    public function test_the_newest_orders_and_payments_come_first(): void
+    {
+        $this->admin()->get(route('admin.order.index'))->assertSee('data-order=\'[[0, "desc"]]\'', false);
+        $this->get(route('admin.payment.index'))->assertSee('data-order=\'[[0, "desc"]]\'', false);
+    }
+
     public function test_a_new_order_does_not_break_the_rest_of_the_admin_area(): void
     {
         $order = $this->order();
+        $order->update(['charged_at' => now()]);
 
-        $this->admin()->get(route('admin.user.index'))->assertOk()->assertSee($order->reference);
+        $this->admin()->get(route('admin.user.index'))->assertOk()->assertSee('admin-count">1<', false);
     }
 
     public function test_the_order_list_marks_a_charged_order(): void
     {
         $this->currency();
-        $this->order()->charge();
+        $this->order()->update(['charged_at' => now()]);
 
         $this->admin()->get(route('admin.order.index'))->assertSee('title="Charged"', false);
     }
@@ -189,17 +196,11 @@ class CommerceActionsTest extends FeatureTestCase
         $this->assertStringContainsString('Admin\Order\PaymentController', \Illuminate\Support\Facades\Route::getRoutes()->getByName('admin.order.payment.show')->getActionName());
     }
 
-    public static function unbuiltScreens(): array
-    {
-        return [['admin.order.show'], ['admin.order.payment.index'], ['admin.order.payment.show']];
-    }
-
-    #[DataProvider('unbuiltScreens')]
-    public function test_a_screen_not_built_yet_goes_back_to_the_orders(string $route): void
+    public function test_an_orders_payments_are_on_its_own_page(): void
     {
         $order = $this->order();
-        $parameters = $route === 'admin.order.payment.show' ? [$order->id, $this->payment($order)->id] : [$order->id];
 
-        $this->admin()->get(route($route, $parameters))->assertRedirect(route('admin.order.index'));
+        $this->admin()->get(route('admin.order.payment.index', $order->id))->assertRedirect(route('admin.order.show', $order->id));
+        $this->get(route('admin.order.payment.show', [$order->id, $this->payment($order)->id]))->assertRedirect(route('admin.order.show', $order->id));
     }
 }

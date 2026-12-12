@@ -75,6 +75,16 @@ does much of this in a real browser, if you have Playwright.
 | The `Collatoral` classes are now `Collateral` | `nina-upgrade` handles it |
 | Translation keys in NINA's views are now `nina::tooltip.*`, rather than the site's `tooltip.*` | Publish `resources/lang/vendor/nina` to change them |
 | NINA's `routes/api.php` and its `/api/user` route are gone, as the guard it needed no longer exists | Add the route to the site if it is used |
+| Costs are decimals, so `cost` is a string such as `12.50` rather than a whole number | Cast it with `(float)` |
+| `/basket/{id}` and `/basket/{basket}/item` are gone, as they never worked. See the commerce guide for what replaces them | None |
+| `user.address.*` routes are gone, as they never worked. Addresses are on the profile form | None |
+| Exchange rates have six decimal places, and a currency needs a code to be sold in | Edit it at `/admin/currency` |
+| `product_option_id` has gone from basket and order items, which have an `options` relation | Use `$item->options` |
+| NINA's product pages are in a Bootstrap `container` | Replace `product/show` or `product/index` in the site |
+| `Product::featured()` and `Product::popular()` leave out products that are not published yet, or that the visitor cannot see | Query the model |
+| The admin area's layout is new, and its `sidebar`, `topbar` and `sb-` classes are gone. `sidebar-actions` is now beside a page's title | Check any admin pages of your own |
+| A site's copies of admin views are ignored, and `nina:view` will not make them | Add to the admin area through `nina.json` |
+| The menu's basket link also shows for guests, on a site with `commerce` | Replace `common/menu` in the site |
 | `/health` belongs to NINA, and a site's own route of that name wins | None |
 
 ## A site with a customised bootstrap/app.php
@@ -107,6 +117,7 @@ rest.
 | Email confirmation | Have `App\User` implement `MustVerifyEmail`, and set `nina.auth.email-verification`. An address changing needs confirming again automatically |
 | Closing accounts | `account` component. Set `nina.account.erase-tables`, and override `beforeClosing()` on `App\User` for anything more |
 | Plans and allowances | `nina.plans`, with `limit()`, `hasAllowance()` and `reserveUsage()` on the user |
+| Selling products | `commerce` component, with Stripe's settings. Replaces any checkout the site wrote itself |
 | Paid plans | `billing` component, with Stripe's settings. `pricing/index` and `account/show` views in the site replace the plain defaults |
 | Slow work | `RunsBackgroundTasks` in a controller, and a class listed in `nina.tasks.handlers`. Set `NINA_TASK_CONNECTION=background` and run a queue worker |
 | A guide | `guide` component, with pages in `nina.guide.pages` and views in `resources/views/guide` |

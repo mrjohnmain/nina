@@ -13,25 +13,6 @@ use Symfony\Component\Finder\Finder;
  */
 class IntegrityTest extends FeatureTestCase
 {
-    /** Unfinished commerce code. Remove entries as that work is completed. */
-    private const COMMERCE_ROUTE_TARGETS = [
-        'BasketController', 'Basket\\ItemController', 'CheckoutController', 'User\\AddressController',
-    ];
-
-    /** Views the unfinished commerce code expects. Remove entries as that work is completed. */
-    private const COMMERCE_VIEWS = [
-        'nina::basket.show', 'nina::basket.edit', 'nina::basket.basket-item.index', 'nina::checkout.index',
-        'nina::admin.order.payment.index', 'nina::admin.order.payment.show', 'nina::admin.product.option.index',
-        'nina::admin.product.attribute.index', 'nina::admin.product-option-type.value.create',
-        'nina::admin.user.address.index', 'nina::admin.user.address.edit', 'nina::admin.user.address.create',
-    ];
-
-    /** Routes the unfinished shop admin screens expect, whose menu link is hidden until they exist. */
-    private const COMMERCE_ROUTES = ['admin.shop.index', 'admin.shop.list', 'admin.shop.data', 'admin.shop.image.media'];
-
-    /** Relations the unfinished commerce schema cannot support yet. */
-    private const COMMERCE_RELATIONS = ['Order::items', 'Basket::items', 'VatRate::products', 'Voucher::orders', 'ProductAttributeType::values'];
-
     /** Pages a site adds itself, which NINA only links to if they exist. */
     private const OPTIONAL_SITE_ROUTES = ['legal.terms', 'legal.privacy', 'legal.copyright'];
 
@@ -62,7 +43,7 @@ class IntegrityTest extends FeatureTestCase
             [$class, $method] = explode('@', $route->getActionName());
             $short = str_replace('MrJohnMain\\Nina\\Http\\Controllers\\', '', $class);
 
-            if (! in_array($short, self::COMMERCE_ROUTE_TARGETS) && ! method_exists($class, $method)) {
+            if (! method_exists($class, $method)) {
                 $missing[] = $route->uri().' => '.$short.'@'.$method;
             }
         }
@@ -92,7 +73,7 @@ class IntegrityTest extends FeatureTestCase
 
         foreach (['resources/views', 'src'] as $path) {
             foreach ($this->sources($path, "/\broute\(\s*'([\w.-]+)'/") as $name => $files) {
-                if (! str_ends_with($name, '.') && ! in_array($name, array_merge(self::COMMERCE_ROUTES, self::OPTIONAL_SITE_ROUTES)) && ! Route::has($name)) {
+                if (! str_ends_with($name, '.') && ! in_array($name, self::OPTIONAL_SITE_ROUTES) && ! Route::has($name)) {
                     $missing[$name] = array_values(array_unique($files));
                 }
             }
@@ -107,7 +88,7 @@ class IntegrityTest extends FeatureTestCase
 
         foreach (['resources/views', 'src'] as $path) {
             foreach ($this->sources($path, "/(?:view|View::make|@include|@includeIf|@extends|@component)\(\s*'(nina::[\w.-]*[\w-])'(?!\s*\.)/") as $name => $files) {
-                if (! in_array($name, self::COMMERCE_VIEWS) && ! view()->exists($name)) {
+                if (! view()->exists($name)) {
                     $missing[$name] = array_values(array_unique($files));
                 }
             }
@@ -137,10 +118,6 @@ class IntegrityTest extends FeatureTestCase
             preg_match_all('/function\s+(\w+)\(\)\s*\{\s*return\s+\$this->(?:hasMany|hasOne|belongsTo|belongsToMany|morphMany|morphToMany|morphedByMany|hasManyThrough)\b/', $file->getContents(), $matches);
 
             foreach ($matches[1] as $relation) {
-                if (in_array($file->getBasename('.php').'::'.$relation, self::COMMERCE_RELATIONS)) {
-                    continue;
-                }
-
                 try {
                     $reflection->newInstance()->{$relation}()->limit(1)->get();
                 } catch (\Throwable $exception) {

@@ -3,82 +3,91 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $title }} | {{ config('app.name') }}</title>
 
-    <!-- Fonts -->
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    {{-- Before anything is drawn, so that a dark page does not flash white --}}
+    <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
+        (function() {
+            var theme = null;
+            try { theme = localStorage.getItem('nina-admin-theme'); } catch(e) {}
+            document.documentElement.setAttribute('data-bs-theme', theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        })();
+    </script>
 
-    <!-- Scripts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     @vite('resources/js/nina-admin.js')
-
-    <!-- Styles -->
-
-
-    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     @yield('assets')
 
 </head>
-<body id="page-top" class="sb-nav-fixed">
+<body class="admin">
 
-    <!-- Page Wrapper -->
-    <div id="wrapper" class="wrapper d-flex">
+    <a class="visually-hidden-focusable admin-skip" href="#admin-content">Skip to the page</a>
 
-        @include('nina::admin.common.menu')
+    {? $areas = \MrJohnMain\Nina\Library\AdminMenu::areas($user) ?}
 
-        <!-- Content Wrapper -->
-        <div id="content-wrapper" class="w-100 d-flex flex-column">
+    @include('nina::admin.common.header')
 
-            <!-- Main Content -->
-            <div id="content" class="mb-3">
+    @yield('prefix')
 
-                @include('nina::admin.common.top-menu')
+    <main id="admin-content" class="admin-main">
 
-                @yield('prefix')
+        <div class="admin-title">
 
-                <!-- Begin Page Content -->
-                <div class="container-fluid">
+            <div>
+                <h1>{{ $title }}</h1>
 
-                    <div class="row justify-content-center">
-
-                        <div class="col-md-10">
-
-                            @yield('content')
-
-                        </div>
-
-                        <div class="col-md-2">
-
-                            @include('nina::admin.common.sidebar')
-
-                        </div>
-
-                    </div>
-
-                </div>
-                <!-- /.container-fluid -->
-
-                @yield('postfix')
-
+                @if(\Illuminate\Support\Facades\Lang::has('nina::' . \Route::currentRouteName()))
+                    <p>{!! __('nina::' . \Route::currentRouteName()) !!}</p>
+                @endif
             </div>
 
-            @include('nina::admin.common.footer')
+            @hasSection('sidebar-actions')
+                <div class="admin-actions">
+                    @yield('sidebar-actions')
+                </div>
+            @endif
 
         </div>
 
-    </div>
+        @hasSection('sidebar-links')
+            <div class="admin-links">
+                @yield('sidebar-links')
+            </div>
+        @endif
 
-    <!-- Scroll to Top Button-->
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
+        <div class="admin-columns">
+
+            <div class="admin-content">
+                @yield('content')
+            </div>
+
+            @hasSection('aside')
+                <aside class="admin-aside">
+                    @yield('aside')
+                </aside>
+            @endif
+
+        </div>
+
+        @hasSection('sidebar-content')
+            <div class="form-text admin-notes">
+                @yield('sidebar-content')
+            </div>
+        @endif
+
+    </main>
+
+    @yield('postfix')
+
+    @include('nina::admin.common.footer')
 
 </body>
-
 </html>

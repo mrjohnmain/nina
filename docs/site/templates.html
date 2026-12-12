@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -85,12 +89,13 @@
 <tr>
 <td>Laravel's vendor override</td>
 <td><code>resources/views/vendor/nina/post/index.blade.php</code></td>
-<td>Any NINA view, including admin pages and partials</td>
+<td>Any NINA view, including partials, other than the admin area's</td>
 </tr>
 </tbody>
 </table>
 <p><code>php artisan nina:view post.index</code> starts you with a copy of the original in the second place.
-Copies do not get later improvements to NINA's version, so override as little as you can.</p>
+Copies do not get later improvements to NINA's version, so override as little as you can. Selling is split into
+small parts for this, listed in <a href="commerce.html">Selling products</a>.</p>
 <h2 id="the-public-layout">The public layout<a class="anchor" href="#the-public-layout" aria-label="Link to this section">#</a></h2>
 <p><code>nina::layouts.app</code> provides the head, menu, notices, footer, modals and analytics. NINA's own
 views extend the site's <code>layouts.app</code> if there is one, and this one if not.</p>

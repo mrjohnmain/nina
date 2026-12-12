@@ -9,12 +9,13 @@ namespace MrJohnMain\Nina\Models;
 class VatRate extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Editable;
 
     /*
      * Product relationship
      */
     public function products() {
-        return $this->hasMany(ProductAttribute::class);
+        return $this->hasMany(Product::class);
     }
 
     /*

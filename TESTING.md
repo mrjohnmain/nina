@@ -32,6 +32,12 @@ For code coverage, install Xdebug or PCOV and run:
 composer test-coverage
 ```
 
+For selling alone, which should stay above 99%:
+
+```bash
+composer test-commerce-coverage
+```
+
 ## Test architecture
 
 - `tests/TestCase.php` is the package-level Testbench base case.
@@ -43,13 +49,15 @@ composer test-coverage
 - `tests/FeatureTestCase.php` boots NINA as a host application would, with
   its providers, routes and migrations.
 - `tests/Feature/IntegrityTest.php` fails on routes, views and relations that
-  point at things that no longer exist. It lists unfinished commerce code by name,
-  so entries should be removed as that work is completed.
+  point at things that no longer exist.
 - `tests/Feature/PagesTest.php` visits every parameterless page as each kind of
   user.
 - `tests/Feature/MigrationsTest.php` rolls back the baseline migrations.
 - `tests/Feature/AdoptMigrationsTest.php` moves a database built from the old migration
   history onto the baseline, on MySQL only.
+- `tests/Feature/Commerce` covers selling. `CommerceTestCase` has helpers for products, baskets,
+  orders and signed webhooks, and `Support/FakeStripe` stands in for Stripe's servers below its
+  SDK, so nothing reaches Stripe and the requests really sent are checked.
 - `tests/Feature/SecurityTest.php` covers account, content and upload protections.
 - `tests/Feature/DataIntegrityTest.php` covers saves that must not lose data, and
   image processing against real image files.
@@ -64,6 +72,15 @@ layers belongs in a feature test extending `FeatureTestCase`.
 see: script errors, libraries that fail to load and page behaviour. Run it after changing
 JavaScript, and with `NINA_CSP=enforce` set on the site to check the Content Security Policy.
 The instructions are at the top of the file.
+
+`tests/browser/shop.mjs` buys something, from the product's page to the emails, and then sends and refunds it. It
+runs against `tests/browser/shop-server.php`, a pretend shop which needs no database or Stripe account, and which
+you can also click through yourself. Run it after changing anything about selling:
+
+```bash
+php tests/browser/shop-server.php ../mysite/public/build &
+NINA_BROWSER_CHANNEL=chrome node tests/browser/shop.mjs
+```
 
 ## CI
 

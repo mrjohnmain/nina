@@ -18,15 +18,16 @@
 
             <div class="col-sm-6 form-group">
                 <label>Quantity</label>
-                {!! Form::selectRange('product_option_quantity[' . $product_option->id . ']', 0, 100, $product_option->quantity, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
+                {!! $product_option->exists ? Form::hidden('product_option_quantity_was[' . $product_option->id . ']', $product_option->quantity) : '' !!}
+                {!! Form::number('product_option_quantity[' . $product_option->id . ']', $product_option->quantity ?? 0, ['min' => 0, 'class' => 'form-control', 'required' => 'required']) !!}
 
             </div>
 
             <div class="col-sm-6 form-group currency">
-                <label>Cost</label>
+                <label>Cost <small class="text-muted">(in place of the product's, or 0 for the same)</small></label>
                 <div>
-                    {!! Form::number('product_option_cost[' . $product_option->id . ']', $product_option->cost, ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
-                    <div class="symbol">£</div>
+                    {!! Form::number('product_option_cost[' . $product_option->id . ']', $product_option->cost ?? 0, ['class' => 'form-control', 'required' => 'required', 'step' => '0.01', 'min' => 0]) !!}
+                    <div class="symbol">{{ \MrJohnMain\Nina\Localisation\Currency::symbol() }}</div>
                 </div>
 
             </div>

@@ -42,6 +42,8 @@ class ContentSecurityPolicy
      * @return string
      */
     protected function policy($nonce) {
+        $takes_payments = config('nina.components.commerce') || config('nina.components.billing');
+
         $directives = array_merge_recursive([
             'default-src' => ["'self'"],
             'script-src' => ["'self'", "'nonce-" . $nonce . "'", 'https://www.google.com', 'https://www.gstatic.com', 'https://www.googletagmanager.com'],
@@ -52,7 +54,8 @@ class ContentSecurityPolicy
             'connect-src' => ["'self'", 'https://www.google-analytics.com'],
             'object-src' => ["'none'"],
             'base-uri' => ["'self'"],
-            'form-action' => ["'self'"],
+            // Browsers also apply this to where a form's answer redirects, which for paying is Stripe
+            'form-action' => array_merge(["'self'"], $takes_payments ? ['https://checkout.stripe.com', 'https://billing.stripe.com'] : []),
         ], config('nina.security.csp-additions', []));
 
         return collect($directives)->map(fn($values, $directive) => $directive . ' ' . implode(' ', $values))->implode('; ');

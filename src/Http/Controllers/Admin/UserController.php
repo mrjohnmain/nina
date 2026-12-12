@@ -16,6 +16,7 @@ class UserController extends Controller
     {
         $request = resolve($this->getRequestClassName());
         $request->validated();
+        $this->validateParameters($request, \MrJohnMain\Nina\Helpers\User::newModel());
 
         if(\DB::transaction(fn() => forward_static_call([$this->getClassName(), 'create'], $this->userInput($request)))) {
             return $this->sendSuccess('The User has been created');
@@ -33,6 +34,7 @@ class UserController extends Controller
     {
         $request = resolve($this->getRequestClassName());
         $request->validated();
+        $this->validateParameters($request, \MrJohnMain\Nina\Helpers\User::model()::find($id) ?? abort(404));
 
         if($user = forward_static_call([$this->getClassName(), 'find'], $id)) {
 

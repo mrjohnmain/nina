@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -104,7 +108,7 @@ do not fail it.</p>
 </tr>
 <tr>
 <td>Files</td>
-<td>Writable directories, compiled views another account owns, built assets, <code>bootstrap/app.php</code></td>
+<td>Writable directories, compiled views another account owns, built assets, <code>bootstrap/app.php</code>, mistakes in <code>nina.json</code>, and copies of admin views, which are ignored</td>
 </tr>
 <tr>
 <td>The database</td>
@@ -116,7 +120,7 @@ do not fail it.</p>
 </tr>
 <tr>
 <td>Components</td>
-<td>Stripe's settings for <code>billing</code>, the jobs table for background tasks, captcha keys</td>
+<td>Stripe's settings for <code>billing</code> and <code>commerce</code>, products to sell, the jobs table for background tasks, captcha keys</td>
 </tr>
 </tbody>
 </table>
@@ -129,7 +133,7 @@ php artisan nina:component gallery --disable
 </code></pre>
 <p>If <code>config/nina.php</code> also sets the component, that wins over <code>.env</code>, and the command warns you.</p>
 <h3 id="nina-view">nina:view<a class="anchor" href="#nina-view" aria-label="Link to this section">#</a></h3>
-<p>Copies one of NINA's views into the site, where it replaces NINA's own. See
+<p>Copies one of NINA's views into the site, where it replaces NINA's own. The admin area's cannot be copied. See
 <a href="templates.html">Templates and views</a>.</p>
 <pre><code class="language-bash">php artisan nina:view --list=post        # Find a view
 php artisan nina:view --list=.           # List all of them
@@ -184,7 +188,7 @@ php artisan nina:adopt-migrations
 </table>
 <h2 id="maintenance">Maintenance<a class="anchor" href="#maintenance" aria-label="Link to this section">#</a></h2>
 <p>NINA's console kernel schedules <code>nina:prune-logs</code> and <code>queue:prune-failed</code> daily, and
-<code>nina:prune-tasks</code> hourly, so add Laravel's <code>schedule:run</code> to the crontab.</p>
+<code>nina:prune-tasks</code> hourly, and on a site with <code>commerce</code>, <code>nina:reconcile-orders</code> every ten minutes. So add Laravel's <code>schedule:run</code> to the crontab.</p>
 <table>
 <thead>
 <tr>
@@ -196,6 +200,10 @@ php artisan nina:adopt-migrations
 <tr>
 <td><code>php artisan nina:prune-logs</code></td>
 <td>Deletes log rows older than <code>nina.log.retention-days</code>. <code>--days=N</code> overrides it</td>
+</tr>
+<tr>
+<td><code>php artisan nina:reconcile-orders</code></td>
+<td>Asks Stripe about orders that should have finished, settling those paid for and returning the stock of the rest. Also clears baskets guests left a month ago</td>
 </tr>
 <tr>
 <td><code>php artisan nina:prune-tasks</code></td>

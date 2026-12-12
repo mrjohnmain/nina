@@ -17,6 +17,11 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command('nina:prune-logs')->daily();
         $schedule->command('nina:prune-tasks')->hourly();
+
+        if (config('nina.components.commerce')) {
+            $schedule->command('nina:reconcile-orders')->everyTenMinutes()->withoutOverlapping();
+        }
+
         $schedule->command('queue:prune-failed', ['--hours' => self::FAILED_JOB_HOURS])->daily();
     }
 

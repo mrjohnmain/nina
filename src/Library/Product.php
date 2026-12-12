@@ -20,7 +20,7 @@ class Product
      * @return string
      */
     public static function featured($limit = 10) {
-        return \MrJohnMain\Nina\Models\Product::featured()->active()->limit($limit)->get();
+        return \MrJohnMain\Nina\Models\Product::featured()->visible()->limit($limit)->get();
     }
 
     /*
@@ -28,6 +28,6 @@ class Product
      * @return string
      */
     public static function popular($limit = 10) {
-         return \MrJohnMain\Nina\Models\Product::active()->popularity()->limit($limit)->get();
+         return \MrJohnMain\Nina\Models\Product::visible()->popularity()->limit($limit)->get();
     }
 }

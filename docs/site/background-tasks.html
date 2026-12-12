@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html" aria-current="page">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -202,7 +206,7 @@ php artisan queue:work background --queue=background-priority,background --timeo
 <p>Workers and the web server must share the task directory. <code>php artisan nina:prune-tasks</code> runs hourly
 through the schedule, removing results nobody collected and work a crashed worker abandoned.</p>
 
-    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="commerce.html"><span>Previous</span>Plans and billing</a><a class="next" href="admin.html"><span>Next</span>The admin area</a></nav>
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="billing.html"><span>Previous</span>Plans and billing</a><a class="next" href="admin.html"><span>Next</span>The admin area</a></nav>
   </main>
   <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#writing-a-task">Writing a task</a></li><li class="level-3"><a href="#1-a-handler">1. A handler</a></li><li class="level-3"><a href="#2-register-it">2. Register it</a></li><li class="level-3"><a href="#3-start-it-from-a-controller">3. Start it from a controller</a></li><li class="level-2"><a href="#what-a-handler-returns">What a handler returns</a></li><li class="level-2"><a href="#running-workers">Running workers</a></li></ul></nav>
 </div>

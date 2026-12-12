@@ -1,6 +1,6 @@
 @extends('nina::layouts.admin')
 
-@section('sidebar-actions')
+@section('aside')
 
     @if($post->exists)
 

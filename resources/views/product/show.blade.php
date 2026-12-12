@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="collateral-show-container product-show-container">
+<div class="container collateral-show-container product-show-container">
 
     @include('nina::common.embed.category.navigation', ['type' => 'product', 'show_home' => true])
 
@@ -43,6 +43,8 @@
                 </div>
 
                 <div class="col-md-3 col-sm-12 sub-section">
+
+                    @include('nina::common.embed.product.buy')
 
                     @include('nina::common.embed.product.attribute')
 

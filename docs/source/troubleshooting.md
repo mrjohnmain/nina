@@ -89,6 +89,36 @@ Older databases may hold rows without having recorded the migrations that added 
 
 The config is cached. Run `php artisan config:clear`.
 
+## Selling
+
+### An order stays on "Awaiting payment" after being paid for
+
+Stripe's webhook is not arriving. Look at its attempts in Stripe's dashboard: a 403 means
+`STRIPE_WEBHOOK_SECRET` is wrong, and a 404 means neither `commerce` nor `billing` is on. Run
+`php artisan nina:reconcile-orders` to settle the order meanwhile.
+
+### The checkout says payments cannot be taken
+
+`STRIPE_SECRET` or `STRIPE_WEBHOOK_SECRET` is not set. Run `php artisan nina:doctor`.
+
+### A product has no price or button
+
+The least it could cost is 0. Either give it a cost, or give a cost to every option of one type. If the site has its own `product/show` view,
+add `@include('nina::common.embed.product.buy')` to it.
+
+### A combination is sold out when its options are not
+
+The product counts stock for each combination, and that one is at 0. Set it on the product's Options tab.
+
+### A currency is not offered
+
+It is inactive, or has no code or rate. See `/admin/currency`.
+
+### Stock is lower than it should be
+
+Someone is paying, and their stock is held until they finish or `nina.commerce.payment-minutes` runs out.
+If it never comes back, the crontab is not running `schedule:run`.
+
 ## JavaScript
 
 ### "$(...).modal is not a function"

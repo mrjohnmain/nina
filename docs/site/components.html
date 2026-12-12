@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -138,7 +142,7 @@ the data alone. A site can test for one with <code>\MrJohnMain\Nina\Library\Comp
 </tr>
 <tr>
 <td><a href="#commerce">commerce</a></td>
-<td>Basket, orders and VAT</td>
+<td>Selling products through Stripe</td>
 <td><code>baskets</code>, <code>orders</code></td>
 </tr>
 <tr>
@@ -262,19 +266,19 @@ the data alone. A site can test for one with <code>\MrJohnMain\Nina\Library\Comp
 <li>Attached to products with the <code>Purchasable</code> trait</li>
 </ul>
 <h2 id="commerce">commerce<a class="anchor" href="#commerce" aria-label="Link to this section">#</a></h2>
-<p>Records for selling directly: a basket, orders, payments, VAT rates and currencies.</p>
-<blockquote>
-<p><strong>No payment provider is connected.</strong> The admin area's charge and refund buttons only record a
-date, without moving any money, and the checkout page only shows the basket. A site selling directly needs to add its own
-payment handling. For subscriptions, use <a href="#billing">billing</a>.</p>
-</blockquote>
+<p>Selling products, with payment through Stripe. Needs <a href="#product">product</a>. See
+<a href="shop.html">Building a shop</a>, then <a href="commerce.html">Selling products</a> and
+<a href="shop-recipes.html">Shop recipes</a>.</p>
 <ul>
-<li>Public: <code>/basket</code>, <code>/basket/{basket}/item</code>, <code>/checkout</code></li>
-<li>Admin: <code>/admin/order</code>, <code>/admin/payment</code>, <code>/admin/vat-rate</code>, <code>/admin/currency</code></li>
+<li>Public: <code>/basket</code>, <code>/checkout</code>, <code>/order</code> and <code>/order/{reference}</code></li>
+<li>Admin: <code>/admin/commerce</code>, <code>/admin/order</code>, <code>/admin/payment</code>, <code>/admin/voucher</code>, <code>/admin/vat-rate</code>, <code>/admin/currency</code> and <code>/admin/shop</code></li>
+<li>Library: <code>Basket</code>, <code>Prices</code>, <code>Checkout</code> and <code>SalesReport</code></li>
+<li>Config: <code>nina.commerce</code></li>
+<li>Parts: guest checkout, several currencies, options, stock for each combination, vouchers, delivery, VAT, refunds and emails</li>
 </ul>
 <h2 id="billing">billing<a class="anchor" href="#billing" aria-label="Link to this section">#</a></h2>
 <p>Paid plans through Stripe, using Laravel Cashier, with allowances for each plan. See
-<a href="commerce.html">Plans and billing</a>.</p>
+<a href="billing.html">Plans and billing</a>.</p>
 <ul>
 <li>Public: <code>/pricing</code></li>
 <li>Logged in: <code>POST /billing/checkout</code> and <code>POST /billing/portal</code>, both hosted by Stripe</li>

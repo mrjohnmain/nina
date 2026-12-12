@@ -14,8 +14,8 @@ class PagesTest extends FeatureTestCase
     /** Pages that change something, or depend on something outside the application. */
     private const SKIP = ['logout', 'admin/version', 'admin/search/clear', 'admin/category/resync', 'ajax/ping', 'api/user'];
 
-    /** Unfinished commerce pages. Remove entries as that work is completed. */
-    private const COMMERCE = ['basket', 'checkout', 'admin/purchase-url', 'admin/product-option-type-value'];
+    /** Only its form is used, inside a product's, so it has no page of its own. */
+    private const WITHOUT_A_PAGE = ['admin/purchase-url'];
 
     private function serverErrors(): array
     {
@@ -25,7 +25,7 @@ class PagesTest extends FeatureTestCase
             $uri = $route->uri();
 
             if (! in_array('GET', $route->methods()) || str_contains($uri, '{') || str_starts_with($uri, 'feed') || str_starts_with($uri, 'oauth') || str_starts_with($uri, 'stripe')
-                || collect(array_merge(self::SKIP, self::COMMERCE))->contains(fn ($skip) => str_starts_with($uri, $skip))) {
+                || collect(array_merge(self::SKIP, self::WITHOUT_A_PAGE))->contains(fn ($skip) => str_starts_with($uri, $skip))) {
                 continue;
             }
 

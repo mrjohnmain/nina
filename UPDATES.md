@@ -95,3 +95,35 @@ links, order and payment actions report success, and modals only render once on 
 
 Payments can only be charged once, and refunded once after being charged. The order list works, and
 admin addresses for screens that do not exist yet go to the list rather than failing.
+
+
+## Selling products
+
+The `commerce` component now sells things: a basket for guests and users, with several options on each line, a
+checkout paid through Stripe in a choice of currencies, orders, refunds, stock, vouchers, delivery, VAT and emails. The admin area has a page of sales, popularity and stock.
+Delivery can depend on the country. See `docs/source/shop.md`,
+then `commerce.md` and `shop-recipes.md` beside it, whose code is run by `GuideTest`.
+
+Run `php artisan migrate` after updating. On a site with `billing`, add the new events to Stripe's webhook.
+
+Corrected along the way:
+
+- Costs can have pence. They were whole numbers, so MySQL rounded them
+- An option type's values are saved. They were on its form, and ignored
+- VAT rates, currencies, option types and attribute types can be edited. They were always refused
+- Saving a product's options no longer fails on a site without `commerce`
+- Unrelated products' options, attributes and values can no longer be moved by changing an ID in a form
+- The dashboard works on a site with `commerce` and not `help`
+- Orders and payments open with the newest first
+
+## Adding to the admin area
+
+`nina.json` can now add pages and charts, and fields to more records, which are checked when saved. Orders can have
+fields, which the checkout can ask for. NINA's own admin pages can no longer be replaced by a site. See
+`docs/source/nina-json.md`, whose examples are run by `SiteFileTest`.
+
+## The admin area's design
+
+The admin area has a new layout, with light and dark themes, and works on a telephone. It replaces SB Admin, of which two
+versions had been mixed together, along with a second copy of Bootstrap. See `docs/source/admin.md`. Run `./compile` in each
+site for it.

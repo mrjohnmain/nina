@@ -33,7 +33,32 @@ class ProductOption extends Base
      * Product option type relationship
      */
     public function value() {
-        return $this->belongsTo(ProductOptionTypeValue::class);
+        return $this->belongsTo(ProductOptionTypeValue::class, 'product_option_type_value_id');
+    }
+
+    /**
+     * What it is, such as Size: Large
+     * @return string
+     */
+    public function getNameAttribute() {
+        return $this->optionType?->name . ': ' . $this->value?->name;
+    }
+
+    /**
+     * Check if it can be chosen
+     * @return boolean
+     */
+    public function getIsAvailableAttribute() {
+        return $this->active && !$this->trashed() && $this->value && $this->optionType?->active;
+    }
+
+    /**
+     * How much it changes the product's cost by, which is nothing if it has no cost of its own
+     * @param \MrJohnMain\Nina\Models\Product $product Product
+     * @return float
+     */
+    public function difference($product) {
+        return $this->cost > 0 ? (float) $this->cost - (float) $product->cost : 0.0;
     }
 
     /**

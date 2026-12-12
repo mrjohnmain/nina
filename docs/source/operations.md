@@ -32,6 +32,7 @@ NINA's kernel schedules these, and a site adds its own from its
 | --- | --- |
 | `nina:prune-logs` | Daily |
 | `nina:prune-tasks` | Hourly |
+| `nina:reconcile-orders` | Every ten minutes, on a site with `commerce` |
 | `queue:prune-failed` | Daily, keeping 30 days |
 
 ## Health checks

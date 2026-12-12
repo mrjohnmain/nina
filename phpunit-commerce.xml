@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+         executionOrder="depends,defects"
+         failOnRisky="true"
+         failOnWarning="true">
+    <testsuites>
+        <testsuite name="Selling">
+            <directory suffix="Test.php">tests/Feature/Commerce</directory>
+            <file>tests/Feature/CommerceActionsTest.php</file>
+            <file>tests/Feature/SiteFileTest.php</file>
+            <file>tests/Feature/AdminMenuTest.php</file>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <file>src/Exceptions/CheckoutException.php</file>
+            <file>src/Library/Basket.php</file>
+            <file>src/Library/Checkout.php</file>
+            <file>src/Library/OrderTotals.php</file>
+            <file>src/Library/StripePayments.php</file>
+            <file>src/Listeners/StripeWebhook.php</file>
+            <file>src/Localisation/Currency.php</file>
+            <file>src/Console/Commands/ReconcileOrders.php</file>
+            <file>src/Models/Basket.php</file>
+            <file>src/Models/BasketItem.php</file>
+            <file>src/Models/Order.php</file>
+            <file>src/Models/OrderItem.php</file>
+            <file>src/Models/Payment.php</file>
+            <file>src/Models/Voucher.php</file>
+            <file>src/Models/Currency.php</file>
+            <file>src/Models/VatRate.php</file>
+            <file>src/Models/Shop.php</file>
+            <file>src/Models/Product.php</file>
+            <file>src/Models/ProductOption.php</file>
+            <file>src/Models/ProductCombination.php</file>
+            <file>src/Models/ProductOptionType.php</file>
+            <file>src/Models/ProductOptionTypeValue.php</file>
+            <file>src/Models/ProductAttributeType.php</file>
+            <file>src/Models/Address.php</file>
+            <file>src/Observers/OrderObserver.php</file>
+            <file>src/Observers/ProductObserver.php</file>
+            <file>src/Traits/Controller/Purchases.php</file>
+            <file>src/Traits/Controller/ChangesOrders.php</file>
+            <file>src/Http/Controllers/BasketController.php</file>
+            <file>src/Http/Controllers/Basket/ItemController.php</file>
+            <file>src/Http/Controllers/CheckoutController.php</file>
+            <file>src/Http/Controllers/OrderController.php</file>
+            <file>src/Http/Controllers/Admin/OrderController.php</file>
+            <file>src/Http/Controllers/Admin/PaymentController.php</file>
+            <file>src/Http/Controllers/Admin/Order/PaymentController.php</file>
+            <file>src/Http/Controllers/Admin/ShopController.php</file>
+            <file>src/Http/Controllers/Admin/Product/OptionController.php</file>
+            <file>src/Http/Controllers/Admin/Product/AttributeController.php</file>
+            <file>src/Http/Controllers/Admin/ProductOptionTypeValueController.php</file>
+            <file>src/Http/Requests/BasketItem.php</file>
+            <file>src/Http/Requests/Checkout.php</file>
+            <file>src/Http/Requests/Voucher.php</file>
+            <file>src/Http/Requests/Currency.php</file>
+            <file>src/Http/Requests/VatRate.php</file>
+            <file>src/Http/Requests/Shop.php</file>
+            <file>src/Http/Requests/Product.php</file>
+            <file>src/Notifications/Order/Base.php</file>
+            <file>src/Notifications/Order/Confirmation.php</file>
+            <file>src/Notifications/Order/Shipped.php</file>
+            <file>src/Notifications/Order/Cancelled.php</file>
+            <file>src/Notifications/Order/Refunded.php</file>
+            <file>src/Notifications/Admin/Order.php</file>
+            <file>src/Library/Prices.php</file>
+            <file>src/Http/Controllers/CurrencyController.php</file>
+            <file>src/Notifications/Order/Processing.php</file>
+            <file>src/Events/Order/Event.php</file>
+            <file>src/Events/Order/Processing.php</file>
+            <file>src/Events/Order/Paid.php</file>
+            <file>src/Events/Order/Shipped.php</file>
+            <file>src/Events/Order/Cancelled.php</file>
+            <file>src/Events/Order/Refunded.php</file>
+            <file>src/Library/SalesReport.php</file>
+            <file>src/Helpers/Chart.php</file>
+            <file>src/Http/Controllers/Admin/CommerceController.php</file>
+            <file>src/Library/SiteFile.php</file>
+            <file>src/Library/AdminPages.php</file>
+            <file>src/Library/AdminCharts.php</file>
+            <file>src/Library/AdminMenu.php</file>
+            <file>src/Library/Parameter.php</file>
+            <file>src/Library/Permission.php</file>
+            <file>src/Foundation/ViewFinder.php</file>
+            <file>src/Http/Controllers/Admin/SiteController.php</file>
+            <file>src/Traits/Parameterable.php</file>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing" force="true" />
+        <env name="CACHE_STORE" value="array" force="true" />
+        <env name="DB_CONNECTION" value="sqlite" force="true" />
+        <env name="DB_DATABASE" value=":memory:" force="true" />
+        <env name="MAIL_MAILER" value="array" force="true" />
+        <env name="QUEUE_CONNECTION" value="sync" force="true" />
+        <env name="SESSION_DRIVER" value="array" force="true" />
+    </php>
+</phpunit>

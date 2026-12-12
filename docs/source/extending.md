@@ -73,7 +73,7 @@ Each adds behaviour to any model whose table has the right columns. All of them 
 | `Super` | | `can_edit` and `can_delete` for super users only |
 | `Featurable` | `featured` | `->featured()`, `->unfeatured()` |
 | `Highlightable` | `highlight` | `->highlighted()`, `->unhighlighted()` |
-| `Parameterable` | | Extra fields from `nina.json`. See [Users and access](users.html) |
+| `Parameterable` | | Extra fields from [nina.json](nina-json.html#fields-on-records) |
 | `Permissionable` | | `->permitted()` |
 | `Viewable` | `views` | A view counter, and `flagViewed()` |
 | `Contentable` | `content`, `abstract` | Sanitised rich text, and `content_parsed` |
@@ -175,10 +175,15 @@ return new class extends Migration
 
 Do not create users in one, particularly with a known password. `nina:install` is for that.
 
+## Selling
+
+What a site can bind, listen for and replace is in [Selling products](commerce.html#changing-how-it-works), with
+complete examples in [Shop recipes](shop-recipes.html).
+
 ## Testing a site
 
-Laravel's testing tools work as usual. Set `DB_CONNECTION=sqlite` and `DB_DATABASE=:memory:` in
-`phpunit.xml`, as a site's tests need no MySQL. NINA's `tests/browser/smoke.mjs` drives a running site
+Laravel's testing tools work as usual, and a site's tests need no MySQL. A new site has none, and
+[Test your shop](shop-recipes.html#test-your-shop) has a `phpunit.xml` and a first test to start from. NINA's `tests/browser/smoke.mjs` drives a running site
 in a real browser, for what PHP tests cannot see:
 
 ```bash

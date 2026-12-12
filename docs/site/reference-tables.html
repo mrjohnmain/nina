@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -63,7 +67,7 @@
   </nav>
   <main id="content" class="content">
 <h1>Database tables</h1>
-<p>Generated from NINA's baseline migrations. Each file below only runs on a site with that component on, except <code>core</code>, which always does.</p>
+<p>Generated from NINA's migrations. Each group below is only there on a site with that component on, except <code>core</code>, which always is.</p>
 <h2 id="core">core<a class="anchor" href="#core" aria-label="Link to this section">#</a></h2>
 <table>
 <thead>
@@ -75,7 +79,11 @@
 <tbody>
 <tr>
 <td><code>users</code></td>
-<td>id, name, alias, role, email, email_verified_at, password, remember_token, level, all_categories, notifications, active, created_at, updated_at, deleted_at</td>
+<td>id, name, alias, role, email, email_verified_at, password, remember_token, level, all_categories, notifications, active, created_at, updated_at, deleted_at, stripe_id, pm_type, pm_last_four, trial_ends_at</td>
+</tr>
+<tr>
+<td><code>notifications</code></td>
+<td>id, type, notifiable_type, notifiable_id, data, read_at, created_at, updated_at</td>
 </tr>
 <tr>
 <td><code>password_resets</code></td>
@@ -86,12 +94,8 @@
 <td>id, connection, queue, payload, exception, failed_at</td>
 </tr>
 <tr>
-<td><code>notifications</code></td>
-<td>id, type, notifiable_type, notifiable_id, data, read_at, created_at, updated_at</td>
-</tr>
-<tr>
 <td><code>addresses</code></td>
-<td>id, user_id, line_1, line_2, town, county, postcode, email, telephone_home, telephone_mobile, billing, delivery, created_at, updated_at, deleted_at</td>
+<td>id, user_id, line_1, line_2, town, county, postcode, email, telephone_home, telephone_mobile, billing, delivery, created_at, updated_at, deleted_at, country</td>
 </tr>
 <tr>
 <td><code>parameters</code></td>
@@ -106,12 +110,12 @@
 <td>id, key, type, value, created_at, updated_at</td>
 </tr>
 <tr>
-<td><code>information</code></td>
-<td>id, name, reference, content, active, created_at, updated_at, deleted_at</td>
-</tr>
-<tr>
 <td><code>text</code></td>
 <td>id, user_id, reference, name, content, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>information</code></td>
+<td>id, name, reference, content, active, created_at, updated_at, deleted_at</td>
 </tr>
 <tr>
 <td><code>log_access</code></td>
@@ -146,16 +150,16 @@
 <td>id, imageable_type, imageable_id, imageable_identifier, type, name, filename, reference, media, active, created_at, updated_at, deleted_at</td>
 </tr>
 <tr>
+<td><code>media</code></td>
+<td>id, identifier, name, reference, content, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
 <td><code>image_cache</code></td>
 <td>id, image_id, url, path, created_at, updated_at</td>
 </tr>
 <tr>
 <td><code>files</code></td>
 <td>id, fileable_type, fileable_id, type, name, filename, active, created_at, updated_at, deleted_at</td>
-</tr>
-<tr>
-<td><code>media</code></td>
-<td>id, identifier, name, reference, content, active, created_at, updated_at, deleted_at</td>
 </tr>
 <tr>
 <td><code>categories</code></td>
@@ -328,7 +332,7 @@
 <tbody>
 <tr>
 <td><code>products</code></td>
-<td>id, identifier, shop_id, vat_rate_id, name, reference, abstract, content, published_at, quantity, cost, featured, registered, registered_only, views, active, created_at, updated_at, deleted_at</td>
+<td>id, identifier, shop_id, vat_rate_id, name, reference, abstract, content, published_at, quantity, cost, featured, registered, registered_only, views, active, created_at, updated_at, deleted_at, combination_stock</td>
 </tr>
 <tr>
 <td><code>product_categories</code></td>
@@ -370,6 +374,10 @@
 <td><code>purchase_urls</code></td>
 <td>id, purchasable_type, purchasable_id, url, label, active, created_at, updated_at, deleted_at</td>
 </tr>
+<tr>
+<td><code>product_combinations</code></td>
+<td>id, product_id, options, quantity, created_at, updated_at</td>
+</tr>
 </tbody>
 </table>
 <h2 id="commerce">commerce<a class="anchor" href="#commerce" aria-label="Link to this section">#</a></h2>
@@ -383,23 +391,23 @@
 <tbody>
 <tr>
 <td><code>baskets</code></td>
-<td>id, user_id, order_id, ordered_at, created_at, updated_at, deleted_at</td>
+<td>id, user_id, order_id, ordered_at, created_at, updated_at, deleted_at, token, voucher_id</td>
 </tr>
 <tr>
 <td><code>basket_items</code></td>
-<td>id, product_id, product_option_id, vat_rate_id, quantity, created_at, updated_at, deleted_at</td>
+<td>id, product_id, vat_rate_id, quantity, created_at, updated_at, deleted_at, basket_id</td>
 </tr>
 <tr>
 <td><code>orders</code></td>
-<td>id, user_id, currency_id, voucher_id, address_id, reference, cost, exchange_rate, ordered_at, shipped_at, charged_at, cancelled_at, created_at, updated_at, deleted_at</td>
+<td>id, user_id, currency_id, voucher_id, address_id, reference, cost, exchange_rate, ordered_at, shipped_at, charged_at, cancelled_at, created_at, updated_at, deleted_at, name, email, telephone, billing_address, delivery_address, delivery_method, subtotal, discount, delivery, vat, stock_held</td>
 </tr>
 <tr>
 <td><code>order_items</code></td>
-<td>id, product_id, product_option_id, currency_id, vat_rate_id, name, quantity, cost, exchange_rate, created_at, updated_at, deleted_at</td>
+<td>id, product_id, currency_id, vat_rate_id, name, quantity, cost, exchange_rate, created_at, updated_at, deleted_at, order_id, shop_id, product_combination_id, vat_rate, vat, discount</td>
 </tr>
 <tr>
 <td><code>payments</code></td>
-<td>id, user_id, order_id, currency_id, reference, cost, exchange_rate, charged_at, refunded_at, created_at, updated_at, deleted_at</td>
+<td>id, user_id, order_id, currency_id, reference, cost, exchange_rate, charged_at, refunded_at, created_at, updated_at, deleted_at, provider, provider_session, provider_reference, refunded</td>
 </tr>
 <tr>
 <td><code>vat_rates</code></td>
@@ -411,11 +419,19 @@
 </tr>
 <tr>
 <td><code>currencies</code></td>
-<td>id, name, symbol, exchange_rate, active, created_at, updated_at, deleted_at</td>
+<td>id, name, symbol, exchange_rate, active, created_at, updated_at, deleted_at, code</td>
 </tr>
 <tr>
 <td><code>shops</code></td>
 <td>id, identifier, user_id, currency_id, name, reference, content, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>basket_item_options</code></td>
+<td>id, basket_item_id, product_option_id</td>
+</tr>
+<tr>
+<td><code>order_item_options</code></td>
+<td>id, order_item_id, product_option_id</td>
 </tr>
 </tbody>
 </table>
@@ -522,7 +538,7 @@
 <tbody>
 <tr>
 <td><code>usage_events</code></td>
-<td>user_id, action, created_at</td>
+<td>id, user_id, action, created_at</td>
 </tr>
 </tbody>
 </table>

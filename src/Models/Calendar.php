@@ -8,6 +8,7 @@ namespace MrJohnMain\Nina\Models;
  */
 class Calendar extends Base
 {
+    use \MrJohnMain\Nina\Traits\Parameterable;
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Ownable;
     use \MrJohnMain\Nina\Traits\Orderable;

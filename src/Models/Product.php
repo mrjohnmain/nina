@@ -44,7 +44,10 @@ class Product extends Base implements Feedable, Collateral
     use \MrJohnMain\Nina\Traits\Referenceable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
 
-    protected $casts = ['published_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
+    /** How many combinations fit on one form */
+    public const MOST_COMBINATIONS = 200;
+
+    protected $casts = ['combination_stock' => 'boolean', 'published_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime'];
 
     /**
      * Scope a query to sort by views
@@ -69,6 +72,13 @@ class Product extends Base implements Feedable, Collateral
      */
     public function options() {
         return $this->hasMany(ProductOption::class);
+    }
+
+    /*
+     * Combination relationship, for a product that counts stock by them
+     */
+    public function combinations() {
+        return $this->hasMany(ProductCombination::class);
     }
 
     /*
@@ -143,6 +153,156 @@ class Product extends Base implements Feedable, Collateral
                                     ->orderBy('product_option_types.name', 'asc');
     }
 
+    /*
+     * VAT rate relationship
+     */
+    public function vatRate() {
+        return $this->belongsTo(VatRate::class);
+    }
+
+    /**
+     * Percentage of VAT
+     * @return float
+     */
+    public function getVatPercentageAttribute() {
+        return (float) $this->vatRate?->value;
+    }
+
+    /**
+     * What each of its options can be, one of which has to be chosen from each type
+     * @return \Illuminate\Support\Collection Options by type ID, in order of the type's name
+     */
+    public function optionGroups() {
+        $options = $this->relationLoaded('options') ? $this->options : $this->activeOptions()->with('optionType', 'value')->get();
+
+        return $options->filter(fn($option) => $option->is_available)
+                    ->sortBy(fn($option) => $option->optionType->name)
+                    ->groupBy('product_option_type_id');
+    }
+
+    /**
+     * Cost in the main currency, as entered. An option with a cost of its own changes the price by
+     * how far that is from the product's, so that several can be added together
+     * @param iterable $options Options
+     * @return float
+     */
+    public function costWith($options = []) {
+        return (float) $this->cost + collect($options)->sum(fn($option) => $option->difference($this));
+    }
+
+    /**
+     * Price including VAT, in the visitor's currency
+     * @param iterable $options Options
+     * @return float
+     */
+    public function priceFor($options = []) {
+        $currency = \MrJohnMain\Nina\Library\Prices::currency();
+        $cost = \MrJohnMain\Nina\Library\OrderTotals::withVat($this->costWith($options), $this->vat_percentage);
+
+        return \MrJohnMain\Nina\Localisation\Currency::fromMinor(\MrJohnMain\Nina\Library\Prices::convert($cost, $currency), $currency);
+    }
+
+    /**
+     * The least and most it can cost, which are the same if its options make no difference
+     * @param \Illuminate\Support\Collection [$groups=null] From optionGroups(), if already known
+     * @return array
+     */
+    public function priceRange($groups = null) {
+        $groups = $groups ?? $this->optionGroups();
+        $choose = fn($method) => $this->priceFor($groups->map(fn($options) => $options->$method(fn($option) => $option->difference($this))->first()));
+
+        return [$choose('sortBy'), $choose('sortByDesc')];
+    }
+
+    /**
+     * Check if these options have a stock between them, rather than one each. A single kind of
+     * option needs no combining
+     * @param \Illuminate\Support\Collection $options One option of each type, or the types themselves
+     * @return boolean
+     */
+    public function combines($options) {
+        return $this->combination_stock && $options->count() > 1;
+    }
+
+    /**
+     * The combination of these options, if it has been given any stock
+     * @param iterable $options One option of each type
+     * @return \MrJohnMain\Nina\Models\ProductCombination|null
+     */
+    public function combinationOf($options) {
+        return $this->combinations()->where('options', ProductCombination::key($options))->first();
+    }
+
+    /**
+     * How many are left. Options have their own stock, apart from the product's, so the one with
+     * least decides, unless the product counts each combination of them
+     * @param iterable $options One option of each type
+     * @return integer|null Null if stock is not being tracked
+     */
+    public function stockFor($options = []) {
+        if(!config('nina.commerce.track-stock')) {
+            return null;
+        }
+
+        $options = collect($options);
+
+        return max(0, (int) match(true) {
+            $options->isEmpty() => $this->quantity,
+            $this->combines($options) => $this->combinationOf($options)?->quantity,
+            default => $options->min('quantity'),
+        });
+    }
+
+    /**
+     * The options that can be bought together, for a product that counts each combination
+     * @param \Illuminate\Support\Collection $groups From optionGroups()
+     * @return \Illuminate\Support\Collection|null Lists of option IDs, or null if any can be
+     */
+    public function combinationsInStock($groups) {
+        if(!config('nina.commerce.track-stock') || !$this->combines($groups)) {
+            return null;
+        }
+
+        $available = $groups->flatten()->pluck('id');
+
+        return $this->combinations()->where('quantity', '>', 0)->get()->pluck('option_ids')
+                    ->filter(fn($ids) => count($ids) === $groups->count() && $available->intersect($ids)->count() === count($ids))
+                    ->values();
+    }
+
+    /**
+     * The options that are sold out whatever they are chosen with
+     * @param \Illuminate\Support\Collection $groups From optionGroups()
+     * @param \Illuminate\Support\Collection [$combinations=null] From combinationsInStock()
+     * @return \Illuminate\Support\Collection Option IDs
+     */
+    public function optionsSoldOut($groups, $combinations = null) {
+        return $groups->flatten()
+                    ->filter(fn($option) => $combinations ? !$combinations->flatten()->contains($option->id) : $this->stockFor([$option]) === 0)
+                    ->pluck('id')->values();
+    }
+
+    /**
+     * Every combination of its options, with how many there are, for the admin form
+     * @return \Illuminate\Support\Collection|null Null if there is nothing to combine, or too much to show
+     */
+    public function combinationList() {
+        $groups = $this->optionGroups()->values();
+        $total = $groups->reduce(fn($total, $options) => $total * $options->count(), 1);
+
+        if($groups->count() < 2 || $total > self::MOST_COMBINATIONS) {
+            return null;
+        }
+
+        $quantities = ($this->relationLoaded('combinations') ? $this->combinations : $this->combinations()->get())->pluck('quantity', 'options');
+
+        return $groups->shift()->crossJoin(...$groups)->map(fn($options) => [
+            'key' => $key = ProductCombination::key($options),
+            'name' => collect($options)->pluck('value.name')->implode(', '),
+            'quantity' => $quantities[$key] ?? 0,
+        ]);
+    }
+
     /**
      * Related products one way
      */
@@ -177,19 +337,21 @@ class Product extends Base implements Feedable, Collateral
     /**
      * Relate product
      * @param \App\MrJohnMain\Nina\Models\Product $product Product
-     * @return boolean
+     * @return void
      */
     public function relate($product) {
-        return ($this->relatedOne()->attach($product) && $this->relatedTwo()->attach($product));
+        $this->relatedOne()->attach($product);
+        $this->relatedTwo()->attach($product);
     }
 
     /**
      * Unrelate product
      * @param \MrJohnMain\Nina\Models\Product $product Product
-     * @return boolean
+     * @return void
      */
     public function unrelate($product) {
-        return ($this->relatedOne()->detach($product) && $this->relatedTwo()->detach($product));
+        $this->relatedOne()->detach($product);
+        $this->relatedTwo()->detach($product);
     }
 
     /**
@@ -243,7 +405,7 @@ class Product extends Base implements Feedable, Collateral
                     $attribute = false;
 
                     if(is_numeric($id))
-                        $attribute = ProductAttribute::find($id);
+                        $attribute = $this->attributes()->find($id);
 
                     if(!$attribute)
                         $attribute = new ProductAttribute();
@@ -284,7 +446,7 @@ class Product extends Base implements Feedable, Collateral
                         $option = false;
 
                         if(is_numeric($id))
-                            $option = ProductOption::find($id);
+                            $option = $this->options()->find($id);
 
                         if(!$option)
                             $option = new ProductOption();
@@ -292,8 +454,9 @@ class Product extends Base implements Feedable, Collateral
                         $option->product_option_type_value_id = $product_option_type_value->id;
                         $option->product_option_type_id = $product_option_type_value->product_option_type_id;
                         $option->content = $request->input('product_option_content.' . $id);
-                        $option->quantity = $request->input('product_option_quantity.' . $id);
-                        $option->cost = $request->input('product_option_cost.' . $id);
+                        // Only asked for by a site with the commerce component
+                        $option->quantity = $this->changedQuantity($request, 'product_option_quantity', $id) ?? $option->quantity ?? 0;
+                        $option->cost = $request->input('product_option_cost.' . $id) ?? $option->cost ?? 0;
                         $option->active = $request->input('product_option_active.' . $id) ?: false;
 
                         $option = $this->options()->save($option);
@@ -302,5 +465,34 @@ class Product extends Base implements Feedable, Collateral
                 }
             }
         }
+    }
+
+    /*
+     * Save combinations. They are only ever changed, as an order can need to give its stock back
+     * @param \Request $request Request
+     */
+    public function saveCombinations($request) {
+        if(!is_array($request->product_combination_quantity)) {
+            return;
+        }
+
+        foreach($this->combinationList() ?? [] as $combination) {
+            $quantity = $this->changedQuantity($request, 'product_combination_quantity', $combination['key']);
+
+            if($quantity !== null) {
+                $this->combinations()->updateOrCreate(['options' => $combination['key']], ['quantity' => $quantity]);
+            }
+        }
+    }
+
+    /*
+     * A quantity from a form, unless it is what the form started with. Some could have been sold
+     * since it was opened, and saving something else must not put them back
+     * @return integer|string|null
+     */
+    protected function changedQuantity($request, $field, $id) {
+        $quantity = $request->input($field . '.' . $id);
+
+        return $quantity === $request->input($field . '_was.' . $id) ? null : $quantity;
     }
 }

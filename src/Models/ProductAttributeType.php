@@ -9,6 +9,7 @@ namespace MrJohnMain\Nina\Models;
 class ProductAttributeType extends Base
 {
     use \MrJohnMain\Nina\Traits\Active;
+    use \MrJohnMain\Nina\Traits\Editable;
     use \MrJohnMain\Nina\Traits\Orderable;
     use \MrJohnMain\Nina\Traits\Highlightable;
     use \Illuminate\Database\Eloquent\SoftDeletes;
@@ -25,12 +26,5 @@ class ProductAttributeType extends Base
      */
     public function attributes() {
         return $this->hasMany(ProductAttribute::class);
-    }
-
-    /*
-     * Product attribute value relationship
-     */
-    public function values() {
-        return $this->hasMany(ProductAttributeTypeValue::class);
     }
 }

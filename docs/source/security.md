@@ -9,7 +9,9 @@
 | Rich text | Scripts and event handlers are removed when saved |
 | Security headers | `nina.security.headers` on each response |
 | Sign-in links | First-password links are signed, and expire |
-| Rate limits | Logging in, checkout, widgets and new image sizes |
+| Rate limits | Logging in, checkout, voucher codes, widgets and new image sizes |
+| Payments | Card details only go to Stripe. Webhooks are ignored unless their signature can be checked |
+| Orders | Seen only by their owner, administrators, or through the signed link in an email |
 | Deactivation | A deactivated user is logged out on their next request |
 | State changes | Logging out and other actions are POST only |
 | Honeypot | On every built form |

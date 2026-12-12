@@ -14,6 +14,7 @@ class Category extends Base
 {
     protected const RECORD_TYPES = ['product' => Product::class, 'post' => Post::class, 'article' => Article::class];
 
+    use \MrJohnMain\Nina\Traits\Parameterable;
     use \MrJohnMain\Nina\Traits\Active;
     use \MrJohnMain\Nina\Traits\Editable;
     use \MrJohnMain\Nina\Traits\Orderable;

@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop recipes | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html" aria-current="page">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Shop recipes</h1>
+<p>Complete answers to what shops most often need. Each builds on <a href="shop.html">Building a shop</a>, and the PHP here is
+run by NINA's own tests. Anything that says it goes in <code>register()</code> goes in a method of that name in
+<code>app/Providers/AppServiceProvider.php</code>, beside the <code>boot()</code> it starts with.</p>
+<h2 id="ask-for-a-gift-message">Ask for a gift message<a class="anchor" href="#ask-for-a-gift-message" aria-label="Link to this section">#</a></h2>
+<p>In <code>nina.json</code>:</p>
+<pre><code class="language-json">{
+    &quot;parameters&quot;: {
+        &quot;order&quot;: {
+            &quot;gift_message&quot;: { &quot;name&quot;: &quot;Gift message&quot;, &quot;type&quot;: &quot;textarea&quot;, &quot;checkout&quot;: true, &quot;help&quot;: &quot;We will write it on a card&quot; }
+        }
+    }
+}
+</code></pre>
+<p>That is all. It is asked for at the checkout, and is then on the order, in its emails and in the admin area. Add
+<code>&quot;required&quot;: true</code> if it has to be filled in. See <a href="nina-json.html#fields-on-orders">Fields on orders</a>.</p>
+<h2 id="give-customers-a-tracking-number">Give customers a tracking number<a class="anchor" href="#give-customers-a-tracking-number" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-json">{
+    &quot;parameters&quot;: {
+        &quot;order&quot;: {
+            &quot;tracking&quot;: { &quot;name&quot;: &quot;Tracking number&quot;, &quot;type&quot;: &quot;text&quot;, &quot;customer&quot;: true }
+        }
+    }
+}
+</code></pre>
+<p>Fill it in on the order's page in the admin area, and then mark the order as shipped. It is in the email that is sent, and
+on the customer's order. From code, use <code>$order-&gt;setParameter('tracking', $number)</code> before
+<code>app(\MrJohnMain\Nina\Library\Checkout::class)-&gt;ship($order)</code>.</p>
+<h2 id="charge-for-delivery-by-country">Charge for delivery by country<a class="anchor" href="#charge-for-delivery-by-country" aria-label="Link to this section">#</a></h2>
+<p>No code is needed. Give each way of sending an order the countries it goes to, and only those that fit are offered:</p>
+<pre><code class="language-php">// config/nina.php
+return ['commerce' =&gt; [
+    'countries' =&gt; ['GB' =&gt; 'United Kingdom', 'IE' =&gt; 'Ireland', 'FR' =&gt; 'France'],
+    'delivery' =&gt; [
+        'uk' =&gt; ['name' =&gt; 'Royal Mail', 'cost' =&gt; 3.95, 'countries' =&gt; ['GB']],
+        'europe' =&gt; ['name' =&gt; 'Airmail', 'cost' =&gt; 12, 'countries' =&gt; ['IE', 'FR']],
+        'collect' =&gt; ['name' =&gt; 'Collect in person', 'cost' =&gt; 0],
+    ],
+]];
+</code></pre>
+<h2 id="charge-for-delivery-by-weight">Charge for delivery by weight<a class="anchor" href="#charge-for-delivery-by-weight" aria-label="Link to this section">#</a></h2>
+<p><strong>1. Give products a weight</strong>, which adds it to their form, in <a href="nina-json.html">nina.json</a>:</p>
+<pre><code class="language-json">{
+    &quot;parameters&quot;: {
+        &quot;product&quot;: {
+            &quot;weight&quot;: { &quot;name&quot;: &quot;Weight in kg&quot;, &quot;type&quot;: &quot;number&quot;, &quot;required&quot;: false }
+        }
+    }
+}
+</code></pre>
+<p><strong>2. Say what it costs.</strong> Anything you add to a delivery method reaches your code:</p>
+<pre><code class="language-php">// config/nina.php
+return ['commerce' =&gt; ['delivery' =&gt; [
+    'post' =&gt; ['name' =&gt; 'Royal Mail', 'cost' =&gt; 3, 'per-kg' =&gt; 1.5, 'free-from' =&gt; 100],
+    'collect' =&gt; ['name' =&gt; 'Collect in person', 'cost' =&gt; 0],
+]]];
+</code></pre>
+<p><strong>3. Add it up</strong>, in <code>app/Library/OrderTotals.php</code>. What comes back is in the smallest unit of the customer's currency,
+such as pence, and <code>$this-&gt;items</code> are the lines of their basket:</p>
+<pre><code class="language-php">namespace App\Library;
+
+use MrJohnMain\Nina\Library\Prices;
+
+class OrderTotals extends \MrJohnMain\Nina\Library\OrderTotals
+{
+    protected function deliveryCost(array $method, $spent)
+    {
+        $cost = parent::deliveryCost($method, $spent);
+
+        // Free once enough has been spent, or not priced by weight
+        if(!$cost || empty($method['per-kg'])) {
+            return $cost;
+        }
+
+        $weight = $this-&gt;items-&gt;sum(fn($item) =&gt; $item-&gt;quantity * (float) $item-&gt;product-&gt;getParameterValue('weight'));
+        $extra = self::withVat($method['per-kg'] * $weight, config('nina.commerce.delivery-vat'));
+
+        return $cost + Prices::convert($extra, $this-&gt;currency);
+    }
+}
+</code></pre>
+<pre><code class="language-php">// register()
+$this-&gt;app-&gt;bind(\MrJohnMain\Nina\Library\OrderTotals::class, \App\Library\OrderTotals::class);
+</code></pre>
+<p>The checkout, order, emails and Stripe all use it. Keep the constructor's parameters if you override that, as they are
+passed by name. It does not know the customer's country, so use <a href="#charge-for-delivery-by-country">the methods' own</a> for that.</p>
+<h2 id="send-orders-to-a-warehouse">Send orders to a warehouse<a class="anchor" href="#send-orders-to-a-warehouse" aria-label="Link to this section">#</a></h2>
+<p><strong>1. A listener</strong>, in <code>app/Listeners/SendToWarehouse.php</code>:</p>
+<pre><code class="language-php">namespace App\Listeners;
+
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Support\Facades\Http;
+use MrJohnMain\Nina\Events\Order\Paid;
+
+class SendToWarehouse implements ShouldQueue
+{
+    public $tries = 5;
+
+    public $backoff = 60;
+
+    public function handle(Paid $event)
+    {
+        $order = $event-&gt;order;
+
+        Http::withToken(config('services.warehouse.token'))-&gt;post('https://warehouse.example/orders', [
+            'reference' =&gt; $order-&gt;reference,
+            'name' =&gt; $order-&gt;name,
+            'address' =&gt; $order-&gt;delivery_address,
+            'lines' =&gt; $order-&gt;items-&gt;map(fn($item) =&gt; [
+                'sku' =&gt; $item-&gt;product-&gt;reference,
+                'name' =&gt; $item-&gt;name,
+                'quantity' =&gt; $item-&gt;quantity,
+            ])-&gt;all(),
+        ])-&gt;throw();
+    }
+}
+</code></pre>
+<p><strong>2. Connect it.</strong> Listeners are not found by themselves on a NINA site:</p>
+<pre><code class="language-php">// boot()
+\Illuminate\Support\Facades\Event::listen(\MrJohnMain\Nina\Events\Order\Paid::class, \App\Listeners\SendToWarehouse::class);
+</code></pre>
+<p><strong>3. Give it a queue.</strong> Everything runs during the request until you say otherwise. Set
+<code>QUEUE_CONNECTION=database</code>, create its table with <code>php artisan make:queue-table</code> and <code>php artisan migrate</code>, and keep
+<code>php artisan queue:work</code> running. Without a queue, a failure is reported and not tried again. Order emails have a
+setting of their own, <code>QUEUE_CONNECTION_NOTIFICATION</code>.</p>
+<p>To tell the site that something has been sent, call <code>app(\MrJohnMain\Nina\Library\Checkout::class)-&gt;ship($order)</code>,
+which emails the customer.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>When it happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Processing</code></td>
+<td>The customer has finished, and a slow payment is on its way</td>
+</tr>
+<tr>
+<td><code>Paid</code></td>
+<td>Once for each order, when its money has arrived</td>
+</tr>
+<tr>
+<td><code>Shipped</code></td>
+<td>It is marked as shipped</td>
+</tr>
+<tr>
+<td><code>Refunded</code></td>
+<td>Some or all of it is returned. <code>$event-&gt;amount</code> is in pounds rather than pence, in the order's currency</td>
+</tr>
+<tr>
+<td><code>Cancelled</code></td>
+<td>An order the customer finished is cancelled or its slow payment fails. Cancelling a paid order refunds it and is only this, not <code>Refunded</code> too</td>
+</tr>
+</tbody>
+</table>
+<p>A checkout that is given up on, or runs out of time, has no event.</p>
+<h2 id="import-many-products">Import many products<a class="anchor" href="#import-many-products" aria-label="Link to this section">#</a></h2>
+<p>In a command, or a <a href="extending.html">data migration</a>. This takes rows from your old shop and can be run again, as it
+finds each product by its reference:</p>
+<pre><code class="language-php">use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
+use MrJohnMain\Nina\Models\Category;
+use MrJohnMain\Nina\Models\Image;
+use MrJohnMain\Nina\Models\Product;
+use MrJohnMain\Nina\Models\ProductCombination;
+use MrJohnMain\Nina\Models\ProductOptionType;
+
+// Finds or creates an option such as Size: Large on a product
+$option = function($product, $type, $value) {
+    $type = ProductOptionType::firstOrCreate(['reference' =&gt; Str::slug($type)], ['name' =&gt; $type, 'active' =&gt; true]);
+    $value = $type-&gt;values()-&gt;firstOrCreate(['reference' =&gt; Str::slug($value)], ['name' =&gt; $value, 'active' =&gt; true]);
+
+    return $product-&gt;options()-&gt;firstOrCreate(['product_option_type_id' =&gt; $type-&gt;id, 'product_option_type_value_id' =&gt; $value-&gt;id], ['active' =&gt; true]);
+};
+
+foreach($rows as $row) {
+    $product = Product::firstOrNew(['reference' =&gt; $row['sku']]);
+    $product-&gt;fill(['name' =&gt; $row['name'], 'content' =&gt; $row['description'], 'cost' =&gt; $row['price'], 'vat_rate_id' =&gt; $vat_rate_id, 'active' =&gt; true, 'combination_stock' =&gt; true])-&gt;save();
+
+    $category = Category::firstOrCreate(['reference' =&gt; Str::slug($row['category'])], ['name' =&gt; $row['category'], 'product' =&gt; true, 'active' =&gt; true]);
+    $product-&gt;categories()-&gt;syncWithoutDetaching([$category-&gt;id]);
+
+    foreach($row['stock'] as [$size, $colour, $quantity]) {
+        $options = [$option($product, 'Size', $size), $option($product, 'Colour', $colour)];
+
+        $product-&gt;combinations()-&gt;updateOrCreate(['options' =&gt; ProductCombination::key($options)], ['quantity' =&gt; $quantity]);
+    }
+
+    if($row['picture'] &amp;&amp; $product-&gt;images()-&gt;doesntExist()) {
+        // NINA moves the file from here to where it is kept, so give it a copy
+        $name = basename($row['picture']);
+        File::ensureDirectoryExists(config('nina.path.image.upload.product'));
+        File::ensureDirectoryExists(config('nina.path.image.full.product'));
+        File::copy($row['picture'], config('nina.path.image.upload.product') . '/' . $name);
+
+        $image = new Image();
+        $image-&gt;type = 'product';
+        $image-&gt;new_filename = $name;
+        $product-&gt;images()-&gt;save($image);
+    }
+}
+</code></pre>
+<p>Then run <code>php artisan cache:run</code>, as a category is only listed once its products have been counted.</p>
+<ul>
+<li>Without <code>combination_stock</code>, give each option its own <code>quantity</code> instead of creating combinations.</li>
+<li><strong>Start references with a letter.</strong> One that is only digits is taken for an ID in the product's address.</li>
+<li>Give every product a reference of its own. A new product with one that is taken is quietly given another.</li>
+<li>Run it from the command line, not a web request, as 500 pictures take a while.</li>
+</ul>
+<h2 id="run-a-sale">Run a sale<a class="anchor" href="#run-a-sale" aria-label="Link to this section">#</a></h2>
+<p>There is no sale price, or &quot;was&quot; price. Either:</p>
+<ul>
+<li>create a voucher for everyone, with dates, and put its code on the site, or</li>
+<li>change the costs, and change them back afterwards.</li>
+</ul>
+<pre><code class="language-php">// Takes 20% off everything in a category. Options with a cost of their own need the same
+$category-&gt;products()-&gt;each(fn($product) =&gt; $product-&gt;update(['cost' =&gt; round($product-&gt;cost * 0.8, 2)]));
+</code></pre>
+<p>To show what it used to cost, add a product parameter for it in <code>nina.json</code>, as for
+<a href="#charge-for-delivery-by-weight">a weight</a>, and copy <code>common.embed.product.price</code> to print it.</p>
+<h2 id="give-one-customer-a-discount">Give one customer a discount<a class="anchor" href="#give-one-customer-a-discount" aria-label="Link to this section">#</a></h2>
+<p>Create a voucher at <code>/admin/voucher</code> with <strong>Most orders</strong> at 1, and send them the code. A voucher is for whoever has its
+code. It cannot be kept to one person or product, and its limit counts everyone's orders together.</p>
+<h2 id="handle-a-return">Handle a return<a class="anchor" href="#handle-a-return" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>When the goods arrive, open the order and refund what is due. The customer is emailed.</li>
+<li>If they can be sold again, raise the quantity on the product, option or combination, as refunding does not.</li>
+</ol>
+<p>Cancelling is for an order you have not sent, and does both for you.</p>
+<h2 id="take-payment-in-person">Take payment in person<a class="anchor" href="#take-payment-in-person" aria-label="Link to this section">#</a></h2>
+<p>An order has to be paid for through Stripe to be placed, unless there is nothing to pay. There is no form in the admin
+area to enter one taken by telephone. <strong>Mark as Paid</strong> is for orders your own code creates:</p>
+<pre><code class="language-php">use MrJohnMain\Nina\Library\Checkout;
+use MrJohnMain\Nina\Models\Currency;
+use MrJohnMain\Nina\Models\Order;
+
+$order = Order::create([
+    'currency_id' =&gt; Currency::main()-&gt;id,
+    'name' =&gt; 'Sam Buyer',
+    'email' =&gt; 'sam@example.com',
+    'subtotal' =&gt; 12.50,
+    'cost' =&gt; 12.50,
+]);
+
+$order-&gt;items()-&gt;create(['product_id' =&gt; $product-&gt;id, 'currency_id' =&gt; $order-&gt;currency_id, 'name' =&gt; $product-&gt;name, 'quantity' =&gt; 1, 'cost' =&gt; 12.50]);
+
+app(Checkout::class)-&gt;charge($order);   // Paid, with the emails. It takes nothing from stock
+</code></pre>
+<h2 id="show-products-on-your-own-pages">Show products on your own pages<a class="anchor" href="#show-products-on-your-own-pages" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-php">use MrJohnMain\Nina\Models\Product;
+
+// visible() leaves out those that are inactive, not published yet or for members only
+$products = Product::visible()-&gt;with('vatRate', 'options.optionType', 'options.value', 'combinations')-&gt;ordered()-&gt;paginate(12);
+</code></pre>
+<pre><code class="language-blade">@foreach($products as $product)
+    {? $groups = $product-&gt;optionGroups() ?}
+    {? [$least, $most] = $product-&gt;priceRange($groups) ?}
+
+    &lt;a href=&quot;{{ route('product.show', $product-&gt;reference) }}&quot;&gt;{{ $product-&gt;name }}&lt;/a&gt;
+
+    @if($least &gt; 0)
+        {{ $least &lt; $most ? 'From ' : '' }}{{ Prices::display($least) }}
+    @endif
+@endforeach
+</code></pre>
+<p>Or include <code>nina::common.embed.product.price</code>, or <code>.buy</code> for the whole form.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$product-&gt;optionGroups()</code></td>
+<td>Its options, by type. Empty if it has none</td>
+</tr>
+<tr>
+<td><code>$product-&gt;priceRange($groups)</code></td>
+<td>The least and most it can cost, in the visitor's currency. The least is 0 if it is not for sale</td>
+</tr>
+<tr>
+<td><code>$product-&gt;priceFor($options)</code>, <code>stockFor($options)</code></td>
+<td>For one choice from each group. With options, leaving them out gives the product's own, which is not used</td>
+</tr>
+<tr>
+<td><code>$product-&gt;optionsSoldOut($groups, $combinations)</code></td>
+<td>IDs of options sold out whatever they are chosen with</td>
+</tr>
+<tr>
+<td><code>$product-&gt;combinationsInStock($groups)</code></td>
+<td>Lists of option IDs that can be bought together, or null if the product does not count combinations</td>
+</tr>
+</tbody>
+</table>
+<p>In a view, <code>Product</code> is the small library with <code>Product::featured()</code> and <code>Product::popular()</code>. For the model, write
+<code>\MrJohnMain\Nina\Models\Product</code>.</p>
+<h2 id="use-the-basket-from-javascript">Use the basket from JavaScript<a class="anchor" href="#use-the-basket-from-javascript" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-js">async function basket(method, path, body = {}) {
+    const response = await fetch(path, {
+        method,
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name=&quot;csrf-token&quot;]').content,
+        },
+        body: JSON.stringify(body),
+    });
+    const answer = await response.json();
+
+    if (!response.ok) {
+        throw new Error(answer.message);
+    }
+
+    document.querySelectorAll('.basket-count').forEach((count) =&gt; count.textContent = answer.data.count);
+
+    return answer;
+}
+
+await basket('POST', '/basket/item', { product_id: 12, options: [4, 9], quantity: 1 });
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Sends</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /basket/item</code></td>
+<td><code>product_id</code>, <code>quantity</code> and <code>options</code>, as the IDs of one option from each group</td>
+<td>Adds to the basket</td>
+</tr>
+<tr>
+<td><code>PUT /basket/item/{id}</code></td>
+<td><code>quantity</code></td>
+<td>Changes a line. 0 removes it</td>
+</tr>
+<tr>
+<td><code>DELETE /basket/item/{id}</code></td>
+<td></td>
+<td>Removes a line</td>
+</tr>
+<tr>
+<td><code>DELETE /basket</code></td>
+<td></td>
+<td>Empties it</td>
+</tr>
+<tr>
+<td><code>POST /basket/voucher</code></td>
+<td><code>code</code></td>
+<td>Uses a voucher. Ten tries a minute</td>
+</tr>
+<tr>
+<td><code>DELETE /basket/voucher</code></td>
+<td></td>
+<td>Stops using it</td>
+</tr>
+<tr>
+<td><code>POST /currency</code></td>
+<td><code>code</code></td>
+<td>Changes currency. Its answer has no <code>count</code></td>
+</tr>
+</tbody>
+</table>
+<p>They answer 422 with a <code>message</code> to show if something cannot be done, such as being sold out, and 404 if the product,
+option or line does not exist or cannot be seen. NINA's jQuery sends the token by itself.</p>
+<h2 id="add-to-the-sales-page">Add to the sales page<a class="anchor" href="#add-to-the-sales-page" aria-label="Link to this section">#</a></h2>
+<p>Name a class in <code>nina.json</code> and have it return what to show. <a href="nina-json.html#charts">Charts</a> has a complete example, which
+counts the orders that used each voucher.</p>
+<h2 id="put-your-logo-in-emails">Put your logo in emails<a class="anchor" href="#put-your-logo-in-emails" aria-label="Link to this section">#</a></h2>
+<p>Emails use Laravel's own layout, which a site can take over:</p>
+<pre><code class="language-bash">php artisan vendor:publish --tag=laravel-mail
+</code></pre>
+<p>Put an <code>&lt;img&gt;</code> with the full address of your logo in <code>resources/views/vendor/mail/html/header.blade.php</code>. Colours are in
+<code>themes/default.css</code> beside it. This changes every email the site sends.</p>
+<p>To change a subject as well, extend the notification, and name yours in <code>nina.commerce.notifications</code>:</p>
+<pre><code class="language-php">namespace App\Notifications;
+
+class OrderConfirmation extends \MrJohnMain\Nina\Notifications\Order\Confirmation
+{
+    protected function subject()
+    {
+        return 'Thank you from ' . config('app.name') . ', order ' . $this-&gt;record-&gt;reference;
+    }
+
+    // More for the template than $order
+    protected function details()
+    {
+        return ['telephone' =&gt; '01261 000000'];
+    }
+}
+</code></pre>
+<h2 id="test-your-shop">Test your shop<a class="anchor" href="#test-your-shop" aria-label="Link to this section">#</a></h2>
+<p>A new site has no tests, so start with a <code>phpunit.xml</code>:</p>
+<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;phpunit bootstrap=&quot;vendor/autoload.php&quot; colors=&quot;true&quot;&gt;
+    &lt;testsuites&gt;
+        &lt;testsuite name=&quot;Site&quot;&gt;
+            &lt;directory&gt;tests&lt;/directory&gt;
+        &lt;/testsuite&gt;
+    &lt;/testsuites&gt;
+    &lt;php&gt;
+        &lt;env name=&quot;APP_ENV&quot; value=&quot;testing&quot; force=&quot;true&quot;/&gt;
+        &lt;env name=&quot;DB_CONNECTION&quot; value=&quot;sqlite&quot; force=&quot;true&quot;/&gt;
+        &lt;env name=&quot;DB_DATABASE&quot; value=&quot;:memory:&quot; force=&quot;true&quot;/&gt;
+        &lt;env name=&quot;CACHE_STORE&quot; value=&quot;array&quot; force=&quot;true&quot;/&gt;
+        &lt;env name=&quot;SESSION_DRIVER&quot; value=&quot;array&quot; force=&quot;true&quot;/&gt;
+        &lt;env name=&quot;MAIL_MAILER&quot; value=&quot;array&quot; force=&quot;true&quot;/&gt;
+        &lt;env name=&quot;QUEUE_CONNECTION&quot; value=&quot;sync&quot; force=&quot;true&quot;/&gt;
+    &lt;/php&gt;
+&lt;/phpunit&gt;
+</code></pre>
+<p>Then something to stand in for Stripe, in <code>tests/FakePayments.php</code>, so that no test ever reaches it:</p>
+<pre><code class="language-php">namespace Tests;
+
+use MrJohnMain\Nina\Library\StripePayments;
+
+class FakePayments extends StripePayments
+{
+    public array $refunds = [];
+
+    private string $status = 'open';
+
+    public function available()
+    {
+        return true;
+    }
+
+    public function start($payment, $success_url, $cancel_url)
+    {
+        return (object) ['id' =&gt; 'fake-' . $payment-&gt;id, 'url' =&gt; 'https://stripe.example/pay'];
+    }
+
+    // What the customer does on Stripe's page
+    public function pay()
+    {
+        $this-&gt;status = 'complete';
+    }
+
+    public function session($payment)
+    {
+        return (object) [
+            'status' =&gt; $this-&gt;status,
+            'payment_status' =&gt; $this-&gt;status === 'complete' ? 'paid' : 'unpaid',
+            'payment_intent' =&gt; 'pi_fake',
+        ];
+    }
+
+    public function stop($payment)
+    {
+        $this-&gt;status = $this-&gt;status === 'open' ? 'expired' : $this-&gt;status;
+
+        return $this-&gt;session($payment);
+    }
+
+    public function refund($payment, $amount)
+    {
+        $this-&gt;refunds[] = $amount;
+    }
+}
+</code></pre>
+<p>And a test, in <code>tests/ShopTest.php</code>:</p>
+<pre><code class="language-php">namespace Tests;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\TestCase;
+use Illuminate\Support\Facades\Notification;
+use MrJohnMain\Nina\Library\Checkout;
+use MrJohnMain\Nina\Library\StripePayments;
+use MrJohnMain\Nina\Models\Order;
+use MrJohnMain\Nina\Models\Product;
+use MrJohnMain\Nina\Notifications\Order\Confirmation;
+
+class ShopTest extends TestCase
+{
+    use RefreshDatabase;
+
+    // Sites do not have Mockery, which checking a command's output would need
+    public $mockConsoleOutput = false;
+
+    public function test_someone_can_buy_a_hat(): void
+    {
+        Notification::fake();
+        $this-&gt;withoutVite();
+        config(['nina.commerce.delivery' =&gt; []]);
+        $stripe = new FakePayments();
+        $this-&gt;app-&gt;instance(StripePayments::class, $stripe);
+        $hat = Product::create(['name' =&gt; 'Hat', 'reference' =&gt; 'hat', 'cost' =&gt; 10, 'quantity' =&gt; 5, 'active' =&gt; true]);
+
+        $this-&gt;post('/basket/item', ['product_id' =&gt; $hat-&gt;id, 'quantity' =&gt; 2])-&gt;assertRedirect('/basket');
+        $this-&gt;post('/checkout', [
+            'name' =&gt; 'Sam Buyer',
+            'email' =&gt; 'sam@example.com',
+            'use_address_billing' =&gt; 1,
+            'line_1' =&gt; ['billing' =&gt; '1 High Street'],
+            'town' =&gt; ['billing' =&gt; 'Banff'],
+            'postcode' =&gt; ['billing' =&gt; 'AB45 1AA'],
+            'country' =&gt; ['billing' =&gt; 'GB'],
+        ])-&gt;assertRedirect('https://stripe.example/pay');
+
+        $order = Order::first();
+        $stripe-&gt;pay();
+        app(Checkout::class)-&gt;sync($order);
+
+        $this-&gt;assertSame('Paid', $order-&gt;refresh()-&gt;status);
+        $this-&gt;assertSame(3, $hat-&gt;fresh()-&gt;quantity);
+        Notification::assertSentTo($order, Confirmation::class);
+    }
+}
+</code></pre>
+<p>Run it with <code>vendor/bin/phpunit</code>.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="shop.html"><span>Previous</span>Building a shop</a><a class="next" href="commerce.html"><span>Next</span>Selling products</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#ask-for-a-gift-message">Ask for a gift message</a></li><li class="level-2"><a href="#give-customers-a-tracking-number">Give customers a tracking number</a></li><li class="level-2"><a href="#charge-for-delivery-by-country">Charge for delivery by country</a></li><li class="level-2"><a href="#charge-for-delivery-by-weight">Charge for delivery by weight</a></li><li class="level-2"><a href="#send-orders-to-a-warehouse">Send orders to a warehouse</a></li><li class="level-2"><a href="#import-many-products">Import many products</a></li><li class="level-2"><a href="#run-a-sale">Run a sale</a></li><li class="level-2"><a href="#give-one-customer-a-discount">Give one customer a discount</a></li><li class="level-2"><a href="#handle-a-return">Handle a return</a></li><li class="level-2"><a href="#take-payment-in-person">Take payment in person</a></li><li class="level-2"><a href="#show-products-on-your-own-pages">Show products on your own pages</a></li><li class="level-2"><a href="#use-the-basket-from-javascript">Use the basket from JavaScript</a></li><li class="level-2"><a href="#add-to-the-sales-page">Add to the sales page</a></li><li class="level-2"><a href="#put-your-logo-in-emails">Put your logo in emails</a></li><li class="level-2"><a href="#test-your-shop">Test your shop</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

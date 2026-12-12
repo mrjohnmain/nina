@@ -145,10 +145,10 @@ class User extends Authenticatable
     }
 
     /*
-     * Basket relationship
+     * Basket relationship, for the one they are still filling
      */
     public function basket() {
-        return $this->hasOne(Basket::class);
+        return $this->hasOne(Basket::class)->ofMany(['id' => 'max'], fn($query) => $query->open());
     }
 
     /*
@@ -336,13 +336,13 @@ class User extends Authenticatable
 
             $address = $this->getAddress($address_type);
 
-            $address->line_1 = $request->input('line_1.' . $address_type);
-            $address->line_2 = $request->input('line_2.' . $address_type);
-            $address->town = $request->input('town.' . $address_type);
-            $address->county = $request->input('county.' . $address_type);
-            $address->postcode = $request->input('postcode.' . $address_type);
-            $address->telephone_home = $request->input('telephone_home.' . $address_type);
-            $address->telephone_mobile = $request->input('telephone_mobile.' . $address_type);
+            // The profile and the checkout ask for different things, so each leaves the rest alone
+            foreach(['line_1', 'line_2', 'town', 'county', 'postcode', 'country', 'telephone_home', 'telephone_mobile'] as $field) {
+                if($request->has($field . '.' . $address_type)) {
+                    $address->$field = $request->input($field . '.' . $address_type);
+                }
+            }
+
             $address->save();
         }
 

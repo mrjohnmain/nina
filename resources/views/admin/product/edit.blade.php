@@ -171,19 +171,31 @@
 
                         <hr />
 
+                        {? $shops = \MrJohnMain\Nina\Models\Shop::orderBy('name')->pluck('name', 'id') ?}
+
+                        @if($shops->isNotEmpty())
+
+                            <div class="form-group">
+                                <label>Shop</label>
+                                {!! Form::select('shop_id', $shops, $product->shop_id, ['placeholder' => 'None', 'class' => 'form-control form-select']) !!}
+                            </div>
+
+                        @endif
+
                         <div class="row">
 
                             <div class="col-sm-4 form-group">
                                 <label>Quantity</label>
-                                {!! Form::selectRange('quantity', 0, 100, $product->quantity, ['placeholder' => 'Select...', 'class' => 'form-control', 'required' => 'required']) !!}
+                                {!! $product->exists ? Form::hidden('quantity_was', $product->quantity) : '' !!}
+                                {!! Form::number('quantity', $product->quantity ?? 0, ['min' => 0, 'class' => 'form-control', 'required' => 'required']) !!}
 
                             </div>
 
                             <div class="col-sm-4 form-group currency">
                                 <label>Cost</label>
                                 <div>
-                                    {!! Form::number('cost', $product->cost, ['class' => 'form-control', 'required' => 'required', 'step' => 'any']) !!}
-                                    <div class="symbol">£</div>
+                                    {!! Form::number('cost', $product->cost ?? 0, ['class' => 'form-control', 'required' => 'required', 'step' => '0.01', 'min' => 0]) !!}
+                                    <div class="symbol">{{ \MrJohnMain\Nina\Localisation\Currency::symbol() }}</div>
                                 </div>
                             </div>
 
@@ -299,6 +311,8 @@
                         </div>
 
                     </div>
+
+                    @includeWhen(\MrJohnMain\Nina\Library\Component::use('commerce'), 'nina::admin.product.combination')
 
                 </div>
 

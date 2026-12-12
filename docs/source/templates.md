@@ -13,10 +13,11 @@ So there are two ways to change a page, and both replace NINA's view completely.
 | Way | Put the file at | Use it for |
 | --- | --- | --- |
 | The same name | `resources/views/post/index.blade.php` | Public pages whose controller checks, which is most of them |
-| Laravel's vendor override | `resources/views/vendor/nina/post/index.blade.php` | Any NINA view, including admin pages and partials |
+| Laravel's vendor override | `resources/views/vendor/nina/post/index.blade.php` | Any NINA view, including partials, other than the admin area's |
 
 `php artisan nina:view post.index` starts you with a copy of the original in the second place.
-Copies do not get later improvements to NINA's version, so override as little as you can.
+Copies do not get later improvements to NINA's version, so override as little as you can. Selling is split into
+small parts for this, listed in [Selling products](commerce.html).
 
 ## The public layout
 

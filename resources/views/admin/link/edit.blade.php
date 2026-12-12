@@ -70,6 +70,9 @@
 
         @endif
 
+
+        @include('nina::common.parameter', ['record' => $link])
+
     </div>
     <div class="modal-footer">
 

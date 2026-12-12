@@ -34,7 +34,7 @@
 
             <label>Description</label>
 
-            {!! Form::textarea('content', $shop->content, ['placeholder' => 'Description', 'class' => 'form-control editor-minimal-image', 'data-url' => route('admin.shop.image.media', $shop->identifier)]) !!}
+            {!! Form::textarea('content', $shop->content, ['placeholder' => 'Description', 'class' => 'form-control editor-minimal']) !!}
 
         </div>
 

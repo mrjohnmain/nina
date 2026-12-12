@@ -136,6 +136,9 @@
 
         </div>
 
+
+        @include('nina::common.parameter', ['record' => $calendar])
+
     </div>
     <div class="modal-footer">
 

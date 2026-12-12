@@ -67,6 +67,7 @@ really changes. All of the defaults are in the [configuration file](reference-co
 | `plans.*` | Each plan's `name`, `price`, `limits` and, if paid, `stripe_price` |
 | `billing.free-plan`, `billing.paid-plan` | Which plan is which |
 | `billing.limit-overrides` | Limits an admin can change for one person, through a parameter |
+| `commerce.*` | How a shop sells, in [Selling products](commerce.html) |
 | `account.closed-message` | Shown after closing an account |
 | `account.erase-tables` | A site's own tables to clear on closing, each with `user_id` |
 
@@ -127,29 +128,13 @@ really changes. All of the defaults are in the [configuration file](reference-co
 | `NINA_TASK_CONNECTION` | `nina.tasks.connection` |
 | `NINA_UPGRADE_RUNNER`, `NINA_GIT_SSH_KEY`, `COMPOSER_BINARY` | How releases install |
 | `NOCAPTCHA_SECRET`, `NOCAPTCHA_SITEKEY` | Captcha keys |
-| `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET` | Paid plans |
+| `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET` | Paid plans and selling products |
+| `COMMERCE_CURRENCY` | `nina.commerce.currency` |
 | `YOUTUBE_API_KEY` | `nina.youtube.api-key` |
 
 ## nina.json
 
-A file in the site's root, which defines extra fields on records and the permissions users can have.
-See [Users and access](users.html).
-
-```json
-{
-    "parameters": {
-        "user": {
-            "max_designs": { "name": "Max Number of Designs", "type": "number", "required": false }
-        },
-        "post": {
-            "price": { "name": "Price", "type": "number", "required": false }
-        }
-    },
-    "permissions": {
-        "full_access": "Full Access"
-    }
-}
-```
+Adds fields, permissions, pages and charts to the admin area. It has [a page of its own](nina-json.html).
 
 ## Settings stored in the database
 

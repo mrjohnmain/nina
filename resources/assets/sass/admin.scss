@@ -1,149 +1,17 @@
 @use 'variables' as *;
 @use 'app' as *;
-@use 'modules/sb-admin-5';
-@use 'modules/sb-admin';
 @use 'modules/datatables';
+@use 'modules/admin-layout';
 
 
 .edit-navigation {
     font-size: 0.8em;
 }
 
-a, a:hover, a:visited {
-    text-decoration: none;
-    color: $grey-800;
-}
-
-.admin-menu {
-
-    .card-header {
-
-        a, a:visited, a:active {
-            color: $white;
-            text-decoration: none;
-        }
-    }
-
-}
-
 .full-edit-container {
 
     min-height: 100%;
 
-}
-
-.menu-item {
-    margin-bottom: 1rem;
-}
-
-%card-header {
-    color: #fff;
-}
-
-.card {
-
-    .card-header.bg-red {
-        @extend %card-header;
-        border-color: $red;
-        background-color: $red;
-    }
-
-    .card-header.bg-orange {
-        @extend %card-header;
-        border-color: $orange;
-        background-color: $orange;
-    }
-
-    .card-header.bg-yellow {
-        @extend %card-header;
-        border-color: $yellow;
-        background-color: $yellow;
-    }
-
-    .card-header.bg-green {
-        @extend %card-header;
-        border-color: $green;
-        background-color: $green;
-    }
-
-    .card-header.bg-blue {
-        @extend %card-header;
-        border-color: $blue;
-        background-color: $blue;
-    }
-
-    .card-header.bg-lilac {
-        @extend %card-header;
-        border-color: $lilac;
-        background-color: $lilac;
-    }
-
-    .card-header.bg-purple {
-        @extend %card-header;
-        border-color: $purple;
-        background-color: $purple;
-    }
-
-    .card-header.bg-teal {
-        @extend %card-header;
-        border-color: $teal;
-        background-color: $teal;
-    }
-
-    .card-header.bg-indigo {
-        @extend %card-header;
-        border-color: $indigo;
-        background-color: $indigo;
-    }
-
-    .card-header.bg-pink {
-        @extend %card-header;
-        border-color: $pink;
-        background-color: $pink;
-    }
-
-    .card-header.bg-cyan {
-        @extend %card-header;
-        border-color: $cyan;
-        background-color: $cyan;
-    }
-
-    .card-header.bg-brown {
-        @extend %card-header;
-        border-color: $brown;
-        background-color: $brown;
-    }
-
-    .card-header.bg-black {
-        @extend %card-header;
-        border-color: $black;
-        background-color: $black;
-    }
-
-    .card-footer {
-        padding: 1rem 15px;
-        background-color: #f5f5f5;
-        border-top: 1px solid $grey-300;
-        border-bottom-right-radius: 3px;
-        border-bottom-left-radius: 3px;
-    }
-
-}
-
-footer.admin-footer {
-
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    height: 2rem;
-    border-top: 1px solid $grey-700;
-    padding-top: 0.5rem;
-    background-color: $grey-100;
-
-    a, a:hover, a:visited {
-
-        text-decoration: none;
-    }
 }
 
 .text-primary, .text-primary a {
@@ -171,30 +39,6 @@ footer.admin-footer {
   margin-right: 2px;
 }
 
-.tab-classic > .nav-tabs > li > a {
-  background-color: $grey-700;
-  color: #b7b7b7;
-}
-
-.tab-classic > .nav-tabs > li > a.text-success {
-  color: #7cb67d;
-}
-
-.tab-classic > .nav-tabs > li > a.text-danger {
-  color: #e95452;
-}
-
-.tab-classic > .nav-tabs > li.active > a {
-  background-color: $white;
-  color: #555;
-}
-
-.tab-classic .tab-content {
-    border: 1px solid $grey-300;
-    padding: 1rem;
-    background-color: $white;
-}
-
 .option-container:after, .attribute-container:after, .product-option-type-value-container:after {
     content: ".";
     display: block;
@@ -217,7 +61,7 @@ footer.admin-footer {
         position: relative;
         left: 8px;
         top: -25px;
-        color: #333333;
+        color: var(--bs-secondary-color);
     }
 
     input[type=number] {
@@ -229,9 +73,9 @@ footer.admin-footer {
 .file-input {
     width: 100%;
     text-align: center;
-    border: 1px #676767 dashed;
+    border: 1px dashed var(--bs-secondary-color);
     padding: 1rem;
-    background-color: $white;
+    background-color: var(--admin-surface);
 }
 
 .file-input:empty:before {
@@ -250,7 +94,7 @@ footer.admin-footer {
 
 .product-option, .product-attribute, .purchase-url {
     margin-bottom: 1.2rem;
-    border-bottom: 1px solid $grey-300;
+    border-bottom: 1px solid var(--bs-border-color);
 }
 
 .table-responsive .narrow {
@@ -429,4 +273,185 @@ footer.admin-footer {
 
     }
 
+}
+/*
+ * Charts, which are drawn in HTML so need no library. Both colours have been checked for contrast on their theme's surface
+ */
+.chart {
+    --chart-mark: #2a78d6;
+    --chart-mark-hover: #1c5cab;
+    --chart-grid: var(--bs-border-color);
+    --chart-baseline: var(--bs-secondary-color);
+    --chart-ink: var(--bs-body-color);
+    --chart-ink-secondary: var(--bs-secondary-color);
+    --chart-height: 180px;
+
+    position: relative;
+    margin: 0;
+    color: var(--chart-ink);
+
+    details {
+        margin-top: 0.75rem;
+        color: var(--chart-ink-secondary);
+    }
+
+    table {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+[data-bs-theme=dark] .chart {
+    --chart-mark: #3987e5;
+    --chart-mark-hover: #6da7ec;
+}
+
+.chart-plot {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.5rem;
+    padding-top: 0.6rem;
+}
+
+.chart-ticks {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: var(--chart-height);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 0;
+    text-align: right;
+    color: var(--chart-ink-secondary);
+}
+
+.chart-columns {
+    display: flex;
+    height: var(--chart-height);
+    border-bottom: 1px solid var(--chart-baseline);
+    background: linear-gradient(var(--chart-grid), var(--chart-grid)) top / 100% 1px no-repeat, linear-gradient(var(--chart-grid), var(--chart-grid)) center / 100% 1px no-repeat;
+}
+
+// Wider than what is drawn, so that it is easy to point at
+.chart-column {
+    flex: 1 1 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 1px;
+
+    span {
+        width: 100%;
+        max-width: 24px;
+        border-radius: 4px 4px 0 0;
+        background: var(--chart-mark);
+    }
+
+    &.active span {
+        background: var(--chart-mark-hover);
+    }
+
+    &.active {
+        background: var(--bs-tertiary-bg);
+    }
+}
+
+.chart-labels {
+    grid-column: 2;
+    display: flex;
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--chart-ink-secondary);
+
+    span {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        justify-content: center;
+        white-space: nowrap;
+    }
+}
+
+.chart-bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.chart-bar {
+    padding: 0.3rem 0.25rem;
+
+    &:hover {
+        background: var(--bs-tertiary-bg);
+    }
+}
+
+.chart-bar-name {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+.chart-bar-track {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    span {
+        flex: none;
+        height: 10px;
+        min-width: 2px;
+        // Leaves the same room for every value, as a bar that was cut short would lie about its size
+        width: calc((100% - 7rem) * var(--share));
+        border-radius: 0 4px 4px 0;
+        background: var(--chart-mark);
+    }
+
+    strong {
+        font-weight: 600;
+        white-space: nowrap;
+    }
+}
+
+.chart-tip {
+    position: absolute;
+    z-index: 10;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 4px;
+    background: var(--admin-raised);
+    box-shadow: 0 2px 8px rgba(11, 11, 11, 0.15);
+    font-size: 0.8rem;
+    pointer-events: none;
+
+    strong {
+        display: block;
+    }
+}
+
+.figure-tile {
+    .figure-value {
+        font-size: 1.75rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+}
+
+.stock-status {
+    white-space: nowrap;
+
+    .fa-circle-xmark {
+        color: #d03b3b;
+    }
+
+    .fa-triangle-exclamation {
+        color: #fab219;
+    }
+}
+
+@media (forced-colors: active) {
+    .chart-column span, .chart-bar-track span {
+        background: CanvasText;
+    }
 }

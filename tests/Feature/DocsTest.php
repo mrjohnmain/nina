@@ -70,6 +70,61 @@ class DocsTest extends TestCase
         }
     }
 
+    public function test_every_class_that_is_mentioned_exists(): void
+    {
+        $missing = [];
+
+        foreach (glob(self::SOURCE.'*.md') as $page) {
+            preg_match_all('/\\\\?(MrJohnMain\\\\Nina(?:\\\\[A-Z]\w+)+)/', file_get_contents($page), $classes);
+
+            foreach (array_unique($classes[1]) as $class) {
+                $path = self::ROOT.'/src/'.str_replace(['MrJohnMain\\Nina\\', '\\'], ['', '/'], $class);
+
+                if (! is_file($path.'.php') && ! is_dir($path)) {
+                    $missing[] = basename($page).': '.$class;
+                }
+            }
+        }
+
+        $this->assertSame([], $missing);
+    }
+
+    public function test_every_setting_for_selling_is_documented(): void
+    {
+        preg_match("/^    'commerce' => \[(.*?)^    \],/ms", file_get_contents(self::ROOT.'/config/nina.php'), $section);
+        preg_match_all("/^ {8,12}'([\w-]+)' =>/m", $section[1], $keys);
+        $page = file_get_contents(self::SOURCE.'commerce.md');
+
+        $this->assertSame([], array_values(array_filter($keys[1], fn ($key) => ! str_contains($page, '`'.$key.'`'))));
+    }
+
+    public function test_every_part_a_shop_can_replace_is_documented(): void
+    {
+        $page = file_get_contents(self::SOURCE.'commerce.md');
+        $missing = [];
+
+        foreach (['basket', 'checkout', 'order', 'email/order'] as $directory) {
+            foreach (glob(self::ROOT.'/resources/views/'.$directory.'/*.blade.php') as $view) {
+                $name = basename($view, '.blade.php');
+
+                if (! preg_match('#[./]'.preg_quote($name, '#').'\b#', $page)) {
+                    $missing[] = $directory.'/'.$name;
+                }
+            }
+        }
+
+        $this->assertSame([], $missing);
+    }
+
+    public function test_every_event_for_selling_is_documented(): void
+    {
+        $page = file_get_contents(self::SOURCE.'commerce.md');
+
+        foreach (array_diff(glob(self::ROOT.'/src/Events/Order/*.php'), [self::ROOT.'/src/Events/Order/Event.php']) as $event) {
+            $this->assertStringContainsString('`'.basename($event, '.php').'`', $page);
+        }
+    }
+
     public function test_every_link_leads_somewhere(): void
     {
         $missing = [];

@@ -16,6 +16,8 @@
 
                     <h6>{!! link_to($related->category_url, $related->name, ['title' => $related->name]) !!}</h6>
 
+                    @include('nina::common.embed.product.price', ['product' => $related, 'groups' => null])
+
                 </li>
 
             @endforeach

@@ -1,0 +1,804 @@
+/*
+ * The admin area's layout and themes. Bootstrap's own light and dark themes do most of it, with these colours
+ */
+[data-bs-theme=light] {
+    --admin-nav: #1e2a44;
+    --admin-nav-ink: #cfd7e8;
+    --admin-nav-active: #34456b;
+    --admin-nav-mark: #8fb4ff;
+    --admin-pages: #dfe5f0;
+    --admin-pages-ink: #36415a;
+    --admin-pages-active: #ffffff;
+    --admin-page: #f3f5f9;
+    --admin-surface: #ffffff;
+    --admin-raised: #f8f9fc;
+    --admin-primary: #2457c5;
+    --admin-primary-hover: #1b4296;
+    --admin-ink: #1a2233;
+
+    --bs-body-color-rgb: 26, 34, 51;
+    --bs-border-color: #d5dbe7;
+    --bs-secondary-color: #56617a;
+    --bs-tertiary-bg: #eef1f7;
+    --bs-link-color: #2457c5;
+    --bs-link-hover-color: #1b4296;
+}
+
+[data-bs-theme=dark] {
+    --admin-nav: #0b1020;
+    --admin-nav-ink: #b9c3da;
+    --admin-nav-active: #26324f;
+    --admin-nav-mark: #8fb4ff;
+    --admin-pages: #1a2338;
+    --admin-pages-ink: #c3cce0;
+    --admin-pages-active: #31405f;
+    --admin-page: #12161f;
+    --admin-surface: #1b212d;
+    --admin-raised: #232b3a;
+    --admin-primary: #3766cf;
+    --admin-primary-hover: #4a78df;
+    --admin-ink: #e4e8f1;
+
+    --bs-body-color-rgb: 228, 232, 241;
+    --bs-border-color: #364055;
+    --bs-secondary-color: #a5afc4;
+    --bs-tertiary-bg: #263044;
+    --bs-link-color: #9dbcff;
+    --bs-link-hover-color: #c4d7ff;
+}
+
+body.admin {
+    --bs-body-font-family: Figtree, system-ui, sans-serif;
+    --bs-body-bg: var(--admin-surface);
+    --bs-body-color: var(--admin-ink);
+    --admin-width: 1240px;
+    --admin-gutter: 1.5rem;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--bs-body-font-family);
+    font-size: 1rem;
+    background: var(--admin-page);
+    color: var(--admin-ink);
+
+    a:where(:not(.btn)), a:where(:not(.btn)):visited {
+        color: var(--bs-link-color);
+        font-weight: inherit;
+        text-decoration: none;
+    }
+
+    a:where(:not(.btn)):hover {
+        color: var(--bs-link-hover-color);
+        text-decoration: underline;
+    }
+
+    a.btn, a.btn:visited {
+        color: var(--bs-btn-color);
+    }
+
+    a.btn:hover {
+        color: var(--bs-btn-hover-color);
+    }
+
+    .btn-primary, .btn-danger {
+        --bs-btn-color: #fff;
+        --bs-btn-hover-color: #fff;
+        --bs-btn-active-color: #fff;
+        --bs-btn-disabled-color: #fff;
+    }
+
+    .btn-primary {
+        --bs-btn-bg: var(--admin-primary);
+        --bs-btn-border-color: var(--admin-primary);
+        --bs-btn-hover-bg: var(--admin-primary-hover);
+        --bs-btn-hover-border-color: var(--admin-primary-hover);
+        --bs-btn-active-bg: var(--admin-primary-hover);
+        --bs-btn-disabled-bg: var(--admin-primary);
+    }
+
+    .btn-secondary, .btn-outline-secondary {
+        --bs-btn-color: var(--admin-ink);
+        --bs-btn-bg: var(--admin-surface);
+        --bs-btn-border-color: var(--bs-secondary-color);
+        --bs-btn-hover-color: var(--admin-ink);
+        --bs-btn-hover-bg: var(--bs-tertiary-bg);
+        --bs-btn-hover-border-color: var(--bs-secondary-color);
+        --bs-btn-active-color: var(--admin-ink);
+        --bs-btn-active-bg: var(--bs-tertiary-bg);
+    }
+
+    .btn-danger {
+        --bs-btn-bg: #b3372c;
+        --bs-btn-border-color: #b3372c;
+        --bs-btn-hover-bg: #8f2a21;
+        --bs-btn-hover-border-color: #8f2a21;
+        --bs-btn-active-bg: #8f2a21;
+        background-color: var(--bs-btn-bg);
+    }
+}
+
+// Navigation, which always has a background of its own
+
+.admin-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.admin-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 max(var(--admin-gutter), calc((100% - var(--admin-width)) / 2));
+    background: var(--admin-nav);
+}
+
+body.admin a.admin-brand, body.admin a.admin-brand:visited {
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-areas {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+body.admin .admin-areas a, body.admin .admin-areas a:visited {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1rem;
+    color: var(--admin-nav-ink);
+    font-weight: 500;
+    white-space: nowrap;
+
+    i {
+        display: none;
+    }
+
+    &:hover {
+        color: #fff;
+        background: var(--admin-nav-active);
+        text-decoration: none;
+    }
+
+    &.active {
+        color: #fff;
+        font-weight: 700;
+        background: var(--admin-nav-active);
+        box-shadow: inset 0 -4px 0 var(--admin-nav-mark);
+    }
+}
+
+.admin-count {
+    display: inline-block;
+    min-width: 1.4rem;
+    margin-left: 0.4rem;
+    padding: 0 0.35rem;
+    border-radius: 0.7rem;
+    background: #b3372c;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.4rem;
+    text-align: center;
+}
+
+.admin-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .admin-tool {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.5rem;
+        padding: 0 0.75rem;
+        border: 1px solid #66779e;
+        border-radius: 4px;
+        background: transparent;
+        color: #fff;
+
+        &:hover {
+            background: var(--admin-nav-active);
+        }
+    }
+
+    .admin-search input {
+        width: 10rem;
+        min-height: 2.5rem;
+        border-color: #66779e;
+        background: transparent;
+        color: #fff;
+
+        &::placeholder {
+            color: var(--admin-nav-ink);
+        }
+    }
+}
+
+.admin-pages {
+    padding: 0 max(var(--admin-gutter), calc((100% - var(--admin-width)) / 2));
+    background: var(--admin-pages);
+    border-bottom: 1px solid var(--bs-border-color);
+
+    > div {
+        display: flex;
+        gap: 0.25rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+}
+
+body.admin .admin-pages a, body.admin .admin-pages a:visited {
+    margin: 0.4rem 0;
+    padding: 0.45rem 0.8rem;
+    border-radius: 4px;
+    color: var(--admin-pages-ink);
+    white-space: nowrap;
+
+    &:hover, &.active {
+        background: var(--admin-pages-active);
+        color: var(--admin-ink);
+        text-decoration: none;
+    }
+
+    &.active {
+        font-weight: 700;
+    }
+}
+
+.admin-header a:focus-visible, .admin-header button:focus-visible {
+    outline: 3px solid var(--admin-nav-mark);
+    outline-offset: -3px;
+}
+
+.admin-skip:focus {
+    position: absolute;
+    z-index: 1100;
+    padding: 1rem;
+    background: var(--admin-surface);
+}
+
+// The page
+
+.admin-main {
+    flex: 1;
+    width: 100%;
+    max-width: calc(var(--admin-width) + 2 * var(--admin-gutter));
+    margin: 0 auto;
+    padding: 2rem var(--admin-gutter);
+}
+
+.admin-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.5rem;
+
+    h1 {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    p {
+        max-width: 70ch;
+        margin: 0.25rem 0 0;
+        color: var(--bs-secondary-color);
+    }
+}
+
+.admin-actions, .admin-links {
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1rem;
+    }
+
+    li {
+        margin: 0 !important;
+    }
+}
+
+.admin-links {
+    margin-bottom: 1.5rem;
+}
+
+.admin-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.admin-content {
+    flex: 999 1 34rem;
+    min-width: 0;
+}
+
+.admin-aside {
+    flex: 1 1 18rem;
+    min-width: 0;
+    align-self: flex-start;
+    padding: 1.25rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 6px;
+    background: var(--admin-surface);
+}
+
+.admin-footer {
+    padding: 1.25rem var(--admin-gutter);
+    color: var(--bs-secondary-color);
+    text-align: center;
+}
+
+body.admin .card {
+    --bs-card-bg: var(--admin-surface);
+    --bs-card-border-color: var(--bs-border-color);
+    --bs-card-cap-bg: var(--admin-raised);
+    --bs-card-color: var(--admin-ink);
+}
+
+body.admin .card-header {
+    font-size: 1.05rem;
+}
+
+body.admin .tab-content {
+    padding: 1rem;
+    border: 1px solid var(--bs-border-color);
+    background: var(--admin-surface);
+}
+
+body.admin .nav-tabs {
+    --bs-nav-tabs-link-active-bg: var(--admin-surface);
+    --bs-nav-tabs-link-active-color: var(--admin-ink);
+
+    .nav-link {
+        cursor: pointer;
+    }
+}
+
+body.admin .help-status {
+    border-color: var(--bs-border-color);
+    background: var(--bs-tertiary-bg);
+}
+
+body.admin .help-block, body.admin .danger-block {
+    border: 1px solid var(--bs-border-color);
+    background: var(--bs-tertiary-bg);
+}
+
+// Tables
+
+body.admin .table {
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--bs-border-color);
+    --bs-table-hover-bg: var(--bs-tertiary-bg);
+
+    > thead th {
+        color: var(--bs-secondary-color);
+        font-weight: 600;
+    }
+
+    > tfoot {
+        display: none;
+    }
+
+    > :not(caption) > * > * {
+        padding: 0.7rem 0.75rem;
+    }
+
+    tr.modal-toggle:hover, tr.navigate:hover, tr.clickable:hover {
+        --bs-table-bg: var(--bs-tertiary-bg);
+    }
+}
+
+// DataTables' own controls
+
+body.admin .dt-length select, body.admin .dt-search input {
+    display: inline-block;
+    width: auto;
+    margin: 0 0.4rem;
+}
+
+body.admin .dt-container .row {
+    align-items: center;
+    row-gap: 0.75rem;
+}
+
+body.admin .pagination {
+    --bs-pagination-color: var(--admin-ink);
+    --bs-pagination-bg: var(--admin-surface);
+    --bs-pagination-border-color: var(--bs-border-color);
+    --bs-pagination-hover-color: var(--admin-ink);
+    --bs-pagination-hover-bg: var(--bs-tertiary-bg);
+    --bs-pagination-active-bg: var(--admin-primary);
+    --bs-pagination-active-border-color: var(--admin-primary);
+    --bs-pagination-disabled-color: var(--bs-secondary-color);
+    --bs-pagination-disabled-bg: var(--admin-surface);
+    flex-wrap: wrap;
+
+    .page-link, .page-link:visited {
+        color: var(--bs-pagination-color);
+    }
+
+    .active > .page-link {
+        color: #fff;
+    }
+}
+
+body.admin .table-bordered, body.admin .table-bordered > :not(caption) > * > * {
+    border-width: 0 0 1px;
+}
+
+// Forms. Wide ones are pages, below the navigation
+
+body.admin .modal-content {
+    background: var(--admin-surface);
+    color: var(--admin-ink);
+}
+
+body.admin .modal-header, body.admin .modal-footer {
+    padding: 1rem var(--admin-gutter);
+    background: var(--admin-raised);
+    color: var(--admin-ink);
+}
+
+body.admin .modal-header {
+
+    .modal-title {
+        font-size: 1.35rem;
+    }
+
+    .close, .close:hover, .close:focus {
+        padding: 0 0.75rem;
+        color: var(--admin-ink);
+    }
+
+    .full-width-toggle {
+        display: none;
+    }
+}
+
+body.admin .modal-footer .btn {
+    color: var(--bs-btn-color);
+}
+
+body.admin .remote-modal-wide {
+    top: var(--admin-header-height, 0);
+    height: calc(100% - var(--admin-header-height, 0px));
+}
+
+body.admin:has(.remote-modal-wide.show) .admin-header {
+    z-index: 1060;
+}
+
+body.admin .remote-modal-wide .modal-dialog {
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+
+    .modal-content {
+        min-height: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .modal-header, .modal-footer {
+        position: sticky;
+        z-index: 5;
+        padding: 1rem max(var(--admin-gutter), calc((100% - var(--admin-width)) / 2));
+    }
+
+    .modal-header {
+        top: 0;
+    }
+
+    .modal-footer {
+        bottom: 0;
+    }
+
+    .modal-body {
+        padding: 1.5rem max(var(--admin-gutter), calc((100% - var(--admin-width)) / 2));
+    }
+}
+
+body.admin .form-sections {
+    display: flex;
+    gap: 2.5rem;
+    align-items: flex-start;
+
+    > .nav-tabs {
+        position: sticky;
+        top: 6.5rem;
+        z-index: 4;
+        flex: 0 0 11rem;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.5rem;
+        border: 0;
+        border-radius: 6px;
+        background: var(--admin-pages);
+
+        .nav-link {
+            padding: 0.5rem 0.75rem;
+            border: 0;
+            border-radius: 4px;
+            color: var(--admin-pages-ink);
+
+            &:hover, &.active {
+                background: var(--admin-pages-active);
+                color: var(--admin-ink);
+                text-decoration: none;
+            }
+        }
+    }
+
+    > .tab-content {
+        flex: 1;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+
+        > .tab-pane {
+            display: block;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--bs-border-color);
+            opacity: 1;
+            scroll-margin-top: 6rem;
+        }
+    }
+
+    .form-section-title {
+        margin: 0 0 1rem;
+        font-size: 1.35rem;
+        font-weight: 700;
+    }
+}
+
+body.admin .modal-dialog:not(.remote-modal-wide .modal-dialog) .form-sections {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+
+    > .nav-tabs {
+        position: static;
+        flex: none;
+        flex-flow: row wrap;
+    }
+}
+
+body.admin .form-switch {
+    text-align: left;
+}
+
+body.admin .form-check-input:checked {
+    border-color: var(--admin-primary);
+    background-color: var(--admin-primary);
+}
+
+body.admin .dropzone {
+    border: 1px solid var(--bs-border-color);
+    border-radius: 6px;
+    background: transparent;
+}
+
+// The dashboard
+
+.admin-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+body.admin .admin-tile, body.admin .admin-tile:visited {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 6px;
+    background: var(--admin-raised);
+    color: var(--admin-ink);
+
+    strong {
+        font-size: 1.75rem;
+        line-height: 1.2;
+    }
+
+    i {
+        margin-right: 0.35rem;
+        color: var(--bs-secondary-color);
+    }
+
+    &:hover {
+        border-color: var(--admin-primary);
+        text-decoration: none;
+    }
+}
+
+// What comes from elsewhere without a dark theme
+
+[data-bs-theme=dark] {
+
+    .ts-control, .ts-dropdown, .ts-wrapper.single.input-active .ts-control, .ts-wrapper.disabled .ts-control {
+        border-color: var(--bs-border-color);
+        background: var(--admin-raised) !important;
+        color: var(--admin-ink);
+    }
+
+    .ts-control input {
+        color: var(--admin-ink);
+    }
+
+    .ts-dropdown .active {
+        background: var(--admin-primary);
+        color: #fff;
+    }
+
+    .flatpickr-calendar {
+        filter: invert(0.9) hue-rotate(180deg);
+    }
+
+    .cookie-consent {
+        background: var(--admin-raised);
+        color: var(--admin-ink);
+    }
+}
+
+// A telephone
+
+@media (max-width: 767.98px) {
+
+    body.admin {
+        --admin-gutter: 1rem;
+
+        // Room for the areas along the bottom
+        padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .admin-bar {
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-block: 0.5rem;
+    }
+
+    body.admin .admin-brand {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .admin-name {
+        display: none;
+    }
+
+    .admin-tools .admin-search input {
+        width: 7rem;
+    }
+
+    .admin-areas {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 1030;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        background: var(--admin-nav);
+    }
+
+    body.admin .admin-areas a, body.admin .admin-areas a:visited {
+        position: relative;
+        flex: 1 0 4.5rem;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.15rem;
+        min-height: 4rem;
+        padding: 0.5rem 0.25rem;
+        font-size: 0.85rem;
+
+        i {
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        &.active {
+            box-shadow: inset 0 4px 0 var(--admin-nav-mark);
+        }
+
+        .admin-count {
+            position: absolute;
+            top: 0.25rem;
+            left: calc(50% + 0.1rem);
+        }
+    }
+
+    // Clear of the areas, so that its buttons can be reached
+    body.admin .remote-modal-wide {
+        height: calc(100% - var(--admin-header-height, 0px) - 4rem - env(safe-area-inset-bottom, 0px));
+    }
+
+    .admin-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-main {
+        padding-block: 1.25rem;
+    }
+
+    .admin-title h1 {
+        font-size: 1.6rem;
+    }
+
+    body.admin .form-sections {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+
+        > .nav-tabs {
+            top: 4.5rem;
+            flex: none;
+            flex-flow: row nowrap !important;
+            margin: -1.5rem calc(-1 * var(--admin-gutter)) 0;
+            overflow-x: auto;
+            border-radius: 0;
+            white-space: nowrap;
+        }
+
+        > .tab-content > .tab-pane {
+            scroll-margin-top: 8.5rem;
+        }
+    }
+
+    body.admin .table-stacks {
+        min-width: 0 !important;
+
+        > colgroup, > thead {
+            display: none;
+        }
+
+        &, > tbody, > tbody > tr, > tbody > tr > td {
+            display: block;
+            width: 100% !important;
+        }
+
+        > tbody > tr {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--bs-border-color);
+        }
+
+        > tbody > tr > td {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.2rem 0;
+            border: 0;
+            text-align: right !important;
+            overflow-wrap: anywhere;
+
+            &[data-label]:not([data-label=""])::before {
+                content: attr(data-label);
+                flex: none;
+                color: var(--bs-secondary-color);
+            }
+
+            &[colspan] {
+                display: block;
+            }
+        }
+    }
+}

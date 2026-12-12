@@ -65,6 +65,39 @@ return [
         'limit-overrides' => [],
     ],
 
+    'commerce' => [
+        // ISO code of the main currency, which every cost is entered in. Others are added in the admin area
+        'currency' => env('COMMERCE_CURRENCY', 'GBP'),
+        // Whether the costs entered for products and delivery already include VAT. Customers
+        // always see prices with it
+        'prices-include-vat' => true,
+        // Stops more being sold than a product, or its option, has left
+        'track-stock' => true,
+        // How few are left before the admin area's sales page calls it low
+        'low-stock' => 5,
+        // Lets people buy without an account
+        'guest-checkout' => true,
+        // The most of one thing that one order can have
+        'max-quantity' => 99,
+        // How long someone has to pay, during which their stock is held. Stripe allows 30 minutes to a day
+        'payment-minutes' => 60,
+        // Where orders can go, as ISO code => name. Only the United Kingdom if empty
+        'countries' => [],
+        // Each with a name, a cost and, optionally, free-from and the countries it goes to. Nothing is charged or asked if empty
+        'delivery' => [],
+        // Percentage of VAT on delivery
+        'delivery-vat' => 0,
+        // What is sent when, to the customer or, for admin, whoever is notified. Null sends nothing
+        'notifications' => [
+            'processing' => \MrJohnMain\Nina\Notifications\Order\Processing::class,
+            'confirmation' => \MrJohnMain\Nina\Notifications\Order\Confirmation::class,
+            'shipped' => \MrJohnMain\Nina\Notifications\Order\Shipped::class,
+            'cancelled' => \MrJohnMain\Nina\Notifications\Order\Cancelled::class,
+            'refunded' => \MrJohnMain\Nina\Notifications\Order\Refunded::class,
+            'admin' => \MrJohnMain\Nina\Notifications\Admin\Order::class,
+        ],
+    ],
+
     'head' => [
         'locale' => 'en_GB',
         'image' => 'images/logo/small.jpg',
@@ -157,6 +190,7 @@ return [
         'article' => 'Articles',
         'calendar' => 'Calendars',
         'category' => 'Categories',
+        'commerce' => 'Sales',
         'faq' => 'FAQs',
         'form' => 'Forms',
         'gallery' => 'Gallery',
@@ -167,6 +201,8 @@ return [
         'product' => 'Products',
         'registration' => 'Registration',
         'link' => 'Links',
+        'shop' => 'Shops',
+        'voucher' => 'Vouchers',
     ],
 
     'display' => [

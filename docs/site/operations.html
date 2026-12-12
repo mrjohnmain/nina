@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -97,6 +101,10 @@ php artisan nina:doctor
 <tr>
 <td><code>nina:prune-tasks</code></td>
 <td>Hourly</td>
+</tr>
+<tr>
+<td><code>nina:reconcile-orders</code></td>
+<td>Every ten minutes, on a site with <code>commerce</code></td>
 </tr>
 <tr>
 <td><code>queue:prune-failed</code></td>

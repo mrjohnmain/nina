@@ -3,161 +3,71 @@
 namespace MrJohnMain\Nina\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
-use MrJohnMain\Nina\Models\Basket;
-use MrJohnMain\Nina\Http\Requests\Basket as BasketRequest;
+use MrJohnMain\Nina\Library\Basket;
+use MrJohnMain\Nina\Models\Voucher;
 
 class BasketController extends Controller
 {
+    use \MrJohnMain\Nina\Traits\Controller\Purchases;
+
     /**
-     * Show the application dashboard.
+     * Show the current visitor's basket
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index()
     {
         $view = view()->exists('basket.index') ? view('basket.index') : view('nina::basket.index');
+        $basket = Basket::current();
 
         return $view->with('title', 'My Basket')
-                    ->with('basket', $this->active_user->basket);
+                    ->with('basket', $basket)
+                    ->with('totals', $basket?->totals());
     }
 
     /**
-     * Create a record
+     * Empty the basket
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\JsonResponse
      */
-    public function create(Request $request)
+    public function destroy(Request $request)
     {
-        if(!\Auth::user()->canAddBasket())
-            abort(403);
+        Basket::current()?->items()->delete();
 
-        $basket = Basket::createFresh();
-
-        return redirect()->route('basket.edit', $basket->id);
+        return $this->basketResponse($request, 'Your basket is empty');
     }
 
     /**
-     * Store a record
+     * Use a voucher
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\JsonResponse
      */
-    public function store(BasketRequest $request)
+    public function storeVoucher(Request $request)
     {
-        if(!\Auth::user()->canAddBasket())
-            abort(403);
+        $request->validate(['code' => 'required|string|max:255']);
 
-        if($basket = Basket::create($request->all())) {
-            return $this->sendResponse($basket->attributesToArray());
-        }
+        return $this->attemptPurchase($request, function() use ($request) {
+            $voucher = Voucher::findByCode($request->code);
 
-        abort(404);
-    }
-
-    /**
-     * Show the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function show(Request $request, $basket_id)
-    {
-        if($basket = Basket::find($basket_id)) {
-            if(!$basket->authorised)
-                abort(403);
-
-            if(\Auth::id() != $basket->user_id && !\Auth::user()->isAdmin())
-                \MrJohnMain\Nina\Models\LogView::log($basket);
-
-            return view('nina::basket.show')
-                        ->with('title', $basket->name)
-                        ->with('basket', $basket);
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Get the data
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function data(Request $request, $basket_id)
-    {
-        ini_set('memory_limit', '1000M');
-        ini_set('max_execution_time', 600);
-
-        if($basket = Basket::find($basket_id)) {
-            if(!$basket->authorised)
-                abort(403);
-
-            return response()->json($basket->flatten());
-
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Edit the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function edit(Request $request, $basket_id)
-    {
-        if($basket = Basket::find($basket_id)) {
-            if(!$basket->authorised)
-                abort(403);
-
-            return view('nina::basket.edit')
-                        ->with('title', 'Editing ' . $basket->name)
-                        ->with('basket', $basket);
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Update the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function update(BasketRequest $request, $basket_id)
-    {
-        if($basket = Basket::find($basket_id)) {
-            if(!$basket->authorised)
-                abort(403);
-
-            if($request->layers) {
-                $basket->saveLayers($request->layers);
+            if(!$voucher?->usable || !$basket = Basket::current()) {
+                throw new \MrJohnMain\Nina\Exceptions\CheckoutException('That voucher cannot be used.');
             }
 
-            if($basket->update($request->all())) {
+            $basket->update(['voucher_id' => $voucher->id]);
 
-                return $this->sendSuccess('The basket has been updated');
-            }
-
-            return $this->sendFailure();
-        }
-
-        abort(404);
+            return $this->basketResponse($request, 'Your voucher has been added');
+        });
     }
 
     /**
-     * Delete the record
+     * Stop using a voucher
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Http\JsonResponse
      */
-    public function destroy(Request $request, $basket_id)
+    public function destroyVoucher(Request $request)
     {
-        if($basket = Basket::find($basket_id)) {
-            if(!$basket->authorised)
-                abort(403);
+        Basket::current()?->update(['voucher_id' => null]);
 
-            $basket->delete();
-
-            return $this->sendSuccess('The basket has been deleted');
-        }
-
-        abort(404);
+        return $this->basketResponse($request, 'Your voucher has been removed');
     }
 }

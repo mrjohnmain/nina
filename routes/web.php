@@ -295,10 +295,30 @@ Route::group(['middleware' => ['web']], function() {
 
     \MrJohnMain\Nina\Library\Component::routes('commerce', function() {
 
-        Route::resource('basket', BasketController::class);
-        Route::resource('basket.item', Basket\ItemController::class);
+        Route::get('basket', 'BasketController@index')->name('basket.index');
+        Route::delete('basket', 'BasketController@destroy')->name('basket.destroy');
 
-        Route::resource('checkout', CheckoutController::class);
+        Route::post('basket/item', 'Basket\ItemController@store')->name('basket.item.store');
+        Route::put('basket/item/{id}', 'Basket\ItemController@update')->name('basket.item.update');
+        Route::delete('basket/item/{id}', 'Basket\ItemController@destroy')->name('basket.item.destroy');
+
+        // Limited so that codes cannot be guessed
+        Route::post('basket/voucher', 'BasketController@storeVoucher')->name('basket.voucher.store')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':10,1,voucher');
+        Route::delete('basket/voucher', 'BasketController@destroyVoucher')->name('basket.voucher.destroy');
+
+        Route::post('currency', 'CurrencyController@store')->name('currency.store');
+
+        Route::get('checkout', 'CheckoutController@index')->name('checkout.index');
+        Route::post('checkout', 'CheckoutController@store')->name('checkout.store')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':10,1,checkout');
+
+        // Stripe sends people back here, and those with no account have only the signature to say who they are
+        Route::group(['middleware' => [\Illuminate\Routing\Middleware\ValidateSignature::class]], function() {
+            Route::get('checkout/{reference}/complete', 'CheckoutController@complete')->name('checkout.complete');
+            Route::get('checkout/{reference}/cancel', 'CheckoutController@cancel')->name('checkout.cancel');
+        });
+
+        Route::get('order', 'OrderController@index')->name('order.index')->middleware('auth');
+        Route::get('order/{reference}', 'OrderController@show')->name('order.show')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':60,1,order');
 
     });
 
@@ -313,8 +333,6 @@ Route::group(['middleware' => ['web']], function() {
             Route::get('edit', 'UserController@edit')->name('user.edit');
             Route::put('update', 'UserController@update')->name('user.update');
         });
-
-        Route::resource('user.address', User\AddressController::class);
 
         \MrJohnMain\Nina\Library\Component::routes('help', function() {
 
@@ -332,6 +350,8 @@ Route::group(['middleware' => ['web']], function() {
             Route::group(['middleware' => ['author']], function() {
 
                 Route::get('/', 'AdminController@index')->name('index');
+
+                Route::get('site/{key}', 'Admin\SiteController@show')->name('site.show');
 
                 Route::group(['prefix' => 'search'], function() {
                     Route::any('/', 'Admin\SearchController@index')->name('search.index');
@@ -537,8 +557,8 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('product-option-type', Admin\ProductOptionTypeController::class);
                     Route::resource('product-option-type-value', Admin\ProductOptionTypeValueController::class, ['only' => ['create']]);
                     Route::resource('product-attribute-type', Admin\ProductAttributeTypeController::class);
-                    Route::resource('product.attribute', Admin\Product\AttributeController::class, ['only' => ['index', 'create', 'edit']]);
-                    Route::resource('product.option', Admin\Product\OptionController::class, ['only' => ['index', 'create', 'edit']]);
+                    Route::resource('product.attribute', Admin\Product\AttributeController::class, ['only' => ['create', 'edit']]);
+                    Route::resource('product.option', Admin\Product\OptionController::class, ['only' => ['create', 'edit']]);
                     Route::resource('product.option.image', Admin\Product\Option\ImageController::class, ['only' => ['index', 'show', 'store']]);
 
                     Route::get('product/{id}/image/media', 'Admin\Record\ImageController@media')->name('product.image.media');
@@ -555,6 +575,8 @@ Route::group(['middleware' => ['web']], function() {
 
                 \MrJohnMain\Nina\Library\Component::routes('commerce', function() {
 
+                    Route::get('commerce', 'Admin\CommerceController@index')->name('commerce.index');
+
                     Route::get('vat-rate/list', 'Admin\VatRateController@list')->name('vat-rate.list');
                     Route::get('vat-rate/data', 'Admin\VatRateController@data')->name('vat-rate.data');
                     Route::resource('vat-rate', Admin\VatRateController::class);
@@ -566,17 +588,26 @@ Route::group(['middleware' => ['web']], function() {
                     Route::post('order/{id}/ship', 'Admin\OrderController@ship')->name('order.ship');
                     Route::post('order/{id}/charge', 'Admin\OrderController@charge')->name('order.charge');
                     Route::post('order/{id}/cancel', 'Admin\OrderController@cancel')->name('order.cancel');
+                    Route::put('order/{id}/parameters', 'Admin\OrderController@parameters')->name('order.parameters');
                     Route::get('order/list', 'Admin\OrderController@list')->name('order.list');
                     Route::get('order/data', 'Admin\OrderController@data')->name('order.data');
                     Route::post('order/{id}/payment/{payment_id}/refund', 'Admin\Order\PaymentController@refund')->name('order.payment.refund');
-                    Route::resource('order', Admin\OrderController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
+                    Route::resource('order', Admin\OrderController::class)->only(['index', 'show']);
                     Route::resource('order.payment', Admin\Order\PaymentController::class)->only(['index', 'show']);
 
                     Route::post('payment/{id}/charge', 'Admin\PaymentController@charge')->name('payment.charge');
                     Route::post('payment/{id}/refund', 'Admin\PaymentController@refund')->name('payment.refund');
                     Route::get('payment/list', 'Admin\PaymentController@list')->name('payment.list');
                     Route::get('payment/data', 'Admin\PaymentController@data')->name('payment.data');
-                    Route::resource('payment', Admin\PaymentController::class);
+                    Route::resource('payment', Admin\PaymentController::class)->only(['index', 'show']);
+
+                    Route::get('voucher/list', 'Admin\VoucherController@list')->name('voucher.list');
+                    Route::get('voucher/data', 'Admin\VoucherController@data')->name('voucher.data');
+                    Route::resource('voucher', Admin\VoucherController::class)->except(['show']);
+
+                    Route::get('shop/list', 'Admin\ShopController@list')->name('shop.list');
+                    Route::get('shop/data', 'Admin\ShopController@data')->name('shop.data');
+                    Route::resource('shop', Admin\ShopController::class)->except(['show']);
 
                 });
 

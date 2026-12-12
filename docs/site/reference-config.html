@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -129,6 +133,39 @@ return [
         'paid-plan' =&gt; 'pro',
         // Lets an admin give one person a different limit, through a parameter of this name
         'limit-overrides' =&gt; [],
+    ],
+
+    'commerce' =&gt; [
+        // ISO code of the main currency, which every cost is entered in. Others are added in the admin area
+        'currency' =&gt; env('COMMERCE_CURRENCY', 'GBP'),
+        // Whether the costs entered for products and delivery already include VAT. Customers
+        // always see prices with it
+        'prices-include-vat' =&gt; true,
+        // Stops more being sold than a product, or its option, has left
+        'track-stock' =&gt; true,
+        // How few are left before the admin area's sales page calls it low
+        'low-stock' =&gt; 5,
+        // Lets people buy without an account
+        'guest-checkout' =&gt; true,
+        // The most of one thing that one order can have
+        'max-quantity' =&gt; 99,
+        // How long someone has to pay, during which their stock is held. Stripe allows 30 minutes to a day
+        'payment-minutes' =&gt; 60,
+        // Where orders can go, as ISO code =&gt; name. Only the United Kingdom if empty
+        'countries' =&gt; [],
+        // Each with a name, a cost and, optionally, free-from and the countries it goes to. Nothing is charged or asked if empty
+        'delivery' =&gt; [],
+        // Percentage of VAT on delivery
+        'delivery-vat' =&gt; 0,
+        // What is sent when, to the customer or, for admin, whoever is notified. Null sends nothing
+        'notifications' =&gt; [
+            'processing' =&gt; \MrJohnMain\Nina\Notifications\Order\Processing::class,
+            'confirmation' =&gt; \MrJohnMain\Nina\Notifications\Order\Confirmation::class,
+            'shipped' =&gt; \MrJohnMain\Nina\Notifications\Order\Shipped::class,
+            'cancelled' =&gt; \MrJohnMain\Nina\Notifications\Order\Cancelled::class,
+            'refunded' =&gt; \MrJohnMain\Nina\Notifications\Order\Refunded::class,
+            'admin' =&gt; \MrJohnMain\Nina\Notifications\Admin\Order::class,
+        ],
     ],
 
     'head' =&gt; [
@@ -223,6 +260,7 @@ return [
         'article' =&gt; 'Articles',
         'calendar' =&gt; 'Calendars',
         'category' =&gt; 'Categories',
+        'commerce' =&gt; 'Sales',
         'faq' =&gt; 'FAQs',
         'form' =&gt; 'Forms',
         'gallery' =&gt; 'Gallery',
@@ -233,6 +271,8 @@ return [
         'product' =&gt; 'Products',
         'registration' =&gt; 'Registration',
         'link' =&gt; 'Links',
+        'shop' =&gt; 'Shops',
+        'voucher' =&gt; 'Vouchers',
     ],
 
     'display' =&gt; [

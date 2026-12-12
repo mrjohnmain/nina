@@ -55,10 +55,15 @@ class Menu
                 $menus[] = ['name' => 'Products', 'url' => route('admin.product.index'), 'icon' => 'fa-shopping-bag', 'count' => \MrJohnMain\Nina\Models\Product::count()];
 
             if(Component::use('commerce')) {
+                $menus[] = ['name' => 'Orders to Send', 'url' => route('admin.commerce.index'), 'icon' => 'fa-chart-column', 'count' => \MrJohnMain\Nina\Models\Order::new()->count()];
+
                 $menus[] = ['name' => 'Orders', 'url' => route('admin.order.index'), 'icon' => 'fa-shopping-cart', 'count' => \MrJohnMain\Nina\Models\Order::count()];
 
                 $menus[] = ['name' => 'Payments', 'url' => route('admin.payment.index'), 'icon' => 'fa-money-bill', 'count' => \MrJohnMain\Nina\Models\Payment::count()];
 
+            }
+
+            if(Component::use('help')) {
                 $menus[] = ['name' => 'Help Tickets', 'url' => route('admin.help.index'), 'icon' => 'fa-comments', 'count' => \MrJohnMain\Nina\Models\Help::open()->count()];
             }
 

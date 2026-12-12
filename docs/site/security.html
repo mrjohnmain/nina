@@ -40,9 +40,13 @@
 <li><a href="content.html">Content</a></li>
 <li><a href="users.html">Users and access</a></li>
 <li><a href="forms-widgets.html">Forms and widgets</a></li>
-<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="shop.html">Building a shop</a></li>
+<li><a href="shop-recipes.html">Shop recipes</a></li>
+<li><a href="commerce.html">Selling products</a></li>
+<li><a href="billing.html">Plans and billing</a></li>
 <li><a href="background-tasks.html">Background tasks</a></li>
 <li><a href="admin.html">The admin area</a></li>
+<li><a href="nina-json.html">nina.json</a></li>
 </ul>
 <h2>Running a site</h2>
 <ul>
@@ -94,7 +98,15 @@
 </tr>
 <tr>
 <td>Rate limits</td>
-<td>Logging in, checkout, widgets and new image sizes</td>
+<td>Logging in, checkout, voucher codes, widgets and new image sizes</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>Card details only go to Stripe. Webhooks are ignored unless their signature can be checked</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td>Seen only by their owner, administrators, or through the signed link in an email</td>
 </tr>
 <tr>
 <td>Deactivation</td>
@@ -156,7 +168,7 @@ policy, as the default keeps them for ever.</li>
 to <code>vendor</code> and the deploy key, which turns any file-write bug into running code. See
 <a href="operations.html">Operations</a>.</p>
 
-    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="admin.html"><span>Previous</span>The admin area</a><a class="next" href="operations.html"><span>Next</span>Operations</a></nav>
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="nina-json.html"><span>Previous</span>nina.json</a><a class="next" href="operations.html"><span>Next</span>Operations</a></nav>
   </main>
   <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#what-is-on-by-default">What is on by default</a></li><li class="level-2"><a href="#settings-to-check">Settings to check</a></li><li class="level-3"><a href="#trusted-hosts">Trusted hosts</a></li><li class="level-3"><a href="#behind-a-load-balancer">Behind a load balancer</a></li><li class="level-3"><a href="#csrf-exceptions">CSRF exceptions</a></li><li class="level-2"><a href="#content-security-policy">Content Security Policy</a></li><li class="level-2"><a href="#accounts-to-check">Accounts to check</a></li><li class="level-2"><a href="#personal-data">Personal data</a></li><li class="level-2"><a href="#releases">Releases</a></li></ul></nav>
 </div>

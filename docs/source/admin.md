@@ -1,7 +1,27 @@
 # The admin area
 
-At `/admin`, for users at level 1 and above. It has a dashboard, a menu and search. What is listed
-depends on the components that are on, and on the user's level.
+At `/admin`, for users at level 1 and above.
+
+## Finding your way around
+
+Areas are along the top, or along the bottom on a telephone, and each area's pages are in the bar below:
+
+| Area | Has |
+| --- | --- |
+| Home | The dashboard, with a count of everything, and the site's own [charts](nina-json.html#charts) |
+| Shop | Sales, orders, payments, products and their types, vouchers, shops, currencies and VAT |
+| Content | Pages, posts, articles, FAQs, galleries, media, links, categories, site text, calendars and forms |
+| People | Users, invitations, help and form responses |
+| Site | Short links, the image modifier, information, settings, the access log and updates |
+
+People only see what their level and the site's components give them, and a site can add
+[pages of its own](nina-json.html#pages). A red number is what is waiting, such as orders to send.
+
+The moon or sun at the top changes between the dark and light themes. Until someone chooses, it follows their computer, and
+their choice is kept in that browser.
+
+Longer forms open below the navigation with every part on one page, and links to each. Leaving one with changes that have
+not been saved asks first.
 
 ## Standard screens
 
@@ -18,57 +38,13 @@ Most resources have the same parts:
 They are built on `MrJohnMain\Nina\Http\Controllers\Admin\Controller`, which provides `index`, `list`,
 `data` and `show`, and whose views are `nina::admin.{route name}.*`.
 
-## Adding your own screen
+## Adding to it
 
-A route, in the site's `routes/web.php`:
+A site can add [fields](nina-json.html#fields-on-records), [pages](nina-json.html#pages) and
+[charts](nina-json.html#charts), all through its `nina.json`.
 
-```php
-Route::group(['middleware' => ['auth', 'admin'], 'prefix' => 'admin', 'as' => 'admin.'], function() {
-    Route::resource('report', Admin\ReportController::class)->only(['index']);
-});
-```
-
-A controller:
-
-```php
-namespace App\Http\Controllers\Admin;
-
-class ReportController extends \App\Http\Controllers\Controller
-{
-    public function index()
-    {
-        return view('admin.report.index')
-            ->with('title', 'Reports')
-            ->with('reports', \App\Report::latest()->paginate(20));
-    }
-}
-```
-
-And a view:
-
-```blade
-@extends('nina::layouts.admin')
-
-@section('content')
-    <h1>{{ $title }}</h1>
-    {{ $reports->links() }}
-@endsection
-```
-
-Adding it to the menu means overriding the menu partial:
-
-```bash
-php artisan nina:view admin.common.menu
-```
-
-Copies do not gain later changes to NINA's version, so keep an eye on it when upgrading.
-
-## Changing a screen
-
-```bash
-php artisan nina:view --list=admin.post
-php artisan nina:view admin.post.index
-```
+It cannot change NINA's own admin pages, which are the same on every site, so that everyone who looks after one knows
+their way around the rest, and upgrading cannot break a copy. `nina:view` refuses to copy them.
 
 ## Who can see what
 

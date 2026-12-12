@@ -17,8 +17,10 @@ A site is made of three parts:
 | To | Read |
 | --- | --- |
 | Create a site | [Getting started](getting-started.html) |
+| Build a shop | [Building a shop](shop.html) |
 | See every command | [Command line](cli.html) |
 | Change how pages look | [Templates and views](templates.html) |
+| Add to the admin area | [nina.json](nina-json.html) |
 | Add pages and addresses | [Routing](routing.html) |
 | See everything NINA can do | [Components](components.html) |
 | Add scripts and styles | [Frontend assets](frontend.html) |

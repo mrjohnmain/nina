@@ -24,6 +24,8 @@
 
                 </div>
 
+                @include('nina::common.embed.product.price')
+
                 @if($product->highlightedAttributes()->count())
 
                     @include('nina::common.embed.product.attribute', ['attributes' => $product->highlightedAttributes])

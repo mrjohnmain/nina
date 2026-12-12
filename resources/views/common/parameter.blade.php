@@ -1,6 +1,6 @@
 @foreach($record->allParameters() as $key => $parameter)
 
-    {? $attributes = $parameter->required ? ['class' => 'form-control ' . $key, 'required' => 'required'] : ['class' => 'form-control ' . $key] ?}
+    {? $attributes = ['id' => 'parameter-' . $record->type . '-' . $key] + ($parameter->required ? ['class' => 'form-control ' . $key, 'required' => 'required'] : ['class' => 'form-control ' . $key]) ?}
 
     <div class="form-group">
 
@@ -10,7 +10,7 @@
 
                 <label class="col-form-label" title="{{ __($record->type . '.' . $key) }}">{{ $parameter->name }}</label>
 
-                {!! Form::number('parameters[' . $key . ']', $parameter->value, $attributes) !!}
+                {!! Form::number('parameters[' . $key . ']', $parameter->value, $attributes + ['step' => 'any']) !!}
 
                 @break
 
@@ -43,6 +43,16 @@
 
                 @break
 
+            @case('email')
+            @case('url')
+            @case('date')
+
+                <label class="col-form-label">{{ $parameter->name }}</label>
+
+                {!! Form::input($parameter->type, 'parameters[' . $key . ']', $parameter->value, $attributes) !!}
+
+                @break
+
             @case('text')
             @default
 
@@ -51,6 +61,10 @@
                 {!! Form::text('parameters[' . $key . ']', $parameter->value, $attributes) !!}
 
         @endswitch
+
+        @if(!empty($parameter->help))
+            <div class="form-text text-muted">{{ $parameter->help }}</div>
+        @endif
 
     </div>
 
