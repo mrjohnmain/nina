@@ -12,7 +12,7 @@ use Symfony\Component\Process\Process;
 use Throwable;
 
 /**
- * Reads the installed Nina version from Composer and upgrades it to a tagged
+ * Reads the installed NINA version from Composer and upgrades it to a tagged
  * release. The host application's Git checkout is never modified.
  */
 class VersionManager
@@ -56,7 +56,7 @@ class VersionManager
             $status['local_changes'] = $this->hasUncommittedChanges();
         } catch (Throwable $exception) {
             $status['local_changes_error'] = $exception->getMessage();
-            Log::warning('Unable to check the installed Nina checkout for local changes.', [
+            Log::warning('Unable to check the installed NINA checkout for local changes.', [
                 'exception' => $exception,
             ]);
         }
@@ -90,13 +90,13 @@ class VersionManager
             ->firstWhere('name', self::PACKAGE);
 
         if (! $package) {
-            throw new RuntimeException('Nina is not present in composer.lock.');
+            throw new RuntimeException('NINA is not present in composer.lock.');
         }
 
         $repository = $package['source']['url'] ?? null;
 
         if (! $repository) {
-            throw new RuntimeException('The Nina repository URL could not be read from composer.lock.');
+            throw new RuntimeException('The NINA repository URL could not be read from composer.lock.');
         }
 
         $version = $package['version'] ?? 'unknown';
@@ -109,14 +109,14 @@ class VersionManager
             $tags = $this->remoteTags($repository);
         } catch (Throwable $exception) {
             $remoteError = $exception->getMessage();
-            Log::warning('Unable to retrieve Nina release tags.', ['exception' => $exception]);
+            Log::warning('Unable to retrieve NINA release tags.', ['exception' => $exception]);
         }
 
         if ($commit) {
             try {
                 $committedAt = Git::remoteCommitDate($repository, $commit);
             } catch (Throwable $exception) {
-                Log::warning('Unable to retrieve the installed Nina commit date.', ['exception' => $exception]);
+                Log::warning('Unable to retrieve the installed NINA commit date.', ['exception' => $exception]);
             }
         }
 
@@ -148,7 +148,7 @@ class VersionManager
                 $newerAvailable = CarbonImmutable::parse($latestTagDate)
                     ->greaterThan(CarbonImmutable::parse($committedAt));
             } catch (Throwable $exception) {
-                Log::warning('Unable to compare the latest Nina tag with the installed branch.', [
+                Log::warning('Unable to compare the latest NINA tag with the installed branch.', [
                     'tag' => $latest['name'],
                     'exception' => $exception,
                 ]);
@@ -178,7 +178,7 @@ class VersionManager
     }
 
     /**
-     * Check whether Composer's installed Nina source checkout has local changes.
+     * Check whether Composer's installed NINA source checkout has local changes.
      *
      * Distribution installs do not contain a .git directory and need no
      * special handling. The safe.directory setting is scoped to this exact
@@ -216,7 +216,7 @@ class VersionManager
         if (! $process->isSuccessful()) {
             $detail = trim($process->getErrorOutput() ?: $process->getOutput());
             throw new RuntimeException(
-                'Unable to inspect the installed Nina checkout for local changes.'
+                'Unable to inspect the installed NINA checkout for local changes.'
                 .($detail !== '' ? ' '.$detail : '')
             );
         }
@@ -225,7 +225,7 @@ class VersionManager
     }
 
     /**
-     * Remove only Nina's modified vendor checkout so Composer can install a
+     * Remove only NINA's modified vendor checkout so Composer can install a
      * clean copy of the selected release. The host application's repository
      * and all other vendor packages are left untouched.
      */
@@ -240,7 +240,7 @@ class VersionManager
 
         // Never remove the installed package directory. Cleaning only its
         // Git working tree allows Composer to update it in place without
-        // deliberately leaving the application without Nina's code.
+        // deliberately leaving the application without NINA's code.
         $commands = [
             ['git', '-C', $packagePath, 'reset', '--hard', 'HEAD'],
             ['git', '-C', $packagePath, 'clean', '-fdx'],
@@ -259,13 +259,13 @@ class VersionManager
             if (! $process->isSuccessful()) {
                 $detail = trim($process->getErrorOutput()."\n".$process->getOutput());
                 throw new RuntimeException(
-                    'Nina has local changes, but its checkout could not be cleaned safely. The installed package was left in place.'
+                    'NINA has local changes, but its checkout could not be cleaned safely. The installed package was left in place.'
                     .($detail !== '' ? ' '.$detail : '')
                 );
             }
         }
 
-        Log::warning('Discarded uncommitted changes in the installed Nina package before upgrading.', [
+        Log::warning('Discarded uncommitted changes in the installed NINA package before upgrading.', [
             'path' => $packagePath,
         ]);
 
@@ -282,7 +282,7 @@ class VersionManager
 
         if (! File::isDirectory($packagePath)) {
             throw new RuntimeException(
-                'The installed Nina package directory is missing. The upgrade was stopped before changing Composer files.'
+                'The installed NINA package directory is missing. The upgrade was stopped before changing Composer files.'
             );
         }
 
@@ -291,7 +291,7 @@ class VersionManager
 
         if (! File::copyDirectory($packagePath, $backupPath)) {
             throw new RuntimeException(
-                'The installed Nina package could not be backed up. The upgrade was stopped before Composer was run.'
+                'The installed NINA package could not be backed up. The upgrade was stopped before Composer was run.'
             );
         }
 
@@ -300,7 +300,7 @@ class VersionManager
 
     /**
      * Restore the previous installed package after a failed Composer update.
-     * Only Nina's own vendor directory is touched.
+     * Only NINA's own vendor directory is touched.
      */
     private function restoreInstalledPackageBackup(?string $backupPath): string
     {
@@ -309,33 +309,33 @@ class VersionManager
         }
 
         if (! File::isDirectory($backupPath)) {
-            return 'The recovery copy of the previous Nina package is unavailable: '.$backupPath;
+            return 'The recovery copy of the previous NINA package is unavailable: '.$backupPath;
         }
 
         $packagePath = base_path('vendor/'.self::PACKAGE);
 
         try {
             if (File::isDirectory($packagePath) && ! File::deleteDirectory($packagePath)) {
-                throw new RuntimeException('The incomplete Nina package directory could not be removed.');
+                throw new RuntimeException('The incomplete NINA package directory could not be removed.');
             }
 
             File::ensureDirectoryExists(dirname($packagePath), 0775);
 
             if (! File::copyDirectory($backupPath, $packagePath)) {
-                throw new RuntimeException('The previous Nina package could not be copied back into vendor.');
+                throw new RuntimeException('The previous NINA package could not be copied back into vendor.');
             }
 
             File::deleteDirectory($backupPath);
 
             return '';
         } catch (Throwable $exception) {
-            Log::critical('Unable to restore the previous Nina package after a failed upgrade.', [
+            Log::critical('Unable to restore the previous NINA package after a failed upgrade.', [
                 'package_path' => $packagePath,
                 'backup_path' => $backupPath,
                 'exception' => $exception,
             ]);
 
-            return 'CRITICAL: the previous Nina package could not be restored automatically. Recovery copy: '.$backupPath.'. '.$exception->getMessage();
+            return 'CRITICAL: the previous NINA package could not be restored automatically. Recovery copy: '.$backupPath.'. '.$exception->getMessage();
         }
     }
 
@@ -402,7 +402,7 @@ class VersionManager
         $selected = collect($this->status()['tags'])->firstWhere('name', $tag);
 
         if (! $selected) {
-            throw new RuntimeException('That tag is no longer available in the Nina repository. Refresh the page and try again.');
+            throw new RuntimeException('That tag is no longer available in the NINA repository. Refresh the page and try again.');
         }
 
         if (! $selected['composer_compatible']) {
@@ -418,7 +418,7 @@ class VersionManager
     private function assertPackageCanBeReplaced(): void
     {
         if (is_link(base_path('vendor/'.self::PACKAGE))) {
-            throw new RuntimeException('Nina is installed here as a symlink to a development checkout, so it cannot be upgraded from this site.');
+            throw new RuntimeException('NINA is installed here as a symlink to a development checkout, so it cannot be upgraded from this site.');
         }
     }
 
@@ -477,7 +477,7 @@ class VersionManager
         $originalLock = $this->recoveryFile('composer.lock');
 
         try {
-            $step('Installing Nina '.$tag);
+            $step('Installing NINA '.$tag);
             $this->writeComposerJson($encodedJson);
             $this->discardLocalPackageChanges();
 
@@ -498,7 +498,7 @@ class VersionManager
             $this->discardRecoveryFiles();
 
             throw new RuntimeException(
-                'Composer could not complete the Nina update: '.$exception->getMessage().' '.$rollbackDetail.' '.$packageRestoreDetail,
+                'Composer could not complete the NINA update: '.$exception->getMessage().' '.$rollbackDetail.' '.$packageRestoreDetail,
                 previous: $exception
             );
         }
@@ -510,7 +510,7 @@ class VersionManager
             $detail .= ' '.$this->restoreInstalledPackageBackup($packageBackup);
             $this->discardRecoveryFiles();
 
-            throw new RuntimeException('Composer could not install Nina '.$tag.'. '.$detail);
+            throw new RuntimeException('Composer could not install NINA '.$tag.'. '.$detail);
         }
 
         // Composer installed the new package successfully; the recovery copy
@@ -538,7 +538,7 @@ class VersionManager
 
             if (! $process->isSuccessful()) {
                 throw new RuntimeException(
-                    'Nina '.$tag.' was installed, but follow-up tasks need attention. '.$description.' failed: '.$this->lastOutput($process)
+                    'NINA '.$tag.' was installed, but follow-up tasks need attention. '.$description.' failed: '.$this->lastOutput($process)
                 );
             }
         }
@@ -547,7 +547,7 @@ class VersionManager
         // returning so the next visit reflects the newly installed release.
         $this->refreshStatus();
 
-        return 'Nina has been upgraded to '.$tag.'. Database migrations and asset compilation completed successfully.';
+        return 'NINA has been upgraded to '.$tag.'. Database migrations and asset compilation completed successfully.';
     }
 
     /**
@@ -572,7 +572,7 @@ class VersionManager
         $this->discardRecoveryFiles();
         $this->run([$this->phpBinary(), 'artisan', 'up'], 60);
 
-        return trim('The previous version of Nina has been restored. '.$detail);
+        return trim('The previous version of NINA has been restored. '.$detail);
     }
 
     private function composerBinary(): string
@@ -590,7 +590,7 @@ class VersionManager
         }
 
         if (! $requireSection) {
-            throw new RuntimeException('Nina is not declared in the application composer.json require section.');
+            throw new RuntimeException('NINA is not declared in the application composer.json require section.');
         }
 
         // Composer normalises a leading v on release tags (v1.2.3 -> 1.2.3).
@@ -683,7 +683,7 @@ class VersionManager
 
             return $detail;
         } catch (Throwable $exception) {
-            Log::error('Nina version rollback failed.', [
+            Log::error('NINA version rollback failed.', [
                 'stage' => $stage,
                 'exception' => $exception,
             ]);
@@ -765,7 +765,7 @@ class VersionManager
 
         // Preserve the shared group on files created by Composer, Artisan and
         // the asset compiler. Parent directories are prepared with setgid by
-        // the Nina CLI permission preflight.
+        // the NINA CLI permission preflight.
         $previousUmask = umask(0002);
         try {
             $process->run();
@@ -808,7 +808,7 @@ class VersionManager
             return 'No command output was provided. Exit code: '.(string) $process->getExitCode();
         }
 
-        Log::error('Nina upgrade subprocess failed.', [
+        Log::error('NINA upgrade subprocess failed.', [
             'command' => $process->getCommandLine(),
             'exit_code' => $process->getExitCode(),
             'stderr' => $stderr,

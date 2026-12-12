@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Vite;
 class ContentSecurityPolicy
 {
     /**
-     * Block scripts that Nina did not put on the page, which limits the damage of any XSS
+     * Block scripts that NINA did not put on the page, which limits the damage of any XSS
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  \Closure  $next

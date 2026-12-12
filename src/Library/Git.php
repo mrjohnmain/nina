@@ -15,7 +15,7 @@ use Symfony\Component\Process\Process;
 class Git
 {
     /**
-     * SSH command used for read-only access to the Nina repository.
+     * SSH command used for read-only access to the NINA repository.
      *
      * Override NINA_GIT_SSH_KEY in the environment if the key is stored
      * somewhere other than the default deployment location.
@@ -34,7 +34,7 @@ class Git
 
         if (!is_file($key) || !is_readable($key)) {
             throw new RuntimeException(sprintf(
-                'The Nina updater SSH key is missing or unreadable: %s (file: %s, readable: %s)',
+                'The NINA updater SSH key is missing or unreadable: %s (file: %s, readable: %s)',
                 $key,
                 is_file($key) ? 'yes' : 'no',
                 is_readable($key) ? 'yes' : 'no'
@@ -68,9 +68,9 @@ class Git
             'GIT_CONFIG_VALUE_1' => 'ssh://git@bitbucket.org/',
         ];
 
-        // Composer may install Nina from source. Git then refuses to operate
+        // Composer may install NINA from source. Git then refuses to operate
         // inside vendor/ when that checkout is owned by a different account
-        // from the PHP process. Trust only this exact Nina package directory.
+        // from the PHP process. Trust only this exact NINA package directory.
         if ($safeDirectory) {
             $environment['GIT_CONFIG_KEY_2'] = 'safe.directory';
             $environment['GIT_CONFIG_VALUE_2'] = $safeDirectory;
@@ -80,7 +80,7 @@ class Git
     }
 
     /**
-     * Use the current Bitbucket SSH endpoint for Nina remote operations.
+     * Use the current Bitbucket SSH endpoint for NINA remote operations.
      */
     protected static function ninaRepositoryUrl(string $repository): string
     {
@@ -93,7 +93,7 @@ class Git
 
     /**
      * Get tags from a remote repository without using the host site's
-     * working tree. This is used by the Nina version manager.
+     * working tree. This is used by the NINA version manager.
      *
      * @return array<int, array{name:string, commit:string}>
      */
@@ -152,7 +152,7 @@ class Git
             $fetch->run();
 
             if (!$fetch->isSuccessful()) {
-                throw new RuntimeException(trim($fetch->getErrorOutput() ?: $fetch->getOutput()) ?: 'Unable to fetch the requested Nina commit.');
+                throw new RuntimeException(trim($fetch->getErrorOutput() ?: $fetch->getOutput()) ?: 'Unable to fetch the requested NINA commit.');
             }
 
             $log = new Process(['git', '-C', $directory, 'log', '-1', '--format=%cI', 'FETCH_HEAD']);
@@ -160,7 +160,7 @@ class Git
             $log->run();
 
             if (!$log->isSuccessful() || !trim($log->getOutput())) {
-                throw new RuntimeException('The commit date could not be read from the Nina repository.');
+                throw new RuntimeException('The commit date could not be read from the NINA repository.');
             }
 
             return trim($log->getOutput());

@@ -14,12 +14,12 @@ class Upgrade extends Command
                             {--pending : Run the upgrade requested through the admin page, if there is one}
                             {--recover : Restore the previous version after an upgrade was interrupted}';
 
-    protected $description = 'Upgrade Nina to a tagged release';
+    protected $description = 'Upgrade NINA to a tagged release';
 
     public function handle(VersionManager $versions, UpgradeState $state): int
     {
         if (! $state->acquireLock()) {
-            $this->error('Another Nina upgrade is already running.');
+            $this->error('Another NINA upgrade is already running.');
 
             return self::FAILURE;
         }

@@ -23,11 +23,11 @@ class MigrateData extends Command
         {--step : Allow each one to be rolled back individually}
         {--status : List those that have not run, and run nothing}';
 
-    protected $description = 'Run the data migrations in database/data and database/migrations/data, and Nina\'s own';
+    protected $description = 'Run the data migrations in database/data and database/migrations/data, and NINA\'s own';
 
     public function handle(): int
     {
-        // Later paths win a clash of file name, so a site can replace one of Nina's
+        // Later paths win a clash of file name, so a site can replace one of NINA's
         $paths = array_values(array_filter([
             dirname(__DIR__, 3).'/database/migrations/data',
             database_path('data'),

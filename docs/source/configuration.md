@@ -1,0 +1,162 @@
+# Configuration
+
+## How it is layered
+
+A site's settings come from, with the strongest first:
+
+1. The site's `config/*.php`
+2. For `nina.php` alone, NINA's defaults, merged in at every level
+3. For a config file the site does not have, `config/site-defaults.php` in NINA, then Laravel's own
+
+So `config/nina.php` holds only what a site changes, and gains new settings automatically:
+
+```php
+return [
+    'registration' => ['mode' => 'open'],
+];
+```
+
+Never publish NINA's whole config file, as the site would then stop looking simple and hide what it
+really changes. All of the defaults are in the [configuration file](reference-config.html).
+
+## The settings
+
+### General
+
+| Key | What it does | Default |
+| --- | --- | --- |
+| `short-name` | Name in the admin menu | `APP_SHORT_NAME`, then `APP_NAME` |
+| `media-for-images` | Uses the media library for images | `false` |
+| `date-format.post`, `.article`, `.product` | How dates display | `d/m/Y` |
+| `sections.*` | The name of each section, in menus and titles | See the file |
+
+### Components
+
+| Key | What it does |
+| --- | --- |
+| `components.*` | Which [components](components.html) are on, from `COMPONENT_*` in `.env` |
+
+### Authentication
+
+| Key | What it does | Default |
+| --- | --- | --- |
+| `auth.home` | Where people go after logging in | `/` |
+| `auth.password-link-days` | How long the first-password link lasts | `7` |
+| `auth.email-verification` | Registers email confirmation routes | `false` |
+| `registration.mode` | `invite` needs a token, and `open` lets anyone register | `invite` |
+| `registration.captcha` | Asks for a captcha when registering, outside local | `false` |
+| `registration.redirect` | Where people go after registering | `/` |
+| `registration-token.expiry-days` | How long an invitation lasts | `7` |
+
+### Security
+
+| Key | What it does | Default |
+| --- | --- | --- |
+| `security.csp` | `off`, `report-only` or `enforce`, from `NINA_CSP` | `off` |
+| `security.csp-additions` | Added to the default policy | `[]` |
+| `security.trusted-hosts` | Patterns for hosts beyond `APP_URL` and its subdomains | `[]` |
+| `security.trusted-proxies` | Addresses of load balancers | `[]` |
+| `security.csrf-except` | Paths that cannot send a CSRF token | `[]` |
+| `security.headers` | Headers on every response | See the file |
+| `content.sanitise` | Removes scripts from rich text when saved | `true` |
+
+### Plans and accounts
+
+| Key | What it does |
+| --- | --- |
+| `plans.*` | Each plan's `name`, `price`, `limits` and, if paid, `stripe_price` |
+| `billing.free-plan`, `billing.paid-plan` | Which plan is which |
+| `billing.limit-overrides` | Limits an admin can change for one person, through a parameter |
+| `account.closed-message` | Shown after closing an account |
+| `account.erase-tables` | A site's own tables to clear on closing, each with `user_id` |
+
+### Background tasks
+
+| Key | What it does | Default |
+| --- | --- | --- |
+| `tasks.connection` | `sync` works during the request, and `background` needs a worker | `sync` |
+| `tasks.queue` | The queue | `background` |
+| `tasks.priority-queue` | The queue for plans with `priority` | `background-priority` |
+| `tasks.timeout` | Seconds a task can take | `300` |
+| `tasks.handlers` | Each task type, and the class that does it | `[]` |
+
+### Content and display
+
+| Key | What it does |
+| --- | --- |
+| `display.post`, `.article`, `.product` | What listings and record pages show, and their order and page size |
+| `page.templates` | [Page templates](templates.html) |
+| `guide.pages` | [The site's guide](templates.html) |
+| `feed.items` | How many records each feed lists |
+| `head.locale`, `.image`, `.theme-colour` | Values for the social and theme tags |
+| `youtube.api-key` | For `youtube:sync` |
+
+### Images and files
+
+| Key | What it does | Default |
+| --- | --- | --- |
+| `image.dimensions` | The `large`, `preview` and `thumbnail` sizes | 1000, 600 and 100 pixels |
+| `image.max-dimension` | The largest size a URL can request | `4000` |
+| `image.new-sizes-per-minute` | New sizes one visitor can request | `300` |
+| `image.background` | The padding colour | `#ffffff` |
+| `path.*` | Where uploads are stored, under `files/` | See the file |
+| `qr.*` | Defaults for QR codes | See the file |
+
+### Running the site
+
+| Key | What it does | Default |
+| --- | --- | --- |
+| `routes.only-enabled-components` | See [Routing](routing.html) | `false` |
+| `log.retention-days` | How long to keep logs, where null is for ever | `null` |
+| `log.tables` | A site's own log tables to prune | `[]` |
+| `upgrade.runner` | `detached` or `scheduled`, from `NINA_UPGRADE_RUNNER` | `detached` |
+| `upgrade.composer-binary` | From `COMPOSER_BINARY` | `composer` |
+| `upgrade.ssh-key` | From `NINA_GIT_SSH_KEY` | `/etc/ssh/nina_bitbucket` |
+
+## Environment variables
+
+| Variable | What it does |
+| --- | --- |
+| `APP_NAME`, `APP_ENV`, `APP_KEY`, `APP_DEBUG`, `APP_URL` | Laravel's own. Requests are checked against `APP_URL` |
+| `APP_SHORT_NAME` | `nina.short-name` |
+| `COMPONENT_*` | One for each component |
+| `DB_*`, `MAIL_*`, `CACHE_STORE`, `SESSION_DRIVER` | Laravel's own. `CACHE_DRIVER` and `MAIL_DRIVER` still work |
+| `QUEUE_CONNECTION` | The default queue |
+| `QUEUE_CONNECTION_CACHE`, `QUEUE_CONNECTION_NOTIFICATION` | Connections for recaching and for notifications |
+| `NINA_CSP` | `nina.security.csp` |
+| `NINA_TASK_CONNECTION` | `nina.tasks.connection` |
+| `NINA_UPGRADE_RUNNER`, `NINA_GIT_SSH_KEY`, `COMPOSER_BINARY` | How releases install |
+| `NOCAPTCHA_SECRET`, `NOCAPTCHA_SITEKEY` | Captcha keys |
+| `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET` | Paid plans |
+| `YOUTUBE_API_KEY` | `nina.youtube.api-key` |
+
+## nina.json
+
+A file in the site's root, which defines extra fields on records and the permissions users can have.
+See [Users and access](users.html).
+
+```json
+{
+    "parameters": {
+        "user": {
+            "max_designs": { "name": "Max Number of Designs", "type": "number", "required": false }
+        },
+        "post": {
+            "price": { "name": "Price", "type": "number", "required": false }
+        }
+    },
+    "permissions": {
+        "full_access": "Full Access"
+    }
+}
+```
+
+## Settings stored in the database
+
+Two more kinds of setting are edited in the admin area, by people, rather than in files. See
+[Content](content.html).
+
+| Library | Admin page | Holds |
+| --- | --- | --- |
+| `Setting::get('facebook')` | Settings | Technical values, such as `google-analytics`, `facebook`, `twitter`, `instagram`, `linkedin` and `tiktok` |
+| `Information::get('site-name')` | Information | Facts about the site, such as `site-name` and `site-description` |

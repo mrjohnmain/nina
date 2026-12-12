@@ -56,7 +56,7 @@ class Payment extends Base
      * @return boolean
      */
     public function charge() {
-        $this->update(['charged_at' => now()]);
+        return !$this->charged_at && $this->update(['charged_at' => now()]);
     }
 
     /*
@@ -64,6 +64,6 @@ class Payment extends Base
      * @return boolean
      */
     public function refund() {
-        $this->update(['refunded_at' => now()]);
+        return $this->charged_at && !$this->refunded_at && $this->update(['refunded_at' => now()]);
     }
 }

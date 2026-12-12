@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html" aria-current="page">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Operations</h1>
+<h2 id="deploying">Deploying<a class="anchor" href="#deploying" aria-label="Link to this section">#</a></h2>
+<p>Each release of a site:</p>
+<pre><code class="language-bash">git pull
+git submodule update --init
+composer install --no-dev --no-scripts
+php artisan package:discover
+php artisan migrate --force
+php artisan migrate:data --force
+php artisan cache:run
+php artisan optimize
+./compile
+php artisan nina:doctor
+</code></pre>
+<p>Check <code>migrate:data --status</code> first on a database that has not recorded its data migrations.</p>
+<h2 id="the-crontab">The crontab<a class="anchor" href="#the-crontab" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-cron">* * * * * cd /path/to/site &amp;&amp; php artisan schedule:run &gt;&gt; /dev/null 2&gt;&amp;1
+</code></pre>
+<p>NINA's kernel schedules these, and a site adds its own from its
+<a href="extending.html">provider</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nina:prune-logs</code></td>
+<td>Daily</td>
+</tr>
+<tr>
+<td><code>nina:prune-tasks</code></td>
+<td>Hourly</td>
+</tr>
+<tr>
+<td><code>queue:prune-failed</code></td>
+<td>Daily, keeping 30 days</td>
+</tr>
+</tbody>
+</table>
+<h2 id="health-checks">Health checks<a class="anchor" href="#health-checks" aria-label="Link to this section">#</a></h2>
+<p><code>GET /health</code> returns JSON, with a 200 if everything passes and a 503 if not. It sits outside the <code>web</code>
+group, so it answers without a session, and is rate limited. It checks the database, and a site adds
+its own:</p>
+<pre><code class="language-php">\MrJohnMain\Nina\Library\Health::check('engine', fn() =&gt; app(Engine::class)-&gt;check(), 60);
+</code></pre>
+<p>A check passes unless it throws. The last argument caches the result for that many seconds.</p>
+<h2 id="installing-new-releases">Installing new releases<a class="anchor" href="#installing-new-releases" aria-label="Link to this section">#</a></h2>
+<p>The release page at <code>/admin/version/release</code> only records a request. The work is done by
+<code>php artisan nina:upgrade</code>, so that it can outlast a web request. It:</p>
+<ol>
+<li>takes a lock, so that only one upgrade can run at a time</li>
+<li>refuses a symlinked development checkout</li>
+<li>backs up the package and Composer files</li>
+<li>enters maintenance mode, and installs the release</li>
+<li>runs migrations, and compiles the assets</li>
+<li>leaves maintenance mode, whether or not everything worked</li>
+</ol>
+<p>If Composer fails, the previous version is restored. If the job is killed, restore it with
+<code>php artisan nina:upgrade --recover</code>.</p>
+<h3 id="who-runs-it">Who runs it<a class="anchor" href="#who-runs-it" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th><code>NINA_UPGRADE_RUNNER</code></th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detached</code></td>
+<td>The default. The web request starts the job, so its account needs write access to <code>vendor</code> and the deploy key</td>
+</tr>
+<tr>
+<td><code>scheduled</code></td>
+<td><strong>Recommended.</strong> The deployment account's crontab runs it, so the web account needs neither</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-cron">* * * * * cd /path/to/site &amp;&amp; php artisan nina:upgrade --pending &gt;&gt; /dev/null 2&gt;&amp;1
+</code></pre>
+<p>A request nobody picks up within an hour expires.</p>
+<h2 id="two-accounts">Two accounts<a class="anchor" href="#two-accounts" aria-label="Link to this section">#</a></h2>
+<p>Where the shell and the web server are different accounts, files either one creates can block the
+other. <code>vendor/bin/nina</code> runs a command as the service account, after repairing shared permissions on
+the directories Composer, Laravel and the compiler use.</p>
+<pre><code class="language-bash">NINA_CLI_USER=_www NINA_SHARED_GROUP=staff vendor/bin/nina nina:version-cache
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NINA_CLI_USER</code></td>
+<td>The web server's account</td>
+<td>The invoking account</td>
+</tr>
+<tr>
+<td><code>NINA_SHARED_GROUP</code></td>
+<td>A group both are in</td>
+<td>A shared group it finds</td>
+</tr>
+<tr>
+<td><code>NINA_PROJECT_DIR</code></td>
+<td>The site, if it cannot be detected</td>
+<td>Detected</td>
+</tr>
+<tr>
+<td><code>NINA_CLI_HOME</code></td>
+<td>Home directory for the command</td>
+<td><code>/tmp</code></td>
+</tr>
+<tr>
+<td><code>NINA_COMPOSER_HOME</code></td>
+<td>Composer's home</td>
+<td><code>storage/app/composer</code></td>
+</tr>
+<tr>
+<td><code>NINA_FIX_OWNERSHIP</code></td>
+<td><code>0</code> skips the permission repair</td>
+<td>On</td>
+</tr>
+</tbody>
+</table>
+<p>In your own shell, <code>umask 0002</code> keeps new files writable by the group.</p>
+<h2 id="logs">Logs<a class="anchor" href="#logs" aria-label="Link to this section">#</a></h2>
+<p>Requests are logged only with the <code>log</code> component on, for routes with the <code>log</code> middleware. View them
+at <code>/admin/log</code>. Application errors go to Laravel's log, as usual.</p>
+<h2 id="testing-nina">Testing NINA<a class="anchor" href="#testing-nina" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-bash">composer install
+composer test
+NINA_TEST_MYSQL_DATABASE=nina_test NINA_TEST_MYSQL_USERNAME=root vendor/bin/phpunit
+</code></pre>
+<p>Without a MySQL database, tests that need one are skipped.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="security.html"><span>Previous</span>Security</a><a class="next" href="upgrading.html"><span>Next</span>Upgrading a site</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#deploying">Deploying</a></li><li class="level-2"><a href="#the-crontab">The crontab</a></li><li class="level-2"><a href="#health-checks">Health checks</a></li><li class="level-2"><a href="#installing-new-releases">Installing new releases</a></li><li class="level-3"><a href="#who-runs-it">Who runs it</a></li><li class="level-2"><a href="#two-accounts">Two accounts</a></li><li class="level-2"><a href="#logs">Logs</a></li><li class="level-2"><a href="#testing-nina">Testing NINA</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

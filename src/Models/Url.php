@@ -10,6 +10,26 @@ use Jenssegers\Agent\Agent;
  */
 class Url extends Base {
 
+    use \MrJohnMain\Nina\Traits\Editable;
+
+    /**
+     * A code is made for anything created without one
+     */
+    protected static function booted()
+    {
+        static::creating(function($url) {
+            $url->code = $url->code ?: self::generateCode();
+        });
+    }
+
+    /**
+     * Codes are stored in capitals, and found in any case
+     * @param string|null $value Code
+     */
+    public function setCodeAttribute($value) {
+        $this->attributes['code'] = $value === null ? null : strtoupper($value);
+    }
+
     /**
      * Parent relationship
      */
@@ -30,7 +50,7 @@ class Url extends Base {
      * @return string
      */
     public function getFullUrlAttribute() {
-        return url('/url/' . $this->code);
+        return route('url.show', $this->code);
     }
     
     /*
@@ -64,7 +84,7 @@ class Url extends Base {
     public function log() {
         $agent = new Agent();
 
-        if($agent->isRobot())
+        if(!\MrJohnMain\Nina\Library\Component::use('log') || $agent->isRobot())
             return false;
 
         return LogUrl::create([

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database tables | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html" aria-current="page">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Database tables</h1>
+<p>Generated from NINA's baseline migrations. Each file below only runs on a site with that component on, except <code>core</code>, which always does.</p>
+<h2 id="core">core<a class="anchor" href="#core" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td>id, name, alias, role, email, email_verified_at, password, remember_token, level, all_categories, notifications, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>password_resets</code></td>
+<td>email, token, created_at</td>
+</tr>
+<tr>
+<td><code>failed_jobs</code></td>
+<td>id, connection, queue, payload, exception, failed_at</td>
+</tr>
+<tr>
+<td><code>notifications</code></td>
+<td>id, type, notifiable_type, notifiable_id, data, read_at, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>addresses</code></td>
+<td>id, user_id, line_1, line_2, town, county, postcode, email, telephone_home, telephone_mobile, billing, delivery, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td>id, parent_type, parent_id, key, value, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>permissions</code></td>
+<td>id, user_id, key, granted, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>id, key, type, value, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>information</code></td>
+<td>id, name, reference, content, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>id, user_id, reference, name, content, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>log_access</code></td>
+<td>id, user_id, email, activity, message, ip, device, platform, browser, browser_version, platform_version, success, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>log_activity</code></td>
+<td>id, user_id, path, ip, device, platform, platform_version, browser, browser_version, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>log_categories</code></td>
+<td>id, user_id, category_id, ip, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>log_commands</code></td>
+<td>id, user_id, command, status_code, response, success, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>log_urls</code></td>
+<td>id, user_id, url_id, ip, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>log_views</code></td>
+<td>id, user_id, parent_id, parent_type, ip, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>urls</code></td>
+<td>id, parent_id, parent_type, code, url, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>images</code></td>
+<td>id, imageable_type, imageable_id, imageable_identifier, type, name, filename, reference, media, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>image_cache</code></td>
+<td>id, image_id, url, path, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>id, fileable_type, fileable_id, type, name, filename, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td>id, identifier, name, reference, content, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>categories</code></td>
+<td>id, shop_id, parent_id, name, hierarchical_name, reference, content, product, post, article, product_count, post_count, article_count, unregistered_live_product_count, unregistered_live_post_count, unregistered_live_article_count, registered_live_product_count, registered_live_post_count, registered_live_article_count, registered, active, sequence, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>user_categories</code></td>
+<td>id, user_id, category_id</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>id, name, reference, product_count, post_count, article_count, unregistered_live_product_count, unregistered_live_post_count, unregistered_live_article_count, registered_live_article_count, registered_live_product_count, registered_live_post_count, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>publish_dates</code></td>
+<td>id, published_at, reference, product_count, post_count, article_count, unregistered_live_product_count, unregistered_live_post_count, unregistered_live_article_count, registered_live_article_count, registered_live_product_count, registered_live_post_count, created_at, updated_at</td>
+</tr>
+</tbody>
+</table>
+<h2 id="registration">registration<a class="anchor" href="#registration" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registration_tokens</code></td>
+<td>id, user_id, sender_id, reference, email, level, all_categories, sent_at, expires_at, used_at, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>registration_token_categories</code></td>
+<td>id, registration_token_id, category_id</td>
+</tr>
+</tbody>
+</table>
+<h2 id="faq">faq<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>faqs</code></td>
+<td>id, identifier, name, content, sequence, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>faq_media</code></td>
+<td>id, faq_id, media_id, identifier, size, featured</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gallery">gallery<a class="anchor" href="#gallery" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>galleries</code></td>
+<td>id, identifier, name, reference, display, content, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>gallery_media</code></td>
+<td>id, gallery_id, media_id, identifier, size, featured</td>
+</tr>
+</tbody>
+</table>
+<h2 id="page">page<a class="anchor" href="#page" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pages</code></td>
+<td>id, identifier, user_id, name, subtitle, reference, template, abstract, content, content_2, content_3, content_4, published_at, registered, registered_only, views, active, sequence, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>page_media</code></td>
+<td>id, page_id, media_id, identifier, size, featured</td>
+</tr>
+</tbody>
+</table>
+<h2 id="post">post<a class="anchor" href="#post" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>posts</code></td>
+<td>id, identifier, user_id, name, subtitle, reference, abstract, content, published_at, registered, registered_only, quick, views, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>post_categories</code></td>
+<td>id, post_id, category_id</td>
+</tr>
+<tr>
+<td><code>post_media</code></td>
+<td>id, post_id, media_id, identifier, size, featured</td>
+</tr>
+<tr>
+<td><code>post_publish_dates</code></td>
+<td>id, post_id, publish_date_id</td>
+</tr>
+<tr>
+<td><code>post_tags</code></td>
+<td>id, post_id, tag_id, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>videos</code></td>
+<td>id, identifier, user_id, post_id, name, reference, thumbnail, content, active, published_at, created_at, updated_at, deleted_at</td>
+</tr>
+</tbody>
+</table>
+<h2 id="article">article<a class="anchor" href="#article" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>articles</code></td>
+<td>id, identifier, user_id, name, subtitle, reference, abstract, content, registered, registered_only, views, active, published_at, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>article_categories</code></td>
+<td>id, article_id, category_id</td>
+</tr>
+<tr>
+<td><code>article_media</code></td>
+<td>id, article_id, media_id, identifier, size, featured</td>
+</tr>
+<tr>
+<td><code>article_publish_dates</code></td>
+<td>id, article_id, publish_date_id</td>
+</tr>
+<tr>
+<td><code>article_tags</code></td>
+<td>id, article_id, tag_id, created_at, updated_at</td>
+</tr>
+</tbody>
+</table>
+<h2 id="product">product<a class="anchor" href="#product" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>products</code></td>
+<td>id, identifier, shop_id, vat_rate_id, name, reference, abstract, content, published_at, quantity, cost, featured, registered, registered_only, views, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>product_categories</code></td>
+<td>id, product_id, category_id</td>
+</tr>
+<tr>
+<td><code>product_publish_dates</code></td>
+<td>id, product_id, publish_date_id</td>
+</tr>
+<tr>
+<td><code>product_tags</code></td>
+<td>id, product_id, tag_id, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>product_related</code></td>
+<td>id, product_one_id, product_two_id</td>
+</tr>
+<tr>
+<td><code>product_attributes</code></td>
+<td>id, product_id, product_attribute_type_id, content, cost, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>product_attribute_types</code></td>
+<td>id, shop_id, name, reference, content, highlight, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>product_options</code></td>
+<td>id, product_id, product_option_type_id, product_option_type_value_id, content, quantity, cost, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>product_option_types</code></td>
+<td>id, shop_id, name, reference, content, highlight, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>product_option_type_values</code></td>
+<td>id, product_option_type_id, name, reference, content, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>purchase_urls</code></td>
+<td>id, purchasable_type, purchasable_id, url, label, active, created_at, updated_at, deleted_at</td>
+</tr>
+</tbody>
+</table>
+<h2 id="commerce">commerce<a class="anchor" href="#commerce" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baskets</code></td>
+<td>id, user_id, order_id, ordered_at, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>basket_items</code></td>
+<td>id, product_id, product_option_id, vat_rate_id, quantity, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>orders</code></td>
+<td>id, user_id, currency_id, voucher_id, address_id, reference, cost, exchange_rate, ordered_at, shipped_at, charged_at, cancelled_at, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>order_items</code></td>
+<td>id, product_id, product_option_id, currency_id, vat_rate_id, name, quantity, cost, exchange_rate, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>payments</code></td>
+<td>id, user_id, order_id, currency_id, reference, cost, exchange_rate, charged_at, refunded_at, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>vat_rates</code></td>
+<td>id, name, value, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>vouchers</code></td>
+<td>id, reference, name, value, percentage, start_at, end_at, used_at, max_uses, uses, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>currencies</code></td>
+<td>id, name, symbol, exchange_rate, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>shops</code></td>
+<td>id, identifier, user_id, currency_id, name, reference, content, active, created_at, updated_at, deleted_at</td>
+</tr>
+</tbody>
+</table>
+<h2 id="calendar">calendar<a class="anchor" href="#calendar" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>calendars</code></td>
+<td>id, user_id, name, reference, content, google, google_api_key, google_calendar_id, google_show_title, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>appointments</code></td>
+<td>id, calendar_id, name, content, start_at, end_at, recur_weekly, recur_monthly, active, created_at, updated_at, deleted_at</td>
+</tr>
+</tbody>
+</table>
+<h2 id="form">form<a class="anchor" href="#form" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forms</code></td>
+<td>id, identifier, user_id, name, reference, content, captcha, active, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>form_fields</code></td>
+<td>id, form_id, name, reference, placeholder, type, content, required, numeric, email, active, sequence, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>form_media</code></td>
+<td>id, form_id, media_id, identifier, size, featured</td>
+</tr>
+<tr>
+<td><code>form_blacklists</code></td>
+<td>id, form_id, pattern, created_at, updated_at</td>
+</tr>
+<tr>
+<td><code>form_responses</code></td>
+<td>id, form_id, ip, blacklist, blacklist_match, released_at, sent_at, resent_at, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>form_response_values</code></td>
+<td>id, form_field_id, form_response_id, value, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>form_response_recipients</code></td>
+<td>id, form_response_id, user_id</td>
+</tr>
+</tbody>
+</table>
+<h2 id="help">help<a class="anchor" href="#help" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>help</code></td>
+<td>id, user_id, responder_id, name, content, filename, completed_at, created_at, updated_at, deleted_at</td>
+</tr>
+<tr>
+<td><code>help_comments</code></td>
+<td>id, help_id, user_id, content, filename, created_at, updated_at, deleted_at</td>
+</tr>
+</tbody>
+</table>
+<h2 id="link">link<a class="anchor" href="#link" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>links</code></td>
+<td>id, name, url, content, new_window, active, sequence, created_at, updated_at, deleted_at</td>
+</tr>
+</tbody>
+</table>
+<h2 id="billing">billing<a class="anchor" href="#billing" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>usage_events</code></td>
+<td>user_id, action, created_at</td>
+</tr>
+</tbody>
+</table>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="reference-php.html"><span>Previous</span>PHP reference</a><a class="next" href="reference-views.html"><span>Next</span>Views</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#core">core</a></li><li class="level-2"><a href="#registration">registration</a></li><li class="level-2"><a href="#faq">faq</a></li><li class="level-2"><a href="#gallery">gallery</a></li><li class="level-2"><a href="#page">page</a></li><li class="level-2"><a href="#post">post</a></li><li class="level-2"><a href="#article">article</a></li><li class="level-2"><a href="#product">product</a></li><li class="level-2"><a href="#commerce">commerce</a></li><li class="level-2"><a href="#calendar">calendar</a></li><li class="level-2"><a href="#form">form</a></li><li class="level-2"><a href="#help">help</a></li><li class="level-2"><a href="#link">link</a></li><li class="level-2"><a href="#billing">billing</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

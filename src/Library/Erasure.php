@@ -47,7 +47,7 @@ class Erasure {
         'orders' => 'Commerce: may need to be kept for tax purposes',
         'payments' => 'Commerce: may need to be kept for tax purposes',
         'subscriptions' => 'Billing: Cashier owns these, and needs them to cancel with Stripe',
-        'password_reset_tokens' => 'Not used by Nina, which uses password_resets',
+        'password_reset_tokens' => 'Not used by NINA, which uses password_resets',
         'articles' => 'Content an author published, which belongs to the site',
         'calendars' => 'Content an author published, which belongs to the site',
         'files' => 'Content an author published, which belongs to the site',

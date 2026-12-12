@@ -49,7 +49,7 @@ class VersionManagerTest extends TestCase
         File::put(base_path('composer.lock'), json_encode(['packages' => []]));
 
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Nina is not present');
+        $this->expectExceptionMessage('NINA is not present');
 
         (new VersionManager())->status();
     }
@@ -135,7 +135,7 @@ class VersionManagerTest extends TestCase
         File::put($packagePath.'/tracked.txt', 'original');
 
         $this->runGit($packagePath, ['init']);
-        $this->runGit($packagePath, ['config', 'user.name', 'Nina tests']);
+        $this->runGit($packagePath, ['config', 'user.name', 'NINA tests']);
         $this->runGit($packagePath, ['config', 'user.email', 'nina-tests@example.invalid']);
         $this->runGit($packagePath, ['add', 'tracked.txt']);
         $this->runGit($packagePath, ['commit', '-m', 'Initial commit']);
@@ -155,7 +155,7 @@ class VersionManagerTest extends TestCase
         File::put($packagePath.'/tracked.txt', 'original');
 
         $this->runGit($packagePath, ['init']);
-        $this->runGit($packagePath, ['config', 'user.name', 'Nina tests']);
+        $this->runGit($packagePath, ['config', 'user.name', 'NINA tests']);
         $this->runGit($packagePath, ['config', 'user.email', 'nina-tests@example.invalid']);
         $this->runGit($packagePath, ['add', 'tracked.txt']);
         $this->runGit($packagePath, ['commit', '-m', 'Initial commit']);

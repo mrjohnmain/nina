@@ -19,6 +19,9 @@ class Menu
         if(\Auth::user()->isAdmin())
             $menus[] = ['name' => 'Users', 'url' => route('admin.user.index'), 'icon' => 'fa-users', 'count' => \MrJohnMain\Nina\Models\User::count()];
 
+        if(\Auth::user()->isAdmin())
+            $menus[] = ['name' => 'Short Links', 'url' => route('admin.url.index'), 'icon' => 'fa-link', 'count' => \MrJohnMain\Nina\Models\Url::count()];
+
         if(Component::use('registration'))
             $menus[] = ['name' => 'Registration Tokens', 'url' => route('admin.registration-token.index'), 'icon' => 'fa-users', 'count' => \MrJohnMain\Nina\Models\RegistrationToken::available()->count()];
 

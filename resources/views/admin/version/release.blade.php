@@ -5,7 +5,7 @@
         <div class="col-12">
             @if($statusError)
                 <div class="alert alert-danger" role="alert">
-                    <strong>Unable to read the installed Nina version.</strong>
+                    <strong>Unable to read the installed NINA version.</strong>
                     {{ $statusError }}
                 </div>
             @elseif($status)
@@ -29,12 +29,12 @@
 
                 @if(!empty($status['local_changes']))
                     <div class="alert alert-warning" role="alert">
-                        <strong>Local changes detected in the installed Nina package.</strong>
-                        These changes will be discarded automatically when you upgrade Nina. The rest of the site and its Git checkout will not be changed.
+                        <strong>Local changes detected in the installed NINA package.</strong>
+                        These changes will be discarded automatically when you upgrade NINA. The rest of the site and its Git checkout will not be changed.
                     </div>
                 @elseif(!empty($status['local_changes_error']))
                     <div class="alert alert-warning" role="alert">
-                        <strong>Unable to check for local changes in the installed Nina package.</strong>
+                        <strong>Unable to check for local changes in the installed NINA package.</strong>
                         {{ $status['local_changes_error'] }}
                         The updater will check again before starting an upgrade.
                     </div>
@@ -43,11 +43,11 @@
                 @if($status['remote_error'])
                     <div class="alert alert-danger" role="alert">
                         <strong>Unable to retrieve available tags:</strong> {{ $status['remote_error'] }}
-                        <div class="small mt-1">Check that Git is installed and that the web server user can access the Nina Bitbucket repository.</div>
+                        <div class="small mt-1">Check that Git is installed and that the web server user can access the NINA Bitbucket repository.</div>
                     </div>
                 @elseif($status['newer_available'])
                     <div class="alert alert-warning" role="alert">
-                        <strong>A newer Nina release is available.</strong>
+                        <strong>A newer NINA release is available.</strong>
                         The latest release is <strong>{{ $status['latest_tag'] }}</strong>
                         @if($status['latest_tag_date_formatted'])
                             (committed {{ $status['latest_tag_date_formatted'] }}).
@@ -65,7 +65,7 @@
                     </div>
                 @else
                     <div class="alert alert-success" role="alert">
-                        Nina is up to date with the latest tagged release.
+                        NINA is up to date with the latest tagged release.
                     </div>
                 @endif
 
@@ -94,14 +94,14 @@
 
                 <div class="card">
                     <div class="card-header">
-                        <h2 class="h5 mb-0">Upgrade Nina</h2>
+                        <h2 class="h5 mb-0">Upgrade NINA</h2>
                     </div>
                     <form action="{{ route('admin.version.do-release') }}" method="POST" class="ajax-form version-release">
                         @csrf
                         <div class="card-body">
                             <div class="alert alert-info version-release-progress d-none" role="status" aria-live="polite">
                                 <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
-                                Nina is being upgraded. This may take several minutes, and the site will show a maintenance page until it finishes. You can safely leave this page.
+                                NINA is being upgraded. This may take several minutes, and the site will show a maintenance page until it finishes. You can safely leave this page.
                                 <div class="small mt-1 version-release-step"></div>
                             </div>
                             <p class="mb-3">
@@ -123,8 +123,8 @@
                             </div>
                         </div>
                         <div class="card-footer d-flex justify-content-end">
-                            <button type="submit" class="btn btn-primary" data-confirm="This will put the site into maintenance mode, update the Nina package, run database migrations and rebuild the site assets. Continue?" {{ empty($status['tags']) || $status['remote_error'] || in_array($upgrade['status'] ?? null, [\MrJohnMain\Nina\Library\UpgradeState::QUEUED, \MrJohnMain\Nina\Library\UpgradeState::RUNNING, \MrJohnMain\Nina\Library\UpgradeState::INTERRUPTED]) ? 'disabled' : '' }}>
-                                Upgrade Nina
+                            <button type="submit" class="btn btn-primary" data-confirm="This will put the site into maintenance mode, update the NINA package, run database migrations and rebuild the site assets. Continue?" {{ empty($status['tags']) || $status['remote_error'] || in_array($upgrade['status'] ?? null, [\MrJohnMain\Nina\Library\UpgradeState::QUEUED, \MrJohnMain\Nina\Library\UpgradeState::RUNNING, \MrJohnMain\Nina\Library\UpgradeState::INTERRUPTED]) ? 'disabled' : '' }}>
+                                Upgrade NINA
                             </button>
                         </div>
                     </form>
@@ -135,5 +135,5 @@
 @endsection
 
 @section('sidebar-content')
-    Check the installed Nina branch or release, compare it with available tags, and upgrade the platform package.
+    Check the installed NINA branch or release, compare it with available tags, and upgrade the platform package.
 @endsection

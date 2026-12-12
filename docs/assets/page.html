@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{heading}}</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+{{sidebar}}
+  </nav>
+  <main id="content" class="content">
+{{content}}
+    <nav class="pager" aria-label="Previous and next page">{{pager}}</nav>
+  </main>
+  <nav class="toc" aria-label="On this page">{{toc}}</nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

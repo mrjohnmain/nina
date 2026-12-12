@@ -1,3 +1,4 @@
+@once
 <div class="modal fade remote-modal remote-modal-1" id="remote-modal-1" tabindex="-1" role="dialog" aria-labelledby="generic-label" aria-hidden="true" data-target-index="2">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -45,3 +46,4 @@
         </div>
     </div>
 </div>
+@endonce

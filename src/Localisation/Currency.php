@@ -8,7 +8,7 @@ class Currency {
      * Format cost
      * @param float $cost The cost
      */
-    public function format(Float $cost) {
+    public static function format(Float $cost) {
         return number_format($cost, 2);
     }
 }

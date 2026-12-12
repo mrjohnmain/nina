@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The admin area | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html" aria-current="page">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>The admin area</h1>
+<p>At <code>/admin</code>, for users at level 1 and above. It has a dashboard, a menu and search. What is listed
+depends on the components that are on, and on the user's level.</p>
+<h2 id="standard-screens">Standard screens<a class="anchor" href="#standard-screens" aria-label="Link to this section">#</a></h2>
+<p>Most resources have the same parts:</p>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/admin/post</code></td>
+<td>A page with a table</td>
+</tr>
+<tr>
+<td><code>/admin/post/list</code></td>
+<td>The table alone, for reloading</td>
+</tr>
+<tr>
+<td><code>/admin/post/data</code></td>
+<td>The table's JSON, for DataTables</td>
+</tr>
+<tr>
+<td><code>/admin/post/create</code>, <code>/admin/post/{id}/edit</code></td>
+<td>Forms, usually in a modal</td>
+</tr>
+<tr>
+<td><code>/admin/post/full</code>, <code>/admin/post/full/{id}</code></td>
+<td>A full-screen editor, for content</td>
+</tr>
+</tbody>
+</table>
+<p>They are built on <code>MrJohnMain\Nina\Http\Controllers\Admin\Controller</code>, which provides <code>index</code>, <code>list</code>,
+<code>data</code> and <code>show</code>, and whose views are <code>nina::admin.{route name}.*</code>.</p>
+<h2 id="adding-your-own-screen">Adding your own screen<a class="anchor" href="#adding-your-own-screen" aria-label="Link to this section">#</a></h2>
+<p>A route, in the site's <code>routes/web.php</code>:</p>
+<pre><code class="language-php">Route::group(['middleware' =&gt; ['auth', 'admin'], 'prefix' =&gt; 'admin', 'as' =&gt; 'admin.'], function() {
+    Route::resource('report', Admin\ReportController::class)-&gt;only(['index']);
+});
+</code></pre>
+<p>A controller:</p>
+<pre><code class="language-php">namespace App\Http\Controllers\Admin;
+
+class ReportController extends \App\Http\Controllers\Controller
+{
+    public function index()
+    {
+        return view('admin.report.index')
+            -&gt;with('title', 'Reports')
+            -&gt;with('reports', \App\Report::latest()-&gt;paginate(20));
+    }
+}
+</code></pre>
+<p>And a view:</p>
+<pre><code class="language-blade">@extends('nina::layouts.admin')
+
+@section('content')
+    &lt;h1&gt;{{ $title }}&lt;/h1&gt;
+    {{ $reports-&gt;links() }}
+@endsection
+</code></pre>
+<p>Adding it to the menu means overriding the menu partial:</p>
+<pre><code class="language-bash">php artisan nina:view admin.common.menu
+</code></pre>
+<p>Copies do not gain later changes to NINA's version, so keep an eye on it when upgrading.</p>
+<h2 id="changing-a-screen">Changing a screen<a class="anchor" href="#changing-a-screen" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-bash">php artisan nina:view --list=admin.post
+php artisan nina:view admin.post.index
+</code></pre>
+<h2 id="who-can-see-what">Who can see what<a class="anchor" href="#who-can-see-what" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author</td>
+<td>Dashboard, search, text, pages, posts, articles, FAQs, links, galleries, media, categories, tags, QR codes, and their own content</td>
+</tr>
+<tr>
+<td>Admin</td>
+<td>Users, short links, image modifiers, registration tokens, calendars, forms, responses, products, purchase links, commerce, help and logs</td>
+</tr>
+<tr>
+<td>Super</td>
+<td>Settings and information</td>
+</tr>
+<tr>
+<td>Mega</td>
+<td>Releases</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="reference-routes.html">route reference</a> shows the middleware on each one.</p>
+<h2 id="releases">Releases<a class="anchor" href="#releases" aria-label="Link to this section">#</a></h2>
+<p><code>/admin/version/release</code>, for mega users, shows what is installed and installs new releases. See
+<a href="operations.html">Operations</a>.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="background-tasks.html"><span>Previous</span>Background tasks</a><a class="next" href="security.html"><span>Next</span>Security</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#standard-screens">Standard screens</a></li><li class="level-2"><a href="#adding-your-own-screen">Adding your own screen</a></li><li class="level-2"><a href="#changing-a-screen">Changing a screen</a></li><li class="level-2"><a href="#who-can-see-what">Who can see what</a></li><li class="level-2"><a href="#releases">Releases</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

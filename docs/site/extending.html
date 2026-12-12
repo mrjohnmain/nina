@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extending a site | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html" aria-current="page">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Extending a site</h1>
+<p>A site should hold only what is unique to it. This page shows where each kind of thing goes.</p>
+<h2 id="the-service-provider">The service provider<a class="anchor" href="#the-service-provider" aria-label="Link to this section">#</a></h2>
+<p><code>app/Providers/AppServiceProvider.php</code> is the one provider NINA loads for a site. It is where almost
+everything is hooked in.</p>
+<pre><code class="language-php">namespace App\Providers;
+
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\ServiceProvider;
+use MrJohnMain\Nina\Library\Erasure;
+use MrJohnMain\Nina\Library\Health;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function boot()
+    {
+        // Observers
+        \App\Design::observe(\App\Observers\DesignObserver::class);
+
+        // Middleware aliases
+        $this-&gt;app['router']-&gt;aliasMiddleware('design.access', \App\Http\Middleware\DesignAccess::class);
+
+        // Extra health checks
+        Health::check('engine', fn() =&gt; app(\App\Services\Engine::class)-&gt;check(), 60);
+
+        // Scheduled commands
+        $this-&gt;callAfterResolving(Schedule::class, fn(Schedule $schedule) =&gt; $schedule-&gt;command('site:tidy')-&gt;daily());
+
+        // Tables to clear when an account closes
+        Erasure::register('design_reports');
+    }
+}
+</code></pre>
+<p>Commands in <code>app/Console/Commands</code> load automatically.</p>
+<h2 id="models">Models<a class="anchor" href="#models" aria-label="Link to this section">#</a></h2>
+<p>Extend <code>SiteModel</code> for an owner and a place in a sequence, which are filled in automatically if the
+table has <code>user_id</code> and <code>sequence</code> columns:</p>
+<pre><code class="language-php">namespace App;
+
+class Design extends \MrJohnMain\Nina\Models\SiteModel
+{
+    use \Illuminate\Database\Eloquent\SoftDeletes;
+}
+</code></pre>
+<p><code>MrJohnMain\Nina\Models\Base</code> is the same without those. Every model gets <code>$guarded = ['id']</code>, and
+<code>$record-&gt;type</code> and <code>$record-&gt;class_name</code> from its class's name.</p>
+<h3 id="traits-to-add">Traits to add<a class="anchor" href="#traits-to-add" aria-label="Link to this section">#</a></h3>
+<p>Each adds behaviour to any model whose table has the right columns. All of them are listed in the
+<a href="reference-php.html">PHP reference</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Trait</th>
+<th>Needs</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Active</code></td>
+<td><code>active</code></td>
+<td><code>-&gt;active()</code>, <code>-&gt;inactive()</code></td>
+</tr>
+<tr>
+<td><code>Referenceable</code></td>
+<td><code>reference</code></td>
+<td><code>::findByReference()</code></td>
+</tr>
+<tr>
+<td><code>Identifiable</code></td>
+<td><code>identifier</code></td>
+<td>A generated identifier, and <code>::findByIdentifier()</code></td>
+</tr>
+<tr>
+<td><code>Sequenced</code></td>
+<td><code>sequence</code></td>
+<td>The next sequence on create, <code>-&gt;sequenced()</code></td>
+</tr>
+<tr>
+<td><code>Orderable</code></td>
+<td><code>name</code></td>
+<td><code>-&gt;ordered()</code>, alphabetically</td>
+</tr>
+<tr>
+<td><code>Ownable</code></td>
+<td><code>user_id</code></td>
+<td><code>user()</code>, <code>isMine()</code>, and access through <code>can_edit</code> and <code>can_delete</code></td>
+</tr>
+<tr>
+<td><code>Editable</code></td>
+<td></td>
+<td><code>can_edit</code> and <code>can_delete</code> for authors and above</td>
+</tr>
+<tr>
+<td><code>Super</code></td>
+<td></td>
+<td><code>can_edit</code> and <code>can_delete</code> for super users only</td>
+</tr>
+<tr>
+<td><code>Featurable</code></td>
+<td><code>featured</code></td>
+<td><code>-&gt;featured()</code>, <code>-&gt;unfeatured()</code></td>
+</tr>
+<tr>
+<td><code>Highlightable</code></td>
+<td><code>highlight</code></td>
+<td><code>-&gt;highlighted()</code>, <code>-&gt;unhighlighted()</code></td>
+</tr>
+<tr>
+<td><code>Parameterable</code></td>
+<td></td>
+<td>Extra fields from <code>nina.json</code>. See <a href="users.html">Users and access</a></td>
+</tr>
+<tr>
+<td><code>Permissionable</code></td>
+<td></td>
+<td><code>-&gt;permitted()</code></td>
+</tr>
+<tr>
+<td><code>Viewable</code></td>
+<td><code>views</code></td>
+<td>A view counter, and <code>flagViewed()</code></td>
+</tr>
+<tr>
+<td><code>Contentable</code></td>
+<td><code>content</code>, <code>abstract</code></td>
+<td>Sanitised rich text, and <code>content_parsed</code></td>
+</tr>
+<tr>
+<td><code>Imageable</code></td>
+<td></td>
+<td>Uploaded images</td>
+</tr>
+<tr>
+<td><code>Fileable</code></td>
+<td></td>
+<td>Attached files</td>
+</tr>
+<tr>
+<td><code>Mediable</code></td>
+<td></td>
+<td>Items from the media library</td>
+</tr>
+<tr>
+<td><code>Categorisable</code></td>
+<td></td>
+<td>Categories</td>
+</tr>
+<tr>
+<td><code>Feedable</code></td>
+<td></td>
+<td><code>feedItems()</code> and <code>toFeedItem()</code>, for RSS</td>
+</tr>
+</tbody>
+</table>
+<h2 id="your-own-user-model">Your own user model<a class="anchor" href="#your-own-user-model" aria-label="Link to this section">#</a></h2>
+<p>Create <code>app/User.php</code>, which NINA finds automatically, and use it everywhere it needs a user:</p>
+<pre><code class="language-php">namespace App;
+
+class User extends \MrJohnMain\Nina\Models\User
+{
+    public function designs()
+    {
+        return $this-&gt;hasMany(Design::class);
+    }
+
+    // Removes what only this site knows about, when an account closes
+    protected function beforeClosing()
+    {
+        $this-&gt;designs()-&gt;forceDelete();
+    }
+}
+</code></pre>
+<p>In NINA's code and yours, get it with <code>MrJohnMain\Nina\Helpers\User::model()</code>. A different class
+name also works, by setting <code>auth.providers.users.model</code>.</p>
+<h2 id="controllers">Controllers<a class="anchor" href="#controllers" aria-label="Link to this section">#</a></h2>
+<p>Have a base controller extend NINA's, for <code>sendSuccess()</code>, <code>sendFailure()</code> and <code>sendResponse()</code>:</p>
+<pre><code class="language-php">namespace App\Http\Controllers;
+
+class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller
+{
+}
+</code></pre>
+<p>Traits in <code>MrJohnMain\Nina\Traits\Controller</code> give a controller whole sets of actions:</p>
+<table>
+<thead>
+<tr>
+<th>Trait</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Image</code>, <code>ImageAdmin</code></td>
+<td>Serving and managing a record's images</td>
+</tr>
+<tr>
+<td><code>File</code>, <code>FileAdmin</code></td>
+<td>Serving and managing a record's files</td>
+</tr>
+<tr>
+<td><code>Media</code></td>
+<td>Attaching media library items</td>
+</tr>
+<tr>
+<td><code>Category</code>, <code>Tag</code>, <code>PublishDate</code></td>
+<td>Listings for a record type</td>
+</tr>
+<tr>
+<td><code>RunsBackgroundTasks</code></td>
+<td><a href="background-tasks.html">Background tasks</a></td>
+</tr>
+<tr>
+<td><code>TypeFromRoute</code></td>
+<td>Takes the record type from the component group of the route</td>
+</tr>
+<tr>
+<td><code>JSON</code></td>
+<td>The <code>send*</code> methods</td>
+</tr>
+</tbody>
+</table>
+<h2 id="replacing-core-classes">Replacing core classes<a class="anchor" href="#replacing-core-classes" aria-label="Link to this section">#</a></h2>
+<p><code>Site::create</code> uses a site's class wherever one exists, in place of NINA's:</p>
+<table>
+<thead>
+<tr>
+<th>Site's class</th>
+<th>Replaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>App\Http\Kernel</code></td>
+<td><code>MrJohnMain\Nina\Http\Kernel</code>, for changing the middleware stack</td>
+</tr>
+<tr>
+<td><code>App\Console\Kernel</code></td>
+<td><code>MrJohnMain\Nina\Console\Kernel</code></td>
+</tr>
+<tr>
+<td><code>App\Exceptions\Handler</code></td>
+<td><code>MrJohnMain\Nina\Exceptions\Handler</code></td>
+</tr>
+</tbody>
+</table>
+<p>Extend NINA's version in each case. For a few middleware or scheduled commands,
+<code>AppServiceProvider</code> is simpler.</p>
+<h2 id="migrations">Migrations<a class="anchor" href="#migrations" aria-label="Link to this section">#</a></h2>
+<p>NINA's load from the package, and a site's own go in <code>database/migrations</code> as usual.</p>
+<p>A site's migration adding to <code>users</code> should check first, as NINA's baseline may already have the
+column on a new install:</p>
+<pre><code class="language-php">if (! Schema::hasColumn('users', 'phone')) {
+    Schema::table('users', fn (Blueprint $table) =&gt; $table-&gt;string('phone')-&gt;nullable());
+}
+</code></pre>
+<p>Data migrations, which add rows, go in <code>database/data</code> and run with <code>php artisan migrate:data</code>.
+A file with the same name as one of NINA's replaces it.</p>
+<pre><code class="language-php">use Illuminate\Database\Migrations\Migration;
+
+return new class extends Migration
+{
+    public function up()
+    {
+        \MrJohnMain\Nina\Models\Text::create(['name' =&gt; 'Home', 'reference' =&gt; 'home', 'content' =&gt; '', 'active' =&gt; true]);
+    }
+};
+</code></pre>
+<p>Do not create users in one, particularly with a known password. <code>nina:install</code> is for that.</p>
+<h2 id="testing-a-site">Testing a site<a class="anchor" href="#testing-a-site" aria-label="Link to this section">#</a></h2>
+<p>Laravel's testing tools work as usual. Set <code>DB_CONNECTION=sqlite</code> and <code>DB_DATABASE=:memory:</code> in
+<code>phpunit.xml</code>, as a site's tests need no MySQL. NINA's <code>tests/browser/smoke.mjs</code> drives a running site
+in a real browser, for what PHP tests cannot see:</p>
+<pre><code class="language-bash">npm install --no-save playwright-core
+NINA_URL=http://mysite NINA_EMAIL=you@example.com NINA_PASSWORD=... node tests/browser/smoke.mjs
+</code></pre>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="frontend.html"><span>Previous</span>Frontend assets</a><a class="next" href="components.html"><span>Next</span>Components</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#the-service-provider">The service provider</a></li><li class="level-2"><a href="#models">Models</a></li><li class="level-3"><a href="#traits-to-add">Traits to add</a></li><li class="level-2"><a href="#your-own-user-model">Your own user model</a></li><li class="level-2"><a href="#controllers">Controllers</a></li><li class="level-2"><a href="#replacing-core-classes">Replacing core classes</a></li><li class="level-2"><a href="#migrations">Migrations</a></li><li class="level-2"><a href="#testing-a-site">Testing a site</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

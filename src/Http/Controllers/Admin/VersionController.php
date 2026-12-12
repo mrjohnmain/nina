@@ -12,7 +12,7 @@ use Throwable;
 class VersionController extends Controller
 {
     /**
-     * Show the installed Nina version and available upstream releases.
+     * Show the installed NINA version and available upstream releases.
      */
     public function release(Request $request, VersionManager $versions)
     {
@@ -23,11 +23,11 @@ class VersionController extends Controller
             $status = $versions->status();
         } catch (Throwable $exception) {
             $statusError = $exception->getMessage();
-            Log::error('Unable to load Nina version information.', ['exception' => $exception]);
+            Log::error('Unable to load NINA version information.', ['exception' => $exception]);
         }
 
         return view('nina::admin.version.release')
-            ->with('title', 'Nina Version Manager')
+            ->with('title', 'NINA Version Manager')
             ->with('status', $status)
             ->with('statusError', $statusError)
             ->with('upgrade', (new UpgradeState())->current())
@@ -35,7 +35,7 @@ class VersionController extends Controller
     }
 
     /**
-     * Ask for the Nina Composer dependency to be upgraded to a selected release tag.
+     * Ask for the NINA Composer dependency to be upgraded to a selected release tag.
      */
     public function doRelease(Release $request, VersionManager $versions)
     {
@@ -44,7 +44,7 @@ class VersionController extends Controller
 
             return $this->sendSuccess('The upgrade has been queued.');
         } catch (Throwable $exception) {
-            Log::error('Nina version upgrade could not be queued.', ['exception' => $exception]);
+            Log::error('NINA version upgrade could not be queued.', ['exception' => $exception]);
 
             return $this->sendFailure($exception->getMessage(), 500);
         }

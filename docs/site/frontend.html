@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontend assets | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html" aria-current="page">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Frontend assets</h1>
+<h2 id="how-the-build-works">How the build works<a class="anchor" href="#how-the-build-works" aria-label="Link to this section">#</a></h2>
+<p>Vite builds two bundles, whose entry points are generated each time from what is in the site:</p>
+<table>
+<thead>
+<tr>
+<th>Bundle</th>
+<th>Entry</th>
+<th>Loaded by</th>
+<th>Contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public</td>
+<td><code>resources/js/nina-app.js</code></td>
+<td><code>nina::common.head</code></td>
+<td>NINA's scripts and styles, then the site's</td>
+</tr>
+<tr>
+<td>Admin</td>
+<td><code>resources/js/nina-admin.js</code></td>
+<td><code>nina::layouts.admin</code></td>
+<td>NINA's admin scripts and styles, then the site's</td>
+</tr>
+</tbody>
+</table>
+<p>NINA's come first, so a site can override them. A layout of your own loads a bundle with:</p>
+<pre><code class="language-blade">@vite('resources/js/nina-app.js')
+</code></pre>
+<p>The script loads the CSS as well, so there is no separate call for it. Never edit either entry file.</p>
+<h2 id="what-goes-where">What goes where<a class="anchor" href="#what-goes-where" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Put</th>
+<th>In</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scripts</td>
+<td><code>resources/js</code> or <code>resources/assets</code></td>
+<td>Part of the public bundle</td>
+</tr>
+<tr>
+<td>Admin scripts</td>
+<td>Named <code>admin.*</code>, or in a directory called <code>admin</code></td>
+<td>Part of the admin bundle</td>
+</tr>
+<tr>
+<td>Styles</td>
+<td><code>resources/sass</code>, <code>resources/css</code> or <code>resources/assets</code></td>
+<td>Part of a bundle, by the same rule</td>
+</tr>
+<tr>
+<td>Images, fonts and files</td>
+<td><code>resources/images</code>, <code>resources/fonts</code>, <code>resources/files</code></td>
+<td>Copied to the same name in <code>public</code></td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td><code>resources/assets</code></td>
+<td>Copied to <code>public/assets</code>, except server code and secrets</td>
+</tr>
+</tbody>
+</table>
+<p>Files are skipped if:</p>
+<ul>
+<li>their name ends in <code>.old.js</code> or similar</li>
+<li>a stylesheet's name begins with <code>_</code>, which makes it a partial</li>
+<li>another stylesheet imports them, as they rely on what it defines</li>
+</ul>
+<p>After adding a file while <code>npm run dev</code> is running, restart it to pick the file up.</p>
+<h2 id="building">Building<a class="anchor" href="#building" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>./compile</code></td>
+<td>After changing dependencies, and for a deployment. Syncs the lockfile, then runs <code>npm ci</code> and the build</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>To build without touching dependencies</td>
+</tr>
+<tr>
+<td><code>npm run dev</code></td>
+<td>While working, with hot reloading</td>
+</tr>
+<tr>
+<td><code>npm run watch</code></td>
+<td>While working, to rebuild into <code>public/build</code></td>
+</tr>
+</tbody>
+</table>
+<p>Commit <code>package-lock.json</code>. All sites share <code>nina-config/package.json</code>, so a new dependency goes there
+rather than in a site.</p>
+<h2 id="styles">Styles<a class="anchor" href="#styles" aria-label="Link to this section">#</a></h2>
+<p>Sass finds packages in <code>node_modules</code> and partials in <code>resources/sass</code>, <code>resources/assets/sass</code> and
+NINA's own, so these all work:</p>
+<pre><code class="language-scss">@use 'bootstrap/scss/bootstrap' as bs;
+@import 'variables';
+</code></pre>
+<p>Webpack's <code>~</code> prefix, as in <code>@import '~bootstrap/...'</code>, does not work. <code>nina-upgrade</code> removes it.</p>
+<p>The theme is Bootstrap 5, so a site's own styles usually only need its variables and additions.</p>
+<h2 id="libraries-available">Libraries available<a class="anchor" href="#libraries-available" aria-label="Link to this section">#</a></h2>
+<p>These load on every page, and all but Font Awesome are available as globals: jQuery, Bootstrap 5,
+Tom Select, Flatpickr, Autosize, Day.js and Font Awesome. Bootstrap has no jQuery plugins, so use
+its own API:</p>
+<pre><code class="language-js">bootstrap.Modal.getOrCreateInstance(document.querySelector('#thing')).show();
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Where it loads</th>
+<th>How to use it elsewhere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DataTables</td>
+<td>Admin pages</td>
+<td><code>import</code> it from <code>datatables.net-bs5</code> in your own script</td>
+</tr>
+<tr>
+<td>TinyMCE</td>
+<td>On demand, on admin pages with a <code>textarea.editor</code></td>
+<td><code>import</code> <code>tinymce</code> in your own script</td>
+</tr>
+<tr>
+<td>FullCalendar</td>
+<td>On demand</td>
+<td><code>window.nina.calendar().then(function() { ... })</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="behaviour-you-get-from-class-names">Behaviour you get from class names<a class="anchor" href="#behaviour-you-get-from-class-names" aria-label="Link to this section">#</a></h2>
+<p>NINA's scripts add behaviour to any element with these classes, on any page.</p>
+<h3 id="links">Links<a class="anchor" href="#links" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>What it does</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>post-link</code></td>
+<td>Submits a POST to its <code>href</code>, with the CSRF token. For logging out and similar</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ajax-link</code></td>
+<td>POSTs to its <code>href</code> in the background and shows the result</td>
+<td><code>data-confirmation=&quot;Are you sure?&quot;</code>, <code>data-table-reload</code></td>
+</tr>
+<tr>
+<td><code>modal-toggle</code></td>
+<td>Loads its <code>href</code> into a modal</td>
+<td><code>data-wide</code>, <code>data-full-width</code>, <code>data-sub-modal</code></td>
+</tr>
+<tr>
+<td><code>navigate</code></td>
+<td>Makes any element go to its <code>href</code> when clicked</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-blade">&lt;a href=&quot;{{ route('logout') }}&quot; class=&quot;post-link&quot;&gt;Log out&lt;/a&gt;
+
+&lt;a href=&quot;{{ route('admin.category.resync') }}&quot; class=&quot;ajax-link&quot; data-confirmation=&quot;Resync now?&quot;&gt;Resync&lt;/a&gt;
+
+&lt;a href=&quot;{{ route('user.address.create', $user-&gt;id) }}&quot; class=&quot;modal-toggle&quot; data-wide=&quot;1&quot;&gt;Add an address&lt;/a&gt;
+</code></pre>
+<h3 id="forms">Forms<a class="anchor" href="#forms" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>What it does</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ajax-form</code></td>
+<td>Submits in the background and shows the response</td>
+<td><code>data-load=&quot;#a #b&quot;</code> reloads those elements afterwards</td>
+</tr>
+<tr>
+<td><code>widget-form</code></td>
+<td>The same, for <a href="forms-widgets.html">widgets</a></td>
+<td><code>data-reset-form</code>, <code>data-hide-form</code>, <code>data-hide-modal</code>, <code>data-load</code>, <code>data-message-inline</code></td>
+</tr>
+</tbody>
+</table>
+<p>A controller answering these returns JSON through <code>sendSuccess()</code> and <code>sendFailure()</code>, which
+<code>Http\Controllers\Controller</code> provides:</p>
+<pre><code class="language-php">return $this-&gt;sendSuccess('Saved');
+return $this-&gt;sendFailure('That could not be saved', 422);
+</code></pre>
+<h3 id="from-your-own-scripts">From your own scripts<a class="anchor" href="#from-your-own-scripts" aria-label="Link to this section">#</a></h3>
+<p>Everything is under <code>window.nina</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window.nina.app</code></td>
+<td>The behaviour above, and <code>postTo(url)</code> and <code>loadAjax()</code></td>
+</tr>
+<tr>
+<td><code>window.nina.notification</code></td>
+<td><code>successNoticePopup(message)</code>, <code>errorNoticePopup(message)</code>, <code>errorResponse(response)</code>, <code>confirmCallback(message, callback)</code></td>
+</tr>
+<tr>
+<td><code>window.nina.frontend</code></td>
+<td>Public pages</td>
+</tr>
+<tr>
+<td><code>window.nina.admin</code></td>
+<td>Admin pages</td>
+</tr>
+<tr>
+<td><code>window.nina.calendar()</code></td>
+<td>Loads FullCalendar</td>
+</tr>
+</tbody>
+</table>
+<p>Every AJAX request made with jQuery sends the CSRF token automatically. NINA also handles errors
+from them: a 401 opens the login modal if the page has one, and a 403 or 500 shows a message.</p>
+<h2 id="scripts-in-a-view">Scripts in a view<a class="anchor" href="#scripts-in-a-view" aria-label="Link to this section">#</a></h2>
+<p>With <code>NINA_CSP</code> off, a <code>&lt;script&gt;</code> tag needs nothing special. To use the Content Security Policy, give
+each one a nonce. <code>nina-upgrade</code> lists any without.</p>
+<pre><code class="language-blade">&lt;script nonce=&quot;{{ \Illuminate\Support\Facades\Vite::cspNonce() }}&quot;&gt;
+    // ...
+&lt;/script&gt;
+</code></pre>
+<p>Use <code>@section('assets')</code> for one page's scripts and styles.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="configuration.html"><span>Previous</span>Configuration</a><a class="next" href="extending.html"><span>Next</span>Extending a site</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#how-the-build-works">How the build works</a></li><li class="level-2"><a href="#what-goes-where">What goes where</a></li><li class="level-2"><a href="#building">Building</a></li><li class="level-2"><a href="#styles">Styles</a></li><li class="level-2"><a href="#libraries-available">Libraries available</a></li><li class="level-2"><a href="#behaviour-you-get-from-class-names">Behaviour you get from class names</a></li><li class="level-3"><a href="#links">Links</a></li><li class="level-3"><a href="#forms">Forms</a></li><li class="level-3"><a href="#from-your-own-scripts">From your own scripts</a></li><li class="level-2"><a href="#scripts-in-a-view">Scripts in a view</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

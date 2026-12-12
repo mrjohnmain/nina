@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrading a site | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html" aria-current="page">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Upgrading a site</h1>
+<p>One command does it, from the root of the site. Run it from a shared NINA checkout, rather than the
+site's <code>vendor</code>, as that may be an older version or not work at all.</p>
+<pre><code class="language-bash">php ../nina/bin/nina-upgrade            # Shows what would happen, changing nothing
+php ../nina/bin/nina-upgrade --apply    # Does all of it
+</code></pre>
+<p>It is safe to run again, including after fixing whatever stopped it.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--path=DIR</code></td>
+<td>Works on a site elsewhere</td>
+</tr>
+<tr>
+<td><code>--code-only</code></td>
+<td>Only changes the site's files, with no Composer, database or build</td>
+</tr>
+<tr>
+<td><code>--no-db-backup</code></td>
+<td>Carries on where a backup is not possible</td>
+</tr>
+</tbody>
+</table>
+<p>The full steps, what behaves differently in NINA 2 and how to go back are in <code>UPGRADING.md</code>, in the
+package. In short, it:</p>
+<ol>
+<li>checks the machine, before changing anything</li>
+<li>saves every file to a Git ref, and the database to <code>storage/app/nina-upgrade</code></li>
+<li>sets up <code>nina-config</code>, and installs NINA</li>
+<li>changes the site's code, deleting only files that match known stock copies</li>
+<li>updates the database, then builds the assets</li>
+<li>checks the site, and lists what only you can decide</li>
+</ol>
+<h2 id="what-it-cannot-do-for-you">What it cannot do for you<a class="anchor" href="#what-it-cannot-do-for-you" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>It lists</th>
+<th>You need to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data migrations on a database with users</td>
+<td>Check whether the rows already exist, then run <code>migrate:data</code></td>
+</tr>
+<tr>
+<td>A changed <code>bootstrap/app.php</code></td>
+<td>Move what it holds, then replace it</td>
+</tr>
+<tr>
+<td>JavaScript using removed Bootstrap plugins</td>
+<td>Use <code>bootstrap.Modal.getOrCreateInstance()</code> and similar</td>
+</tr>
+<tr>
+<td>Removed classes and packages</td>
+<td>Change them, or require the package in the site</td>
+</tr>
+<tr>
+<td>Links to actions that are now POST only</td>
+<td>Add class <code>post-link</code> or <code>ajax-link</code></td>
+</tr>
+<tr>
+<td>A file that stops the build</td>
+<td>Fix what it names, then run it again</td>
+</tr>
+<tr>
+<td>Accounts with weak or missing passwords</td>
+<td>Change or remove them</td>
+</tr>
+</tbody>
+</table>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="operations.html"><span>Previous</span>Operations</a><a class="next" href="troubleshooting.html"><span>Next</span>Troubleshooting</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#what-it-cannot-do-for-you">What it cannot do for you</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -15,7 +15,7 @@ window.TomSelect = TomSelect;
 window.flatpickr = flatpickr;
 
 
-// These modules rely on the globals above and install the shared Nina helpers.
+// These modules rely on the globals above and install the shared NINA helpers.
 import './global.js';
 import './accessibility.js';
 import './notification.js';
@@ -306,7 +306,7 @@ window.nina = window.nina || {};
                     }
 
                     submitButton.prop('disabled', true)
-                        .html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Upgrading Nina...');
+                        .html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Upgrading NINA...');
                 }
 
                 function restoreVersionReleaseButton() {

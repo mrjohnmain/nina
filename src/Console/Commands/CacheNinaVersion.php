@@ -10,14 +10,14 @@ class CacheNinaVersion extends Command
 {
     protected $signature = 'nina:version-cache';
 
-    protected $description = 'Refresh the cached Nina version and available release information';
+    protected $description = 'Refresh the cached NINA version and available release information';
 
     public function handle(VersionManager $versions): int
     {
         try {
             $status = $versions->refreshStatus();
 
-            $this->info('Nina version information cached successfully.');
+            $this->info('NINA version information cached successfully.');
             $this->line('Installed: '.$status['current_label']);
             $this->line('Available tags: '.count($status['tags']));
 

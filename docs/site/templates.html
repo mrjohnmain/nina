@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates and views | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html" aria-current="page">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Templates and views</h1>
+<h2 id="how-a-page-finds-its-view">How a page finds its view<a class="anchor" href="#how-a-page-finds-its-view" aria-label="Link to this section">#</a></h2>
+<p>NINA's public controllers look for the site's view first, then their own:</p>
+<pre><code class="language-php">$view = view()-&gt;exists('post.index') ? view('post.index') : view('nina::post.index');
+</code></pre>
+<p>So there are two ways to change a page, and both replace NINA's view completely.</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Put the file at</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The same name</td>
+<td><code>resources/views/post/index.blade.php</code></td>
+<td>Public pages whose controller checks, which is most of them</td>
+</tr>
+<tr>
+<td>Laravel's vendor override</td>
+<td><code>resources/views/vendor/nina/post/index.blade.php</code></td>
+<td>Any NINA view, including admin pages and partials</td>
+</tr>
+</tbody>
+</table>
+<p><code>php artisan nina:view post.index</code> starts you with a copy of the original in the second place.
+Copies do not get later improvements to NINA's version, so override as little as you can.</p>
+<h2 id="the-public-layout">The public layout<a class="anchor" href="#the-public-layout" aria-label="Link to this section">#</a></h2>
+<p><code>nina::layouts.app</code> provides the head, menu, notices, footer, modals and analytics. NINA's own
+views extend the site's <code>layouts.app</code> if there is one, and this one if not.</p>
+<table>
+<thead>
+<tr>
+<th>Section or variable</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@section('content')</code></td>
+<td>The page, inside <code>&lt;main&gt;</code></td>
+</tr>
+<tr>
+<td><code>@section('head')</code></td>
+<td>Added to <code>&lt;head&gt;</code>, for fonts and meta tags</td>
+</tr>
+<tr>
+<td><code>@section('assets')</code></td>
+<td>Added to <code>&lt;head&gt;</code> after that, for one page's scripts and styles</td>
+</tr>
+<tr>
+<td><code>$title</code></td>
+<td>The page's title. Defaults to Home</td>
+</tr>
+<tr>
+<td><code>$body_class</code></td>
+<td>A class for <code>&lt;body&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="extending-it">Extending it<a class="anchor" href="#extending-it" aria-label="Link to this section">#</a></h3>
+<p>The usual way to give a site its own look is a layout of your own, which extends NINA's. Every NINA
+page then picks it up:</p>
+<pre><code class="language-blade">{{-- resources/views/layouts/app.blade.php --}}
+@extends('nina::layouts.app')
+
+@section('head')
+    &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+    @yield('page-head')
+@endsection
+</code></pre>
+<p>As it is one level further down, <code>content</code> and <code>assets</code> from each page still reach NINA's layout.
+Pages using your layout write <code>@extends('layouts.app')</code>.</p>
+<h3 id="replacing-the-menu-and-footer">Replacing the menu and footer<a class="anchor" href="#replacing-the-menu-and-footer" aria-label="Link to this section">#</a></h3>
+<p>The layout includes <code>common.menu</code> and <code>common.footer</code> from the site if they exist, so create either
+to replace it:</p>
+<pre><code class="language-text">resources/views/common/menu.blade.php
+resources/views/common/footer.blade.php
+</code></pre>
+<p>NINA's menu offers Register only when <code>nina.registration.mode</code> is <code>open</code>. NINA's versions are useful
+starting points. <code>nina::common.nav.*</code> has a partial for each kind of
+content, such as <code>nina::common.nav.page</code>, which can be included from your own menu.</p>
+<h3 id="replacing-the-layout-completely">Replacing the layout completely<a class="anchor" href="#replacing-the-layout-completely" aria-label="Link to this section">#</a></h3>
+<p>Write <code>resources/views/layouts/app.blade.php</code> without extending anything. It must then provide what
+NINA's views rely on:</p>
+<pre><code class="language-blade">&lt;!doctype html&gt;
+&lt;html lang=&quot;{{ str_replace('_', '-', app()-&gt;getLocale()) }}&quot;&gt;
+&lt;head&gt;
+    @include('nina::common.head')
+    @yield('head')
+    @yield('assets')
+&lt;/head&gt;
+&lt;body&gt;
+    @include('nina::common.notices')
+    @yield('content')
+    @include('nina::common.modal')
+    @include('nina::common.analytics')
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><code>nina::common.head</code> holds the character set, CSRF token, title, social tags, icons and the
+<code>@vite('resources/js/nina-app.js')</code> that loads NINA's and the site's assets.</p>
+<h2 id="partials">Partials<a class="anchor" href="#partials" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nina::common.head</code></td>
+<td>Everything in <code>&lt;head&gt;</code></td>
+</tr>
+<tr>
+<td><code>nina::common.menu</code></td>
+<td>The default navigation bar</td>
+</tr>
+<tr>
+<td><code>nina::common.footer</code></td>
+<td>The default footer</td>
+</tr>
+<tr>
+<td><code>nina::common.notices</code></td>
+<td>Success and error messages from the session</td>
+</tr>
+<tr>
+<td><code>nina::common.modal</code></td>
+<td>The containers that remote modals load into, once per page however often included</td>
+</tr>
+<tr>
+<td><code>nina::common.login</code></td>
+<td>The login form used in a modal, likewise</td>
+</tr>
+<tr>
+<td><code>nina::common.analytics</code></td>
+<td>Google Analytics, from the <code>google-analytics</code> setting</td>
+</tr>
+<tr>
+<td><code>nina::common.social</code></td>
+<td>Links from the social media settings</td>
+</tr>
+<tr>
+<td><code>nina::common.sidebar</code></td>
+<td>The default public sidebar</td>
+</tr>
+<tr>
+<td><code>nina::common.qr</code></td>
+<td>A QR code</td>
+</tr>
+<tr>
+<td><code>nina::common.parameter</code></td>
+<td>Form fields for a record's parameters</td>
+</tr>
+<tr>
+<td><code>nina::common.permission</code></td>
+<td>Form fields for a user's permissions</td>
+</tr>
+<tr>
+<td><code>nina::common.embed.*</code></td>
+<td>Cards and lists for embedding content in any page</td>
+</tr>
+<tr>
+<td><code>nina::common.nav.*</code></td>
+<td>Menu entries for each kind of content</td>
+</tr>
+</tbody>
+</table>
+<p>For example, to list the latest posts on a home page:</p>
+<pre><code class="language-blade">@include('nina::common.embed.posts', ['posts' =&gt; \MrJohnMain\Nina\Models\Post::visible()-&gt;latest('published_at')-&gt;limit(3)-&gt;get()])
+</code></pre>
+<p>Read an embed view before using it, to see what it expects. All of them are listed under
+<a href="reference-views.html">Views</a>.</p>
+<h2 id="page-templates">Page templates<a class="anchor" href="#page-templates" aria-label="Link to this section">#</a></h2>
+<p>The <code>page</code> component lets editors choose a template for each page. They are listed in config,
+with how many text areas each has:</p>
+<pre><code class="language-php">// config/nina.php
+'page' =&gt; [
+    'templates' =&gt; [
+        'landing' =&gt; ['name' =&gt; 'Landing page', 'sections' =&gt; 2],
+    ],
+],
+</code></pre>
+<p>NINA looks for the view in this order:</p>
+<ol>
+<li><code>resources/views/page/templates/landing.blade.php</code> in the site</li>
+<li><code>nina::page.templates.landing</code></li>
+<li><code>page.show</code> in the site</li>
+<li><code>nina::page.show</code></li>
+</ol>
+<p>In the template, <code>$page-&gt;content_1_parsed</code>, <code>content_2_parsed</code>, <code>content_3_parsed</code> and
+<code>content_4_parsed</code> hold each section, and <code>$page-&gt;title</code> the title. See NINA's <code>one</code> to <code>four</code> for examples.</p>
+<h2 id="the-admin-layout">The admin layout<a class="anchor" href="#the-admin-layout" aria-label="Link to this section">#</a></h2>
+<p>Admin views extend <code>nina::layouts.admin</code>, and need <code>$title</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@section('content')</code></td>
+<td>The main column</td>
+</tr>
+<tr>
+<td><code>@section('assets')</code></td>
+<td>Added to <code>&lt;head&gt;</code></td>
+</tr>
+<tr>
+<td><code>@section('prefix')</code></td>
+<td>Full width, above the main column</td>
+</tr>
+<tr>
+<td><code>@section('postfix')</code></td>
+<td>Full width, below the main column</td>
+</tr>
+</tbody>
+</table>
+<p>A site's own admin page extends it the same way, with its route in the <code>author</code>, <code>admin</code>, <code>super</code> or
+<code>mega</code> middleware:</p>
+<pre><code class="language-blade">@extends('nina::layouts.admin')
+
+@section('content')
+    &lt;h1&gt;{{ $title }}&lt;/h1&gt;
+@endsection
+</code></pre>
+<p>To change NINA's admin screens, copy them with <code>nina:view</code>. To change only the wording of their
+tooltips, publish the translations, as below.</p>
+<h2 id="shared-variables-and-blade-syntax">Shared variables and Blade syntax<a class="anchor" href="#shared-variables-and-blade-syntax" aria-label="Link to this section">#</a></h2>
+<p>Every view gets <code>$user</code>, which is the logged-in user or an empty one for a guest, so
+<code>$user-&gt;isAdmin()</code> is always safe.</p>
+<p>NINA adds one piece of Blade syntax, for running a statement:</p>
+<pre><code class="language-blade">{? $total = $items-&gt;count() ?}
+</code></pre>
+<p>The aliases <code>Form</code> and <code>Html</code> build forms, from <code>mrjohnmain/html</code>:</p>
+<pre><code class="language-blade">{!! Form::open(['route' =&gt; 'about.store', 'method' =&gt; 'post']) !!}
+    {!! Form::text('name', '', ['class' =&gt; 'form-control']) !!}
+{!! Form::close() !!}
+</code></pre>
+<p>Short names are registered for NINA's libraries, including <code>Text</code>, <code>Information</code>, <code>Setting</code>,
+<code>Category</code>, <code>Tag</code>, <code>Menu</code>, <code>Util</code>, <code>Widget</code>, <code>Media</code>, <code>Product</code>, <code>Page</code>, <code>Post</code>, <code>Link</code>, <code>Gallery</code>
+and <code>Calendar</code>.</p>
+<h2 id="translations">Translations<a class="anchor" href="#translations" aria-label="Link to this section">#</a></h2>
+<p>NINA's wording is namespaced, as in <code>__('nina::tooltip.menu.home')</code>. To change it, publish the files
+and edit them. A site's <code>resources/lang</code> is for its own wording.</p>
+<pre><code class="language-bash">php artisan vendor:publish --provider=&quot;MrJohnMain\Nina\Providers\AppServiceProvider&quot; --tag=lang
+</code></pre>
+<h2 id="a-guide-for-your-site">A guide for your site<a class="anchor" href="#a-guide-for-your-site" aria-label="Link to this section">#</a></h2>
+<p>The <code>guide</code> component serves your own help pages, with next and previous links. List them in config,
+and put a view for each at <code>resources/views/guide/ADDRESS.blade.php</code>:</p>
+<pre><code class="language-php">// config/nina.php
+'guide' =&gt; [
+    'pages' =&gt; [
+        'start' =&gt; 'Getting started',
+        'billing' =&gt; 'Paying for your account',
+    ],
+],
+</code></pre>
+<p>Each view receives <code>$heading</code>, <code>$pages</code>, <code>$page</code>, <code>$previous</code> and <code>$next</code>. The first page is at
+<code>/guide</code>, and the others at <code>/guide/billing</code>.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="cli.html"><span>Previous</span>Command line</a><a class="next" href="routing.html"><span>Next</span>Routing</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#how-a-page-finds-its-view">How a page finds its view</a></li><li class="level-2"><a href="#the-public-layout">The public layout</a></li><li class="level-3"><a href="#extending-it">Extending it</a></li><li class="level-3"><a href="#replacing-the-menu-and-footer">Replacing the menu and footer</a></li><li class="level-3"><a href="#replacing-the-layout-completely">Replacing the layout completely</a></li><li class="level-2"><a href="#partials">Partials</a></li><li class="level-2"><a href="#page-templates">Page templates</a></li><li class="level-2"><a href="#the-admin-layout">The admin layout</a></li><li class="level-2"><a href="#shared-variables-and-blade-syntax">Shared variables and Blade syntax</a></li><li class="level-2"><a href="#translations">Translations</a></li><li class="level-2"><a href="#a-guide-for-your-site">A guide for your site</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

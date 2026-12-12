@@ -40,6 +40,13 @@
                 </a>
             </li>
 
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.url.index') }}">
+                    <i class="fas fa-fw fa-link"></i>
+                    <span>Short Links</span>
+                </a>
+            </li>
+
             @if(\MrJohnMain\Nina\Library\Component::use('registration'))
 
                 <!-- Nav Item - Users -->
@@ -386,7 +393,7 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('admin.version.release') }}">
                         <i class="fas fa-fw fa-sign-out"></i>
-                        <span>Nina Updates</span>
+                        <span>NINA Updates</span>
                     </a>
                 </li>
 

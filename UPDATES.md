@@ -1,12 +1,12 @@
 # Repository update notes
 
-This repository snapshot combines the Nina release-manager work and the
+This repository snapshot combines the NINA release-manager work and the
 package-level test-suite work from the preceding updates.
 
 ## Release manager
 
 - Added cached version and release-tag status in `VersionManager`.
-- Added the `nina:version-cache` Artisan command and registered it with Nina's
+- Added the `nina:version-cache` Artisan command and registered it with NINA's
   application service provider.
 - Added a progress state for release upgrades: disabled submit button, spinner,
   in-page message and the existing waiting notification.
@@ -21,7 +21,7 @@ package-level test-suite work from the preceding updates.
 - Configured PHPUnit 11 and Composer test scripts.
 - Configured an in-memory SQLite database and array cache for tests.
 - Added 30 direct tests plus a data-provider contract check covering all 24
-  Nina traits; selected database-backed trait scopes are exercised against
+  NINA traits; selected database-backed trait scopes are exercised against
   SQLite.
 - Added GitHub Actions to install dependencies and run the package suite.
 - Removed Composer post-install Artisan commands, which cannot run in a
@@ -36,7 +36,7 @@ package-level test-suite work from the preceding updates.
 - Corrected fiscal quarter calculation for financial years that cross calendar
   years.
 - Fixed syntax errors in two request classes, three notification classes and
-  two controllers; the URL controller/model now resolve through Nina's PSR-4
+  two controllers; the URL controller/model now resolve through NINA's PSR-4
   namespace.
 
 ## Verification
@@ -51,7 +51,7 @@ PHP environment.
 
 ## Deployment SSH and rollback fix
 
-- Composer child processes now receive the same `GIT_SSH_COMMAND` identity, known-hosts file and strict host-key checking used by Nina's Git library.
+- Composer child processes now receive the same `GIT_SSH_COMMAND` identity, known-hosts file and strict host-key checking used by NINA's Git library.
 - Git URL rewrite environment settings redirect legacy `git@bitbucket.org:` and `ssh://git@bitbucket.org/` URLs to `git@ssh.bitbucket.org:` without editing the host application's Composer files.
 - Empty `COMPOSER_BINARY` configuration now falls back to `composer`; invalid empty process commands are rejected with a useful error.
 - Rollback verifies Composer file restoration and records which rollback stage failed.
@@ -60,12 +60,12 @@ PHP environment.
 
 ## Deployment follow-up
 
-- Added a narrowly scoped Git `safe.directory` exception to the environment passed to Composer, covering the Nina checkout under the host application's `vendor` directory without changing global Git configuration.
+- Added a narrowly scoped Git `safe.directory` exception to the environment passed to Composer, covering the NINA checkout under the host application's `vendor` directory without changing global Git configuration.
 - Kept the Bitbucket SSH identity and legacy-host URL rewrites for Composer's Git subprocesses.
 - Added PHP CLI executable resolution for Artisan subprocesses, falling back to the executable found on `PATH` when the PHP runtime does not expose a usable `PHP_BINARY`. This also prevents rollback cache-clearing from attempting to launch an empty command.
 - Extended Git environment tests to assert the scoped safe-directory configuration.
 
-## Composer-installed Nina command runner
+## Composer-installed NINA command runner
 
 - Added `bin/nina` and registered it through Composer's `bin` configuration, so consuming applications receive `vendor/bin/nina` automatically.
 - The runner locates the Laravel application, forwards Artisan arguments and exit status, and runs under the configured service account (`NINA_CLI_USER`, default `_www`). It supports overrides for the project root, HOME and Composer home.
@@ -75,14 +75,23 @@ PHP environment.
 
 ## Shared Vite asset bundles
 
-- Nina's default frontend and admin layouts now load the generated `resources/js/app.js` and `resources/js/nina-admin.js` entries.
-- The shared `nina-config` build combines Nina's app/admin JavaScript and Sass with each host site's matching assets, and Laravel's `@vite` directive emits the associated CSS automatically.
-- `frontend.scss` is now an additive stylesheet; the shared app bundle includes `app.scss` separately, avoiding a duplicate copy of the base Nina styles.
+- NINA's default frontend and admin layouts now load the generated `resources/js/app.js` and `resources/js/nina-admin.js` entries.
+- The shared `nina-config` build combines NINA's app/admin JavaScript and Sass with each host site's matching assets, and Laravel's `@vite` directive emits the associated CSS automatically.
+- `frontend.scss` is now an additive stylesheet; the shared app bundle includes `app.scss` separately, avoiding a duplicate copy of the base NINA styles.
 
 
-## Nina 2
+## NINA 2
 
 A major clean-up of security, data handling, migrations, the upgrader and the frontend. See
 [UPGRADING.md](UPGRADING.md) for how to move a site across, and what behaves differently.
 
 `bin/nina-upgrade --apply` now does the whole upgrade, and `php artisan migrate:data` is back.
+
+Added browsable documentation in `docs/site`, `bin/nina-new`, and the `nina:doctor`, `nina:component`,
+`nina:view` and `nina:docs` commands.
+
+Short links now work, with an admin screen at `/admin/url`. The default menu shows login and account
+links, order and payment actions report success, and modals only render once on a page.
+
+Payments can only be charged once, and refunded once after being charged. The order list works, and
+admin addresses for screens that do not exist yet go to the list rather than failing.

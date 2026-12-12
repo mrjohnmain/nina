@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration file | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html" aria-current="page">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Configuration file</h1>
+<p>NINA's defaults, exactly as shipped. A site's <code>config/nina.php</code> only needs what it changes. See <a href="configuration.html">Configuration</a>.</p>
+<pre><code class="language-php">&lt;?php
+
+return [
+
+    'short-name' =&gt; env('APP_SHORT_NAME', env('APP_NAME', 'NINA Site')),
+
+    'media-for-images' =&gt; false,
+
+    'auth' =&gt; [
+        // How long the emailed link for setting a first password lasts
+        // Where people go after logging in or registering
+        'home' =&gt; '/',
+        'password-link-days' =&gt; 7,
+        // Registers Laravel's email verification routes
+        'email-verification' =&gt; false,
+    ],
+
+    'security' =&gt; [
+        // off, report-only or enforce. Try report-only first, and watch the browser console
+        // on every kind of page, since a site's own inline scripts need a nonce to run
+        'csp' =&gt; env('NINA_CSP', 'off'),
+        // Added to the default policy, for example ['script-src' =&gt; ['https://example.com']]
+        'csp-additions' =&gt; [],
+        // Patterns for hosts other than the APP_URL domain and its subdomains. Requests for
+        // anything else are refused, which stops forged hosts reaching password reset links
+        'trusted-hosts' =&gt; [],
+        // Addresses of load balancers. Without this, every visitor appears to come from the
+        // balancer, and all of them share one set of rate limits
+        'trusted-proxies' =&gt; [],
+        // Paths that cannot send a CSRF token, and check something else instead
+        'csrf-except' =&gt; [],
+        'headers' =&gt; [
+            'X-Content-Type-Options' =&gt; 'nosniff',
+            'X-Frame-Options' =&gt; 'SAMEORIGIN',
+            'Referrer-Policy' =&gt; 'strict-origin-when-cross-origin',
+            'Permissions-Policy' =&gt; 'camera=(), microphone=(), geolocation=()',
+        ],
+    ],
+
+    'tasks' =&gt; [
+        // sync does the work during the request. background needs a queue worker
+        'connection' =&gt; env('NINA_TASK_CONNECTION', 'sync'),
+        'queue' =&gt; 'background',
+        // For those on a plan with 'priority', if a worker listens to this first
+        'priority-queue' =&gt; 'background-priority',
+        'timeout' =&gt; 300,
+        // Each task type, and the class with a handle($task, $user) method that does the work
+        'handlers' =&gt; [],
+    ],
+
+    'account' =&gt; [
+        'closed-message' =&gt; 'Your account has been deleted.',
+        // A site's own tables to clear when an account closes, each with a user_id column
+        'erase-tables' =&gt; [],
+    ],
+
+    'plans' =&gt; [
+        // Each with a name, price, limits and, for the paid one, stripe_price
+    ],
+
+    'billing' =&gt; [
+        'free-plan' =&gt; 'free',
+        'paid-plan' =&gt; 'pro',
+        // Lets an admin give one person a different limit, through a parameter of this name
+        'limit-overrides' =&gt; [],
+    ],
+
+    'head' =&gt; [
+        'locale' =&gt; 'en_GB',
+        'image' =&gt; 'images/logo/small.jpg',
+        'theme-colour' =&gt; '#ffffff',
+    ],
+
+    'guide' =&gt; [
+        // Each page's address and title, with its view at guide/{address}
+        'pages' =&gt; [],
+    ],
+
+    'youtube' =&gt; [
+        'api-key' =&gt; env('YOUTUBE_API_KEY'),
+    ],
+
+    'feed' =&gt; [
+        // How many of the latest records each feed lists
+        'items' =&gt; 50,
+    ],
+
+    'routes' =&gt; [
+        // Leaves routes for disabled components out altogether, rather than redirecting
+        // them home, so that their wildcard URLs cannot catch a site's own routes
+        'only-enabled-components' =&gt; false,
+    ],
+
+    'registration' =&gt; [
+        // invite: a registration token is required. open: anyone can register
+        'mode' =&gt; 'invite',
+        // Asks for a captcha when registering, outside the local environment
+        'captcha' =&gt; false,
+        // Where people go after registering
+        'redirect' =&gt; '/',
+    ],
+
+    'log' =&gt; [
+        // How many days to keep log rows when nina:prune-logs runs. Null keeps them for ever
+        'retention-days' =&gt; null,
+        // A site's own log tables to clear on the same schedule
+        'tables' =&gt; [],
+    ],
+
+    'upgrade' =&gt; [
+        // detached: the web account starts the job, and needs write access to vendor
+        // scheduled: run &quot;artisan nina:upgrade --pending&quot; every minute from the deployment
+        // account's crontab, so that the web account needs neither that access nor the SSH key
+        'runner' =&gt; env('NINA_UPGRADE_RUNNER', 'detached'),
+        'composer-binary' =&gt; env('COMPOSER_BINARY', 'composer'),
+        'ssh-key' =&gt; env('NINA_GIT_SSH_KEY', '/etc/ssh/nina_bitbucket'),
+    ],
+
+    'content' =&gt; [
+        // Removes scripts and event handlers from rich text when it is saved
+        'sanitise' =&gt; true,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Enabled components
+    |--------------------------------------------------------------------------
+    */
+    'components' =&gt; [
+        'article' =&gt; env('COMPONENT_ARTICLE', false),
+        'calendar' =&gt; env('COMPONENT_CALENDAR', false),
+        'commerce' =&gt; env('COMPONENT_COMMERCE', false),
+        'faq' =&gt; env('COMPONENT_FAQ', false),
+        'help' =&gt; env('COMPONENT_HELP', false),
+        'log' =&gt; env('COMPONENT_LOG', false),
+        'page' =&gt; env('COMPONENT_PAGE', false),
+        'post' =&gt; env('COMPONENT_POST', false),
+        'product' =&gt; env('COMPONENT_PRODUCT', false),
+        'registration' =&gt; env('COMPONENT_REGISTRATION', false),
+        'text' =&gt; env('COMPONENT_TEXT', false),
+        'form' =&gt; env('COMPONENT_FORM', false),
+        'link' =&gt; env('COMPONENT_LINK', false),
+        'purchase' =&gt; env('COMPONENT_PURCHASE', false),
+        'gallery' =&gt; env('COMPONENT_GALLERY', false),
+        'media' =&gt; env('COMPONENT_MEDIA', false),
+        'guide' =&gt; env('COMPONENT_GUIDE', false),
+        'account' =&gt; env('COMPONENT_ACCOUNT', false),
+        'billing' =&gt; env('COMPONENT_BILLING', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Names of sections
+    |--------------------------------------------------------------------------
+    */
+    'sections' =&gt; [
+        'article' =&gt; 'Articles',
+        'calendar' =&gt; 'Calendars',
+        'category' =&gt; 'Categories',
+        'faq' =&gt; 'FAQs',
+        'form' =&gt; 'Forms',
+        'gallery' =&gt; 'Gallery',
+        'media' =&gt; 'Media',
+        'help' =&gt; 'Help',
+        'page' =&gt; 'Pages',
+        'post' =&gt; 'Posts',
+        'product' =&gt; 'Products',
+        'registration' =&gt; 'Registration',
+        'link' =&gt; 'Links',
+    ],
+
+    'display' =&gt; [
+        'product' =&gt; [
+            'listing' =&gt; [
+                'category' =&gt; true,
+                'date' =&gt; true,
+                'tag' =&gt; true,
+            ],
+            'show' =&gt; [
+                'category' =&gt; true,
+                'date' =&gt; true,
+                'tag' =&gt; true,
+            ],
+            'pagination' =&gt; [
+                'order' =&gt; 'default', //or alphabetical, popularity, date or random
+                'per-page' =&gt; 10
+            ]
+        ],
+        'article' =&gt; [
+            'listing' =&gt; [
+                'category' =&gt; true,
+                'date' =&gt; true,
+                'tag' =&gt; true,
+            ],
+            'show' =&gt; [
+                'category' =&gt; true,
+                'date' =&gt; true,
+                'tag' =&gt; true,
+            ],
+            'pagination' =&gt; [
+                'order' =&gt; 'date', //or alphabetical, popularity, default or random
+                'per-page' =&gt; 10
+            ]
+        ],
+        'post' =&gt; [
+            'listing' =&gt; [
+                'category' =&gt; true,
+                'date' =&gt; true,
+                'tag' =&gt; true,
+            ],
+            'show' =&gt; [
+                'category' =&gt; true,
+                'date' =&gt; true,
+                'tag' =&gt; true,
+            ],
+            'pagination' =&gt; [
+                'order' =&gt; 'date', //or alphabetical, popularity, default or random
+                'per-page' =&gt; 10
+            ]
+        ],
+
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Paths for uploaded and generated files
+    |--------------------------------------------------------------------------
+    */
+    'path' =&gt; [
+        'help' =&gt; base_path('files/help'),
+        'help_comment' =&gt; base_path('files/help/comment'),
+        'image' =&gt; [
+            'upload' =&gt; [
+                'product' =&gt; base_path('files/image/upload/product'),
+                'product-option' =&gt; base_path('files/image/upload/product-option'),
+                'category' =&gt; base_path('files/image/upload/category'),
+                'article' =&gt; base_path('files/image/upload/article'),
+                'page' =&gt; base_path('files/image/upload/page'),
+                'post' =&gt; base_path('files/image/upload/post'),
+                'gallery' =&gt; base_path('files/image/upload/gallery'),
+                'media' =&gt; base_path('files/image/upload/media'),
+                'modifier' =&gt; base_path('files/image/upload/modifier'),
+            ],
+            'full' =&gt; [
+                'product' =&gt; base_path('files/image/product'),
+                'product-option' =&gt; base_path('files/image/product-option'),
+                'category' =&gt; base_path('files/image/category'),
+                'article' =&gt; base_path('files/image/article'),
+                'page' =&gt; base_path('files/image/page'),
+                'post' =&gt; base_path('files/image/post'),
+                'gallery' =&gt; base_path('files/image/gallery'),
+                'media' =&gt; base_path('files/image/media'),
+            ],
+            'archive' =&gt; [
+                'product' =&gt; base_path('files/image/product/archive'),
+                'product-option' =&gt; base_path('files/image/archive/product-option'),
+                'category' =&gt; base_path('files/image/archive/category'),
+                'article' =&gt; base_path('files/image/archive/article'),
+                'page' =&gt; base_path('files/image/archive/page'),
+                'post' =&gt; base_path('files/image/archive/post'),
+                'gallery' =&gt; base_path('files/image/archive/gallery'),
+                'media' =&gt; base_path('files/image/archive/media'),
+            ],
+            'convert' =&gt; [
+                'product' =&gt; base_path('files/image/convert/product'),
+                'product-option' =&gt; base_path('files/image/convert/product-option'),
+                'category' =&gt; base_path('files/image/convert/category'),
+                'article' =&gt; base_path('files/image/convert/article'),
+                'page' =&gt; base_path('files/image/convert/page'),
+                'post' =&gt; base_path('files/image/convert/post'),
+                'gallery' =&gt; base_path('files/image/convert/gallery'),
+                'media' =&gt; base_path('files/image/convert/media'),
+                'modifier' =&gt; base_path('files/image/upload/modifier/convert'),
+            ]
+        ],
+        'file' =&gt; [
+            'upload' =&gt; [
+                'article' =&gt; base_path('files/attachment/upload/article'),
+                'product' =&gt; base_path('files/attachment/upload/product'),
+                'media' =&gt; base_path('files/attachment/upload/media'),
+            ],
+            'live' =&gt; [
+                'article' =&gt; base_path('files/attachment/article'),
+                'product' =&gt; base_path('files/attachment/product'),
+                'media' =&gt; base_path('files/attachment/media'),
+            ],
+            'archive' =&gt; [
+                'article' =&gt; base_path('files/attachment/archive/article'),
+                'product' =&gt; base_path('files/attachment/archive/product'),
+                'media' =&gt; base_path('files/attachment/archive/media'),
+            ],
+        ]
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Image dimensions
+    |--------------------------------------------------------------------------
+    */
+    'image' =&gt; [
+        // Largest width or height that can be requested through an image URL
+        'max-dimension' =&gt; 4000,
+        // How many image URLs missing from the cache one visitor can request
+        'new-sizes-per-minute' =&gt; 300,
+
+        'background' =&gt; '#ffffff',
+        'dimensions' =&gt; [
+            'large' =&gt; [
+                            'x' =&gt; 1000,
+                            'y' =&gt; 1000
+                        ],
+            'preview' =&gt; [
+                            'x' =&gt; 600,
+                            'y' =&gt; 600
+                        ],
+            'thumbnail' =&gt; [
+                            'x' =&gt; 100,
+                            'y' =&gt; 100
+                        ],
+        ]
+    ],
+
+    'qr' =&gt; [
+        'logo' =&gt; '/public/images/logo/qr.jpg',
+        'size' =&gt; 200,
+        'margin' =&gt; 1,
+        'gradient' =&gt; false,
+        'style' =&gt; 'square',
+        'eye' =&gt;'square',
+    ],
+
+    'date-format' =&gt; [
+        'product' =&gt; 'd/m/Y',
+        'post' =&gt; 'd/m/Y',
+        'article' =&gt; 'd/m/Y',
+    ],
+
+    'registration-token' =&gt; [
+        'expiry-days' =&gt; 7
+    ],
+
+    'page' =&gt; [
+
+        'templates' =&gt; [
+            'one' =&gt; [
+                'name' =&gt; 'Single Text Area',
+                'sections' =&gt; 1
+            ],
+            'two' =&gt; [
+                'name' =&gt; 'Two Text Areas',
+                'sections' =&gt; 2
+            ],
+            'three' =&gt; [
+                'name' =&gt; 'Three Text Areas',
+                'sections' =&gt; 3
+            ],
+            'four' =&gt; [
+                'name' =&gt; 'Four Text Areas',
+                'sections' =&gt; 4
+            ],
+        ]
+    ],
+
+];
+
+</code></pre>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="reference-routes.html"><span>Previous</span>Routes</a><a class="next" href="reference-php.html"><span>Next</span>PHP reference</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

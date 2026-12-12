@@ -17,6 +17,8 @@ if(config('feed.feeds')) {
 
 Route::group(['middleware' => ['web']], function() {
 
+    Route::get('url/{code}', 'UrlController@show')->name('url.show');
+
     \MrJohnMain\Nina\Library\Component::routes('billing', function() {
         Route::get('pricing', 'BillingController@pricing')->name('pricing');
 
@@ -471,6 +473,10 @@ Route::group(['middleware' => ['web']], function() {
                 Route::get('user/data', 'Admin\UserController@data')->name('user.data');
                 Route::resource('user', Admin\UserController::class);
 
+                Route::get('url/list', 'Admin\UrlController@list')->name('url.list');
+                Route::get('url/data', 'Admin\UrlController@data')->name('url.data');
+                Route::resource('url', Admin\UrlController::class);
+
                 Route::resource('image-modifier', Admin\ImageModifierController::class)->only(['index', 'store', 'show']);
                 Route::group(['record_type' => 'modifier'], function() {
                     Route::resource('image-modifier.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
@@ -562,9 +568,9 @@ Route::group(['middleware' => ['web']], function() {
                     Route::post('order/{id}/cancel', 'Admin\OrderController@cancel')->name('order.cancel');
                     Route::get('order/list', 'Admin\OrderController@list')->name('order.list');
                     Route::get('order/data', 'Admin\OrderController@data')->name('order.data');
-                    Route::post('order/{id}/payment/{payment_id}/refund', 'Admin\PaymentController@refund')->name('order.payment.refund');
+                    Route::post('order/{id}/payment/{payment_id}/refund', 'Admin\Order\PaymentController@refund')->name('order.payment.refund');
                     Route::resource('order', Admin\OrderController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
-                    Route::resource('order.payment', Admin\OrderController::class)->only(['index', 'show']);
+                    Route::resource('order.payment', Admin\Order\PaymentController::class)->only(['index', 'show']);
 
                     Route::post('payment/{id}/charge', 'Admin\PaymentController@charge')->name('payment.charge');
                     Route::post('payment/{id}/refund', 'Admin\PaymentController@refund')->name('payment.refund');

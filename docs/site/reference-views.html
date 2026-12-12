@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Views | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html" aria-current="page">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Views</h1>
+<p>Generated from the package. Copy any of them into a site with <code>php artisan nina:view NAME</code>.</p>
+<h2 id="account">account<a class="anchor" href="#account" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>account.show</code></li>
+</ul>
+<h2 id="admin">admin<a class="anchor" href="#admin" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>admin.article.edit</code></li>
+<li><code>admin.article.full</code></li>
+<li><code>admin.article.index</code></li>
+<li><code>admin.article.list</code></li>
+<li><code>admin.calendar.appointment.edit</code></li>
+<li><code>admin.calendar.appointment.list</code></li>
+<li><code>admin.calendar.edit</code></li>
+<li><code>admin.calendar.index</code></li>
+<li><code>admin.calendar.list</code></li>
+<li><code>admin.category.edit</code></li>
+<li><code>admin.category.index</code></li>
+<li><code>admin.category.list</code></li>
+<li><code>admin.category.select</code></li>
+<li><code>admin.category.select.multi</code></li>
+<li><code>admin.category.select.parent</code></li>
+<li><code>admin.common.footer</code></li>
+<li><code>admin.common.menu</code></li>
+<li><code>admin.common.sidebar</code></li>
+<li><code>admin.common.top-menu</code></li>
+<li><code>admin.currency.edit</code></li>
+<li><code>admin.currency.index</code></li>
+<li><code>admin.currency.list</code></li>
+<li><code>admin.faq.edit</code></li>
+<li><code>admin.faq.index</code></li>
+<li><code>admin.faq.list</code></li>
+<li><code>admin.form.blacklist.edit</code></li>
+<li><code>admin.form.edit</code></li>
+<li><code>admin.form.field.edit</code></li>
+<li><code>admin.form.field.list</code></li>
+<li><code>admin.form.index</code></li>
+<li><code>admin.form.list</code></li>
+<li><code>admin.form.response.index</code></li>
+<li><code>admin.form.response.list</code></li>
+<li><code>admin.form.response.show</code></li>
+<li><code>admin.gallery.edit</code></li>
+<li><code>admin.gallery.index</code></li>
+<li><code>admin.gallery.list</code></li>
+<li><code>admin.help.comment.create</code></li>
+<li><code>admin.help.index</code></li>
+<li><code>admin.help.show</code></li>
+<li><code>admin.image-modifier.index</code></li>
+<li><code>admin.image-modifier.modified</code></li>
+<li><code>admin.index</code></li>
+<li><code>admin.information.edit</code></li>
+<li><code>admin.information.index</code></li>
+<li><code>admin.information.list</code></li>
+<li><code>admin.link.edit</code></li>
+<li><code>admin.link.index</code></li>
+<li><code>admin.link.list</code></li>
+<li><code>admin.log.access</code></li>
+<li><code>admin.log.activity</code></li>
+<li><code>admin.log.category</code></li>
+<li><code>admin.log.index</code></li>
+<li><code>admin.log.small.access</code></li>
+<li><code>admin.log.url</code></li>
+<li><code>admin.log.view</code></li>
+<li><code>admin.media.edit</code></li>
+<li><code>admin.media.embed.applied</code></li>
+<li><code>admin.media.embed.index</code></li>
+<li><code>admin.media.embed.list</code></li>
+<li><code>admin.media.embed.show</code></li>
+<li><code>admin.media.index</code></li>
+<li><code>admin.media.list</code></li>
+<li><code>admin.order.index</code></li>
+<li><code>admin.order.list</code></li>
+<li><code>admin.page.edit</code></li>
+<li><code>admin.page.full</code></li>
+<li><code>admin.page.index</code></li>
+<li><code>admin.page.list</code></li>
+<li><code>admin.payment.index</code></li>
+<li><code>admin.payment.list</code></li>
+<li><code>admin.post.edit</code></li>
+<li><code>admin.post.full</code></li>
+<li><code>admin.post.index</code></li>
+<li><code>admin.post.list</code></li>
+<li><code>admin.post.quick</code></li>
+<li><code>admin.product-attribute-type.edit</code></li>
+<li><code>admin.product-attribute-type.index</code></li>
+<li><code>admin.product-attribute-type.list</code></li>
+<li><code>admin.product-option-type.edit</code></li>
+<li><code>admin.product-option-type.index</code></li>
+<li><code>admin.product-option-type.list</code></li>
+<li><code>admin.product-option-type.value.edit</code></li>
+<li><code>admin.product.attribute.edit</code></li>
+<li><code>admin.product.edit</code></li>
+<li><code>admin.product.index</code></li>
+<li><code>admin.product.list</code></li>
+<li><code>admin.product.option.edit</code></li>
+<li><code>admin.product.select</code></li>
+<li><code>admin.purchase-url.edit</code></li>
+<li><code>admin.registration-token.edit</code></li>
+<li><code>admin.registration-token.index</code></li>
+<li><code>admin.registration-token.list</code></li>
+<li><code>admin.response.index</code></li>
+<li><code>admin.search</code></li>
+<li><code>admin.setting.edit</code></li>
+<li><code>admin.setting.index</code></li>
+<li><code>admin.setting.list</code></li>
+<li><code>admin.shop.edit</code></li>
+<li><code>admin.shop.index</code></li>
+<li><code>admin.shop.list</code></li>
+<li><code>admin.tag.edit</code></li>
+<li><code>admin.text.edit</code></li>
+<li><code>admin.text.index</code></li>
+<li><code>admin.text.list</code></li>
+<li><code>admin.url.edit</code></li>
+<li><code>admin.url.index</code></li>
+<li><code>admin.url.list</code></li>
+<li><code>admin.user.edit</code></li>
+<li><code>admin.user.index</code></li>
+<li><code>admin.user.list</code></li>
+<li><code>admin.vat-rate.edit</code></li>
+<li><code>admin.vat-rate.index</code></li>
+<li><code>admin.vat-rate.list</code></li>
+<li><code>admin.version.release</code></li>
+</ul>
+<h2 id="article">article<a class="anchor" href="#article" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>article.category.index</code></li>
+<li><code>article.category.show</code></li>
+<li><code>article.index</code></li>
+<li><code>article.publish-date.show</code></li>
+<li><code>article.show</code></li>
+</ul>
+<h2 id="auth">auth<a class="anchor" href="#auth" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>auth.login</code></li>
+<li><code>auth.passwords.confirm</code></li>
+<li><code>auth.passwords.email</code></li>
+<li><code>auth.passwords.reset</code></li>
+<li><code>auth.passwords.set</code></li>
+<li><code>auth.register</code></li>
+<li><code>auth.verify</code></li>
+</ul>
+<h2 id="basket">basket<a class="anchor" href="#basket" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>basket.index</code></li>
+</ul>
+<h2 id="calendar">calendar<a class="anchor" href="#calendar" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>calendar.appointment.index</code></li>
+<li><code>calendar.appointment.show</code></li>
+<li><code>calendar.google.show</code></li>
+<li><code>calendar.index</code></li>
+<li><code>calendar.show</code></li>
+</ul>
+<h2 id="category">category<a class="anchor" href="#category" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>category.index</code></li>
+<li><code>category.show</code></li>
+</ul>
+<h2 id="common">common<a class="anchor" href="#common" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>common.analytics</code></li>
+<li><code>common.embed.article</code></li>
+<li><code>common.embed.articles</code></li>
+<li><code>common.embed.calendar</code></li>
+<li><code>common.embed.calendar.google</code></li>
+<li><code>common.embed.calendar.simple</code></li>
+<li><code>common.embed.category.all</code></li>
+<li><code>common.embed.category.inline</code></li>
+<li><code>common.embed.category.navigation</code></li>
+<li><code>common.embed.file</code></li>
+<li><code>common.embed.galleries</code></li>
+<li><code>common.embed.gallery</code></li>
+<li><code>common.embed.image.carousel</code></li>
+<li><code>common.embed.image.mosaic</code></li>
+<li><code>common.embed.image.zoom</code></li>
+<li><code>common.embed.link</code></li>
+<li><code>common.embed.media</code></li>
+<li><code>common.embed.media.carousel</code></li>
+<li><code>common.embed.media.mosaic</code></li>
+<li><code>common.embed.media.zoom</code></li>
+<li><code>common.embed.post</code></li>
+<li><code>common.embed.posts</code></li>
+<li><code>common.embed.product</code></li>
+<li><code>common.embed.product.attribute</code></li>
+<li><code>common.embed.product.option.display</code></li>
+<li><code>common.embed.product.option.edit</code></li>
+<li><code>common.embed.product.related</code></li>
+<li><code>common.embed.product.related.text</code></li>
+<li><code>common.embed.product.related.thumbnail</code></li>
+<li><code>common.embed.products</code></li>
+<li><code>common.embed.publish-date.all</code></li>
+<li><code>common.embed.purchase-url</code></li>
+<li><code>common.embed.tag.cloud</code></li>
+<li><code>common.embed.tag.inline</code></li>
+<li><code>common.embed.video</code></li>
+<li><code>common.footer</code></li>
+<li><code>common.head</code></li>
+<li><code>common.login</code></li>
+<li><code>common.menu</code></li>
+<li><code>common.modal</code></li>
+<li><code>common.nav.article</code></li>
+<li><code>common.nav.calendar</code></li>
+<li><code>common.nav.category.parent</code></li>
+<li><code>common.nav.link</code></li>
+<li><code>common.nav.page</code></li>
+<li><code>common.nav.post</code></li>
+<li><code>common.nav.product</code></li>
+<li><code>common.nav.user</code></li>
+<li><code>common.notices</code></li>
+<li><code>common.parameter</code></li>
+<li><code>common.permission</code></li>
+<li><code>common.qr</code></li>
+<li><code>common.sidebar</code></li>
+<li><code>common.social</code></li>
+</ul>
+<h2 id="faq">faq<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>faq.index</code></li>
+</ul>
+<h2 id="form">form<a class="anchor" href="#form" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>form.show</code></li>
+</ul>
+<h2 id="gallery">gallery<a class="anchor" href="#gallery" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>gallery.embed</code></li>
+<li><code>gallery.embed-simple</code></li>
+<li><code>gallery.index</code></li>
+<li><code>gallery.show</code></li>
+</ul>
+<h2 id="help">help<a class="anchor" href="#help" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>help.comment.create</code></li>
+<li><code>help.create</code></li>
+<li><code>help.index</code></li>
+<li><code>help.show</code></li>
+</ul>
+<h2 id="image">image<a class="anchor" href="#image" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>image.show</code></li>
+</ul>
+<h2 id="index">index<a class="anchor" href="#index" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>index</code></li>
+</ul>
+<h2 id="layouts">layouts<a class="anchor" href="#layouts" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>layouts.admin</code></li>
+<li><code>layouts.app</code></li>
+</ul>
+<h2 id="page">page<a class="anchor" href="#page" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>page.show</code></li>
+<li><code>page.templates.four</code></li>
+<li><code>page.templates.one</code></li>
+<li><code>page.templates.three</code></li>
+<li><code>page.templates.two</code></li>
+</ul>
+<h2 id="post">post<a class="anchor" href="#post" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>post.category.index</code></li>
+<li><code>post.category.show</code></li>
+<li><code>post.index</code></li>
+<li><code>post.publish-date.show</code></li>
+<li><code>post.show</code></li>
+<li><code>post.tag.show</code></li>
+</ul>
+<h2 id="pricing">pricing<a class="anchor" href="#pricing" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>pricing.index</code></li>
+</ul>
+<h2 id="product">product<a class="anchor" href="#product" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>product.category.index</code></li>
+<li><code>product.category.show</code></li>
+<li><code>product.index</code></li>
+<li><code>product.preview</code></li>
+<li><code>product.publish-date.show</code></li>
+<li><code>product.show</code></li>
+</ul>
+<h2 id="task">task<a class="anchor" href="#task" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>task.wait</code></li>
+</ul>
+<h2 id="user">user<a class="anchor" href="#user" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>user.address.edit</code></li>
+<li><code>user.edit</code></li>
+</ul>
+<h2 id="vendor">vendor<a class="anchor" href="#vendor" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>vendor.cookie-consent.index</code></li>
+</ul>
+<h2 id="widget">widget<a class="anchor" href="#widget" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>widget.form</code></li>
+<li><code>widget.qr</code></li>
+</ul>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="reference-tables.html"><span>Previous</span>Database tables</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#account">account</a></li><li class="level-2"><a href="#admin">admin</a></li><li class="level-2"><a href="#article">article</a></li><li class="level-2"><a href="#auth">auth</a></li><li class="level-2"><a href="#basket">basket</a></li><li class="level-2"><a href="#calendar">calendar</a></li><li class="level-2"><a href="#category">category</a></li><li class="level-2"><a href="#common">common</a></li><li class="level-2"><a href="#faq">faq</a></li><li class="level-2"><a href="#form">form</a></li><li class="level-2"><a href="#gallery">gallery</a></li><li class="level-2"><a href="#help">help</a></li><li class="level-2"><a href="#image">image</a></li><li class="level-2"><a href="#index">index</a></li><li class="level-2"><a href="#layouts">layouts</a></li><li class="level-2"><a href="#page">page</a></li><li class="level-2"><a href="#post">post</a></li><li class="level-2"><a href="#pricing">pricing</a></li><li class="level-2"><a href="#product">product</a></li><li class="level-2"><a href="#task">task</a></li><li class="level-2"><a href="#user">user</a></li><li class="level-2"><a href="#vendor">vendor</a></li><li class="level-2"><a href="#widget">widget</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -50,6 +50,10 @@ class Controller extends \MrJohnMain\Nina\Http\Controllers\Controller {
      */
     public function show(Request $request, $id) {
         if($record = forward_static_call([$this->getClassName(), 'find'], $id)) {
+            if(!view()->exists('nina::admin.' . $this->getRouteName() . '.show')) {
+                return redirect()->route('admin.' . $this->getRouteName() . '.index');
+            }
+
             return view('nina::admin.' . $this->getRouteName() . '.show')
                     ->with('record', $record)
                     ->with('title', \Str::singular($this->getCleanName()));

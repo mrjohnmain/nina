@@ -1,3 +1,4 @@
+@once
 @if(\Auth::check())
 
     <div class="modal login-modal no-clear fade" id="ajax-login" tabindex="-1" role="dialog" aria-labelledby="login-modal-label" aria-hidden="true">
@@ -36,3 +37,4 @@
     </div>
 
 @endif
+@endonce

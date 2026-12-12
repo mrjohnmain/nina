@@ -43,19 +43,17 @@
                 <!-- Authentication Links -->
                 @guest
 
-                    @if(\MrJohnMain\Nina\Library\Component::use('user'))
 
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('login') }}" title="{{ __('nina::tooltip.menu.login') }}">{{ __('Login') }}</a>
                         </li>
 
-                        @if (Route::has('register'))
+                        @if (config('nina.registration.mode') === 'open')
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ route('register') }}" title="{{ __('nina::tooltip.menu.register') }}">{{ __('Register') }}</a>
                             </li>
                         @endif
 
-                    @endif
 
                 @else
 
@@ -83,7 +81,6 @@
 
                     @endif
 
-                    @if(\MrJohnMain\Nina\Library\Component::use('user'))
 
                         <li class="nav-item dropdown">
                             <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
@@ -101,7 +98,6 @@
                             </div>
                         </li>
 
-                    @endif
 
                 @endguest
             </ul>

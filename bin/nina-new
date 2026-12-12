@@ -1,0 +1,220 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Creates a new NINA site. Run it from a shared checkout, in the directory to hold the site:
+ *
+ *   php ../nina/bin/nina-new mysite --name="My Site" --components=page,post,faq --admin=me@example.com
+ *
+ *   --name=NAME          The site's name, which defaults to the directory's
+ *   --url=URL            Its address, which defaults to http://DIRECTORY
+ *   --components=LIST    Components to turn on, separated by commas
+ *   --admin=EMAIL        Create the first administrator, whose password is shown once
+ *   --db=NAME            The database to create, which defaults to the directory's name
+ *   --db-host=HOST       Defaults to 127.0.0.1
+ *   --db-port=PORT       Defaults to 3306
+ *   --db-user=USER       Defaults to root
+ *   --nina-path=DIR      Use this NINA checkout, symlinked in, instead of the released package
+ *   --no-install         Only write the files
+ *
+ * The database password comes from NINA_DB_PASSWORD, or is asked for, so that it is never
+ * on a command line where other accounts can see it.
+ */
+
+const NINA_CONFIG_URL = 'git@ssh.bitbucket.org:mrjohnmain/nina-config.git';
+
+/** The site's links into the shared build files. */
+const MANAGED_FILES = ['composer.json', 'package.json', 'vite.config.js', 'compile', 'publish'];
+
+const WRITABLE_DIRECTORIES = ['storage/app/public', 'storage/framework/cache/data', 'storage/framework/sessions', 'storage/framework/views', 'storage/logs', 'files'];
+
+const KEY_BYTES = 32;
+
+const OPTIONS = ['name', 'url', 'components', 'admin', 'db', 'db-host', 'db-port', 'db-user', 'nina-path', 'no-install'];
+
+$options = [];
+$directory = null;
+
+// By hand, as getopt stops at the directory and would quietly ignore everything after it
+foreach (array_slice($argv, 1) as $argument) {
+    if (! str_starts_with($argument, '--')) {
+        $directory = $argument;
+        continue;
+    }
+
+    [$key, $value] = array_pad(explode('=', substr($argument, 2), 2), 2, true);
+
+    if (! in_array($key, OPTIONS)) {
+        fwrite(STDERR, "Unknown option --$key. There are: --".implode(', --', OPTIONS).".\n");
+        exit(1);
+    }
+
+    $options[$key] = $value;
+}
+
+$ninaRoot = dirname(__DIR__);
+
+if (! $directory) {
+    fwrite(STDERR, "Usage: nina-new DIRECTORY [--name=NAME] [--components=page,post] [--admin=EMAIL]\nSee the top of this script, or the Getting Started page, for the other options.\n");
+    exit(1);
+}
+
+if (is_dir($directory) && count(array_diff(scandir($directory), ['.', '..'])) > 0) {
+    fwrite(STDERR, "$directory already has files in it. Use nina-upgrade for an existing site.\n");
+    exit(1);
+}
+
+if (version_compare(PHP_VERSION, '8.4.0', '<')) {
+    fwrite(STDERR, 'NINA needs PHP 8.4 or newer, and this is '.PHP_VERSION.".\n");
+    exit(1);
+}
+
+$slug = basename($directory);
+$known = array_keys(array_filter(preg_match_all("/'([a-z]+)' => env\('COMPONENT_/", file_get_contents($ninaRoot.'/config/nina.php'), $found) ? array_flip($found[1]) : [], fn () => true));
+$components = array_filter(explode(',', $options['components'] ?? ''));
+
+if ($unknown = array_diff($components, $known)) {
+    fwrite(STDERR, 'Unknown components: '.implode(', ', $unknown).'. There are: '.implode(', ', $known).".\n");
+    exit(1);
+}
+
+$install = ! isset($options['no-install']);
+$password = '';
+
+if ($install) {
+    $password = getenv('NINA_DB_PASSWORD');
+
+    if ($password === false) {
+        $password = function_exists('posix_isatty') && posix_isatty(STDIN) ? readlinePassword('Database password for '.($options['db-user'] ?? 'root').': ') : '';
+    }
+}
+
+function readlinePassword(string $prompt): string
+{
+    echo $prompt;
+    system('stty -echo');
+    $password = rtrim((string) fgets(STDIN), "\n");
+    system('stty echo');
+    echo "\n";
+
+    return $password;
+}
+
+function step(string $text): void
+{
+    echo "\n== $text\n";
+}
+
+function run(array $command, string $cwd, array $env = []): void
+{
+    $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipes, $cwd, array_merge(getenv(), $env));
+    $output = stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+
+    if (proc_close($process) !== 0) {
+        fwrite(STDERR, "\nStopped: ".implode(' ', $command)." failed.\n".substr($output, -3000)."\n");
+        exit(1);
+    }
+}
+
+function copyStubs(string $from, string $to): void
+{
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($from, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::SELF_FIRST) as $item) {
+        $target = $to.'/'.substr($item->getPathname(), strlen($from) + 1);
+
+        if ($item->isDir()) {
+            is_dir($target) || mkdir($target, 0775, true);
+        } elseif ($item->getFilename() !== '.env.stub') {
+            copy($item->getPathname(), $target);
+        }
+    }
+}
+
+umask(0002);
+step('Writing the site');
+is_dir($directory) || mkdir($directory, 0775, true);
+$root = realpath($directory);
+copyStubs($ninaRoot.'/stubs/site', $root);
+chmod($root.'/artisan', 0775);
+
+foreach (WRITABLE_DIRECTORIES as $writable) {
+    mkdir($root.'/'.$writable, 0775, true);
+}
+
+$quoted = fn (string $value) => preg_match('/[\s#"\'$]/', $value) ? '"'.addcslashes($value, '"\\$').'"' : $value;
+$database = $options['db'] ?? preg_replace('/\W/', '_', $slug);
+$host = $options['db-host'] ?? '127.0.0.1';
+$port = $options['db-port'] ?? '3306';
+$user = $options['db-user'] ?? 'root';
+
+file_put_contents($root.'/.env', strtr(file_get_contents($ninaRoot.'/stubs/site/.env.stub'), [
+    '{{name}}' => addcslashes($options['name'] ?? ucfirst($slug), '"\\$'),
+    '{{key}}' => 'base64:'.base64_encode(random_bytes(KEY_BYTES)),
+    '{{url}}' => $options['url'] ?? 'http://'.$slug,
+    '{{components}}' => implode("\n", array_map(fn ($component) => 'COMPONENT_'.strtoupper($component).'='.(in_array($component, $components) ? 'true' : 'false'), $known)),
+    '{{db_host}}' => $host,
+    '{{db_port}}' => $port,
+    '{{db_name}}' => $database,
+    '{{db_user}}' => $user,
+    '{{db_password}}' => $quoted($password),
+]));
+chmod($root.'/.env', 0640);
+echo "Done.\n";
+
+if (! $install) {
+    echo "\nThe files are in $root. Add nina-config and run composer install when ready.\n";
+    exit(0);
+}
+
+step('Setting up Git and the shared build files');
+run(['git', 'init', '-q'], $root);
+run(['git', 'config', 'core.fileMode', 'false'], $root);
+run(['git', '-c', 'protocol.file.allow=always', 'submodule', 'add', '-q', getenv('NINA_CONFIG_URL') ?: NINA_CONFIG_URL, 'nina-config'], $root);
+
+foreach (MANAGED_FILES as $file) {
+    symlink('nina-config/'.$file, $root.'/'.$file);
+}
+
+copy($root.'/nina-config/gitignore', $root.'/.gitignore');
+echo "Done.\n";
+
+step('Creating the database');
+$pdo = new PDO("mysql:host=$host;port=$port", $user, $password, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+$pdo->exec('CREATE DATABASE IF NOT EXISTS `'.str_replace('`', '``', $database).'` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
+echo "$database is ready.\n";
+
+step('Installing NINA with Composer');
+$composerEnv = [];
+
+if (isset($options['nina-path'])) {
+    $manifest = json_decode(file_get_contents($root.'/composer.json'), true);
+    array_unshift($manifest['repositories'], ['type' => 'path', 'url' => realpath($options['nina-path']), 'options' => ['symlink' => true, 'versions' => ['mrjohnmain/nina' => 'dev-master']]]);
+    file_put_contents($root.'/.composer.local.json', json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n");
+    $composerEnv = ['COMPOSER' => '.composer.local.json'];
+}
+
+// Without scripts, as the shared composer.json's hooks migrate, and that comes next
+run(['composer', 'update', '--no-scripts', '--no-interaction'], $root, $composerEnv);
+run(['php', 'artisan', 'package:discover'], $root);
+echo "Done.\n";
+
+step('Building the database');
+run(['php', 'artisan', 'migrate', '--force'], $root);
+run(['php', 'artisan', 'migrate:data', '--force'], $root);
+echo "Done.\n";
+
+step('Building the assets');
+run(['./compile'], $root);
+echo "Done.\n";
+
+if (isset($options['admin'])) {
+    step('Creating the first administrator');
+    passthru('cd '.escapeshellarg($root).' && php artisan nina:install '.escapeshellarg($options['admin']));
+}
+
+echo "\nThe site is ready in $root.\n";
+echo "Point the web server at its public directory, then run php artisan nina:doctor to check it.\n";
+
+if (! isset($options['admin'])) {
+    echo "Create an administrator with php artisan nina:install you@example.com\n";
+}

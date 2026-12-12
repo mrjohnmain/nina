@@ -81,7 +81,7 @@
                             </div>
                             <div>
                                 <div class="small text-gray-500">{{ $order->created_at->format('d/m/Y H:i') }}</div>
-                                <span class="fw-bold">{{ $order->user->name }} ({{ $order->items()->count() . ' ' . str_plural('Product', $order->items()->count()) }})</span>
+                                <span class="fw-bold">{{ $order->reference }}{{ $order->user ? ', ' . $order->user->name : '' }}</span>
                             </div>
                         </a>
 
@@ -119,7 +119,7 @@
                             </div>
                             <div class="fw-bold">
                                 <div class="text-truncate">{{ Str::limit($help->content, 6) }}</div>
-                                <div class="small text-gray-500">{{ $help->user->name }}</div>
+                                <div class="small text-gray-500">{{ $help->user?->name }}</div>
                             </div>
                         </a>
 

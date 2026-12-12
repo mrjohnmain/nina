@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html" aria-current="page">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>NINA</h1>
+<p>NINA stands for <strong>NINA: InterNet Architecture</strong>. It is a Laravel 13 package that turns a nearly empty Laravel application into a complete
+website: public pages, an admin area, users, content, forms, shops and paid plans. A site
+holds only what is unique to it, and everything else comes from the package.</p>
+<p>A site is made of three parts:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The NINA package</td>
+<td>Models, controllers, views, routes, migrations and assets</td>
+<td><code>vendor/mrjohnmain/nina</code></td>
+</tr>
+<tr>
+<td><code>nina-config</code></td>
+<td>The shared <code>composer.json</code>, <code>package.json</code>, Vite config and build scripts</td>
+<td>A Git submodule, linked into the site's root</td>
+</tr>
+<tr>
+<td>The site</td>
+<td>Its own views, routes, styles, models and settings</td>
+<td>Everything else</td>
+</tr>
+</tbody>
+</table>
+<h2 id="find-what-you-need">Find what you need<a class="anchor" href="#find-what-you-need" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create a site</td>
+<td><a href="getting-started.html">Getting started</a></td>
+</tr>
+<tr>
+<td>See every command</td>
+<td><a href="cli.html">Command line</a></td>
+</tr>
+<tr>
+<td>Change how pages look</td>
+<td><a href="templates.html">Templates and views</a></td>
+</tr>
+<tr>
+<td>Add pages and addresses</td>
+<td><a href="routing.html">Routing</a></td>
+</tr>
+<tr>
+<td>See everything NINA can do</td>
+<td><a href="components.html">Components</a></td>
+</tr>
+<tr>
+<td>Add scripts and styles</td>
+<td><a href="frontend.html">Frontend assets</a></td>
+</tr>
+<tr>
+<td>Add models and controllers of your own</td>
+<td><a href="extending.html">Extending a site</a></td>
+</tr>
+<tr>
+<td>Move an older site across</td>
+<td><a href="upgrading.html">Upgrading a site</a></td>
+</tr>
+<tr>
+<td>Fix something</td>
+<td><a href="troubleshooting.html">Troubleshooting</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-ideas-that-explain-the-rest">The ideas that explain the rest<a class="anchor" href="#the-ideas-that-explain-the-rest" aria-label="Link to this section">#</a></h2>
+<p><strong>A site's own always wins.</strong> If a site has a class, view, route or config value, it is used
+instead of NINA's. A site starts empty and only gains what it changes.</p>
+<p><strong>Components are switched on, not installed.</strong> Posts, products, forms and the rest are all in
+the package. Turning one on registers its behaviour, adds its admin pages and creates its tables
+at the next migration. See <a href="components.html">Components</a>.</p>
+<p><strong>Everything comes in two halves.</strong> Most features have a public side, in <code>resources/views/post</code>
+for example, and an admin side under <code>/admin</code>, with its views in <code>resources/views/admin/post</code>.</p>
+<p><strong>Access is a level.</strong> Each user has a level from 0 to 4, and each admin page needs a minimum.
+See <a href="users.html">Users and access</a>.</p>
+<h2 id="browsing-these-pages">Browsing these pages<a class="anchor" href="#browsing-these-pages" aria-label="Link to this section">#</a></h2>
+<p>Press <kbd>/</kbd> to search. The pages work when opened directly from disk, or from a site with:</p>
+<pre><code class="language-bash">php artisan nina:docs          # Serves them at http://127.0.0.1:8088
+php artisan nina:docs --path   # Shows the file to open
+</code></pre>
+<p>The pages under <strong>Reference</strong> are generated from the code. After changing NINA, or these pages in
+<code>docs/source</code>, rebuild them with <code>composer docs</code>.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><span></span><a class="next" href="getting-started.html"><span>Next</span>Getting started</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#find-what-you-need">Find what you need</a></li><li class="level-2"><a href="#the-ideas-that-explain-the-rest">The ideas that explain the rest</a></li><li class="level-2"><a href="#browsing-these-pages">Browsing these pages</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

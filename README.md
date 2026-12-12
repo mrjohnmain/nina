@@ -1,13 +1,19 @@
-# Nina
+# NINA
 
-Nina is a reusable Laravel application architecture package maintained by
+NINA stands for **NINA: InterNet Architecture**. It is a reusable Laravel application architecture package maintained by
 MrJohnMain. It provides shared models, traits, libraries, helpers, services,
-admin controllers, views, migrations and supporting assets for Nina-powered
+admin controllers, views, migrations and supporting assets for NINA-powered
 sites.
+
+## Documentation
+
+The full documentation is in `docs/site`. Open `docs/site/index.html`, or run
+`php artisan nina:docs` from a site. Create a new site with `php ../nina/bin/nina-new mysite`.
+Sources are in `docs/source`, and `composer docs` rebuilds them.
 
 ## Package development
 
-Nina is a Composer package and its tests do not require a consuming site. The
+NINA is a Composer package and its tests do not require a consuming site. The
 suite boots a minimal Laravel 13 application with Orchestra Testbench and uses
 an in-memory SQLite database for database-level tests.
 
@@ -18,15 +24,15 @@ composer test
 
 See [TESTING.md](TESTING.md) for the test setup, coverage command and CI details.
 
-## Nina release manager
+## NINA release manager
 
 The admin release page is served at `/admin/version/release` in a consuming
-Nina site. It reads the installed package version from the host site's
-`composer.lock` and retrieves available tags from the Nina repository without
+NINA site. It reads the installed package version from the host site's
+`composer.lock` and retrieves available tags from the NINA repository without
 checking out or modifying the host site's Git working tree.
 
 The installed-version and release-tag information is cached in Laravel's
-application cache. Refresh it from the host application root with the Composer-installed Nina
+application cache. Refresh it from the host application root with the Composer-installed NINA
 command:
 
 ```bash
@@ -73,11 +79,11 @@ service account. When run as the service account itself, it attempts the
 permission repair directly. Files created by the launcher and its child processes are created
 with a group-writable umask, allowing either account to work with them later.
 
-For commands run directly in a developer shell (rather than through the Nina
+For commands run directly in a developer shell (rather than through the NINA
 launcher or web updater), use `umask 0002` for the session so newly-created
 files remain group-writable too.
 
-Run the command as an account that can access the Nina repository's read-only
+Run the command as an account that can access the NINA repository's read-only
 SSH key and write to the host application's `storage` directory. It can also
 be scheduled from the host application's scheduler, for example once daily;
 when scheduled, run it as an account that can repair the shared permissions; if it runs as the service account, it attempts the repair directly or via `sudo` when available.
@@ -134,12 +140,12 @@ Run `php ../nina/bin/nina-upgrade --apply` from the site. See [UPGRADING.md](UPG
 ## Extending a site
 
 A site should hold only what is unique to it. See "Thinning a site" in
-[UPGRADING.md](UPGRADING.md) for what Nina supplies, and what can be configured rather than
+[UPGRADING.md](UPGRADING.md) for what NINA supplies, and what can be configured rather than
 written.
 
 ### Database tables
 
-Nina's migrations load from the package, with one baseline for each component in
+NINA's migrations load from the package, with one baseline for each component in
 `database/migrations/baseline`, so a site only has the tables it uses and a release's
 migrations always run with that release. `database/migrations/legacy` holds the old history,
 for `nina:adopt-migrations` to bring existing databases up to date, and can go once every
@@ -148,17 +154,17 @@ site has moved across.
 
 ### Configuration
 
-A site's published `config/nina.php` is merged over Nina's defaults at every level,
+A site's published `config/nina.php` is merged over NINA's defaults at every level,
 so it only needs the values it changes, and gains new settings automatically.
 
 ### Your own user model
 
 Set `auth.providers.users.model` to a class extending `MrJohnMain\Nina\Models\User`.
-Nina uses it throughout, through `MrJohnMain\Nina\Helpers\User::model()`.
+NINA uses it throughout, through `MrJohnMain\Nina\Helpers\User::model()`.
 
 ### Routes for only the components a site uses
 
-By default Nina registers every route, and those for disabled components redirect
+By default NINA registers every route, and those for disabled components redirect
 home. With `nina.routes.only-enabled-components` on they are not registered at all, so
 their wildcard URLs, such as `gallery/{gallery}`, cannot catch a site's own routes.
 
@@ -175,8 +181,8 @@ required. `open` lets anyone register, and invitation links keep working.
 ### Closing accounts
 
 `MrJohnMain\Nina\Library\Erasure::forUser($user)` removes what an account leaves
-behind across Nina's tables, without deleting the account itself. A site adds its own
-tables with `Erasure::register('table')`. Nina's own test fails if a new table holding
+behind across NINA's tables, without deleting the account itself. A site adds its own
+tables with `Erasure::register('table')`. NINA's own test fails if a new table holding
 personal data is not either cleared or listed with a reason for keeping it.
 
 ### Logs
@@ -188,8 +194,8 @@ privacy policy.
 
 ## Frontend assets
 
-Nina-driven host applications use the shared `nina-config` build workflow. It
-combines Nina's frontend/admin JavaScript and Sass with the corresponding
+NINA-driven host applications use the shared `nina-config` build workflow. It
+combines NINA's frontend/admin JavaScript and Sass with the corresponding
 site-owned assets into two Vite entry points:
 
 - `resources/js/app.js`

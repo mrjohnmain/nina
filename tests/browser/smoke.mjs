@@ -1,4 +1,4 @@
-// Drives a running Nina site in a real browser, for what PHP tests cannot see: scripts
+// Drives a running NINA site in a real browser, for what PHP tests cannot see: scripts
 // that fail, libraries that do not load and page behaviour that needs JavaScript.
 //
 //   npm install --no-save playwright-core

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html" aria-current="page">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Security</h1>
+<h2 id="what-is-on-by-default">What is on by default<a class="anchor" href="#what-is-on-by-default" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Protection</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host checks</td>
+<td>Requests for anything but the <code>APP_URL</code> domain and its subdomains are refused outside local, which stops forged hosts reaching password reset links</td>
+</tr>
+<tr>
+<td>CSRF</td>
+<td>On for every form, with tokens added to jQuery's requests</td>
+</tr>
+<tr>
+<td>Rich text</td>
+<td>Scripts and event handlers are removed when saved</td>
+</tr>
+<tr>
+<td>Security headers</td>
+<td><code>nina.security.headers</code> on each response</td>
+</tr>
+<tr>
+<td>Sign-in links</td>
+<td>First-password links are signed, and expire</td>
+</tr>
+<tr>
+<td>Rate limits</td>
+<td>Logging in, checkout, widgets and new image sizes</td>
+</tr>
+<tr>
+<td>Deactivation</td>
+<td>A deactivated user is logged out on their next request</td>
+</tr>
+<tr>
+<td>State changes</td>
+<td>Logging out and other actions are POST only</td>
+</tr>
+<tr>
+<td>Honeypot</td>
+<td>On every built form</td>
+</tr>
+<tr>
+<td>Sensitive fields</td>
+<td><code>User::PROTECTED_FROM_FORMS</code> columns are never taken from a form</td>
+</tr>
+</tbody>
+</table>
+<h2 id="settings-to-check">Settings to check<a class="anchor" href="#settings-to-check" aria-label="Link to this section">#</a></h2>
+<h3 id="trusted-hosts">Trusted hosts<a class="anchor" href="#trusted-hosts" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-php">'security' =&gt; ['trusted-hosts' =&gt; ['^other-domain\.com$']],
+</code></pre>
+<h3 id="behind-a-load-balancer">Behind a load balancer<a class="anchor" href="#behind-a-load-balancer" aria-label="Link to this section">#</a></h3>
+<p>Without this, every visitor appears to come from the balancer, and they all share one set of rate
+limits.</p>
+<pre><code class="language-php">'security' =&gt; ['trusted-proxies' =&gt; ['10.0.0.1']],
+</code></pre>
+<h3 id="csrf-exceptions">CSRF exceptions<a class="anchor" href="#csrf-exceptions" aria-label="Link to this section">#</a></h3>
+<p>Only for paths that check something else instead, such as a signature.</p>
+<pre><code class="language-php">'security' =&gt; ['csrf-except' =&gt; ['incoming/webhook']],
+</code></pre>
+<h2 id="content-security-policy">Content Security Policy<a class="anchor" href="#content-security-policy" aria-label="Link to this section">#</a></h2>
+<p>Off by default, as a site's own inline scripts need a nonce to run.</p>
+<ol>
+<li>Set <code>NINA_CSP=report-only</code>.</li>
+<li>Open every kind of page, and watch the browser's console.</li>
+<li>Add a nonce to any script it reports. <code>nina-upgrade</code> also lists them.</li>
+<li>Add outside sources to <code>nina.security.csp-additions</code>.</li>
+<li>Set <code>NINA_CSP=enforce</code>.</li>
+</ol>
+<pre><code class="language-blade">&lt;script nonce=&quot;{{ \Illuminate\Support\Facades\Vite::cspNonce() }}&quot;&gt;
+</code></pre>
+<pre><code class="language-php">'security' =&gt; ['csp-additions' =&gt; ['script-src' =&gt; ['https://example.com']]],
+</code></pre>
+<h2 id="accounts-to-check">Accounts to check<a class="anchor" href="#accounts-to-check" aria-label="Link to this section">#</a></h2>
+<p><code>php artisan nina:doctor</code> looks for staff with the password <code>qwerty</code>, which old installs created. It
+also checks there is an administrator. <code>nina-upgrade</code> adds accounts with no password, as before
+NINA 2 a guest who knew the ID and email of one could claim it.</p>
+<h2 id="personal-data">Personal data<a class="anchor" href="#personal-data" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><code>php artisan nina:prune-logs</code> removes old logs. Set <code>nina.log.retention-days</code> to match your privacy
+policy, as the default keeps them for ever.</li>
+<li><a href="users.html">Closing an account</a> clears what is linked to it.</li>
+<li>The cookie consent banner is on by default.</li>
+</ul>
+<h2 id="releases">Releases<a class="anchor" href="#releases" aria-label="Link to this section">#</a></h2>
+<p><code>NINA_UPGRADE_RUNNER=scheduled</code> is recommended. Otherwise the web server's account needs write access
+to <code>vendor</code> and the deploy key, which turns any file-write bug into running code. See
+<a href="operations.html">Operations</a>.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="admin.html"><span>Previous</span>The admin area</a><a class="next" href="operations.html"><span>Next</span>Operations</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#what-is-on-by-default">What is on by default</a></li><li class="level-2"><a href="#settings-to-check">Settings to check</a></li><li class="level-3"><a href="#trusted-hosts">Trusted hosts</a></li><li class="level-3"><a href="#behind-a-load-balancer">Behind a load balancer</a></li><li class="level-3"><a href="#csrf-exceptions">CSRF exceptions</a></li><li class="level-2"><a href="#content-security-policy">Content Security Policy</a></li><li class="level-2"><a href="#accounts-to-check">Accounts to check</a></li><li class="level-2"><a href="#personal-data">Personal data</a></li><li class="level-2"><a href="#releases">Releases</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

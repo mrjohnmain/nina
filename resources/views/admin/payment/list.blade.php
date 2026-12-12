@@ -26,13 +26,13 @@
 
             @foreach($payments as $payment)
 
-                <tr href="{{ route('admin.payment.edit', [$payment->id]) }}" title="Click to view payment" class="modal-toggle" data-wide="true">
+                <tr>
                     <td>{{ $payment->charged_at ? $payment->charged_at->format('d/m/Y H:i') : $payment->created_at->format('d/m/Y H:i') }}</td>
                     <td>{{ $payment->reference }}</td>
                     <td>{{ $payment->user ? $payment->user->name : 'N/A' }}</td>
                     <td>{{ $payment->order ? $payment->order->reference  : 'N/A' }}</td>
-                    <td>{{ $payment->currency->symbol }} {{ \MrJohnMain\Nina\Localisation\Currency::format($payment->cost) }}</td>
-                    <td><i class="far fa-{{ $payment->charged ? 'check-' : '' }}square" title="{{ $payment->charged ? 'Charged' : 'Not Charged' }}"></i>
+                    <td>{{ $payment->currency?->symbol }} {{ \MrJohnMain\Nina\Localisation\Currency::format($payment->cost) }}</td>
+                    <td><i class="far fa-{{ $payment->charged_at ? 'check-' : '' }}square" title="{{ $payment->charged_at ? 'Charged' : 'Not Charged' }}"></i>
                     </td>
                 </tr>
 

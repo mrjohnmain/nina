@@ -3,7 +3,7 @@ import 'tinymce/icons/default';
 import 'tinymce/themes/silver';
 import 'tinymce/models/dom';
 
-// Community plugins used by Nina's editor configurations.
+// Community plugins used by NINA's editor configurations.
 import 'tinymce/plugins/advlist';
 import 'tinymce/plugins/anchor';
 import 'tinymce/plugins/autolink';
@@ -24,5 +24,5 @@ import 'tinymce/plugins/visualblocks';
 import 'tinymce/plugins/visualchars';
 import 'tinymce/plugins/wordcount';
 
-// Nina's admin code and consuming Laravel views use the global TinyMCE API.
+// NINA's admin code and consuming Laravel views use the global TinyMCE API.
 window.tinymce = tinymce;

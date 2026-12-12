@@ -9,14 +9,14 @@ use Illuminate\Support\Facades\Schema;
 use MrJohnMain\Nina\Library\Migrations;
 
 /**
- * Moves a site whose database was built from Nina's published migrations onto the
+ * Moves a site whose database was built from NINA's published migrations onto the
  * baseline migrations that now load from the package.
  */
 class AdoptMigrations extends Command
 {
     protected $signature = 'nina:adopt-migrations {--dry-run : Report what would happen, changing nothing}';
 
-    protected $description = 'Move an existing database from Nina\'s old migrations to its baseline';
+    protected $description = 'Move an existing database from NINA\'s old migrations to its baseline';
 
     public function handle(): int
     {

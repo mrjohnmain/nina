@@ -1,6 +1,6 @@
 {
     "name": "mrjohnmain/nina",
-    "description": "Nina: InterNet Architecture. General purpose Laravel architecture.",
+    "description": "NINA: InterNet Architecture. General purpose Laravel architecture.",
     "type": "library",
     "keywords": [
         "framework",
@@ -89,10 +89,12 @@
     },
     "scripts": {
         "test": "@php vendor/bin/phpunit",
-        "test-coverage": "@php vendor/bin/phpunit --coverage-text"
+        "test-coverage": "@php vendor/bin/phpunit --coverage-text",
+        "docs": "@php docs/build.php"
     },
     "bin": [
         "bin/nina",
-        "bin/nina-upgrade"
+        "bin/nina-upgrade",
+        "bin/nina-new"
     ]
 }

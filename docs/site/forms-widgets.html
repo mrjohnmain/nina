@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forms and widgets | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html" aria-current="page">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Forms and widgets</h1>
+<h2 id="forms">Forms<a class="anchor" href="#forms" aria-label="Link to this section">#</a></h2>
+<p>With the <code>form</code> component on, people can build forms at <code>/admin/form</code>, without a developer.</p>
+<ol>
+<li>Create a form, with a reference such as <code>contact</code>, and text to show above it.</li>
+<li>Add fields, each with a type, placeholder and whether it is required.</li>
+<li>Add recipients, who get an email for each response.</li>
+<li>Optionally, add blacklisted words and turn on the captcha.</li>
+</ol>
+<p>Then show it in any view:</p>
+<pre><code class="language-blade">{!! Widget::form('contact') !!}
+</code></pre>
+<p>The argument is the form's reference.</p>
+<h3 id="what-happens-on-submission">What happens on submission<a class="anchor" href="#what-happens-on-submission" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>A filled-in honeypot field makes it look like it worked, and stores nothing.</li>
+<li>Required fields are validated, and the captcha outside the local environment.</li>
+<li>The response is stored, and shown at <code>/admin/form/{id}/response</code>.</li>
+<li>Recipients are emailed, unless a blacklisted word holds the response back.</li>
+</ol>
+<p>Held responses can be released from the admin area. Each step is logged. Submissions are rate limited.</p>
+<h2 id="widgets">Widgets<a class="anchor" href="#widgets" aria-label="Link to this section">#</a></h2>
+<p>A widget is a small embedded feature, which draws itself and handles its own form. NINA has <code>form</code>
+and <code>qr</code>. A site adds its own in <code>App\Widgets</code>, and one with the same name replaces NINA's.</p>
+<pre><code class="language-php">namespace App\Widgets;
+
+use Illuminate\Http\Request;
+use MrJohnMain\Nina\Interfaces\Widget;
+use MrJohnMain\Nina\Models\Base;
+
+class Newsletter implements Widget
+{
+    public function __construct(?Base $model = null)
+    {
+    }
+
+    public static function load($reference)
+    {
+        return new self;
+    }
+
+    public function render()
+    {
+        return view('widget.newsletter');
+    }
+
+    public function process(Request $request)
+    {
+        $request-&gt;validate(['email' =&gt; 'required|email']);
+
+        return 'Thank you for subscribing.';
+    }
+}
+</code></pre>
+<p>Use it by name, with <code>render</code> or a method named after it:</p>
+<pre><code class="language-blade">{!! Widget::newsletter() !!}
+{!! Widget::render('newsletter', null) !!}
+</code></pre>
+<p>Its form posts to the <code>widget.store</code> route. Class <code>widget-form</code> submits in the background and shows
+what <code>process()</code> returned:</p>
+<pre><code class="language-blade">&lt;div class=&quot;widget&quot;&gt;
+    {!! Form::open(['route' =&gt; ['widget.store', ['newsletter']], 'method' =&gt; 'post', 'class' =&gt; 'widget-form', 'data-reset-form' =&gt; 1]) !!}
+        {!! Form::email('email', '', ['class' =&gt; 'form-control', 'required']) !!}
+        &lt;input type=&quot;submit&quot; class=&quot;btn btn-primary&quot; value=&quot;Subscribe&quot;&gt;
+    {!! Form::close() !!}
+&lt;/div&gt;
+</code></pre>
+<p><code>process()</code> can return a message, or a whole <code>Response</code>.</p>
+<h2 id="qr-codes">QR codes<a class="anchor" href="#qr-codes" aria-label="Link to this section">#</a></h2>
+<p><code>/admin/qr</code> creates them from an address, and <code>Widget::qr()</code> embeds the generator. The defaults are in
+<code>nina.qr</code>.</p>
+<h2 id="forms-of-your-own">Forms of your own<a class="anchor" href="#forms-of-your-own" aria-label="Link to this section">#</a></h2>
+<p>For a form written by hand, <code>Form</code> and <code>Html</code> build the fields, and the
+<a href="frontend.html">class names</a> handle submission:</p>
+<pre><code class="language-blade">{!! Form::open(['route' =&gt; 'contact.store', 'class' =&gt; 'ajax-form']) !!}
+    {!! Form::text('name', old('name'), ['class' =&gt; 'form-control']) !!}
+    &lt;button class=&quot;btn btn-primary&quot;&gt;Send&lt;/button&gt;
+{!! Form::close() !!}
+</code></pre>
+<pre><code class="language-php">public function store(Request $request)
+{
+    $request-&gt;validate(['name' =&gt; 'required|min:2']);
+
+    return $this-&gt;sendSuccess('Thank you');
+}
+</code></pre>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="users.html"><span>Previous</span>Users and access</a><a class="next" href="commerce.html"><span>Next</span>Plans and billing</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#forms">Forms</a></li><li class="level-3"><a href="#what-happens-on-submission">What happens on submission</a></li><li class="level-2"><a href="#widgets">Widgets</a></li><li class="level-2"><a href="#qr-codes">QR codes</a></li><li class="level-2"><a href="#forms-of-your-own">Forms of your own</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

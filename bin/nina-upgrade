@@ -2,7 +2,7 @@
 <?php
 
 /**
- * Brings a site onto this version of Nina. It can be run from a shared checkout, as a site
+ * Brings a site onto this version of NINA. It can be run from a shared checkout, as a site
  * being upgraded may have no working vendor directory, and is safe to run repeatedly.
  *
  *   php ../nina/bin/nina-upgrade              Show what would happen, changing nothing
@@ -34,17 +34,17 @@ const CHECKS = [
     '/\b(?:products|posts|articles)Hierarchy\s*\(/' => 'Use recordsHierarchy($type).',
     '/Jobs\\\\Cache\\\\(?:Category|Tag|PublishDate|Collateral)\b/' => 'These merged into Jobs\Cache\Recache.',
     '/Helpers\\\\Cache\b/' => 'This class never existed. Use Library\Cache.',
-    '/vendor:publish[^\n]*migrations/' => 'Nina no longer publishes migrations.',
+    '/vendor:publish[^\n]*migrations/' => 'NINA no longer publishes migrations.',
     '/\bLibrary\\\\Git\b|\bGit::(?:branches|tags|tag|current|commit|push|pushModule|pull|checkout|remoteUpdate|update)\b/' => 'These Git helpers were removed.',
     '/\bYouTube::|new\s+\\\\?(?:MrJohnMain\\\\Nina\\\\Library\\\\)?YouTube\b/' => 'Only YouTube::sync remains. Call the API with Laravel\'s Http client for anything else.',
     '/Services\\\\Music|Extensions\\\\FormBuilder|Models\\\\(?:Commit|Release|Subscription)\b|Observers\\\\RichTextObserver|Registration\\\\Reminder/' => 'This class was removed.',
-    '/\b(?:Passport|Socialite|Pheanstalk|Browsershot|Disqus|Doctrine\\\\DBAL|Google_Client|Google\\\\Client)\b/' => 'Nina no longer installs this package. Require it in the site if it is still used.',
+    '/\b(?:Passport|Socialite|Pheanstalk|Browsershot|Disqus|Doctrine\\\\DBAL|Google_Client|Google\\\\Client)\b/' => 'NINA no longer installs this package. Require it in the site if it is still used.',
     '/Controllers\\\\(?:Admin\\\\)?(?:Article|Faq|Gallery|Media|Page|Post|Product|ImageModifier)\\\\(?:Image|File|Media|Category|Tag|PublishDate)Controller/' => 'These merged into Controllers\Record and Controllers\Admin\Record.',
     '/\$user->admin\b/' => 'That column no longer exists. Use $user->isAdmin().',
-    '/\'name\'\s*=>\s*\'[^\']*min:5/' => 'Nina now accepts names of two characters, which you may want to match.',
+    '/\'name\'\s*=>\s*\'[^\']*min:5/' => 'NINA now accepts names of two characters, which you may want to match.',
 ];
 
-/** Nina supplies these. Each is deleted only if it matches a hash here, from tokens without comments. */
+/** NINA supplies these. Each is deleted only if it matches a hash here, from tokens without comments. */
 const STOCK = [
     'app/Http/Kernel.php' => ['5268d96941244c5e2e2369343bd4148f', '06905a4ef45fa7f509d9bd2f477d8d1a'],
     'app/Console/Kernel.php' => ['f8317507df4cde8475d5641343bf0893'],
@@ -124,7 +124,7 @@ $ninaRoot = dirname(__DIR__);
 $attention = [];
 
 if (! is_file($root.'/artisan')) {
-    fwrite(STDERR, "Run this from the root of a Nina site.\n");
+    fwrite(STDERR, "Run this from the root of a NINA site.\n");
     exit(1);
 }
 
@@ -339,7 +339,7 @@ function setUpNinaConfig(): void
             continue;
         }
 
-        // A site needing packages of its own cannot share this file, so moves to Nina's version in place
+        // A site needing packages of its own cannot share this file, so moves to NINA's version in place
         if ($file === 'composer.json' && is_file($path) && ! is_link($path)) {
             $own = json_decode(file_get_contents($path), true);
             $extra = array_diff_key($own['require'] ?? [], $shared);
@@ -378,7 +378,7 @@ function setUpNinaConfig(): void
     $missing = array_diff(GITIGNORED, $ignored);
 
     if ($missing) {
-        file_put_contents($root.'/.gitignore', "\n# Nina managed files\n".implode("\n", $missing)."\n", FILE_APPEND);
+        file_put_contents($root.'/.gitignore', "\n# NINA managed files\n".implode("\n", $missing)."\n", FILE_APPEND);
     }
 }
 
@@ -386,7 +386,7 @@ function updateComposer(): void
 {
     global $root;
 
-    heading('Installing Nina');
+    heading('Installing NINA');
 
     // A symlink means this is a development site, with Composer's local manifest beside it
     $env = is_link($root.'/vendor/mrjohnmain/nina') && is_file($root.'/.composer.local.json') ? ['COMPOSER' => '.composer.local.json'] : [];
@@ -395,7 +395,7 @@ function updateComposer(): void
     [$status, $output] = run(['composer', 'update', 'mrjohnmain/nina', '--with-all-dependencies', '--no-scripts', '--no-interaction'], $env);
 
     if ($status !== 0) {
-        stopWith('Composer could not install this version of Nina.', $output);
+        stopWith('Composer could not install this version of NINA.', $output);
     }
 
     echo "Done.\n";
@@ -543,7 +543,7 @@ function changeCode(): void
 
     $removable = removableFiles();
     $kept = array_values(array_filter(array_keys(STOCK), fn ($file) => $file !== 'bootstrap/app.php' && ! str_starts_with($file, 'database/') && is_file($root.'/'.$file) && ! in_array($file, $removable)));
-    report('Deleted, as Nina supplies these', 'Would delete, as Nina supplies these', array_values(array_diff($removable, ['bootstrap/app.php'])));
+    report('Deleted, as NINA supplies these', 'Would delete, as NINA supplies these', array_values(array_diff($removable, ['bootstrap/app.php'])));
 
     if ($kept) {
         echo "Kept, as the site has changed these or something it has kept needs them:\n";
@@ -581,7 +581,7 @@ function changeCode(): void
     $clashing = array_filter(glob($root.'/database/migrations/*.php') ?: [], fn ($migration) => ! in_array(basename($migration), $legacy) && preg_match("/Schema::table\(\s*'users'/", file_get_contents($migration)));
 
     if ($clashing) {
-        attention("These add to the users table. On a NEW install, Nina's baseline may already have the column, so wrap each addition in Schema::hasColumn. Existing databases are unaffected.", array_map(fn ($file) => substr($file, strlen($root) + 1), array_values($clashing)));
+        attention("These add to the users table. On a NEW install, NINA's baseline may already have the column, so wrap each addition in Schema::hasColumn. Existing databases are unaffected.", array_map(fn ($file) => substr($file, strlen($root) + 1), array_values($clashing)));
     }
 
     if (is_file($root.'/webpack.mix.js')) {
@@ -732,7 +732,7 @@ function convertLayouts(): void
     report('Moved to the Vite bundle in', 'Would move to the Vite bundle in', $changed);
 }
 
-/** Nina now runs its own data migrations, and these would create a well-known password. */
+/** NINA now runs its own data migrations, and these would create a well-known password. */
 function removeDataCopies(): void
 {
     global $root, $apply, $ninaRoot;
@@ -755,7 +755,7 @@ function removeDataCopies(): void
         }
     }
 
-    report('Deleted data migrations that Nina has replaced', 'Would delete data migrations that Nina has replaced', $removed);
+    report('Deleted data migrations that NINA has replaced', 'Would delete data migrations that NINA has replaced', $removed);
 }
 
 function artisan(string ...$arguments): array
@@ -797,7 +797,7 @@ function refreshAutoloader(): void
     [$retried, $retriedOutput] = startSite();
 
     if ($retried !== 0) {
-        stopWith('The site does not start, with or without the files Nina supplies.', $retriedOutput);
+        stopWith('The site does not start, with or without the files NINA supplies.', $retriedOutput);
     }
 
     attention('The site would not start without the stock files, so they were all put back. Fix this, then run this again.', [substr($output, 0, 400)]);

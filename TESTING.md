@@ -1,6 +1,6 @@
-# Nina package tests
+# NINA package tests
 
-Nina is tested as a Composer package. The test suite boots a lightweight Laravel
+NINA is tested as a Composer package. The test suite boots a lightweight Laravel
 application through [Orchestra Testbench](https://packages.tools/testbench), so
 there is no consuming/host application, MySQL server, or manually maintained
 Laravel bootstrap required.
@@ -21,7 +21,7 @@ composer test
 ```
 
 By default the suite uses an in-memory SQLite connection and Laravel's array cache.
-Tests must not connect to a production database, external Git remote, or live Nina
+Tests must not connect to a production database, external Git remote, or live NINA
 installation. Version-manager tests use a deliberately missing SSH key so
 remote operations fail deterministically and can be asserted without network
 access.
@@ -39,8 +39,8 @@ composer test-coverage
 - `tests/Unit/Library` covers text/URL utilities and version-manager
   lockfile parsing, cache behaviour, and invalid upgrade requests.
 - `tests/Unit/Localisation` covers currency formatting.
-- `tests/Unit/Traits` checks the public API contracts of all 24 Nina traits.
-- `tests/FeatureTestCase.php` boots Nina as a host application would, with
+- `tests/Unit/Traits` checks the public API contracts of all 24 NINA traits.
+- `tests/FeatureTestCase.php` boots NINA as a host application would, with
   its providers, routes and migrations.
 - `tests/Feature/IntegrityTest.php` fails on routes, views and relations that
   point at things that no longer exist. It lists unfinished commerce code by name,
@@ -54,7 +54,7 @@ composer test-coverage
 - `tests/Feature/DataIntegrityTest.php` covers saves that must not lose data, and
   image processing against real image files.
 
-Unit tests do not run Nina's migrations or register its service providers, and
+Unit tests do not run NINA's migrations or register its service providers, and
 database-backed unit tests use explicit SQLite schemas. Anything that crosses those
 layers belongs in a feature test extending `FeatureTestCase`.
 

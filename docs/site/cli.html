@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command line | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html" aria-current="page">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Command line</h1>
+<h2 id="creating-and-upgrading-sites">Creating and upgrading sites<a class="anchor" href="#creating-and-upgrading-sites" aria-label="Link to this section">#</a></h2>
+<p>These run from a shared NINA checkout, as the site may not exist or work yet.</p>
+<h3 id="nina-new">nina-new<a class="anchor" href="#nina-new" aria-label="Link to this section">#</a></h3>
+<p>Creates a site. See <a href="getting-started.html">Getting started</a>.</p>
+<pre><code class="language-bash">php ../nina/bin/nina-new mysite --components=page,post --admin=you@example.com
+</code></pre>
+<h3 id="nina-upgrade">nina-upgrade<a class="anchor" href="#nina-upgrade" aria-label="Link to this section">#</a></h3>
+<p>Moves an existing site to this version of NINA. See <a href="upgrading.html">Upgrading a site</a>.</p>
+<pre><code class="language-bash">php ../nina/bin/nina-upgrade            # Shows what would happen, changing nothing
+php ../nina/bin/nina-upgrade --apply    # Does all of it
+</code></pre>
+<h3 id="nina">nina<a class="anchor" href="#nina" aria-label="Link to this section">#</a></h3>
+<p>Runs an Artisan command as the site's service account, first repairing shared permissions. Use it
+where the shell and the web server are different accounts. See <a href="operations.html">Operations</a>.</p>
+<pre><code class="language-bash">vendor/bin/nina nina:version-cache
+</code></pre>
+<h2 id="setting-up">Setting up<a class="anchor" href="#setting-up" aria-label="Link to this section">#</a></h2>
+<h3 id="nina-install">nina:install<a class="anchor" href="#nina-install" aria-label="Link to this section">#</a></h3>
+<p>Runs the migrations and NINA's data migrations, and creates the first administrator at the top
+level. Their password is shown once.</p>
+<pre><code class="language-bash">php artisan nina:install you@example.com --name=&quot;Your Name&quot;
+</code></pre>
+<h3 id="nina-doctor">nina:doctor<a class="anchor" href="#nina-doctor" aria-label="Link to this section">#</a></h3>
+<p>Checks the site, and says how to fix anything wrong. It fails if it finds a problem, and warnings
+do not fail it.</p>
+<pre><code class="language-bash">php artisan nina:doctor
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>It checks</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The application</td>
+<td>PHP version, <code>APP_KEY</code>, and in production <code>APP_DEBUG</code>, <code>APP_URL</code> and mail</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>Writable directories, compiled views another account owns, built assets, <code>bootstrap/app.php</code></td>
+</tr>
+<tr>
+<td>The database</td>
+<td>That it connects, pending migrations, the old migration history, pending data migrations</td>
+</tr>
+<tr>
+<td>Accounts</td>
+<td>Staff with the password <code>qwerty</code>, and whether there is an administrator</td>
+</tr>
+<tr>
+<td>Components</td>
+<td>Stripe's settings for <code>billing</code>, the jobs table for background tasks, captcha keys</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nina-component">nina:component<a class="anchor" href="#nina-component" aria-label="Link to this section">#</a></h3>
+<p>Lists the components, or turns one on or off by changing <code>.env</code>. Turning one on also creates its
+tables. Turning one off leaves its tables and data alone.</p>
+<pre><code class="language-bash">php artisan nina:component
+php artisan nina:component gallery --enable
+php artisan nina:component gallery --disable
+</code></pre>
+<p>If <code>config/nina.php</code> also sets the component, that wins over <code>.env</code>, and the command warns you.</p>
+<h3 id="nina-view">nina:view<a class="anchor" href="#nina-view" aria-label="Link to this section">#</a></h3>
+<p>Copies one of NINA's views into the site, where it replaces NINA's own. See
+<a href="templates.html">Templates and views</a>.</p>
+<pre><code class="language-bash">php artisan nina:view --list=post        # Find a view
+php artisan nina:view --list=.           # List all of them
+php artisan nina:view post.show          # Copy it to resources/views/vendor/nina/post/show.blade.php
+php artisan nina:view post.show --force  # Replace the site's copy
+</code></pre>
+<h3 id="nina-docs">nina:docs<a class="anchor" href="#nina-docs" aria-label="Link to this section">#</a></h3>
+<p>Shows these pages.</p>
+<pre><code class="language-bash">php artisan nina:docs
+php artisan nina:docs --port=9000
+php artisan nina:docs --path
+</code></pre>
+<h2 id="database">Database<a class="anchor" href="#database" aria-label="Link to this section">#</a></h2>
+<h3 id="migrate-data">migrate:data<a class="anchor" href="#migrate-data" aria-label="Link to this section">#</a></h3>
+<p>Runs data migrations, which add rows rather than change the schema. It covers <code>database/data</code>,
+<code>database/migrations/data</code> and NINA's own. Each runs once, and is recorded in the <code>migrations</code>
+table. A site's file replaces one of NINA's of the same name.</p>
+<pre><code class="language-bash">php artisan migrate:data
+php artisan migrate:data --status    # List what has not run, running nothing
+php artisan migrate:data --pretend   # Show the SQL
+php artisan migrate:data --force     # Run in production
+</code></pre>
+<p>It refuses to run anything that creates an account with the password <code>qwerty</code>.</p>
+<h3 id="nina-adopt-migrations">nina:adopt-migrations<a class="anchor" href="#nina-adopt-migrations" aria-label="Link to this section">#</a></h3>
+<p>Moves a database built from NINA's old published migrations onto the baseline, and deletes the old
+copies. <code>nina-upgrade</code> runs this for you, and it is safe to repeat.</p>
+<pre><code class="language-bash">php artisan nina:adopt-migrations --dry-run
+php artisan nina:adopt-migrations
+</code></pre>
+<h2 id="content">Content<a class="anchor" href="#content" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php artisan cache:run</code></td>
+<td>Recalculates category counts, tags, publish dates and which records guests can see</td>
+</tr>
+<tr>
+<td><code>php artisan sitemap:generate</code></td>
+<td>Generates the sitemap</td>
+</tr>
+<tr>
+<td><code>php artisan youtube:sync</code></td>
+<td>Copies a YouTube channel's new videos across. <code>--all</code> includes unchanged ones, and <code>--post</code> also creates posts</td>
+</tr>
+</tbody>
+</table>
+<h2 id="maintenance">Maintenance<a class="anchor" href="#maintenance" aria-label="Link to this section">#</a></h2>
+<p>NINA's console kernel schedules <code>nina:prune-logs</code> and <code>queue:prune-failed</code> daily, and
+<code>nina:prune-tasks</code> hourly, so add Laravel's <code>schedule:run</code> to the crontab.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php artisan nina:prune-logs</code></td>
+<td>Deletes log rows older than <code>nina.log.retention-days</code>. <code>--days=N</code> overrides it</td>
+</tr>
+<tr>
+<td><code>php artisan nina:prune-tasks</code></td>
+<td>Removes background task results nobody collected, and work a crashed worker abandoned</td>
+</tr>
+</tbody>
+</table>
+<h2 id="releases">Releases<a class="anchor" href="#releases" aria-label="Link to this section">#</a></h2>
+<h3 id="nina-upgrade">nina:upgrade<a class="anchor" href="#nina-upgrade" aria-label="Link to this section">#</a></h3>
+<p>Upgrades the package to a tagged release. See <a href="operations.html">Operations</a>.</p>
+<pre><code class="language-bash">php artisan nina:upgrade 1.2.3
+php artisan nina:upgrade --pending    # Run what the admin page requested
+php artisan nina:upgrade --recover    # Restore the previous version after an interrupted upgrade
+</code></pre>
+<h3 id="nina-version-cache">nina:version-cache<a class="anchor" href="#nina-version-cache" aria-label="Link to this section">#</a></h3>
+<p>Refreshes the installed version and available releases shown on the release page.</p>
+<pre><code class="language-bash">php artisan nina:version-cache
+</code></pre>
+<h2 id="building-assets">Building assets<a class="anchor" href="#building-assets" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>./compile</code></td>
+<td>Syncs the npm lockfile, runs <code>npm ci</code> and builds</td>
+</tr>
+<tr>
+<td><code>./publish</code></td>
+<td>The same. Nothing else is published, as a site inherits config and translations</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Builds, without touching dependencies</td>
+</tr>
+<tr>
+<td><code>npm run dev</code></td>
+<td>Runs Vite's development server</td>
+</tr>
+<tr>
+<td><code>npm run watch</code></td>
+<td>Rebuilds as files change</td>
+</tr>
+</tbody>
+</table>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="getting-started.html"><span>Previous</span>Getting started</a><a class="next" href="templates.html"><span>Next</span>Templates and views</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#creating-and-upgrading-sites">Creating and upgrading sites</a></li><li class="level-3"><a href="#nina-new">nina-new</a></li><li class="level-3"><a href="#nina-upgrade">nina-upgrade</a></li><li class="level-3"><a href="#nina">nina</a></li><li class="level-2"><a href="#setting-up">Setting up</a></li><li class="level-3"><a href="#nina-install">nina:install</a></li><li class="level-3"><a href="#nina-doctor">nina:doctor</a></li><li class="level-3"><a href="#nina-component">nina:component</a></li><li class="level-3"><a href="#nina-view">nina:view</a></li><li class="level-3"><a href="#nina-docs">nina:docs</a></li><li class="level-2"><a href="#database">Database</a></li><li class="level-3"><a href="#migrate-data">migrate:data</a></li><li class="level-3"><a href="#nina-adopt-migrations">nina:adopt-migrations</a></li><li class="level-2"><a href="#content">Content</a></li><li class="level-2"><a href="#maintenance">Maintenance</a></li><li class="level-2"><a href="#releases">Releases</a></li><li class="level-3"><a href="#nina-upgrade">nina:upgrade</a></li><li class="level-3"><a href="#nina-version-cache">nina:version-cache</a></li><li class="level-2"><a href="#building-assets">Building assets</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

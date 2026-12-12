@@ -1,5 +1,5 @@
 /*
- * Fills in what assistive technology needs across Nina's forms and icon buttons, and those
+ * Fills in what assistive technology needs across NINA's forms and icon buttons, and those
  * in sites' own views. It watches for changes because most forms load into modals.
  */
 let generatedIds = 0;

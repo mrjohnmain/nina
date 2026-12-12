@@ -1,4 +1,4 @@
-# Upgrading a site to Nina 2
+# Upgrading a site to NINA 2
 
 One command does it, from the root of the site. Run it from the shared checkout, not from the
 site's `vendor`, as that may be an older version or not work at all.
@@ -22,12 +22,12 @@ backup is not possible.
    `package.json`, `vite.config.js`, `compile` and `publish` to it, adds them to `.gitignore`
    and removes old links to `cu` and `release`. A `composer.json` needing extra packages is kept, and npm packages being
    dropped are listed.
-4. **Installs Nina** with Composer, with scripts off so that nothing migrates too early.
+4. **Installs NINA** with Composer, with scripts off so that nothing migrates too early.
 5. **Changes the site's code**:
    - Renames `Collatoral` to `Collateral`.
    - Removes Webpack's `~` from stylesheet imports, and any import of a package nothing installs.
    - Replaces `asset('css/app.css')` and similar tags with `@vite`.
-   - Deletes each file Nina now supplies, only if it matches a known stock copy and nothing kept
+   - Deletes each file NINA now supplies, only if it matches a known stock copy and nothing kept
      refers to it. Anything else is kept and listed.
    - Replaces `bootstrap/app.php` with the one line below, if it holds nothing of the site's own.
    - Clears `bootstrap/cache`, which would otherwise still name what was deleted.
@@ -44,8 +44,8 @@ It ends with a list of what only you can decide. Commit the result once you are 
 ## Data migrations
 
 `php artisan migrate:data` runs everything in `database/data` and `database/migrations/data`, as
-well as Nina's own, and `--status` lists what has not run. Each runs once, and a site's file
-replaces one of Nina's of the same name. It
+well as NINA's own, and `--status` lists what has not run. Each runs once, and a site's file
+replaces one of NINA's of the same name. It
 refuses to run anything creating an account with the password `qwerty`, so use
 `php artisan nina:install you@example.com` to create an administrator.
 
@@ -73,9 +73,9 @@ does much of this in a real browser, if you have Playwright.
 | Passport, Socialite, Pheanstalk, Browsershot, Disqus, the Google API client and DBAL are not installed | `composer require` them in the site |
 | PHP 8.4 is the minimum | None |
 | The `Collatoral` classes are now `Collateral` | `nina-upgrade` handles it |
-| Translation keys in Nina's views are now `nina::tooltip.*`, rather than the site's `tooltip.*` | Publish `resources/lang/vendor/nina` to change them |
-| Nina's `routes/api.php` and its `/api/user` route are gone, as the guard it needed no longer exists | Add the route to the site if it is used |
-| `/health` belongs to Nina, and a site's own route of that name wins | None |
+| Translation keys in NINA's views are now `nina::tooltip.*`, rather than the site's `tooltip.*` | Publish `resources/lang/vendor/nina` to change them |
+| NINA's `routes/api.php` and its `/api/user` route are gone, as the guard it needed no longer exists | Add the route to the site if it is used |
+| `/health` belongs to NINA, and a site's own route of that name wins | None |
 
 ## A site with a customised bootstrap/app.php
 
@@ -122,7 +122,7 @@ rest.
 | `nina.routes.only-enabled-components` | Stops registering routes for components that are off, so their wildcard URLs cannot catch a site's own. Check for links to them first, and guard those with `Route::has()` |
 | `nina.registration.mode` set to `open` | Lets anyone register. Add `nina.registration.captcha` and `nina.auth.email-verification` with it |
 | `nina.log.retention-days` | How long to keep logs. Schedule `php artisan nina:prune-logs` too, and match your privacy policy |
-| `NINA_TEST_MYSQL_DATABASE` | Runs Nina's own tests on MySQL. See `TESTING.md` |
+| `NINA_TEST_MYSQL_DATABASE` | Runs NINA's own tests on MySQL. See `TESTING.md` |
 
 ## New sites
 

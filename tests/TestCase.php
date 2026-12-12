@@ -5,12 +5,12 @@ namespace MrJohnMain\Nina\Tests;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 /**
- * Package-level test case. Nina is tested inside Orchestra Testbench rather
+ * Package-level test case. NINA is tested inside Orchestra Testbench rather
  * than requiring a consuming Laravel application to be present.
  */
 abstract class TestCase extends Orchestra
 {
-    /** Keep the package test bootstrap independent of Nina's host-facing providers. */
+    /** Keep the package test bootstrap independent of NINA's host-facing providers. */
     protected function getPackageProviders($app): array
     {
         return [];

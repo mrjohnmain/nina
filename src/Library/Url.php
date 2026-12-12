@@ -15,12 +15,8 @@ class Url {
      */
     public static function generate($url, $code) {
 
-        if($code) {
-            if(\MrJohnMain\Nina\Models\Url::where('code', $code)->count())
-                return false;
-        }
-        else  {
-            $code = \MrJohnMain\Nina\Models\Url::generateCode();
+        if($code && \MrJohnMain\Nina\Models\Url::findByCode($code)) {
+            return false;
         }
 
         return \MrJohnMain\Nina\Models\Url::create(['url' => $url, 'code' => $code]);
@@ -34,8 +30,6 @@ class Url {
      */
     public static function generateFromModel($model, $url = false) {
 
-        $code = \MrJohnMain\Nina\Models\Url::generateCode();
-
         try {
             if(!$url)
                 $url = route($model->type . '.show', $model->id);
@@ -44,6 +38,6 @@ class Url {
             return false;
         }
 
-        return $model->urls()->create(['url' => $url, 'code' => $code]);
+        return $model->urls()->create(['url' => $url]);
     }
 }

@@ -6,7 +6,7 @@ use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvi
 use Illuminate\Support\Facades\Route;
 
 /**
- * Loads a site's own routes, after Nina's, so that a site's route wins any clash.
+ * Loads a site's own routes, after NINA's, so that a site's route wins any clash.
  */
 class SiteRouteServiceProvider extends ServiceProvider
 {

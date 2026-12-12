@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html" aria-current="page">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Content</h1>
+<h2 id="records">Records<a class="anchor" href="#records" aria-label="Link to this section">#</a></h2>
+<p>Posts, articles, pages, products and FAQs are &quot;collateral&quot;, and behave the same way.</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Live</td>
+<td><code>active</code>, with a <code>published_at</code> that is empty or in the past</td>
+</tr>
+<tr>
+<td>Hidden from guests</td>
+<td><code>registered</code> on the record, or <strong>any</strong> of its categories being registered, even if it is also in a public one</td>
+</tr>
+<tr>
+<td>Visible</td>
+<td>Live for someone logged in. Live and not hidden for a guest</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-php">Post::visible()-&gt;latest('published_at')-&gt;get();   // What this person can see
+Post::live()-&gt;get();                              // Live, regardless of who is looking
+$post-&gt;is_visible;                                // For one record
+$post-&gt;can_edit;                                  // Whether this person can change it
+</code></pre>
+<p>What a guest can see is cached on each record, so bulk changes in the database need
+<code>php artisan cache:run</code>.</p>
+<h3 id="rich-text">Rich text<a class="anchor" href="#rich-text" aria-label="Link to this section">#</a></h3>
+<p>Content is sanitised when saved, removing scripts and event handlers while keeping formatting. Turn
+this off with <code>nina.content.sanitise</code>, only if every editor is trusted. Show it with:</p>
+<pre><code class="language-blade">{!! $post-&gt;content_parsed !!}
+{!! $post-&gt;abstract_parsed !!}
+</code></pre>
+<h2 id="categories">Categories<a class="anchor" href="#categories" aria-label="Link to this section">#</a></h2>
+<p>Nested, and each can be used for products, posts, articles or any mix. They can be marked as
+registered, which hides everything in them from guests, and users can be given categories too.</p>
+<pre><code class="language-blade">@foreach(Category::post() as $category)
+    &lt;a href=&quot;{{ route('post.category.index', $category-&gt;reference) }}&quot;&gt;{{ $category-&gt;name }}&lt;/a&gt;
+@endforeach
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Category::post()</code>, <code>::product()</code>, <code>::article()</code></td>
+<td>The nested categories for that type</td>
+</tr>
+<tr>
+<td><code>Category::nested($type)</code></td>
+<td>The same, by name</td>
+</tr>
+<tr>
+<td><code>Category::visible($type)</code></td>
+<td>Those with something this person can see</td>
+</tr>
+<tr>
+<td><code>Category::root($type)</code></td>
+<td>The top level</td>
+</tr>
+</tbody>
+</table>
+<p>A record's address can include its category hierarchy, through <code>$post-&gt;category_url</code>. Counts are kept
+up to date automatically, and <code>php artisan cache:run</code> rebuilds them.</p>
+<h2 id="tags-and-publish-dates">Tags and publish dates<a class="anchor" href="#tags-and-publish-dates" aria-label="Link to this section">#</a></h2>
+<p>Added to posts, articles and products, with listings of their own. <code>/post/tag/data</code> provides JSON for
+a tag cloud, and <code>nina::common.embed.tag.*</code> and <code>nina::common.embed.publish-date.*</code> display them.</p>
+<pre><code class="language-php">Tag::visibleRecords('post', $tag);
+PublishDate::post();
+</code></pre>
+<h2 id="text-information-and-settings">Text, information and settings<a class="anchor" href="#text-information-and-settings" aria-label="Link to this section">#</a></h2>
+<p>Three places for values that people can change in the admin area:</p>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Use it for</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Text</code></td>
+<td>Wording in a template</td>
+<td><code>{!! Text::embed('home') !!}</code></td>
+</tr>
+<tr>
+<td><code>Information</code></td>
+<td>Facts about the site, such as its name</td>
+<td><code>{{ Information::get('site-name', config('app.name')) }}</code></td>
+</tr>
+<tr>
+<td><code>Setting</code></td>
+<td>Technical values</td>
+<td><code>{{ Setting::get('google-analytics') }}</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Text::embed</code> and <code>Information::embed</code> return formatted text, so use <code>{!! !!}</code>. This formatting is
+also available with <code>Util::parse($text)</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Write</th>
+<th>To get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>**bold**</code></td>
+<td>Bold</td>
+</tr>
+<tr>
+<td><code>''italic''</code></td>
+<td>Italic</td>
+</tr>
+<tr>
+<td><code>__underlined__</code></td>
+<td>Underlined</td>
+</tr>
+<tr>
+<td><code>++larger++</code></td>
+<td>Larger</td>
+</tr>
+<tr>
+<td><code>---</code></td>
+<td>A line</td>
+</tr>
+<tr>
+<td><code>|</code>, <code>||</code>, <code>|||</code> at the start of a line</td>
+<td>Indented by one, two or three levels</td>
+</tr>
+<tr>
+<td>A web address</td>
+<td>A link</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>Util::parsePlainText($text)</code> for anything written by someone who is not trusted to write HTML.</p>
+<p>The settings NINA reads are <code>google-analytics</code>, <code>facebook</code>, <code>twitter</code>, <code>instagram</code>, <code>linkedin</code> and
+<code>tiktok</code>. It also reads <code>site-name</code> and <code>site-description</code> from information.</p>
+<p><code>nina:install</code> and <code>migrate:data</code> add NINA's default text, so that its pages have wording from the
+start. A site adds its own with a <a href="extending.html">data migration</a>.</p>
+<h2 id="images">Images<a class="anchor" href="#images" aria-label="Link to this section">#</a></h2>
+<p>Models with <code>Imageable</code> store images, which are resized on request and then cached.</p>
+<pre><code class="language-blade">&lt;img src=&quot;{{ $post-&gt;thumbnailUrl() }}&quot; alt=&quot;&quot;&gt;
+&lt;img src=&quot;{{ $post-&gt;previewUrl() }}&quot; alt=&quot;&quot;&gt;
+&lt;img src=&quot;{{ $post-&gt;largeUrl() }}&quot; alt=&quot;&quot;&gt;
+
+@foreach($post-&gt;images as $image)
+    &lt;img src=&quot;{{ $image-&gt;thumbnail_url }}&quot; alt=&quot;&quot;&gt;
+@endforeach
+</code></pre>
+<p>Sizes are in <code>nina.image.dimensions</code>, and any other size is available by address. See
+<a href="routing.html">Routing</a>. The library can pad, crop, scale and add watermarks. Files are under
+<code>files/</code>, set by <code>nina.path</code>.</p>
+<h2 id="attached-files">Attached files<a class="anchor" href="#attached-files" aria-label="Link to this section">#</a></h2>
+<p>Models with <code>Fileable</code> keep files, served through <code>/article/{article}/file/{file}</code>, and
+<code>nina::common.embed.file</code> displays one. Downloads check the record can be seen.</p>
+<h2 id="feeds-and-sitemaps">Feeds and sitemaps<a class="anchor" href="#feeds-and-sitemaps" aria-label="Link to this section">#</a></h2>
+<p>Models with <code>Feedable</code> can be listed in <code>config/feed.php</code>. NINA adds feed links to the head of pages
+when any are set.</p>
+<pre><code class="language-php">// config/feed.php
+return [
+    'feeds' =&gt; [
+        'blog' =&gt; [
+            'items' =&gt; '\MrJohnMain\Nina\Models\Post@feedItems',
+            'url' =&gt; 'blog',
+            'title' =&gt; 'My blog',
+            'description' =&gt; 'News from my site',
+            'language' =&gt; 'en-GB',
+            'view' =&gt; 'feed::atom',
+            'format' =&gt; 'atom',
+            'type' =&gt; 'application/atom+xml',
+        ],
+    ],
+];
+</code></pre>
+<p><code>php artisan sitemap:generate</code> crawls <code>APP_URL</code> and writes <code>public/sitemap.xml</code>.</p>
+<h2 id="short-links">Short links<a class="anchor" href="#short-links" aria-label="Link to this section">#</a></h2>
+<p>Short addresses that redirect anywhere, such as <code>https://mysite.com/url/SUMMER</code>, for printed
+material and QR codes. Admins manage them at <code>/admin/url</code>, where changing where one goes leaves every
+copy of it working.</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codes</td>
+<td>Stored in capitals, and typed in any case. One is made if you leave it empty</td>
+</tr>
+<tr>
+<td>Allowed characters</td>
+<td>Letters, numbers, dashes and underscores</td>
+</tr>
+<tr>
+<td>Where they go</td>
+<td>Only <code>http</code> and <code>https</code> addresses, through the admin form</td>
+</tr>
+<tr>
+<td>Counting visits</td>
+<td>Only with the <code>log</code> component on, which excludes robots. See <code>/admin/log</code></td>
+</tr>
+</tbody>
+</table>
+<p>From code:</p>
+<pre><code class="language-php">use MrJohnMain\Nina\Library\Url;
+
+$url = Url::generate('https://example.com/long', 'summer');  // False if the code is taken
+$url = Url::generate('https://example.com/long', null);      // Makes a code
+$url = Url::generateFromModel($post);                        // Goes to that post's page
+$url-&gt;full_url;                                              // The address to share
+$post-&gt;urls;                                                 // A record's short links
+</code></pre>
+<p><code>Url::generate</code> trusts what it is given, so check any address that came from a visitor. A site's own
+route for <code>url/{code}</code> replaces this one.</p>
+<h2 id="youtube">YouTube<a class="anchor" href="#youtube" aria-label="Link to this section">#</a></h2>
+<p>With <code>nina.youtube.api-key</code> set, <code>php artisan youtube:sync</code> copies a channel's new videos into the
+<code>videos</code> table. <code>--all</code> includes unchanged ones, and <code>--post</code> also creates a post for each.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="components.html"><span>Previous</span>Components</a><a class="next" href="users.html"><span>Next</span>Users and access</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#records">Records</a></li><li class="level-3"><a href="#rich-text">Rich text</a></li><li class="level-2"><a href="#categories">Categories</a></li><li class="level-2"><a href="#tags-and-publish-dates">Tags and publish dates</a></li><li class="level-2"><a href="#text-information-and-settings">Text, information and settings</a></li><li class="level-2"><a href="#images">Images</a></li><li class="level-2"><a href="#attached-files">Attached files</a></li><li class="level-2"><a href="#feeds-and-sitemaps">Feeds and sitemaps</a></li><li class="level-2"><a href="#short-links">Short links</a></li><li class="level-2"><a href="#youtube">YouTube</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

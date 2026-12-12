@@ -18,7 +18,7 @@ class PaymentController extends Controller
             if($payment->charge())
                 return $this->sendSuccess('Payment has been taken');
 
-            return $this->sendFailure();
+            return $this->sendFailure('This payment has already been taken', 422);
         }
 
         abort(404);
@@ -35,7 +35,7 @@ class PaymentController extends Controller
             if($payment->refund())
                 return $this->sendSuccess('The Payment has been refunded');
 
-            return $this->sendFailure();
+            return $this->sendFailure('Only a payment that has been taken, and not already refunded, can be refunded', 422);
         }
 
         abort(404);

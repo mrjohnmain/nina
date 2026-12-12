@@ -1,0 +1,2437 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP reference | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html" aria-current="page">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>PHP reference</h1>
+<p>Generated from the code. Every class is in the <code>MrJohnMain\Nina</code> namespace, and only public methods are listed. Accessors such as <code>getLiveAttribute()</code> are read as <code>$record-&gt;live</code>.</p>
+<h2 id="libraries">Libraries<a class="anchor" href="#libraries" aria-label="Link to this section">#</a></h2>
+<h3 id="article">Article<a class="anchor" href="#article" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Article</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::all()</code></td>
+<td>Get all applicable</td>
+</tr>
+<tr>
+<td><code>::count()</code></td>
+<td>Count all applicable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="backgroundtask">BackgroundTask<a class="anchor" href="#backgroundtask" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\BackgroundTask</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::create(string $type, int $user_id, array $options = [])</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>::find(string $id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>::root()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;directory()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;get(string $key, $default = null)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;isFinished()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;finish(array $result)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;fail(string $message)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;delete()</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="billing">Billing<a class="anchor" href="#billing" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Billing</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;available()</code></td>
+<td>Whether Stripe has been set up, as paid plans are not offered until it is. Without</td>
+</tr>
+<tr>
+<td><code>-&gt;checkoutUrl($user)</code></td>
+<td>Start paying on a page hosted by Stripe</td>
+</tr>
+<tr>
+<td><code>-&gt;portalUrl($user)</code></td>
+<td>Manage a subscription on a page hosted by Stripe</td>
+</tr>
+<tr>
+<td><code>-&gt;cancelNow($user)</code></td>
+<td>Stop charging someone straight away, for closing their account</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cache">Cache<a class="anchor" href="#cache" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Cache</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::categories()</code></td>
+<td>Recache all categories</td>
+</tr>
+<tr>
+<td><code>::tags()</code></td>
+<td>Recache all tags</td>
+</tr>
+<tr>
+<td><code>::publishDates()</code></td>
+<td>Recache all publish dates</td>
+</tr>
+<tr>
+<td><code>::collateral()</code></td>
+<td>Recache all collateral</td>
+</tr>
+</tbody>
+</table>
+<h3 id="category">Category<a class="anchor" href="#category" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Category</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::product()</code></td>
+<td>Nested categories for products</td>
+</tr>
+<tr>
+<td><code>::post()</code></td>
+<td>Nested categories for posts</td>
+</tr>
+<tr>
+<td><code>::article()</code></td>
+<td>Nested categories for articles</td>
+</tr>
+<tr>
+<td><code>::articleNested()</code></td>
+<td>Nested categories for articles</td>
+</tr>
+<tr>
+<td><code>::postNested()</code></td>
+<td>Nested categories for posts</td>
+</tr>
+<tr>
+<td><code>::productNested()</code></td>
+<td>Nested categories for products</td>
+</tr>
+<tr>
+<td><code>::articleVisibleNested()</code></td>
+<td>Nested categories for articles</td>
+</tr>
+<tr>
+<td><code>::postVisibleNested()</code></td>
+<td>Nested categories for posts</td>
+</tr>
+<tr>
+<td><code>::productVisibleNested()</code></td>
+<td>Nested categories for products</td>
+</tr>
+<tr>
+<td><code>::root($type = false)</code></td>
+<td>Root categories</td>
+</tr>
+<tr>
+<td><code>::nested($type = null)</code></td>
+<td>Nested categories</td>
+</tr>
+<tr>
+<td><code>::visible($type = null)</code></td>
+<td>Nested visible categories</td>
+</tr>
+</tbody>
+</table>
+<h3 id="component">Component<a class="anchor" href="#component" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Component</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::routes($component, $routes)</code></td>
+<td>Register routes for a component</td>
+</tr>
+<tr>
+<td><code>::imageRoutes($type)</code></td>
+<td>Register the routes that serve a record's images at each size</td>
+</tr>
+<tr>
+<td><code>::enabled($component)</code></td>
+<td>Check a component the same way as its route middleware</td>
+</tr>
+<tr>
+<td><code>::use($component)</code></td>
+<td>Check if we use a given component</td>
+</tr>
+<tr>
+<td><code>::useContent()</code></td>
+<td>Check if we use content</td>
+</tr>
+<tr>
+<td><code>::useCategories()</code></td>
+<td>Check if we use categories</td>
+</tr>
+</tbody>
+</table>
+<h3 id="erasure">Erasure<a class="anchor" href="#erasure" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Erasure</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::tables()</code></td>
+<td>Every table to clear, with the columns that identify the person</td>
+</tr>
+<tr>
+<td><code>::forUser($user)</code></td>
+<td>Remove what a user's account has left behind, apart from the account</td>
+</tr>
+</tbody>
+</table>
+<h3 id="faq">FAQ<a class="anchor" href="#faq" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\FAQ</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::all()</code></td>
+<td>Get all applicable</td>
+</tr>
+<tr>
+<td><code>::count()</code></td>
+<td>Count all applicable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="file">File<a class="anchor" href="#file" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\File</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;hasFile()</code></td>
+<td>Check if we have an uploaded file</td>
+</tr>
+<tr>
+<td><code>-&gt;getPathAttribute()</code></td>
+<td>Get the file path</td>
+</tr>
+<tr>
+<td><code>-&gt;getExtensionAttribute()</code></td>
+<td>Get the file extension</td>
+</tr>
+<tr>
+<td><code>-&gt;getMimeTypeAttribute()</code></td>
+<td>Get the mime type</td>
+</tr>
+<tr>
+<td><code>-&gt;getSizeAttribute()</code></td>
+<td>Get the size</td>
+</tr>
+<tr>
+<td><code>-&gt;save($path, $name = null)</code></td>
+<td>Save to path</td>
+</tr>
+<tr>
+<td><code>-&gt;extract($path)</code></td>
+<td>Save the file to the given path</td>
+</tr>
+<tr>
+<td><code>-&gt;error()</code></td>
+<td>Get any upload error description</td>
+</tr>
+<tr>
+<td><code>::pathWritable($path)</code></td>
+<td>Check if the path is writable</td>
+</tr>
+<tr>
+<td><code>::load($file)</code></td>
+<td>Save the file to the given path</td>
+</tr>
+</tbody>
+</table>
+<h3 id="health">Health<a class="anchor" href="#health" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Health</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::check($name, callable $check, $cache_seconds = null)</code></td>
+<td>Add a check, which passes unless it throws</td>
+</tr>
+<tr>
+<td><code>::flush()</code></td>
+<td>Remove every added check</td>
+</tr>
+<tr>
+<td><code>::results()</code></td>
+<td>Run every check</td>
+</tr>
+</tbody>
+</table>
+<h3 id="html">Html<a class="anchor" href="#html" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Html</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::sanitise($html)</code></td>
+<td>Remove anything that can run in a browser from rich text, keeping its formatting</td>
+</tr>
+</tbody>
+</table>
+<h3 id="image">Image<a class="anchor" href="#image" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Image</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::render($image, $operation, $arguments = [], $output = true)</code></td>
+<td>Transform and render</td>
+</tr>
+<tr>
+<td><code>::thumbnail($image, $output = true)</code></td>
+<td>Render thumbnail</td>
+</tr>
+<tr>
+<td><code>::preview($image, $output = true)</code></td>
+<td>Render preview</td>
+</tr>
+<tr>
+<td><code>::large($image, $output = true)</code></td>
+<td>Render large</td>
+</tr>
+<tr>
+<td><code>::full($image, $output = true)</code></td>
+<td>Render full</td>
+</tr>
+<tr>
+<td><code>::save($image, $operation, $arguments = [])</code></td>
+<td>Transform and save</td>
+</tr>
+<tr>
+<td><code>-&gt;passthrough($arguments, $output = true, $quality = 85)</code></td>
+<td>Passthrough (null operation)</td>
+</tr>
+<tr>
+<td><code>-&gt;pad($arguments, $output = true, $quality = 85)</code></td>
+<td>Resize the image to the longest edge and pad</td>
+</tr>
+<tr>
+<td><code>-&gt;crop($arguments, $output = true, $quality = 85)</code></td>
+<td>Resize the image to the shortest edge and then crop</td>
+</tr>
+<tr>
+<td><code>-&gt;scale($arguments, $output = true, $quality = 85)</code></td>
+<td>Scale the image</td>
+</tr>
+<tr>
+<td><code>-&gt;width($arguments, $output = true, $quality = 85)</code></td>
+<td>Reduce image to a specified width while maintaining aspect ratio</td>
+</tr>
+<tr>
+<td><code>-&gt;height($arguments, $output = true, $quality = 85)</code></td>
+<td>Reduce image to a specified height while maintaining aspect ratio</td>
+</tr>
+<tr>
+<td><code>-&gt;max($arguments, $output = true, $quality = 85)</code></td>
+<td>Reduce image size to maximum width and height while maintaining aspect ratio</td>
+</tr>
+<tr>
+<td><code>-&gt;watermark($arguments, $output = true, $quality = 85)</code></td>
+<td>Add a watermark overlay to the image</td>
+</tr>
+</tbody>
+</table>
+<h3 id="information">Information<a class="anchor" href="#information" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Information</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::get($reference, $default = '')</code></td>
+<td>Get text from reference</td>
+</tr>
+<tr>
+<td><code>::embed($reference, $use_br = true)</code></td>
+<td>Find and format for embed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="menu">Menu<a class="anchor" href="#menu" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Menu</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::dashboard()</code></td>
+<td>Get dashboard menus</td>
+</tr>
+</tbody>
+</table>
+<h3 id="page">Page<a class="anchor" href="#page" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Page</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::templates()</code></td>
+<td>Get templates</td>
+</tr>
+<tr>
+<td><code>::sectionCount($reference)</code></td>
+<td>Get section count</td>
+</tr>
+<tr>
+<td><code>::templatePath($reference = null)</code></td>
+<td>Template path</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parameter">Parameter<a class="anchor" href="#parameter" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Parameter</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::load()</code></td>
+<td>Load the config file</td>
+</tr>
+<tr>
+<td><code>::forParent($parent)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="permission">Permission<a class="anchor" href="#permission" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Permission</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::load()</code></td>
+<td>Load the config file</td>
+</tr>
+<tr>
+<td><code>::usersWithPermission($key)</code></td>
+<td>Find users with permission</td>
+</tr>
+</tbody>
+</table>
+<h3 id="product">Product<a class="anchor" href="#product" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Product</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::count()</code></td>
+<td>Count products</td>
+</tr>
+<tr>
+<td><code>::featured($limit = 10)</code></td>
+<td>Featured products</td>
+</tr>
+<tr>
+<td><code>::popular($limit = 10)</code></td>
+<td>Most popular products</td>
+</tr>
+</tbody>
+</table>
+<h3 id="publishdate">PublishDate<a class="anchor" href="#publishdate" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\PublishDate</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::product()</code></td>
+<td>Nested categories for products</td>
+</tr>
+<tr>
+<td><code>::post()</code></td>
+<td>Nested categories for posts</td>
+</tr>
+<tr>
+<td><code>::article()</code></td>
+<td>Nested categories for articles</td>
+</tr>
+<tr>
+<td><code>::visibleRecords($type, $publish_date)</code></td>
+<td>Find visible records</td>
+</tr>
+</tbody>
+</table>
+<h3 id="setting">Setting<a class="anchor" href="#setting" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Setting</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::get($key)</code></td>
+<td>Retrieve a setting</td>
+</tr>
+</tbody>
+</table>
+<h3 id="table">Table<a class="anchor" href="#table" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Table</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::columns($record)</code></td>
+<td>Fillable columns</td>
+</tr>
+<tr>
+<td><code>::hasColumn($record, $column)</code></td>
+<td>Has column</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tag">Tag<a class="anchor" href="#tag" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Tag</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::visibleRecords($type, $tag)</code></td>
+<td>Find visible records</td>
+</tr>
+</tbody>
+</table>
+<h3 id="text">Text<a class="anchor" href="#text" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Text</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::title($reference)</code></td>
+<td>Find and format title for embed</td>
+</tr>
+<tr>
+<td><code>::embed($reference, $use_br = true)</code></td>
+<td>Find and format for embed</td>
+</tr>
+<tr>
+<td><code>::forRoute()</code></td>
+<td>Find and format current route for embed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="url">Url<a class="anchor" href="#url" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Url</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::generate($url, $code)</code></td>
+<td>Generate URL</td>
+</tr>
+<tr>
+<td><code>::generateFromModel($model, $url = false)</code></td>
+<td>Generate URL from model</td>
+</tr>
+</tbody>
+</table>
+<h3 id="util">Util<a class="anchor" href="#util" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Util</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::sidebar($reference)</code></td>
+<td>Find and parse sidebar text</td>
+</tr>
+<tr>
+<td><code>::parsePlainText($text, $use_br = true)</code></td>
+<td>Parse text written by someone who is not trusted to write HTML</td>
+</tr>
+<tr>
+<td><code>::parse($text, $use_br = true)</code></td>
+<td>Parse the indents, formatting and linebreaks within a piece of text</td>
+</tr>
+<tr>
+<td><code>::formatTelephone($telephone)</code></td>
+<td>Format a telephone number giving international prefix</td>
+</tr>
+<tr>
+<td><code>::parseUrl($text, $link_name = false, $target_new = true)</code></td>
+<td>Parse the URLs within a piece of text</td>
+</tr>
+<tr>
+<td><code>::randomString($length = 10)</code></td>
+<td>Generate random string</td>
+</tr>
+</tbody>
+</table>
+<h3 id="widget">Widget<a class="anchor" href="#widget" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\Widget</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::render($type, $reference)</code></td>
+<td>Render widget</td>
+</tr>
+<tr>
+<td><code>::process($request, $type, $reference)</code></td>
+<td>Process widget</td>
+</tr>
+</tbody>
+</table>
+<h3 id="youtube">YouTube<a class="anchor" href="#youtube" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Library\YouTube</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::sync(bool $all = false, bool $create_post = false)</code></td>
+<td>Copy the channel's videos across, skipping those unchanged since last time</td>
+</tr>
+</tbody>
+</table>
+<h2 id="helpers">Helpers<a class="anchor" href="#helpers" aria-label="Link to this section">#</a></h2>
+<h3 id="date">Date<a class="anchor" href="#date" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Helpers\Date</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::readable($date)</code></td>
+<td>Make a readable date</td>
+</tr>
+<tr>
+<td><code>::readableDate($date)</code></td>
+<td>Make a readable date</td>
+</tr>
+<tr>
+<td><code>::readableDateTime($date)</code></td>
+<td>Make a readable date &amp; time</td>
+</tr>
+<tr>
+<td><code>::dateTimeString($date)</code></td>
+<td>Make a date/time string</td>
+</tr>
+<tr>
+<td><code>::format($date, $format)</code></td>
+<td>Format a date/time string</td>
+</tr>
+<tr>
+<td><code>::quarterForDate($start_at, $quarter_1)</code></td>
+<td>Figure out the quarter from a data</td>
+</tr>
+<tr>
+<td><code>::startOfQuarter($start_at, $quarter_1)</code></td>
+<td>Figure out the start of a quarter</td>
+</tr>
+<tr>
+<td><code>::endOfQuarter($start_at, $quarter_1)</code></td>
+<td>Figure out the end of a quarter</td>
+</tr>
+<tr>
+<td><code>::quarterOneStartForYear($year, $quarter_1)</code></td>
+<td>Quarter one start date from year</td>
+</tr>
+<tr>
+<td><code>::quarterOneEndForYear($year, $quarter_1)</code></td>
+<td>Quarter one end date from year</td>
+</tr>
+<tr>
+<td><code>::quarterTwoStartForYear($year, $quarter_1)</code></td>
+<td>Quarter two start date from year</td>
+</tr>
+<tr>
+<td><code>::quarterTwoEndForYear($year, $quarter_1)</code></td>
+<td>Quarter two end date from year</td>
+</tr>
+<tr>
+<td><code>::quarterThreeStartForYear($year, $quarter_1)</code></td>
+<td>Quarter three start date from year</td>
+</tr>
+<tr>
+<td><code>::quarterThreeEndForYear($year, $quarter_1)</code></td>
+<td>Quarter three end date from year</td>
+</tr>
+<tr>
+<td><code>::quarterFourStartForYear($year, $quarter_1)</code></td>
+<td>Quarter four start date from year</td>
+</tr>
+<tr>
+<td><code>::quarterFourEndForYear($year, $quarter_1)</code></td>
+<td>Quarter four end date from year</td>
+</tr>
+<tr>
+<td><code>::quarterStartForYear($year, $quarter_1, $quarter_index = 1)</code></td>
+<td>Quarter two start date from year</td>
+</tr>
+<tr>
+<td><code>::quarterEndForYear($year, $quarter_1, $quarter_index = 1)</code></td>
+<td>Quarter two end date from year</td>
+</tr>
+<tr>
+<td><code>::months()</code></td>
+<td>Get list of months</td>
+</tr>
+</tbody>
+</table>
+<h3 id="log">Log<a class="anchor" href="#log" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Helpers\Log</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::accessByUser($limit = 10)</code></td>
+<td>Get access log by user</td>
+</tr>
+<tr>
+<td><code>::activity($limit = 10)</code></td>
+<td>Get activity log</td>
+</tr>
+<tr>
+<td><code>::url($limit = 10)</code></td>
+<td>Get url log</td>
+</tr>
+<tr>
+<td><code>::category($limit = 10)</code></td>
+<td>Get category log</td>
+</tr>
+<tr>
+<td><code>::view($limit = 10)</code></td>
+<td>Get view log</td>
+</tr>
+</tbody>
+</table>
+<h3 id="product">Product<a class="anchor" href="#product" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Helpers\Product</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::optionTypeValues()</code></td>
+<td>Option types and values in list</td>
+</tr>
+</tbody>
+</table>
+<h3 id="registrationtoken">RegistrationToken<a class="anchor" href="#registrationtoken" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Helpers\RegistrationToken</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::generateCode()</code></td>
+<td>Generate code</td>
+</tr>
+<tr>
+<td><code>::randomString($length = 8)</code></td>
+<td>Generate random string</td>
+</tr>
+</tbody>
+</table>
+<h3 id="user">User<a class="anchor" href="#user" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Helpers\User</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::model()</code></td>
+<td>The user model this site is configured to use</td>
+</tr>
+<tr>
+<td><code>::newModel()</code></td>
+<td>A new instance of the user model this site is configured to use</td>
+</tr>
+<tr>
+<td><code>::notifiable()</code></td>
+<td>Get notifiable falling abck to any admin</td>
+</tr>
+<tr>
+<td><code>::notifiables()</code></td>
+<td>Get notifiables falling abck to any admin</td>
+</tr>
+</tbody>
+</table>
+<h2 id="model-traits">Model traits<a class="anchor" href="#model-traits" aria-label="Link to this section">#</a></h2>
+<h3 id="active">Active<a class="anchor" href="#active" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Active</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;scopeActive($query)</code></td>
+<td>Scope a query to only include active records.</td>
+</tr>
+<tr>
+<td><code>-&gt;scopeInactive($query)</code></td>
+<td>Scope a query to only include inactive records.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="categorisable">Categorisable<a class="anchor" href="#categorisable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Categorisable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;displayCategories()</code></td>
+<td>Display category relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;getVisibleCategoriesAttribute()</code></td>
+<td>Visible categories</td>
+</tr>
+<tr>
+<td><code>-&gt;getCategoryAttribute()</code></td>
+<td>Display category relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;getPathAttribute()</code></td>
+<td>Get the record / category path</td>
+</tr>
+<tr>
+<td><code>-&gt;getCategoryHierarchyAttribute()</code></td>
+<td>Get the category hierarchy</td>
+</tr>
+<tr>
+<td><code>-&gt;getCategoryUrlAttribute()</code></td>
+<td>Get the record / category url</td>
+</tr>
+<tr>
+<td><code>-&gt;hasCategory($category)</code></td>
+<td>Check if has category</td>
+</tr>
+<tr>
+<td><code>-&gt;isRegisteredOnly()</code></td>
+<td>Check if registered only, which any registered category is enough to make it</td>
+</tr>
+</tbody>
+</table>
+<h3 id="collateral">Collateral<a class="anchor" href="#collateral" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Collateral</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;scopeVisible($query)</code></td>
+<td>Scope a query to only include visible records.</td>
+</tr>
+<tr>
+<td><code>-&gt;scopeRegistered($query)</code></td>
+<td>Scope a query to only include live registered records.</td>
+</tr>
+<tr>
+<td><code>-&gt;scopeUnregistered($query)</code></td>
+<td>Scope a query to only include live unregistered records.</td>
+</tr>
+<tr>
+<td><code>-&gt;scopeLive($query)</code></td>
+<td>Scope a query to only include live records.</td>
+</tr>
+<tr>
+<td><code>-&gt;scopeNotLive($query)</code></td>
+<td>Scope a query to only include not live records.</td>
+</tr>
+<tr>
+<td><code>-&gt;getLiveAttribute()</code></td>
+<td>Check if live</td>
+</tr>
+<tr>
+<td><code>-&gt;cache()</code></td>
+<td>Recalculate whether this is hidden from guests</td>
+</tr>
+<tr>
+<td><code>-&gt;getIsVisibleAttribute()</code></td>
+<td>Check if visible</td>
+</tr>
+<tr>
+<td><code>-&gt;getAuthorisedAttribute()</code></td>
+<td>Check if authorised</td>
+</tr>
+<tr>
+<td><code>-&gt;isArticle()</code></td>
+<td>Check if article</td>
+</tr>
+<tr>
+<td><code>-&gt;isPage()</code></td>
+<td>Check if page</td>
+</tr>
+<tr>
+<td><code>-&gt;isProduct()</code></td>
+<td>Check if product</td>
+</tr>
+<tr>
+<td><code>-&gt;isPost()</code></td>
+<td>Check if post</td>
+</tr>
+<tr>
+<td><code>-&gt;isFaq()</code></td>
+<td>Check if faq</td>
+</tr>
+</tbody>
+</table>
+<h3 id="contentable">Contentable<a class="anchor" href="#contentable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Contentable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;setContentAttribute($value)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;setContent2Attribute($value)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;setContent3Attribute($value)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;setContent4Attribute($value)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;setAbstractAttribute($value)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;getContentParsedAttribute()</code></td>
+<td>Parsed content</td>
+</tr>
+<tr>
+<td><code>-&gt;getContent1ParsedAttribute()</code></td>
+<td>Parsed content 1</td>
+</tr>
+<tr>
+<td><code>-&gt;getContent2ParsedAttribute()</code></td>
+<td>Parsed content 2</td>
+</tr>
+<tr>
+<td><code>-&gt;getContent3ParsedAttribute()</code></td>
+<td>Parsed content 3</td>
+</tr>
+<tr>
+<td><code>-&gt;getContent4ParsedAttribute()</code></td>
+<td>Parsed content 4</td>
+</tr>
+<tr>
+<td><code>-&gt;getAbstractParsedAttribute()</code></td>
+<td>Parsed abstract</td>
+</tr>
+<tr>
+<td><code>-&gt;getContentParsedSlimAttribute()</code></td>
+<td>Parsed content slim</td>
+</tr>
+<tr>
+<td><code>-&gt;getAbstractParsedSlimAttribute()</code></td>
+<td>Parsed abstract slim</td>
+</tr>
+</tbody>
+</table>
+<h3 id="editable">Editable<a class="anchor" href="#editable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Editable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;isAuthorised()</code></td>
+<td>Check if authorised</td>
+</tr>
+<tr>
+<td><code>-&gt;getCanEditAttribute()</code></td>
+<td>Check if can edit</td>
+</tr>
+<tr>
+<td><code>-&gt;getCanDeleteAttribute()</code></td>
+<td>Check if can delete</td>
+</tr>
+<tr>
+<td><code>-&gt;getCanPreviewAttribute()</code></td>
+<td>Check if can preview</td>
+</tr>
+</tbody>
+</table>
+<h3 id="featurable">Featurable<a class="anchor" href="#featurable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Featurable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;scopeFeatured($query)</code></td>
+<td>Scope a query to include only featured records.</td>
+</tr>
+<tr>
+<td><code>-&gt;scopeUnfeatured($query)</code></td>
+<td>Scope a query to exclude featured records.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="feedable">Feedable<a class="anchor" href="#feedable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Feedable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;getUrlAttribute()</code></td>
+<td>Get full URL</td>
+</tr>
+<tr>
+<td><code>-&gt;toFeedItem()</code></td>
+<td>Convert to feed item</td>
+</tr>
+<tr>
+<td><code>::feedItems()</code></td>
+<td>Get feed items</td>
+</tr>
+</tbody>
+</table>
+<h3 id="file">File<a class="anchor" href="#file" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\File</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;saveFile($file)</code></td>
+<td>Save file</td>
+</tr>
+<tr>
+<td><code>-&gt;hasFile()</code></td>
+<td>Has file</td>
+</tr>
+<tr>
+<td><code>-&gt;getBasePathAttribute()</code></td>
+<td>Path to base folder location</td>
+</tr>
+<tr>
+<td><code>-&gt;getPathAttribute()</code></td>
+<td>Path to save location</td>
+</tr>
+<tr>
+<td><code>-&gt;getCleanFilenameAttribute()</code></td>
+<td>Clean filename</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fileable">Fileable<a class="anchor" href="#fileable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Fileable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;files()</code></td>
+<td>File relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;saveFiles($request)</code></td>
+<td>Save files</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hasplan">HasPlan<a class="anchor" href="#hasplan" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\HasPlan</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;onPaidPlan()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;onGracePeriod()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;plan()</code></td>
+<td>The plan this person is on</td>
+</tr>
+<tr>
+<td><code>-&gt;limit($key)</code></td>
+<td>A limit from their plan. A parameter named in nina.billing.limit-overrides lets</td>
+</tr>
+<tr>
+<td><code>-&gt;usedThisMonth($action)</code></td>
+<td>How many times they have done something this month</td>
+</tr>
+<tr>
+<td><code>-&gt;hasAllowance($action, $limit)</code></td>
+<td>Check whether they can do something again this month, where no limit means they can</td>
+</tr>
+<tr>
+<td><code>-&gt;recordUsage($action)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;reserveUsage($action, $limit)</code></td>
+<td>Use up part of an allowance, locked so that two requests at once cannot both take the last.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="highlightable">Highlightable<a class="anchor" href="#highlightable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Highlightable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;scopeHighlighted($query)</code></td>
+<td>Scope a query to include only highlighted records.</td>
+</tr>
+<tr>
+<td><code>-&gt;scopeUnhighlighted($query)</code></td>
+<td>Scope a query to exclude highlighted records.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="identifiable">Identifiable<a class="anchor" href="#identifiable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Identifiable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;getIdentifierAttribute($value)</code></td>
+<td>Get the identifier</td>
+</tr>
+<tr>
+<td><code>::findByIdentifier($identifier)</code></td>
+<td>Get by identifier</td>
+</tr>
+</tbody>
+</table>
+<h3 id="image">Image<a class="anchor" href="#image" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Image</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;getIdAttribute($value)</code></td>
+<td>Get the PK or temp ID</td>
+</tr>
+<tr>
+<td><code>-&gt;getNameAttribute($value)</code></td>
+<td>Get name</td>
+</tr>
+<tr>
+<td><code>-&gt;getBasenameAttribute()</code></td>
+<td>Get the base filename</td>
+</tr>
+<tr>
+<td><code>-&gt;getCleanFilenameAttribute($value)</code></td>
+<td>Get the clean filename</td>
+</tr>
+<tr>
+<td><code>-&gt;getCleanNewFilenameAttribute($value)</code></td>
+<td>Get the clean new filename</td>
+</tr>
+<tr>
+<td><code>-&gt;getPathAttribute()</code></td>
+<td>Path to new file</td>
+</tr>
+<tr>
+<td><code>-&gt;getNewPathAttribute()</code></td>
+<td>Path to new file</td>
+</tr>
+<tr>
+<td><code>-&gt;setNewFilename($new_filename)</code></td>
+<td>Set the new filename</td>
+</tr>
+<tr>
+<td><code>-&gt;hasFile($archive = false)</code></td>
+<td>Check if file exists</td>
+</tr>
+<tr>
+<td><code>-&gt;path($archive = false)</code></td>
+<td>Path to file</td>
+</tr>
+<tr>
+<td><code>-&gt;hasNewFile()</code></td>
+<td>Check if new file exists</td>
+</tr>
+<tr>
+<td><code>-&gt;deleteFile()</code></td>
+<td>Delete old file</td>
+</tr>
+<tr>
+<td><code>-&gt;thumbnail()</code></td>
+<td>Thumbnail image</td>
+</tr>
+<tr>
+<td><code>-&gt;preview()</code></td>
+<td>Preview image</td>
+</tr>
+<tr>
+<td><code>-&gt;large()</code></td>
+<td>Large image</td>
+</tr>
+<tr>
+<td><code>-&gt;full()</code></td>
+<td>Full image</td>
+</tr>
+<tr>
+<td><code>-&gt;getThumbnailUrlAttribute()</code></td>
+<td>Get thumbnail URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getPreviewUrlAttribute()</code></td>
+<td>Get preview URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getLargeUrlAttribute()</code></td>
+<td>Get thumbnail URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getFullUrlAttribute()</code></td>
+<td>Get full URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getThumbnailWidthUrlAttribute()</code></td>
+<td>Get thumbnail URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getPreviewWidthUrlAttribute()</code></td>
+<td>Get preview URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getLargeWidthUrlAttribute()</code></td>
+<td>Get thumbnail URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getThumbnailHeightUrlAttribute()</code></td>
+<td>Get thumbnail URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getPreviewHeightUrlAttribute()</code></td>
+<td>Get preview URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getLargeHeightUrlAttribute()</code></td>
+<td>Get thumbnail URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getUrlAttribute()</code></td>
+<td>Get full URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getSizeAttribute()</code></td>
+<td>Get size</td>
+</tr>
+<tr>
+<td><code>-&gt;getDimensionsAttribute()</code></td>
+<td>Dimensions</td>
+</tr>
+<tr>
+<td><code>-&gt;getWidthAttribute()</code></td>
+<td>Width</td>
+</tr>
+<tr>
+<td><code>-&gt;getHeightAttribute()</code></td>
+<td>Height</td>
+</tr>
+</tbody>
+</table>
+<h3 id="imageable">Imageable<a class="anchor" href="#imageable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Imageable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;images()</code></td>
+<td>Image relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;mediaImages()</code></td>
+<td>Media image relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;staticImages()</code></td>
+<td>Static image relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;saveImages($request)</code></td>
+<td>Save images</td>
+</tr>
+<tr>
+<td><code>-&gt;getImageAttribute()</code></td>
+<td>Get the first image</td>
+</tr>
+<tr>
+<td><code>-&gt;thumbnailImage()</code></td>
+<td>Thumbnail image</td>
+</tr>
+<tr>
+<td><code>-&gt;previewImage()</code></td>
+<td>Preview image</td>
+</tr>
+<tr>
+<td><code>-&gt;largeImage()</code></td>
+<td>Large image</td>
+</tr>
+<tr>
+<td><code>-&gt;fullImage()</code></td>
+<td>Full image</td>
+</tr>
+<tr>
+<td><code>-&gt;thumbnailUrl()</code></td>
+<td>Thumbnail URL</td>
+</tr>
+<tr>
+<td><code>-&gt;previewUrl()</code></td>
+<td>PReview URL</td>
+</tr>
+<tr>
+<td><code>-&gt;largeUrl()</code></td>
+<td>Large URL</td>
+</tr>
+<tr>
+<td><code>-&gt;fulllUrl()</code></td>
+<td>Full URL</td>
+</tr>
+<tr>
+<td><code>-&gt;getSizeAttribute()</code></td>
+<td>Size</td>
+</tr>
+<tr>
+<td><code>-&gt;getDimensionsAttribute()</code></td>
+<td>Dimensions</td>
+</tr>
+<tr>
+<td><code>-&gt;getWidthAttribute()</code></td>
+<td>Width</td>
+</tr>
+<tr>
+<td><code>-&gt;getHeightAttribute()</code></td>
+<td>Height</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mediable">Mediable<a class="anchor" href="#mediable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Mediable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;media()</code></td>
+<td>Media relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;featuredMedia()</code></td>
+<td>Featured media relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;featuredOrFirstMedia()</code></td>
+<td>Featured media relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;getMedia()</code></td>
+<td>Get media</td>
+</tr>
+<tr>
+<td><code>-&gt;hasMedia($media)</code></td>
+<td>Check if has media</td>
+</tr>
+</tbody>
+</table>
+<h3 id="orderable">Orderable<a class="anchor" href="#orderable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Orderable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;scopeOrdered($query)</code></td>
+<td>Scope a query to order by sequence columns.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ownable">Ownable<a class="anchor" href="#ownable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Ownable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::bootOwnable()</code></td>
+<td>Trait boot method to add default logic</td>
+</tr>
+<tr>
+<td><code>-&gt;user()</code></td>
+<td>User relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;isMine()</code></td>
+<td>Check if owned by me</td>
+</tr>
+<tr>
+<td><code>-&gt;isAuthorised()</code></td>
+<td>Check if authorised</td>
+</tr>
+<tr>
+<td><code>-&gt;getCanEditAttribute()</code></td>
+<td>Check if can edit</td>
+</tr>
+<tr>
+<td><code>-&gt;getCanDeleteAttribute()</code></td>
+<td>Check if can delete</td>
+</tr>
+<tr>
+<td><code>-&gt;getCanPreviewAttribute()</code></td>
+<td>Check if can preview</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parameterable">Parameterable<a class="anchor" href="#parameterable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Parameterable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::bootParameterable()</code></td>
+<td>Override boot method to add default logic</td>
+</tr>
+<tr>
+<td><code>-&gt;parameters()</code></td>
+<td>Module parameter relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;getParameter($key)</code></td>
+<td>Get Parameter</td>
+</tr>
+<tr>
+<td><code>-&gt;getParameterValue($key)</code></td>
+<td>Get parameter value</td>
+</tr>
+<tr>
+<td><code>-&gt;allParameters()</code></td>
+<td>Parameters</td>
+</tr>
+<tr>
+<td><code>-&gt;setParameter($key, $value)</code></td>
+<td>Set Parameter</td>
+</tr>
+<tr>
+<td><code>-&gt;saveParameters($request)</code></td>
+<td>Save permissions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="permissionable">Permissionable<a class="anchor" href="#permissionable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Permissionable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;scopePermitted($query)</code></td>
+<td>Scope a query to only include permitted records.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="purchasable">Purchasable<a class="anchor" href="#purchasable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Purchasable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;purchaseUrls()</code></td>
+<td>Purchase URL relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;activePurchaseUrls()</code></td>
+<td>Active purchase URL relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;savePurchaseUrls($request)</code></td>
+<td>Save purchase urls</td>
+</tr>
+</tbody>
+</table>
+<h3 id="referenceable">Referenceable<a class="anchor" href="#referenceable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Referenceable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::findByReference($reference)</code></td>
+<td>Get by reference</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sequenced">Sequenced<a class="anchor" href="#sequenced" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Sequenced</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::bootSequenced()</code></td>
+<td>Override boot method to add default logic</td>
+</tr>
+<tr>
+<td><code>-&gt;scopeSequenced($query)</code></td>
+<td>Scope a query to order by sequence columns.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="super">Super<a class="anchor" href="#super" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Super</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;isAuthorised()</code></td>
+<td>Check if authorised</td>
+</tr>
+<tr>
+<td><code>-&gt;getCanEditAttribute()</code></td>
+<td>Check if can edit</td>
+</tr>
+<tr>
+<td><code>-&gt;getCanDeleteAttribute()</code></td>
+<td>Check if can delete</td>
+</tr>
+<tr>
+<td><code>-&gt;getCanPreviewAttribute()</code></td>
+<td>Check if can preview</td>
+</tr>
+</tbody>
+</table>
+<h3 id="viewable">Viewable<a class="anchor" href="#viewable" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Viewable</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;logs()</code></td>
+<td>URL relationship</td>
+</tr>
+<tr>
+<td><code>-&gt;flagViewed()</code></td>
+<td>Flag view</td>
+</tr>
+</tbody>
+</table>
+<h2 id="controller-traits">Controller traits<a class="anchor" href="#controller-traits" aria-label="Link to this section">#</a></h2>
+<h3 id="category">Category<a class="anchor" href="#category" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Controller\Category</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;index(Request $request, $category_references)</code></td>
+<td>Show category</td>
+</tr>
+<tr>
+<td><code>-&gt;showRecord($record, $categories)</code></td>
+<td>Show record</td>
+</tr>
+</tbody>
+</table>
+<h3 id="file">File<a class="anchor" href="#file" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Controller\File</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;show(Request $request, $parent_id, $file_id)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="fileadmin">FileAdmin<a class="anchor" href="#fileadmin" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Controller\FileAdmin</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;index(Request $request, $id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;store(Request $request, $id)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="image">Image<a class="anchor" href="#image" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Controller\Image</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;full(Request $request, $parent_id, $image_id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;thumbnail(Request $request, $parent_id, $image_id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;preview(Request $request, $parent_id, $image_id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;large(Request $request, $parent_id, $image_id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;width(Request $request, $parent_id, $image_id, $width)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;height(Request $request, $parent_id, $image_id, $height)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;scale(Request $request, $parent_id, $image_id, $width, $height)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;pad(Request $request, $parent_id, $image_id, $width, $height)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;crop(Request $request, $parent_id, $image_id, $width, $height)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="imageadmin">ImageAdmin<a class="anchor" href="#imageadmin" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Controller\ImageAdmin</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;index(Request $request, $id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;media(Request $request, $id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;store(Request $request, $id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;storeMedia(Request $request, $id)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="media">Media<a class="anchor" href="#media" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Controller\Media</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;index(Request $request, $id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;show(Request $request, $record_id, $media_id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;store(Request $request, $id)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;data(Request $request, $id)</code></td>
+<td>Get datatables</td>
+</tr>
+<tr>
+<td><code>-&gt;list(Request $request, $id)</code></td>
+<td>Get datatables</td>
+</tr>
+</tbody>
+</table>
+<h3 id="publishdate">PublishDate<a class="anchor" href="#publishdate" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Controller\PublishDate</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;show(Request $request, $reference)</code></td>
+<td>Show publish date</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tag">Tag<a class="anchor" href="#tag" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Traits\Controller\Tag</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;data(Request $request)</code></td>
+<td>Data for tag cloud</td>
+</tr>
+<tr>
+<td><code>-&gt;show(Request $request, $tag_name)</code></td>
+<td>Show tag</td>
+</tr>
+</tbody>
+</table>
+<h2 id="widgets">Widgets<a class="anchor" href="#widgets" aria-label="Link to this section">#</a></h2>
+<h3 id="form">Form<a class="anchor" href="#form" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Widgets\Form</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;process(Request $request)</code></td>
+<td>Process any submission logic</td>
+</tr>
+<tr>
+<td><code>-&gt;render()</code></td>
+<td>Check if we have an uploaded file</td>
+</tr>
+<tr>
+<td><code>::load($reference)</code></td>
+<td>Load by reference or ID</td>
+</tr>
+</tbody>
+</table>
+<h3 id="qr">Qr<a class="anchor" href="#qr" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Widgets\Qr</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;process(Request $request)</code></td>
+<td>Process any submission logic</td>
+</tr>
+<tr>
+<td><code>-&gt;render()</code></td>
+<td>Check if we have an uploaded file</td>
+</tr>
+<tr>
+<td><code>::load($reference = null)</code></td>
+<td>Load by reference or ID</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interfaces">Interfaces<a class="anchor" href="#interfaces" aria-label="Link to this section">#</a></h2>
+<h3 id="collateral">Collateral<a class="anchor" href="#collateral" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Interfaces\Collateral</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;cache()</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="image">Image<a class="anchor" href="#image" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Interfaces\Image</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;hasFile()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;getPathAttribute()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;getBasenameAttribute()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;cache($path)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="widget">Widget<a class="anchor" href="#widget" aria-label="Link to this section">#</a></h3>
+<p><code>MrJohnMain\Nina\Interfaces\Widget</code></p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-&gt;process(Request $request)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>-&gt;render()</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>::load($reference)</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="models">Models<a class="anchor" href="#models" aria-label="Link to this section">#</a></h2>
+<p>Every model is in <code>MrJohnMain\Nina\Models</code>, with the NINA traits it uses.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Traits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Address</code></td>
+<td><code>Active</code></td>
+</tr>
+<tr>
+<td><code>Appointment</code></td>
+<td><code>Active</code>, <code>Ownable</code>, <code>Orderable</code>, <code>Contentable</code></td>
+</tr>
+<tr>
+<td><code>Article</code></td>
+<td><code>Active</code>, <code>Ownable</code>, <code>Feedable</code>, <code>Fileable</code>, <code>Viewable</code>, <code>Mediable</code>, <code>Imageable</code>, <code>Collateral</code>, <code>Contentable</code>, <code>Purchasable</code>, <code>Identifiable</code>, <code>Categorisable</code>, <code>Parameterable</code>, <code>Referenceable</code>, <code>Permissionable</code></td>
+</tr>
+<tr>
+<td><code>Base</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Basket</code></td>
+<td><code>Ownable</code></td>
+</tr>
+<tr>
+<td><code>BasketItem</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Calendar</code></td>
+<td><code>Active</code>, <code>Ownable</code>, <code>Orderable</code>, <code>Contentable</code>, <code>Referenceable</code></td>
+</tr>
+<tr>
+<td><code>Category</code></td>
+<td><code>Active</code>, <code>Editable</code>, <code>Orderable</code>, <code>Sequenced</code>, <code>Contentable</code></td>
+</tr>
+<tr>
+<td><code>Currency</code></td>
+<td><code>Active</code></td>
+</tr>
+<tr>
+<td><code>Faq</code></td>
+<td><code>Active</code>, <code>Editable</code>, <code>Mediable</code>, <code>Imageable</code>, <code>Sequenced</code>, <code>Collateral</code>, <code>Contentable</code>, <code>Identifiable</code>, <code>Parameterable</code></td>
+</tr>
+<tr>
+<td><code>File</code></td>
+<td><code>Active</code></td>
+</tr>
+<tr>
+<td><code>Form</code></td>
+<td><code>Active</code>, <code>Ownable</code>, <code>Mediable</code>, <code>Orderable</code>, <code>Contentable</code>, <code>Identifiable</code>, <code>Referenceable</code></td>
+</tr>
+<tr>
+<td><code>FormBlacklist</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>FormField</code></td>
+<td><code>Active</code>, <code>Sequenced</code>, <code>Contentable</code></td>
+</tr>
+<tr>
+<td><code>FormResponse</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>FormResponseValue</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Gallery</code></td>
+<td><code>Active</code>, <code>Ownable</code>, <code>Mediable</code>, <code>Imageable</code>, <code>Orderable</code>, <code>Contentable</code>, <code>Identifiable</code>, <code>Referenceable</code></td>
+</tr>
+<tr>
+<td><code>Help</code></td>
+<td><code>File</code>, <code>Ownable</code>, <code>Contentable</code></td>
+</tr>
+<tr>
+<td><code>HelpComment</code></td>
+<td><code>File</code>, <code>Ownable</code>, <code>Contentable</code></td>
+</tr>
+<tr>
+<td><code>Image</code></td>
+<td><code>Image</code>, <code>Active</code>, <code>Referenceable</code></td>
+</tr>
+<tr>
+<td><code>ImageCache</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Information</code></td>
+<td><code>Editable</code>, <code>Contentable</code></td>
+</tr>
+<tr>
+<td><code>Link</code></td>
+<td><code>Active</code>, <code>Editable</code>, <code>Sequenced</code></td>
+</tr>
+<tr>
+<td><code>LogAccess</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>LogActivity</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>LogCategory</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>LogCommand</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>LogUrl</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>LogView</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Media</code></td>
+<td><code>Active</code>, <code>Editable</code>, <code>Imageable</code>, <code>Identifiable</code>, <code>Referenceable</code></td>
+</tr>
+<tr>
+<td><code>Order</code></td>
+<td><code>Ownable</code></td>
+</tr>
+<tr>
+<td><code>OrderItem</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Page</code></td>
+<td><code>Active</code>, <code>Imageable</code>, <code>Ownable</code>, <code>Mediable</code>, <code>Viewable</code>, <code>Collateral</code>, <code>Contentable</code>, <code>Identifiable</code>, <code>Parameterable</code>, <code>Referenceable</code>, <code>Sequenced</code></td>
+</tr>
+<tr>
+<td><code>Parameter</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Payment</code></td>
+<td><code>Ownable</code></td>
+</tr>
+<tr>
+<td><code>Permission</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Post</code></td>
+<td><code>Active</code>, <code>Ownable</code>, <code>Feedable</code>, <code>Viewable</code>, <code>Mediable</code>, <code>Imageable</code>, <code>Collateral</code>, <code>Contentable</code>, <code>Identifiable</code>, <code>Categorisable</code>, <code>Parameterable</code>, <code>Referenceable</code></td>
+</tr>
+<tr>
+<td><code>Product</code></td>
+<td><code>Active</code>, <code>Ownable</code>, <code>Feedable</code>, <code>Fileable</code>, <code>Viewable</code>, <code>Mediable</code>, <code>Imageable</code>, <code>Orderable</code>, <code>Collateral</code>, <code>Featurable</code>, <code>Contentable</code>, <code>Purchasable</code>, <code>Identifiable</code>, <code>Categorisable</code>, <code>Parameterable</code>, <code>Referenceable</code></td>
+</tr>
+<tr>
+<td><code>ProductAttribute</code></td>
+<td><code>Active</code></td>
+</tr>
+<tr>
+<td><code>ProductAttributeType</code></td>
+<td><code>Active</code>, <code>Orderable</code>, <code>Highlightable</code></td>
+</tr>
+<tr>
+<td><code>ProductOption</code></td>
+<td><code>Active</code>, <code>Imageable</code>, <code>Purchasable</code></td>
+</tr>
+<tr>
+<td><code>ProductOptionType</code></td>
+<td><code>Active</code>, <code>Orderable</code>, <code>Highlightable</code></td>
+</tr>
+<tr>
+<td><code>ProductOptionTypeValue</code></td>
+<td><code>Active</code>, <code>Referenceable</code></td>
+</tr>
+<tr>
+<td><code>PublishDate</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>PurchaseUrl</code></td>
+<td><code>Active</code></td>
+</tr>
+<tr>
+<td><code>RegistrationToken</code></td>
+<td><code>Ownable</code>, <code>Categorisable</code></td>
+</tr>
+<tr>
+<td><code>Setting</code></td>
+<td><code>Super</code></td>
+</tr>
+<tr>
+<td><code>Shop</code></td>
+<td><code>Active</code>, <code>Ownable</code>, <code>Mediable</code>, <code>Viewable</code>, <code>Contentable</code>, <code>Identifiable</code>, <code>Parameterable</code>, <code>Referenceable</code>, <code>Imageable</code></td>
+</tr>
+<tr>
+<td><code>SiteModel</code></td>
+<td><code>Ownable</code>, <code>Sequenced</code></td>
+</tr>
+<tr>
+<td><code>Tag</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>TempImage</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Text</code></td>
+<td><code>Ownable</code>, <code>Contentable</code>, <code>Referenceable</code></td>
+</tr>
+<tr>
+<td><code>Url</code></td>
+<td><code>Editable</code></td>
+</tr>
+<tr>
+<td><code>UsageEvent</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>User</code></td>
+<td><code>Active</code>, <code>Categorisable</code>, <code>Parameterable</code>, <code>HasPlan</code></td>
+</tr>
+<tr>
+<td><code>VatRate</code></td>
+<td><code>Active</code></td>
+</tr>
+<tr>
+<td><code>Video</code></td>
+<td><code>Active</code>, <code>Ownable</code>, <code>Viewable</code>, <code>Contentable</code>, <code>Identifiable</code>, <code>Parameterable</code>, <code>Referenceable</code></td>
+</tr>
+<tr>
+<td><code>Voucher</code></td>
+<td><code>Active</code></td>
+</tr>
+</tbody>
+</table>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="reference-config.html"><span>Previous</span>Configuration file</a><a class="next" href="reference-tables.html"><span>Next</span>Database tables</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#libraries">Libraries</a></li><li class="level-3"><a href="#article">Article</a></li><li class="level-3"><a href="#backgroundtask">BackgroundTask</a></li><li class="level-3"><a href="#billing">Billing</a></li><li class="level-3"><a href="#cache">Cache</a></li><li class="level-3"><a href="#category">Category</a></li><li class="level-3"><a href="#component">Component</a></li><li class="level-3"><a href="#erasure">Erasure</a></li><li class="level-3"><a href="#faq">FAQ</a></li><li class="level-3"><a href="#file">File</a></li><li class="level-3"><a href="#health">Health</a></li><li class="level-3"><a href="#html">Html</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#information">Information</a></li><li class="level-3"><a href="#menu">Menu</a></li><li class="level-3"><a href="#page">Page</a></li><li class="level-3"><a href="#parameter">Parameter</a></li><li class="level-3"><a href="#permission">Permission</a></li><li class="level-3"><a href="#product">Product</a></li><li class="level-3"><a href="#publishdate">PublishDate</a></li><li class="level-3"><a href="#setting">Setting</a></li><li class="level-3"><a href="#table">Table</a></li><li class="level-3"><a href="#tag">Tag</a></li><li class="level-3"><a href="#text">Text</a></li><li class="level-3"><a href="#url">Url</a></li><li class="level-3"><a href="#util">Util</a></li><li class="level-3"><a href="#widget">Widget</a></li><li class="level-3"><a href="#youtube">YouTube</a></li><li class="level-2"><a href="#helpers">Helpers</a></li><li class="level-3"><a href="#date">Date</a></li><li class="level-3"><a href="#log">Log</a></li><li class="level-3"><a href="#product">Product</a></li><li class="level-3"><a href="#registrationtoken">RegistrationToken</a></li><li class="level-3"><a href="#user">User</a></li><li class="level-2"><a href="#model-traits">Model traits</a></li><li class="level-3"><a href="#active">Active</a></li><li class="level-3"><a href="#categorisable">Categorisable</a></li><li class="level-3"><a href="#collateral">Collateral</a></li><li class="level-3"><a href="#contentable">Contentable</a></li><li class="level-3"><a href="#editable">Editable</a></li><li class="level-3"><a href="#featurable">Featurable</a></li><li class="level-3"><a href="#feedable">Feedable</a></li><li class="level-3"><a href="#file">File</a></li><li class="level-3"><a href="#fileable">Fileable</a></li><li class="level-3"><a href="#hasplan">HasPlan</a></li><li class="level-3"><a href="#highlightable">Highlightable</a></li><li class="level-3"><a href="#identifiable">Identifiable</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#imageable">Imageable</a></li><li class="level-3"><a href="#mediable">Mediable</a></li><li class="level-3"><a href="#orderable">Orderable</a></li><li class="level-3"><a href="#ownable">Ownable</a></li><li class="level-3"><a href="#parameterable">Parameterable</a></li><li class="level-3"><a href="#permissionable">Permissionable</a></li><li class="level-3"><a href="#purchasable">Purchasable</a></li><li class="level-3"><a href="#referenceable">Referenceable</a></li><li class="level-3"><a href="#sequenced">Sequenced</a></li><li class="level-3"><a href="#super">Super</a></li><li class="level-3"><a href="#viewable">Viewable</a></li><li class="level-2"><a href="#controller-traits">Controller traits</a></li><li class="level-3"><a href="#category">Category</a></li><li class="level-3"><a href="#file">File</a></li><li class="level-3"><a href="#fileadmin">FileAdmin</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#imageadmin">ImageAdmin</a></li><li class="level-3"><a href="#media">Media</a></li><li class="level-3"><a href="#publishdate">PublishDate</a></li><li class="level-3"><a href="#tag">Tag</a></li><li class="level-2"><a href="#widgets">Widgets</a></li><li class="level-3"><a href="#form">Form</a></li><li class="level-3"><a href="#qr">Qr</a></li><li class="level-2"><a href="#interfaces">Interfaces</a></li><li class="level-3"><a href="#collateral">Collateral</a></li><li class="level-3"><a href="#image">Image</a></li><li class="level-3"><a href="#widget">Widget</a></li><li class="level-2"><a href="#models">Models</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

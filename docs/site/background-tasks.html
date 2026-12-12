@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background tasks | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html" aria-current="page">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Background tasks</h1>
+<p>For work too slow for a web request, such as generating a file. On a site with no queue workers it
+happens during the request, so a site does not have to run workers until it is needed.</p>
+<h2 id="writing-a-task">Writing a task<a class="anchor" href="#writing-a-task" aria-label="Link to this section">#</a></h2>
+<h3 id="1-a-handler">1. A handler<a class="anchor" href="#1-a-handler" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-php">namespace App\Services;
+
+use MrJohnMain\Nina\Library\BackgroundTask;
+
+class ExportRunner
+{
+    public function handle(BackgroundTask $task, $user): array
+    {
+        $design = $task-&gt;get('options')['design'];
+        $path = $task-&gt;directory().'/design.pes';
+
+        // ... slow work, writing into $path ...
+
+        return ['download' =&gt; 'design.pes', 'filename' =&gt; 'my-design.pes'];
+    }
+}
+</code></pre>
+<p>The logged-in user is set to the task's owner while it runs. The task's directory is the only place
+that survives between the request and the worker.</p>
+<h3 id="2-register-it">2. Register it<a class="anchor" href="#2-register-it" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-php">// config/nina.php
+'tasks' =&gt; [
+    'handlers' =&gt; [
+        'export' =&gt; \App\Services\ExportRunner::class,
+    ],
+],
+</code></pre>
+<h3 id="3-start-it-from-a-controller">3. Start it from a controller<a class="anchor" href="#3-start-it-from-a-controller" aria-label="Link to this section">#</a></h3>
+<pre><code class="language-php">use MrJohnMain\Nina\Library\BackgroundTask;
+use MrJohnMain\Nina\Traits\Controller\RunsBackgroundTasks;
+
+class ExportController extends Controller
+{
+    use RunsBackgroundTasks;
+
+    public function store(Request $request)
+    {
+        $task = BackgroundTask::create('export', $request-&gt;user()-&gt;id, ['design' =&gt; $request-&gt;design]);
+
+        return $this-&gt;runTask($request, $task);
+    }
+}
+</code></pre>
+<p><code>runTask</code> answers the right way for each situation:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finished already, as on <code>sync</code></td>
+<td>The result, straight away</td>
+</tr>
+<tr>
+<td>Still running, for a page</td>
+<td>A waiting page that checks until done. Replace it with <code>resources/views/task/wait.blade.php</code></td>
+</tr>
+<tr>
+<td>Still running, for AJAX</td>
+<td>A 202, with the address to check for its status</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-a-handler-returns">What a handler returns<a class="anchor" href="#what-a-handler-returns" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>download</code>, with <code>filename</code></td>
+<td>Downloads that file from the task's directory</td>
+</tr>
+<tr>
+<td><code>json</code></td>
+<td>Returns that file from the task's directory as JSON</td>
+</tr>
+<tr>
+<td><code>json_error</code></td>
+<td>A 422, with that message</td>
+</tr>
+<tr>
+<td><code>abort</code>, with <code>error</code></td>
+<td>That HTTP error</td>
+</tr>
+<tr>
+<td><code>flash_error</code>, with <code>redirect</code></td>
+<td>Redirects with that error message</td>
+</tr>
+</tbody>
+</table>
+<p>If the handler throws, the task fails, with <code>options['failure']</code> or a general message shown to the
+person. The exception is reported as usual.</p>
+<h2 id="running-workers">Running workers<a class="anchor" href="#running-workers" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-bash">NINA_TASK_CONNECTION=background
+</code></pre>
+<pre><code class="language-bash">php artisan make:queue-table
+php artisan migrate
+php artisan queue:work background --queue=background-priority,background --timeout=300
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nina.tasks.connection</code></td>
+<td><code>sync</code> or <code>background</code></td>
+</tr>
+<tr>
+<td><code>nina.tasks.queue</code></td>
+<td>The normal queue</td>
+</tr>
+<tr>
+<td><code>nina.tasks.priority-queue</code></td>
+<td>For people on a plan with <code>priority</code>, if a worker listens to it first</td>
+</tr>
+<tr>
+<td><code>nina.tasks.timeout</code></td>
+<td>Seconds before a task is abandoned</td>
+</tr>
+</tbody>
+</table>
+<p>Workers and the web server must share the task directory. <code>php artisan nina:prune-tasks</code> runs hourly
+through the schedule, removing results nobody collected and work a crashed worker abandoned.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="commerce.html"><span>Previous</span>Plans and billing</a><a class="next" href="admin.html"><span>Next</span>The admin area</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#writing-a-task">Writing a task</a></li><li class="level-3"><a href="#1-a-handler">1. A handler</a></li><li class="level-3"><a href="#2-register-it">2. Register it</a></li><li class="level-3"><a href="#3-start-it-from-a-controller">3. Start it from a controller</a></li><li class="level-2"><a href="#what-a-handler-returns">What a handler returns</a></li><li class="level-2"><a href="#running-workers">Running workers</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

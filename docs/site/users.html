@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users and access | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html" aria-current="page">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Users and access</h1>
+<h2 id="levels">Levels<a class="anchor" href="#levels" aria-label="Link to this section">#</a></h2>
+<p>Each user has a level, and the higher levels include those below.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Check</th>
+<th>Middleware</th>
+<th>Can use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Standard</td>
+<td><code>isStandard()</code></td>
+<td><code>auth</code></td>
+<td>Their own account, help tickets and addresses</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Author</td>
+<td><code>isAuthor()</code></td>
+<td><code>author</code></td>
+<td>The admin area, with content such as posts and pages</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Admin</td>
+<td><code>isAdmin()</code></td>
+<td><code>admin</code></td>
+<td>Users, registration tokens, forms, products and commerce</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Super</td>
+<td><code>isSuper()</code></td>
+<td><code>super</code></td>
+<td>Settings and information</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mega</td>
+<td><code>isMega()</code></td>
+<td><code>mega</code></td>
+<td>Installing new releases</td>
+</tr>
+</tbody>
+</table>
+<p><code>php artisan nina:install</code> creates the first administrator at level 4. <code>$user-&gt;text_level</code> gives the name.</p>
+<pre><code class="language-blade">@if($user-&gt;isAdmin())
+    &lt;a href=&quot;{{ route('admin.index') }}&quot;&gt;Admin&lt;/a&gt;
+@endif
+</code></pre>
+<p><code>$user</code> is in every view, and for a guest is an empty model, so these checks are safe.</p>
+<h2 id="logging-in">Logging in<a class="anchor" href="#logging-in" aria-label="Link to this section">#</a></h2>
+<p>Laravel's authentication routes are registered with views you can replace, such as
+<code>resources/views/auth/login.blade.php</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nina.auth.home</code></td>
+<td>Where people go after logging in</td>
+</tr>
+<tr>
+<td><code>nina.auth.password-link-days</code></td>
+<td>How long a first-password link lasts</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Deactivating a user (<code>active</code>) logs them out on their next request.</li>
+<li>Logging out is POST only, so use class <code>post-link</code>.</li>
+<li>Changing your own email or password needs your current password.</li>
+<li>Attempts are rate limited.</li>
+</ul>
+<h2 id="registration">Registration<a class="anchor" href="#registration" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th><code>nina.registration.mode</code></th>
+<th>Who can register</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invite</code></td>
+<td>Only people with a registration token, which is the default</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>Anyone, and invitations keep working</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>open</code>, also set:</p>
+<pre><code class="language-php">// config/nina.php
+'registration' =&gt; [
+    'mode' =&gt; 'open',
+    'captcha' =&gt; true,      // Outside local, with NOCAPTCHA_SECRET and NOCAPTCHA_SITEKEY
+    'redirect' =&gt; '/start',
+],
+'auth' =&gt; [
+    'email-verification' =&gt; true,
+],
+</code></pre>
+<h3 id="invitations">Invitations<a class="anchor" href="#invitations" aria-label="Link to this section">#</a></h3>
+<p>With the <code>registration</code> component on, <code>/admin/registration-token</code> creates invitations, which can set
+the new user's level and categories. They last for <code>nina.registration-token.expiry-days</code>.</p>
+<h3 id="confirming-email-addresses">Confirming email addresses<a class="anchor" href="#confirming-email-addresses" aria-label="Link to this section">#</a></h3>
+<p>Set <code>nina.auth.email-verification</code>, and have the site's user implement <code>MustVerifyEmail</code>:</p>
+<pre><code class="language-php">class User extends \MrJohnMain\Nina\Models\User implements \Illuminate\Contracts\Auth\MustVerifyEmail
+{
+}
+</code></pre>
+<p>Changing an email address then needs confirming again, automatically. Protect routes with <code>verified</code>.</p>
+<h2 id="parameters">Parameters<a class="anchor" href="#parameters" aria-label="Link to this section">#</a></h2>
+<p>Extra fields on a record, without a migration, defined in <code>nina.json</code>. They appear in the admin forms
+automatically for models using <code>Parameterable</code>, which include users.</p>
+<pre><code class="language-json">{
+    &quot;parameters&quot;: {
+        &quot;user&quot;: {
+            &quot;max_designs&quot;: { &quot;name&quot;: &quot;Max Number of Designs&quot;, &quot;type&quot;: &quot;number&quot;, &quot;required&quot;: false }
+        }
+    }
+}
+</code></pre>
+<p>The types include <code>number</code>, <code>textarea</code> and <code>checkbox</code>. See <code>nina::common.parameter</code> for the rest.</p>
+<pre><code class="language-php">$user-&gt;getParameterValue('max_designs');
+$user-&gt;setParameter('max_designs', 5);
+</code></pre>
+<h2 id="permissions">Permissions<a class="anchor" href="#permissions" aria-label="Link to this section">#</a></h2>
+<p>Named abilities, separate from levels, ticked for each user in <code>/admin/user</code>.</p>
+<pre><code class="language-json">{
+    &quot;permissions&quot;: {
+        &quot;full_access&quot;: &quot;Full Access&quot;
+    }
+}
+</code></pre>
+<pre><code class="language-php">$user-&gt;hasPermission('full_access');
+\MrJohnMain\Nina\Library\Permission::usersWithPermission('full_access');
+</code></pre>
+<h2 id="closing-accounts">Closing accounts<a class="anchor" href="#closing-accounts" aria-label="Link to this section">#</a></h2>
+<p>With the <code>account</code> component on, <code>/account</code> lets someone delete their own account, after entering
+their password. It:</p>
+<ol>
+<li>calls <code>beforeClosing()</code> on the site's user, for anything only the site knows about</li>
+<li>clears what is linked to them, through <code>Erasure</code></li>
+<li>cancels any subscription</li>
+<li>deletes the account permanently</li>
+</ol>
+<p>Orders and payments are kept, as they may be needed for tax.</p>
+<pre><code class="language-php">// config/nina.php
+'account' =&gt; [
+    'closed-message' =&gt; 'Your account has been deleted.',
+    'erase-tables' =&gt; ['design_reports'],
+],
+</code></pre>
+<p>Or from a provider, with other columns:</p>
+<pre><code class="language-php">\MrJohnMain\Nina\Library\Erasure::register('messages', ['sender_id', 'recipient_id']);
+</code></pre>
+<p>NINA's tests fail if a new table of NINA's holding personal data is neither cleared nor listed with a
+reason for keeping it.</p>
+<h2 id="addresses">Addresses<a class="anchor" href="#addresses" aria-label="Link to this section">#</a></h2>
+<p><code>/user/{user}/address</code> manages billing and delivery addresses. <code>$user-&gt;address_billing</code> and
+<code>$user-&gt;address_delivery</code> return them.</p>
+<h2 id="who-to-notify">Who to notify<a class="anchor" href="#who-to-notify" aria-label="Link to this section">#</a></h2>
+<p><code>MrJohnMain\Nina\Helpers\User::notifiable()</code> and <code>notifiables()</code> find who should get notifications,
+falling back to any administrator.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="content.html"><span>Previous</span>Content</a><a class="next" href="forms-widgets.html"><span>Next</span>Forms and widgets</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#levels">Levels</a></li><li class="level-2"><a href="#logging-in">Logging in</a></li><li class="level-2"><a href="#registration">Registration</a></li><li class="level-3"><a href="#invitations">Invitations</a></li><li class="level-3"><a href="#confirming-email-addresses">Confirming email addresses</a></li><li class="level-2"><a href="#parameters">Parameters</a></li><li class="level-2"><a href="#permissions">Permissions</a></li><li class="level-2"><a href="#closing-accounts">Closing accounts</a></li><li class="level-2"><a href="#addresses">Addresses</a></li><li class="level-2"><a href="#who-to-notify">Who to notify</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

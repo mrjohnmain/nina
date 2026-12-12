@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Troubleshooting</h1>
+<p>Start with <code>php artisan nina:doctor</code>, which covers the most common problems.</p>
+<h2 id="a-page-fails">A page fails<a class="anchor" href="#a-page-fails" aria-label="Link to this section">#</a></h2>
+<h3 id="touch-utime-failed-operation-not-permitted">&quot;touch(): Utime failed: Operation not permitted&quot;<a class="anchor" href="#touch-utime-failed-operation-not-permitted" aria-label="Link to this section">#</a></h3>
+<p>Blade cannot refresh a compiled view another account owns, usually after views change while the shell
+and the web server are different accounts.</p>
+<pre><code class="language-bash">php artisan view:clear
+</code></pre>
+<h3 id="vite-manifest-not-found">&quot;Vite manifest not found&quot;<a class="anchor" href="#vite-manifest-not-found" aria-label="Link to this section">#</a></h3>
+<p>The assets have not been built. Run <code>./compile</code>.</p>
+<h3 id="health-fails-from-the-shell-but-works-in-a-browser">/health fails from the shell, but works in a browser<a class="anchor" href="#health-fails-from-the-shell-but-works-in-a-browser" aria-label="Link to this section">#</a></h3>
+<p>A cache file belongs to the web server's account. It is not a problem with the site.</p>
+<h3 id="class-not-found-after-deleting-a-file">&quot;Class not found&quot; after deleting a file<a class="anchor" href="#class-not-found-after-deleting-a-file" aria-label="Link to this section">#</a></h3>
+<p>The autoloader or a cached provider list still names it.</p>
+<pre><code class="language-bash">composer dump-autoload
+rm -f bootstrap/cache/*.php
+</code></pre>
+<h3 id="a-component-s-pages-redirect-home">A component's pages redirect home<a class="anchor" href="#a-component-s-pages-redirect-home" aria-label="Link to this section">#</a></h3>
+<p>The component is off. Check <code>php artisan nina:component</code>. If <code>.env</code> says it is on, <code>config/nina.php</code> may
+be overriding it, or the config may be cached, so run <code>php artisan config:clear</code>.</p>
+<h3 id="requests-are-refused-for-the-wrong-host">Requests are refused for the wrong host<a class="anchor" href="#requests-are-refused-for-the-wrong-host" aria-label="Link to this section">#</a></h3>
+<p><code>APP_URL</code> does not match. Set it, or add the host to <code>nina.security.trusted-hosts</code>.</p>
+<h2 id="the-build-fails">The build fails<a class="anchor" href="#the-build-fails" aria-label="Link to this section">#</a></h2>
+<h3 id="can-t-find-stylesheet-to-import">&quot;Can't find stylesheet to import&quot;<a class="anchor" href="#can-t-find-stylesheet-to-import" aria-label="Link to this section">#</a></h3>
+<p>Remove Webpack's <code>~</code> from the import. If the package is not in <code>nina-config/package.json</code>, either add
+it there or remove the import. <code>nina-upgrade</code> does both.</p>
+<h3 id="undefined-variable-in-a-stylesheet">&quot;Undefined variable&quot; in a stylesheet<a class="anchor" href="#undefined-variable-in-a-stylesheet" aria-label="Link to this section">#</a></h3>
+<p>A stylesheet relies on another having been loaded first. Import it from that one, or name it with a
+leading <code>_</code> so that it is treated as a partial.</p>
+<h3 id="failed-to-resolve-import-for-one-of-nina-s-files">&quot;Failed to resolve import&quot; for one of NINA's files<a class="anchor" href="#failed-to-resolve-import-for-one-of-nina-s-files" aria-label="Link to this section">#</a></h3>
+<p>Update <code>nina-config</code>, whose Vite config resolves imports from the site's <code>node_modules</code>, even with NINA
+symlinked in. Then check the package is listed in <code>nina-config/package.json</code>.</p>
+<h3 id="could-not-resolve-inside-a-library-copied-into-resources-js">&quot;Could not resolve&quot; inside a library copied into resources/js<a class="anchor" href="#could-not-resolve-inside-a-library-copied-into-resources-js" aria-label="Link to this section">#</a></h3>
+<p>A pasted bundle, such as <code>masonry.pkgd.js</code>, can contain <code>require()</code> calls Vite tries to follow. Install
+the package from npm instead, and import it.</p>
+<h2 id="the-database">The database<a class="anchor" href="#the-database" aria-label="Link to this section">#</a></h2>
+<h3 id="table-already-exists-from-php-artisan-migrate">&quot;Table already exists&quot; from php artisan migrate<a class="anchor" href="#table-already-exists-from-php-artisan-migrate" aria-label="Link to this section">#</a></h3>
+<p>Old copies of NINA's migrations are in <code>database/migrations</code>, and run alongside the baseline:</p>
+<pre><code class="language-bash">php artisan nina:adopt-migrations
+</code></pre>
+<h3 id="a-component-s-tables-are-missing">A component's tables are missing<a class="anchor" href="#a-component-s-tables-are-missing" aria-label="Link to this section">#</a></h3>
+<p>They are only created while it is on. Turn it on, then run <code>php artisan migrate</code>.</p>
+<h3 id="migrate-data-refuses-to-run">migrate:data refuses to run<a class="anchor" href="#migrate-data-refuses-to-run" aria-label="Link to this section">#</a></h3>
+<p>A file creates an account with a well-known password. Delete it, and use <code>nina:install</code>.</p>
+<h3 id="duplicate-rows-after-migrate-data">Duplicate rows after migrate:data<a class="anchor" href="#duplicate-rows-after-migrate-data" aria-label="Link to this section">#</a></h3>
+<p>Older databases may hold rows without having recorded the migrations that added them. Check
+<code>php artisan migrate:data --status</code> first on an existing site, and add a matching row to the
+<code>migrations</code> table for anything already present.</p>
+<h3 id="nothing-has-changed-after-editing-env">Nothing has changed after editing .env<a class="anchor" href="#nothing-has-changed-after-editing-env" aria-label="Link to this section">#</a></h3>
+<p>The config is cached. Run <code>php artisan config:clear</code>.</p>
+<h2 id="javascript">JavaScript<a class="anchor" href="#javascript" aria-label="Link to this section">#</a></h2>
+<h3 id="modal-is-not-a-function">&quot;$(...).modal is not a function&quot;<a class="anchor" href="#modal-is-not-a-function" aria-label="Link to this section">#</a></h3>
+<p>Bootstrap 5 has no jQuery plugins. Use <code>bootstrap.Modal.getOrCreateInstance(element).show()</code>.</p>
+<h3 id="calendar-is-not-defined">&quot;Calendar is not defined&quot;<a class="anchor" href="#calendar-is-not-defined" aria-label="Link to this section">#</a></h3>
+<p>The library loads on demand. Wrap your code in <code>window.nina.calendar().then(function() { ... })</code>.</p>
+<h3 id="scripts-stop-working-with-nina-csp-on">Scripts stop working with NINA_CSP on<a class="anchor" href="#scripts-stop-working-with-nina-csp-on" aria-label="Link to this section">#</a></h3>
+<p>Inline scripts need a nonce. See <a href="security.html">Security</a>.</p>
+<h3 id="logging-out-gives-a-405">Logging out gives a 405<a class="anchor" href="#logging-out-gives-a-405" aria-label="Link to this section">#</a></h3>
+<p>It is POST only. Add class <code>post-link</code> to the link.</p>
+<h2 id="getting-more-detail">Getting more detail<a class="anchor" href="#getting-more-detail" aria-label="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>To see</th>
+<th>Run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every route</td>
+<td><code>php artisan route:list</code></td>
+</tr>
+<tr>
+<td>What a setting resolves to</td>
+<td><code>php artisan config:show nina</code></td>
+</tr>
+<tr>
+<td>Pending migrations</td>
+<td><code>php artisan migrate:status</code></td>
+</tr>
+<tr>
+<td>Pending data migrations</td>
+<td><code>php artisan migrate:data --status</code></td>
+</tr>
+<tr>
+<td>The application's log</td>
+<td><code>tail storage/logs/laravel.log</code></td>
+</tr>
+</tbody>
+</table>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="upgrading.html"><span>Previous</span>Upgrading a site</a><a class="next" href="reference-routes.html"><span>Next</span>Routes</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#a-page-fails">A page fails</a></li><li class="level-3"><a href="#touch-utime-failed-operation-not-permitted">&amp;quot;touch(): Utime failed: Operation not permitted&amp;quot;</a></li><li class="level-3"><a href="#vite-manifest-not-found">&amp;quot;Vite manifest not found&amp;quot;</a></li><li class="level-3"><a href="#health-fails-from-the-shell-but-works-in-a-browser">/health fails from the shell, but works in a browser</a></li><li class="level-3"><a href="#class-not-found-after-deleting-a-file">&amp;quot;Class not found&amp;quot; after deleting a file</a></li><li class="level-3"><a href="#a-component-s-pages-redirect-home">A component&#039;s pages redirect home</a></li><li class="level-3"><a href="#requests-are-refused-for-the-wrong-host">Requests are refused for the wrong host</a></li><li class="level-2"><a href="#the-build-fails">The build fails</a></li><li class="level-3"><a href="#can-t-find-stylesheet-to-import">&amp;quot;Can&#039;t find stylesheet to import&amp;quot;</a></li><li class="level-3"><a href="#undefined-variable-in-a-stylesheet">&amp;quot;Undefined variable&amp;quot; in a stylesheet</a></li><li class="level-3"><a href="#failed-to-resolve-import-for-one-of-nina-s-files">&amp;quot;Failed to resolve import&amp;quot; for one of NINA&#039;s files</a></li><li class="level-3"><a href="#could-not-resolve-inside-a-library-copied-into-resources-js">&amp;quot;Could not resolve&amp;quot; inside a library copied into resources/js</a></li><li class="level-2"><a href="#the-database">The database</a></li><li class="level-3"><a href="#table-already-exists-from-php-artisan-migrate">&amp;quot;Table already exists&amp;quot; from php artisan migrate</a></li><li class="level-3"><a href="#a-component-s-tables-are-missing">A component&#039;s tables are missing</a></li><li class="level-3"><a href="#migrate-data-refuses-to-run">migrate:data refuses to run</a></li><li class="level-3"><a href="#duplicate-rows-after-migrate-data">Duplicate rows after migrate:data</a></li><li class="level-3"><a href="#nothing-has-changed-after-editing-env">Nothing has changed after editing .env</a></li><li class="level-2"><a href="#javascript">JavaScript</a></li><li class="level-3"><a href="#modal-is-not-a-function">&amp;quot;$(...).modal is not a function&amp;quot;</a></li><li class="level-3"><a href="#calendar-is-not-defined">&amp;quot;Calendar is not defined&amp;quot;</a></li><li class="level-3"><a href="#scripts-stop-working-with-nina-csp-on">Scripts stop working with NINA_CSP on</a></li><li class="level-3"><a href="#logging-out-gives-a-405">Logging out gives a 405</a></li><li class="level-2"><a href="#getting-more-detail">Getting more detail</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

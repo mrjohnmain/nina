@@ -105,7 +105,7 @@ class Order extends Base
      * @return boolean
      */
     public function ship() {
-        $this->update(['shipped_at' => now()]);
+        return $this->update(['shipped_at' => now()]);
     }
 
     /*
@@ -113,7 +113,7 @@ class Order extends Base
      * @return boolean
      */
     public function charge() {
-        $this->update(['charged_at' => now()]);
+        return $this->update(['charged_at' => now()]);
     }
 
     /*
@@ -121,6 +121,6 @@ class Order extends Base
      * @return boolean
      */
     public function cancel() {
-        $this->update(['cancelled_at' => now()]);
+        return $this->update(['cancelled_at' => now()]);
     }
 }

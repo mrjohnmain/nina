@@ -6,7 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use MrJohnMain\Nina\Models\User;
 
 /**
- * Boots Nina as a host application would, with its providers, routes and
+ * Boots NINA as a host application would, with its providers, routes and
  * migrations, so that behaviour across those layers can be tested.
  */
 abstract class FeatureTestCase extends TestCase

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing | NINA Documentation</title>
+<link rel="stylesheet" href="docs.css">
+<script>try { var t = localStorage.getItem('nina-docs-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="top">
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show the menu">&#9776;</button>
+  <a class="brand" href="index.html">NINA <span>documentation</span></a>
+  <div class="search" role="search">
+    <input id="search" type="search" placeholder="Search (press /)" aria-label="Search the documentation" autocomplete="off">
+    <ul id="results" hidden></ul>
+  </div>
+  <button class="theme-button" type="button" aria-label="Change between light and dark">&#9680;</button>
+</header>
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Pages">
+<h2>Start here</h2>
+<ul>
+<li><a href="index.html">NINA</a></li>
+<li><a href="getting-started.html">Getting started</a></li>
+<li><a href="cli.html">Command line</a></li>
+</ul>
+<h2>Building a site</h2>
+<ul>
+<li><a href="templates.html">Templates and views</a></li>
+<li><a href="routing.html" aria-current="page">Routing</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="frontend.html">Frontend assets</a></li>
+<li><a href="extending.html">Extending a site</a></li>
+</ul>
+<h2>Features</h2>
+<ul>
+<li><a href="components.html">Components</a></li>
+<li><a href="content.html">Content</a></li>
+<li><a href="users.html">Users and access</a></li>
+<li><a href="forms-widgets.html">Forms and widgets</a></li>
+<li><a href="commerce.html">Plans and billing</a></li>
+<li><a href="background-tasks.html">Background tasks</a></li>
+<li><a href="admin.html">The admin area</a></li>
+</ul>
+<h2>Running a site</h2>
+<ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="operations.html">Operations</a></li>
+<li><a href="upgrading.html">Upgrading a site</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="reference-routes.html">Routes</a></li>
+<li><a href="reference-config.html">Configuration file</a></li>
+<li><a href="reference-php.html">PHP reference</a></li>
+<li><a href="reference-tables.html">Database tables</a></li>
+<li><a href="reference-views.html">Views</a></li>
+</ul>
+
+  </nav>
+  <main id="content" class="content">
+<h1>Routing</h1>
+<h2 id="where-routes-come-from">Where routes come from<a class="anchor" href="#where-routes-come-from" aria-label="Link to this section">#</a></h2>
+<p>Routes load in this order, and the <strong>last one registered for an address or a name wins</strong>:</p>
+<ol>
+<li><code>/health</code>, from NINA, outside the <code>web</code> group</li>
+<li>NINA's <code>routes/web.php</code></li>
+<li>The site's <code>routes/web.php</code></li>
+</ol>
+<p>So a site overrides any NINA page by registering the same address. For example, to replace the home
+page:</p>
+<pre><code class="language-php">Route::get('/', 'HomeController@index')-&gt;name('home');
+</code></pre>
+<p>Every route in a site's <code>routes/web.php</code> has the <code>web</code> middleware, and controller names are relative
+to <code>App\Http\Controllers</code>:</p>
+<pre><code class="language-php">Route::get('about', 'AboutController@show')-&gt;name('about');
+Route::resource('design', DesignController::class);
+</code></pre>
+<p>The other files Laravel knows about, <code>routes/api.php</code> and <code>routes/channels.php</code>, are not loaded.
+<code>routes/console.php</code> is, if it exists.</p>
+<h2 id="components-and-routes">Components and routes<a class="anchor" href="#components-and-routes" aria-label="Link to this section">#</a></h2>
+<p>NINA wraps each feature's routes in its component:</p>
+<pre><code class="language-php">\MrJohnMain\Nina\Library\Component::routes('post', function() {
+    Route::resource('post', PostController::class)-&gt;only(['index', 'show']);
+});
+</code></pre>
+<p>A site can do the same with any of its own routes, and they then follow that component's switch.</p>
+<table>
+<thead>
+<tr>
+<th>When the component is</th>
+<th>By default</th>
+<th>With <code>nina.routes.only-enabled-components</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On</td>
+<td>The routes work</td>
+<td>The routes work</td>
+</tr>
+<tr>
+<td>Off</td>
+<td>The routes exist, and redirect home</td>
+<td>The routes do not exist</td>
+</tr>
+</tbody>
+</table>
+<p>Turning that setting on stops wildcard addresses such as <code>gallery/{gallery}</code> from catching a site's
+own routes. A link to a route that no longer exists is then an error, so check a site's views first
+and guard such links:</p>
+<pre><code class="language-blade">@if(Route::has('gallery.index'))
+    &lt;a href=&quot;{{ route('gallery.index') }}&quot;&gt;Gallery&lt;/a&gt;
+@endif
+</code></pre>
+<p>Two names cover several components:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Is on when any of these is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content</code></td>
+<td><code>post</code>, <code>page</code>, <code>article</code>, <code>faq</code>, <code>text</code>, <code>gallery</code></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>Any of those, or <code>product</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="middleware">Middleware<a class="anchor" href="#middleware" aria-label="Link to this section">#</a></h2>
+<h3 id="access">Access<a class="anchor" href="#access" aria-label="Link to this section">#</a></h3>
+<p>These need <code>auth</code> before them, as they assume someone is logged in. They redirect home if the user's
+level is too low. See <a href="users.html">Users and access</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Alias</th>
+<th>Minimum level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auth</code></td>
+<td>Logged in</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>admin</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>super</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>mega</code></td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-php">Route::group(['middleware' =&gt; ['auth', 'admin'], 'prefix' =&gt; 'admin'], function() {
+    Route::resource('report', Admin\ReportController::class);
+});
+</code></pre>
+<h3 id="other-aliases">Other aliases<a class="anchor" href="#other-aliases" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Alias</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>component:name</code></td>
+<td>Redirects home unless the component is on</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>Records the visit, when the <code>log</code> component is on</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>Serves images from the cache and limits how many new sizes one visitor can request</td>
+</tr>
+<tr>
+<td><code>guest</code></td>
+<td>Redirects logged-in users to <code>nina.auth.home</code></td>
+</tr>
+<tr>
+<td><code>signed</code></td>
+<td>Needs a valid signature</td>
+</tr>
+<tr>
+<td><code>throttle:60,1</code></td>
+<td>Limits requests</td>
+</tr>
+<tr>
+<td><code>verified</code></td>
+<td>Needs a confirmed email address</td>
+</tr>
+<tr>
+<td><code>password.confirm</code></td>
+<td>Asks for the password again</td>
+</tr>
+<tr>
+<td><code>can:...</code></td>
+<td>Laravel's authorisation</td>
+</tr>
+</tbody>
+</table>
+<p>A site adds its own in its <code>AppServiceProvider</code>:</p>
+<pre><code class="language-php">public function boot()
+{
+    $this-&gt;app['router']-&gt;aliasMiddleware('design.access', \App\Http\Middleware\DesignAccess::class);
+}
+</code></pre>
+<h3 id="the-web-group">The web group<a class="anchor" href="#the-web-group" aria-label="Link to this section">#</a></h3>
+<p>Every request through the <code>web</code> group passes through, in order: cookie encryption, sessions, CSRF
+checks, route binding and security headers, then NINA's Content Security Policy, the check that
+deactivated users are logged out, sharing <code>$user</code> with views, and the cookie consent banner.</p>
+<p>Host checks run before all of it, for every request. See <a href="security.html">Security</a>.</p>
+<h2 id="what-nina-registers">What NINA registers<a class="anchor" href="#what-nina-registers" aria-label="Link to this section">#</a></h2>
+<p>All of them are in the <a href="reference-routes.html">route reference</a>. The patterns are:</p>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Name</th>
+<th>What it serves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td><code>home</code></td>
+<td>The home page, <code>nina::index</code>, which a site usually replaces</td>
+</tr>
+<tr>
+<td><code>/login</code>, <code>/register</code>, <code>/logout</code>, <code>/password/*</code></td>
+<td>Laravel's auth names</td>
+<td>Authentication</td>
+</tr>
+<tr>
+<td><code>/health</code></td>
+<td><code>health</code></td>
+<td>A JSON health check</td>
+</tr>
+<tr>
+<td><code>/post</code>, <code>/post/{post}</code></td>
+<td><code>post.index</code>, <code>post.show</code></td>
+<td>A public listing and record, likewise for <code>article</code>, <code>product</code>, <code>gallery</code> and <code>calendar</code></td>
+</tr>
+<tr>
+<td><code>/post/category/{references}</code></td>
+<td><code>post.category.index</code></td>
+<td>Records in a category path</td>
+</tr>
+<tr>
+<td><code>/post/tag/{name}</code></td>
+<td><code>post.tag.show</code></td>
+<td>Records with a tag</td>
+</tr>
+<tr>
+<td><code>/post/publish-date/{name}</code></td>
+<td><code>post.publish-date.show</code></td>
+<td>Records from a month</td>
+</tr>
+<tr>
+<td><code>/page/{page}</code></td>
+<td><code>page.show</code></td>
+<td>A page, by ID or reference</td>
+</tr>
+<tr>
+<td><code>/admin</code></td>
+<td><code>admin.index</code></td>
+<td>The dashboard</td>
+</tr>
+<tr>
+<td><code>/admin/post</code>, with <code>/list</code> and <code>/data</code></td>
+<td><code>admin.post.*</code></td>
+<td>An admin resource, with a table and its data</td>
+</tr>
+<tr>
+<td><code>/guide/{page?}</code></td>
+<td><code>guide</code></td>
+<td>The site's guide</td>
+</tr>
+<tr>
+<td><code>/pricing</code>, <code>/billing/*</code></td>
+<td><code>pricing</code>, <code>billing.*</code></td>
+<td>Paid plans</td>
+</tr>
+<tr>
+<td><code>/account</code></td>
+<td><code>account</code>, <code>account.destroy</code></td>
+<td>Viewing and closing an account</td>
+</tr>
+<tr>
+<td><code>/task/{id}</code>, <code>/task/{id}/result</code></td>
+<td><code>task.show</code>, <code>task.result</code></td>
+<td>A background task's progress</td>
+</tr>
+<tr>
+<td><code>/widget/{reference}/{id?}</code></td>
+<td><code>widget.store</code></td>
+<td>A widget's form submission</td>
+</tr>
+<tr>
+<td><code>/url/{code}</code></td>
+<td><code>url.show</code></td>
+<td>Redirects a <a href="content.html">short link</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="images">Images<a class="anchor" href="#images" aria-label="Link to this section">#</a></h3>
+<p>Each record type gets routes for its images at each size, so that a view can ask for exactly what it
+needs. New sizes are made once, then served from the cache.</p>
+<table>
+<thead>
+<tr>
+<th>Address, after <code>/post/image/{parent_id}/{image_id}</code></th>
+<th>Name</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/thumbnail</code>, <code>/preview</code>, <code>/large</code>, <code>/full</code></td>
+<td><code>post.image.thumbnail</code> and so on</td>
+<td>The sizes in <code>nina.image.dimensions</code></td>
+</tr>
+<tr>
+<td><code>/width/{width}</code></td>
+<td><code>post.image.width</code></td>
+<td>That width, keeping its shape</td>
+</tr>
+<tr>
+<td><code>/height/{height}</code></td>
+<td><code>post.image.height</code></td>
+<td>That height, keeping its shape</td>
+</tr>
+<tr>
+<td><code>/scale/{width}/{height}</code></td>
+<td><code>post.image.scale</code></td>
+<td>Fits inside both</td>
+</tr>
+<tr>
+<td><code>/pad/{width}/{height}</code></td>
+<td><code>post.image.pad</code></td>
+<td>Exactly that size, with a background</td>
+</tr>
+<tr>
+<td><code>/crop/{width}/{height}</code></td>
+<td><code>post.image.crop</code></td>
+<td>Exactly that size, cropped</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-blade">&lt;img src=&quot;{{ route('post.image.crop', [$post-&gt;id, $image-&gt;id, 400, 300]) }}&quot; alt=&quot;&quot;&gt;
+</code></pre>
+<p>Products and articles use <code>/product/{product_id}/image/{image_id}/full</code> for the named sizes, and
+<code>/product/{parent_id}/{image_id}/crop/{width}/{height}</code> for the others.</p>
+<h3 id="actions-that-change-something-are-post-only">Actions that change something are POST only<a class="anchor" href="#actions-that-change-something-are-post-only" aria-label="Link to this section">#</a></h3>
+<p>Logging out, closing a help ticket, resending an invitation and other actions that change something
+do not accept GET. Links to them need class <code>post-link</code> or <code>ajax-link</code>, as described in
+<a href="frontend.html">Frontend assets</a>. A form works too.</p>
+<pre><code class="language-blade">&lt;a href=&quot;{{ route('logout') }}&quot; class=&quot;post-link&quot;&gt;Log out&lt;/a&gt;
+</code></pre>
+<h2 id="adding-to-the-admin-area">Adding to the admin area<a class="anchor" href="#adding-to-the-admin-area" aria-label="Link to this section">#</a></h2>
+<pre><code class="language-php">Route::group(['middleware' =&gt; ['auth', 'admin'], 'prefix' =&gt; 'admin', 'as' =&gt; 'admin.'], function() {
+    Route::resource('report', Admin\ReportController::class);
+});
+</code></pre>
+<p>See <a href="admin.html">The admin area</a>.</p>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="previous" href="templates.html"><span>Previous</span>Templates and views</a><a class="next" href="configuration.html"><span>Next</span>Configuration</a></nav>
+  </main>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#where-routes-come-from">Where routes come from</a></li><li class="level-2"><a href="#components-and-routes">Components and routes</a></li><li class="level-2"><a href="#middleware">Middleware</a></li><li class="level-3"><a href="#access">Access</a></li><li class="level-3"><a href="#other-aliases">Other aliases</a></li><li class="level-3"><a href="#the-web-group">The web group</a></li><li class="level-2"><a href="#what-nina-registers">What NINA registers</a></li><li class="level-3"><a href="#images">Images</a></li><li class="level-3"><a href="#actions-that-change-something-are-post-only">Actions that change something are POST only</a></li><li class="level-2"><a href="#adding-to-the-admin-area">Adding to the admin area</a></li></ul></nav>
+</div>
+<script src="search-index.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -32,7 +32,7 @@ class IntegrityTest extends FeatureTestCase
     /** Relations the unfinished commerce schema cannot support yet. */
     private const COMMERCE_RELATIONS = ['Order::items', 'Basket::items', 'VatRate::products', 'Voucher::orders', 'ProductAttributeType::values'];
 
-    /** Pages a site adds itself, which Nina only links to if they exist. */
+    /** Pages a site adds itself, which NINA only links to if they exist. */
     private const OPTIONAL_SITE_ROUTES = ['legal.terms', 'legal.privacy', 'legal.copyright'];
 
     private function sources(string $path, string $pattern): array

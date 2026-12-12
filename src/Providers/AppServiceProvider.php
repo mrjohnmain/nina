@@ -55,6 +55,9 @@ class AppServiceProvider extends ServiceProvider
             }
         }
 
+        // Changes to tables after the baseline, which nina:adopt-migrations leaves to run on an adopted database
+        $this->loadMigrationsFrom($base_dir . '/database/migrations/updates');
+
         $this->app->make(\Illuminate\Contracts\Http\Kernel::class)->prependMiddleware(\MrJohnMain\Nina\Http\Middleware\TrustHosts::class);
 
         // Through the kernel, because anything that later syncs the kernel to the router drops middleware pushed there directly
@@ -85,6 +88,10 @@ class AppServiceProvider extends ServiceProvider
                 \MrJohnMain\Nina\Console\Commands\PruneTasks::class,
                 \MrJohnMain\Nina\Console\Commands\Install::class,
                 \MrJohnMain\Nina\Console\Commands\MigrateData::class,
+                \MrJohnMain\Nina\Console\Commands\Doctor::class,
+                \MrJohnMain\Nina\Console\Commands\Component::class,
+                \MrJohnMain\Nina\Console\Commands\View::class,
+                \MrJohnMain\Nina\Console\Commands\Docs::class,
                 \MrJohnMain\Nina\Console\Commands\YouTube::class,
             ]);
         }

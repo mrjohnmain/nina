@@ -2,7 +2,7 @@
 <?php
 
 /**
- * Run a Nina Artisan command as the application's service account.
+ * Run a NINA Artisan command as the application's service account.
  *
  * Usage: vendor/bin/nina nina:version-cache
  */
@@ -180,7 +180,7 @@ function ninaCorrectPermissions(string $projectRoot, string $sharedGroup, string
 $arguments = array_slice($argv, 1);
 
 if ($arguments === [] || in_array($arguments[0], ['-h', '--help'], true)) {
-    fwrite(STDOUT, "Nina command runner\n\nUsage: vendor/bin/nina <artisan-command> [arguments...]\n\nExample:\n  vendor/bin/nina nina:version-cache\n\nEnvironment:\n  NINA_CLI_USER       Unix service account to run Artisan as (default: current account)\n  NINA_PROJECT_DIR    Laravel project root (auto-detected by default)\n  NINA_CLI_HOME       HOME for the command (default: /tmp)\n  NINA_COMPOSER_HOME  Composer home (default: <project>/storage/app/composer)\n  NINA_SHARED_GROUP   Shared group for developer and service-account write access (auto-detected from the service account's primary group when shared)\n  NINA_FIX_OWNERSHIP  Repair shared group permissions before running (default: 1)\n");
+    fwrite(STDOUT, "NINA command runner\n\nUsage: vendor/bin/nina <artisan-command> [arguments...]\n\nExample:\n  vendor/bin/nina nina:version-cache\n\nEnvironment:\n  NINA_CLI_USER       Unix service account to run Artisan as (default: current account)\n  NINA_PROJECT_DIR    Laravel project root (auto-detected by default)\n  NINA_CLI_HOME       HOME for the command (default: /tmp)\n  NINA_COMPOSER_HOME  Composer home (default: <project>/storage/app/composer)\n  NINA_SHARED_GROUP   Shared group for developer and service-account write access (auto-detected from the service account's primary group when shared)\n  NINA_FIX_OWNERSHIP  Repair shared group permissions before running (default: 1)\n");
     exit($arguments === [] ? 2 : 0);
 }
 
@@ -204,7 +204,7 @@ if ($currentUser !== $targetUser) {
     $id = @shell_exec('id -u '.escapeshellarg($targetUser).' 2>/dev/null');
 
     if (!is_string($id) || trim($id) === '') {
-        ninaFail("The configured Nina CLI account '{$targetUser}' does not exist. Set NINA_CLI_USER to the web-server account used by this site.");
+        ninaFail("The configured NINA CLI account '{$targetUser}' does not exist. Set NINA_CLI_USER to the web-server account used by this site.");
     }
 }
 
@@ -216,7 +216,7 @@ if ($fixOwnership === false || ! in_array(strtolower(trim($fixOwnership)), ['0',
         : '';
 
     if ($currentUser !== $targetUser && $sudo === '') {
-        ninaFail("Nina needs to repair shared permissions for '{$targetUser}', but sudo is not available. Run as an account with permission to change the application's group and modes.");
+        ninaFail("NINA needs to repair shared permissions for '{$targetUser}', but sudo is not available. Run as an account with permission to change the application's group and modes.");
     }
 
     ninaCorrectPermissions($projectRoot, $sharedGroup, $sudo);
