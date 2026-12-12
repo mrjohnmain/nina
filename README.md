@@ -196,10 +196,11 @@ privacy policy.
 
 NINA-driven host applications use the shared `nina-config` build workflow. It
 combines NINA's frontend/admin JavaScript and Sass with the corresponding
-site-owned assets into two Vite entry points:
+site-owned assets into three Vite entry points:
 
-- `resources/js/app.js`
-- `resources/js/nina-admin.js`
+- `resources/js/nina-app.js`, for public pages
+- `resources/js/nina-panel.js`, for NINA's own admin pages, which sites cannot add to
+- `resources/js/nina-admin.js`, for the admin pages a site adds
 
 The generated files are created by `./compile` before Vite runs and should not
 be edited or committed. The package's default Blade layouts reference these

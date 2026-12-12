@@ -383,6 +383,7 @@ kept until the order is paid for, so someone who gives up can carry on.</p>
 Whichever is first does it, and the others change nothing. The command runs every ten minutes, to catch
 webhooks that were missed while a site was down.</p>
 <h2 id="seeing-how-it-is-going">Seeing how it is going<a class="anchor" href="#seeing-how-it-is-going" aria-label="Link to this section">#</a></h2>
+<p><img src="admin-sales.jpg" alt="The sales page, with figures and charts compared with the period before" /></p>
 <p><code>/admin/commerce</code> is where to start each day. It shows, for the last 7 or 30 days, 13 weeks or 12 months:</p>
 <table>
 <thead>
@@ -435,6 +436,7 @@ webhooks that were missed while a site was down.</p>
 order was placed at. Days follow <code>app.timezone</code>. Page views come from the <code>log_views</code> table, which
 <code>nina:prune-logs</code> clears, so keep <code>nina.log.retention-days</code> longer than the time you want to look back over.</p>
 <h2 id="looking-after-orders">Looking after orders<a class="anchor" href="#looking-after-orders" aria-label="Link to this section">#</a></h2>
+<p><img src="admin-order.jpg" alt="An order, with what was bought, its payment and a form to refund it" /></p>
 <table>
 <thead>
 <tr>
@@ -470,7 +472,7 @@ order was placed at. Days follow <code>app.timezone</code>. Page views come from
 A shipped order can only be refunded.</li>
 <li><strong>Refunding</strong> can return part of a payment, and more than once. It does not put stock back.</li>
 <li>A refund made in Stripe's dashboard is recorded and emailed too.</li>
-<li><strong>Mark as Paid</strong> is for an order your own code created, and takes no money. Orders from the checkout do not have it, as
+<li><strong>Mark as paid</strong> is for an order your own code created, and takes no money. Orders from the checkout do not have it, as
 they are either paid for through Stripe or cancelled. See <a href="shop-recipes.html#take-payment-in-person">Take payment in person</a>.</li>
 </ul>
 <p>An order copies its prices, VAT, names and addresses, so later changes to a product or an account leave it

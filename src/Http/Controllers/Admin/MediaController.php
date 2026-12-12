@@ -2,33 +2,35 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
-use Illuminate\Http\Request;
-
-class MediaController extends Controller
+class MediaController extends ResourceController
 {
-    /**
-     * Get datatables
-     * @return \Collection
-     */
-    public function data(Request $request) {
-        return $this->datatables()
-                        ->addColumn('thumbnail', function($media) {
-                            return route('media.thumbnail', $media->id);
-                        })
-                        ->toJson();
+    protected $singular = 'Media item';
+
+    protected function query() {
+        return parent::query()->with('images');
     }
 
-    /**
-     * Set name
-     */
-    public function name(Request $request, $id) {
+    protected function columns() {
+        return [
+            ['key' => 'name', 'label' => 'Name'],
+            ['key' => 'thumbnail', 'label' => 'Image', 'type' => 'image', 'sortable' => false, 'value' => fn($media) => $this->thumbnail($media)],
+            ['key' => 'created_at', 'label' => 'Added', 'type' => 'date'],
+            ['key' => 'active', 'label' => 'Active', 'type' => 'boolean'],
+        ];
+    }
 
-        if($media = \MrJohnMain\Nina\Models\Media::find($id)) {
-            $media->update(['name' => $request->name]);
-
-            return $this->sendSuccess('Media renamed successfully');
-        }
-
-        abort(404);
+    protected function sections($media) {
+        return [
+            ['title' => 'Image', 'fields' => [$this->field('image-media', 'Image', 'images', null, [
+                'single' => true,
+                'existing' => $media->exists ? $media->staticImages->map(fn($image) => ['id' => $image->id, 'name' => $image->name, 'url' => $image->thumbnail_url])->values() : [],
+                'upload' => route('admin.media.image.store', $media->identifier),
+            ])]],
+            ['title' => 'Details', 'fields' => [
+                ...$this->nameFields($media),
+                $this->field('content', 'Tooltip', 'text', $media->content, ['help' => 'Shown when someone points at it.']),
+            ]],
+            $this->activeSection($media, null, true),
+        ];
     }
 }

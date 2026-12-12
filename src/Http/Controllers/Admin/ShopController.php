@@ -2,20 +2,26 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
-use Illuminate\Http\Request;
-
-class ShopController extends Controller
+class ShopController extends ResourceController
 {
+    protected function query() {
+        return parent::query()->withCount('products');
+    }
 
-    /**
-     * Get datatables
-     * @return \Collection
-     */
-    public function data(Request $request) {
-        return $this->datatables()
-                        ->addColumn('product_count', function($shop) {
-                            return $shop->products()->count();
-                        })
-                        ->toJson();
+    protected function columns() {
+        return [
+            ['key' => 'name', 'label' => 'Name'],
+            ['key' => 'reference', 'label' => 'Reference'],
+            ['key' => 'products_count', 'label' => 'Products', 'type' => 'number', 'order' => 'products_count'],
+            ['key' => 'active', 'label' => 'Active', 'type' => 'boolean'],
+        ];
+    }
+
+    protected function sections($shop) {
+        return [
+            ['title' => 'Shop', 'fields' => [...$this->nameFields($shop), $this->field('content', 'Description', 'richtext', $shop->content)]],
+            $this->siteFields($shop),
+            $this->activeSection($shop),
+        ];
     }
 }

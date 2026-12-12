@@ -32,6 +32,23 @@ class Product extends Collateral
             'product_option_quantity.*' => 'nullable|integer|min:0',
             'combination_stock' => 'sometimes|boolean',
             'product_combination_quantity.*' => 'nullable|integer|min:0',
+            // A row without one is not saved, and would take what else was in it
+            'product_option_type_value_id.*' => 'required',
+            'product_attribute_type_id.*' => 'required',
+            'purchase_url_url.*' => 'required',
+        ];
+    }
+
+    /**
+     * What to call those that are in rows
+     *
+     * @return array
+     */
+    public function attributes()
+    {
+        return [
+            'product_option_type_value_id.*' => 'option', 'product_option_quantity.*' => 'quantity', 'product_option_cost.*' => 'cost',
+            'product_attribute_type_id.*' => 'attribute', 'purchase_url_url.*' => 'address', 'product_combination_quantity.*' => 'quantity',
         ];
     }
 }

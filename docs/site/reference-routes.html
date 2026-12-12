@@ -223,141 +223,111 @@
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/admin/article/list</code></td>
-<td><code>admin.article.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/article/data</code></td>
-<td><code>admin.article.data</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/admin/article/full</code></td>
 <td><code>admin.article.full.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/article/full/{id}</code></td>
 <td><code>admin.article.full.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/article</code></td>
 <td><code>admin.article.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/article/create</code></td>
 <td><code>admin.article.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/article</code></td>
 <td><code>admin.article.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/article/{article}</code></td>
 <td><code>admin.article.show</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/article/{article}/edit</code></td>
 <td><code>admin.article.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/article/{article}</code></td>
 <td><code>admin.article.update</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/article/{article}</code></td>
 <td><code>admin.article.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/article/{id}/image/media</code></td>
 <td><code>admin.article.image.media</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/article/{id}/image/media</code></td>
 <td><code>admin.article.image.storeMedia</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/article/{article}/image</code></td>
 <td><code>admin.article.image.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/article/{article}/image</code></td>
 <td><code>admin.article.image.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/article/{article}/file</code></td>
 <td><code>admin.article.file.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/article/{article}/file</code></td>
 <td><code>admin.article.file.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/article/{id}/media/data</code></td>
 <td><code>admin.article.media.data</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/article/{id}/media/list</code></td>
 <td><code>admin.article.media.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/article/{article}/media</code></td>
-<td><code>admin.article.media.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/article/{article}/media</code></td>
 <td><code>admin.article.media.store</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/article/{article}/media/{medium}</code></td>
-<td><code>admin.article.media.show</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/admin/article/{article}/media/{medium}</code></td>
-<td><code>admin.article.media.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 </tbody>
 </table>
@@ -444,99 +414,87 @@
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/admin/calendar/list</code></td>
-<td><code>admin.calendar.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/calendar/data</code></td>
-<td><code>admin.calendar.data</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/admin/calendar</code></td>
 <td><code>admin.calendar.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/calendar/create</code></td>
 <td><code>admin.calendar.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/calendar</code></td>
 <td><code>admin.calendar.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/calendar/{calendar}</code></td>
 <td><code>admin.calendar.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/calendar/{calendar}/edit</code></td>
 <td><code>admin.calendar.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/calendar/{calendar}</code></td>
 <td><code>admin.calendar.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/calendar/{calendar}</code></td>
 <td><code>admin.calendar.destroy</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/admin/calendar/{id}/appointment/list</code></td>
-<td><code>admin.calendar.appointment.list</code></td>
-<td>auth, admin</td>
+<td><code>/admin/calendar/{calendar}/appointment</code></td>
+<td><code>admin.calendar.appointment.index</code></td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/calendar/{calendar}/appointment/create</code></td>
 <td><code>admin.calendar.appointment.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/calendar/{calendar}/appointment</code></td>
 <td><code>admin.calendar.appointment.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/calendar/{calendar}/appointment/{appointment}</code></td>
 <td><code>admin.calendar.appointment.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/calendar/{calendar}/appointment/{appointment}/edit</code></td>
 <td><code>admin.calendar.appointment.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/calendar/{calendar}/appointment/{appointment}</code></td>
 <td><code>admin.calendar.appointment.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/calendar/{calendar}/appointment/{appointment}</code></td>
 <td><code>admin.calendar.appointment.destroy</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 </tbody>
 </table>
@@ -581,67 +539,49 @@
 <td>POST</td>
 <td><code>/admin/category/resync</code></td>
 <td><code>admin.category.resync</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/category/list</code></td>
-<td><code>admin.category.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/category/data</code></td>
-<td><code>admin.category.data</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/category/select/{type}</code></td>
-<td><code>admin.category.select</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/category</code></td>
 <td><code>admin.category.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/category/create</code></td>
 <td><code>admin.category.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/category</code></td>
 <td><code>admin.category.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/category/{category}</code></td>
 <td><code>admin.category.show</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/category/{category}/edit</code></td>
 <td><code>admin.category.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/category/{category}</code></td>
 <td><code>admin.category.update</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/category/{category}</code></td>
 <td><code>admin.category.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 </tbody>
 </table>
@@ -758,313 +698,241 @@
 <td>GET</td>
 <td><code>/admin/commerce</code></td>
 <td><code>admin.commerce.index</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/vat-rate/list</code></td>
-<td><code>admin.vat-rate.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/vat-rate/data</code></td>
-<td><code>admin.vat-rate.data</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/vat-rate</code></td>
 <td><code>admin.vat-rate.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/vat-rate/create</code></td>
 <td><code>admin.vat-rate.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/vat-rate</code></td>
 <td><code>admin.vat-rate.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/vat-rate/{vat_rate}</code></td>
 <td><code>admin.vat-rate.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/vat-rate/{vat_rate}/edit</code></td>
 <td><code>admin.vat-rate.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/vat-rate/{vat_rate}</code></td>
 <td><code>admin.vat-rate.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/vat-rate/{vat_rate}</code></td>
 <td><code>admin.vat-rate.destroy</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/currency/list</code></td>
-<td><code>admin.currency.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/currency/data</code></td>
-<td><code>admin.currency.data</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/currency</code></td>
 <td><code>admin.currency.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/currency/create</code></td>
 <td><code>admin.currency.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/currency</code></td>
 <td><code>admin.currency.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/currency/{currency}</code></td>
 <td><code>admin.currency.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/currency/{currency}/edit</code></td>
 <td><code>admin.currency.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/currency/{currency}</code></td>
 <td><code>admin.currency.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/currency/{currency}</code></td>
 <td><code>admin.currency.destroy</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/order/{id}/ship</code></td>
 <td><code>admin.order.ship</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/order/{id}/charge</code></td>
 <td><code>admin.order.charge</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/order/{id}/cancel</code></td>
 <td><code>admin.order.cancel</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT</td>
 <td><code>/admin/order/{id}/parameters</code></td>
 <td><code>admin.order.parameters</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/order/list</code></td>
-<td><code>admin.order.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/order/data</code></td>
-<td><code>admin.order.data</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/order/{id}/payment/{payment_id}/refund</code></td>
 <td><code>admin.order.payment.refund</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/order</code></td>
 <td><code>admin.order.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/order/{order}</code></td>
 <td><code>admin.order.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/order/{order}/payment</code></td>
 <td><code>admin.order.payment.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/order/{order}/payment/{payment}</code></td>
 <td><code>admin.order.payment.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/payment/{id}/charge</code></td>
 <td><code>admin.payment.charge</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/payment/{id}/refund</code></td>
 <td><code>admin.payment.refund</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/payment/list</code></td>
-<td><code>admin.payment.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/payment/data</code></td>
-<td><code>admin.payment.data</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/payment</code></td>
 <td><code>admin.payment.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/payment/{payment}</code></td>
 <td><code>admin.payment.show</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/voucher/list</code></td>
-<td><code>admin.voucher.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/voucher/data</code></td>
-<td><code>admin.voucher.data</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/voucher</code></td>
 <td><code>admin.voucher.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/voucher/create</code></td>
 <td><code>admin.voucher.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/voucher</code></td>
 <td><code>admin.voucher.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/voucher/{voucher}/edit</code></td>
 <td><code>admin.voucher.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/voucher/{voucher}</code></td>
 <td><code>admin.voucher.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/voucher/{voucher}</code></td>
 <td><code>admin.voucher.destroy</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/shop/list</code></td>
-<td><code>admin.shop.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/shop/data</code></td>
-<td><code>admin.shop.data</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/shop</code></td>
 <td><code>admin.shop.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/shop/create</code></td>
 <td><code>admin.shop.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/shop</code></td>
 <td><code>admin.shop.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/shop/{shop}/edit</code></td>
 <td><code>admin.shop.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/shop/{shop}</code></td>
 <td><code>admin.shop.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/shop/{shop}</code></td>
 <td><code>admin.shop.destroy</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 </tbody>
 </table>
@@ -1157,121 +1025,91 @@
 <td>GET</td>
 <td><code>/admin/faq/{id}/image/media</code></td>
 <td><code>admin.faq.image.media</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/faq/{id}/image/media</code></td>
 <td><code>admin.faq.image.storeMedia</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/faq/{faq}/image</code></td>
 <td><code>admin.faq.image.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/faq/{faq}/image</code></td>
 <td><code>admin.faq.image.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/faq/{id}/media/data</code></td>
 <td><code>admin.faq.media.data</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/faq/{id}/media/list</code></td>
 <td><code>admin.faq.media.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/faq/{faq}/media</code></td>
-<td><code>admin.faq.media.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/faq/{faq}/media</code></td>
 <td><code>admin.faq.media.store</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/faq/{faq}/media/{medium}</code></td>
-<td><code>admin.faq.media.show</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/admin/faq/{faq}/media/{medium}</code></td>
-<td><code>admin.faq.media.destroy</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/faq/list</code></td>
-<td><code>admin.faq.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/faq/data</code></td>
-<td><code>admin.faq.data</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/faq/sort</code></td>
 <td><code>admin.faq.sort</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/faq</code></td>
 <td><code>admin.faq.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/faq/create</code></td>
 <td><code>admin.faq.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/faq</code></td>
 <td><code>admin.faq.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/faq/{faq}</code></td>
 <td><code>admin.faq.show</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/faq/{faq}/edit</code></td>
 <td><code>admin.faq.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/faq/{faq}</code></td>
 <td><code>admin.faq.update</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/faq/{faq}</code></td>
 <td><code>admin.faq.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 </tbody>
 </table>
@@ -1308,159 +1146,129 @@
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/admin/form/list</code></td>
-<td><code>admin.form.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/form/data</code></td>
-<td><code>admin.form.data</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/admin/form</code></td>
 <td><code>admin.form.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/form/create</code></td>
 <td><code>admin.form.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/form</code></td>
 <td><code>admin.form.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/form/{form}</code></td>
 <td><code>admin.form.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/form/{form}/edit</code></td>
 <td><code>admin.form.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/form/{form}</code></td>
 <td><code>admin.form.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/form/{form}</code></td>
 <td><code>admin.form.destroy</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/form/{id}/field/list</code></td>
-<td><code>admin.form.field.list</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/form/{id}/field/sort</code></td>
 <td><code>admin.form.field.sort</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/form/{form}/field</code></td>
+<td><code>admin.form.field.index</code></td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/form/{form}/field/create</code></td>
 <td><code>admin.form.field.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/form/{form}/field</code></td>
 <td><code>admin.form.field.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/form/{form}/field/{field}</code></td>
 <td><code>admin.form.field.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/form/{form}/field/{field}/edit</code></td>
 <td><code>admin.form.field.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/form/{form}/field/{field}</code></td>
 <td><code>admin.form.field.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/form/{form}/field/{field}</code></td>
 <td><code>admin.form.field.destroy</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/form/{form}/blacklist/create</code></td>
-<td><code>admin.form.blacklist.create</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/form/{id}/response/list</code></td>
-<td><code>admin.form.response.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/form/{id}/response/data</code></td>
-<td><code>admin.form.response.data</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/form/{form_id}/response/{response_id}/release</code></td>
 <td><code>admin.form.response.release</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/form/{form_id}/response/{response_id}/resend</code></td>
 <td><code>admin.form.response.resend</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/form/{form}/response</code></td>
 <td><code>admin.form.response.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/form/{form}/response/{response}</code></td>
 <td><code>admin.form.response.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/form/{form}/response/{response}</code></td>
 <td><code>admin.form.response.destroy</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/response</code></td>
 <td><code>admin.response.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 </tbody>
 </table>
@@ -1563,105 +1371,75 @@
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/admin/gallery/list</code></td>
-<td><code>admin.gallery.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/gallery/data</code></td>
-<td><code>admin.gallery.data</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/admin/gallery</code></td>
 <td><code>admin.gallery.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/gallery/create</code></td>
 <td><code>admin.gallery.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/gallery</code></td>
 <td><code>admin.gallery.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/gallery/{gallery}</code></td>
 <td><code>admin.gallery.show</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/gallery/{gallery}/edit</code></td>
 <td><code>admin.gallery.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/gallery/{gallery}</code></td>
 <td><code>admin.gallery.update</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/gallery/{gallery}</code></td>
 <td><code>admin.gallery.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/gallery/{gallery}/image</code></td>
 <td><code>admin.gallery.image.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/gallery/{gallery}/image</code></td>
 <td><code>admin.gallery.image.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/gallery/{id}/media/data</code></td>
 <td><code>admin.gallery.media.data</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/gallery/{id}/media/list</code></td>
 <td><code>admin.gallery.media.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/gallery/{gallery}/media</code></td>
-<td><code>admin.gallery.media.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/gallery/{gallery}/media</code></td>
 <td><code>admin.gallery.media.store</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/gallery/{gallery}/media/{medium}</code></td>
-<td><code>admin.gallery.media.show</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/admin/gallery/{gallery}/media/{medium}</code></td>
-<td><code>admin.gallery.media.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 </tbody>
 </table>
@@ -1844,295 +1622,265 @@
 <td>GET</td>
 <td><code>/admin</code></td>
 <td><code>admin.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/profile</code></td>
+<td><code>admin.profile.edit</code></td>
+<td>auth, AdminPanel, author</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/admin/profile</code></td>
+<td><code>admin.profile.update</code></td>
+<td>auth, AdminPanel, author</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/admin/dashboard</code></td>
+<td><code>admin.dashboard.update</code></td>
+<td>auth, AdminPanel, author</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/admin/dashboard</code></td>
+<td><code>admin.dashboard.destroy</code></td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/site/{key}</code></td>
 <td><code>admin.site.show</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET, POST, PUT, PATCH, DELETE, OPTIONS</td>
-<td><code>/admin/search</code></td>
-<td><code>admin.search.index</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/admin/search/clear</code></td>
-<td><code>admin.search.clear</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/admin/tag/edit</code></td>
-<td><code>admin.tag.edit</code></td>
-<td>auth, author</td>
+<td><code>/admin/search</code></td>
+<td><code>admin.search.index</code></td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/qr</code></td>
 <td><code>admin.qr.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/qr</code></td>
 <td><code>admin.qr.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/qr/simple</code></td>
 <td><code>admin.qr.simple</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/user/list</code></td>
-<td><code>admin.user.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/user/data</code></td>
-<td><code>admin.user.data</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/user</code></td>
 <td><code>admin.user.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/user/create</code></td>
 <td><code>admin.user.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/user</code></td>
 <td><code>admin.user.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/user/{user}</code></td>
 <td><code>admin.user.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/user/{user}/edit</code></td>
 <td><code>admin.user.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/user/{user}</code></td>
 <td><code>admin.user.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/user/{user}</code></td>
 <td><code>admin.user.destroy</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/url/list</code></td>
-<td><code>admin.url.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/url/data</code></td>
-<td><code>admin.url.data</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/url</code></td>
 <td><code>admin.url.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/url/create</code></td>
 <td><code>admin.url.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/url</code></td>
 <td><code>admin.url.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/url/{url}</code></td>
 <td><code>admin.url.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/url/{url}/edit</code></td>
 <td><code>admin.url.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/url/{url}</code></td>
 <td><code>admin.url.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/url/{url}</code></td>
 <td><code>admin.url.destroy</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/image-modifier</code></td>
 <td><code>admin.image-modifier.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/image-modifier</code></td>
 <td><code>admin.image-modifier.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/image-modifier/{image_modifier}</code></td>
 <td><code>admin.image-modifier.show</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/setting/list</code></td>
-<td><code>admin.setting.list</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/setting</code></td>
 <td><code>admin.setting.index</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/setting/create</code></td>
 <td><code>admin.setting.create</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/setting</code></td>
 <td><code>admin.setting.store</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/setting/{setting}</code></td>
 <td><code>admin.setting.show</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/setting/{setting}/edit</code></td>
 <td><code>admin.setting.edit</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/setting/{setting}</code></td>
 <td><code>admin.setting.update</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/setting/{setting}</code></td>
 <td><code>admin.setting.destroy</code></td>
-<td>auth, super</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/information/list</code></td>
-<td><code>admin.information.list</code></td>
-<td>auth, super</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/information/data</code></td>
-<td><code>admin.information.data</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/information</code></td>
 <td><code>admin.information.index</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/information/create</code></td>
 <td><code>admin.information.create</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/information</code></td>
 <td><code>admin.information.store</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/information/{information}</code></td>
 <td><code>admin.information.show</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/information/{information}/edit</code></td>
 <td><code>admin.information.edit</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/information/{information}</code></td>
 <td><code>admin.information.update</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/information/{information}</code></td>
 <td><code>admin.information.destroy</code></td>
-<td>auth, super</td>
+<td>auth, AdminPanel, super</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/version/release</code></td>
 <td><code>admin.version.release</code></td>
-<td>auth, mega</td>
+<td>auth, AdminPanel, mega</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/version/release</code></td>
 <td><code>admin.version.do-release</code></td>
-<td>auth, mega</td>
+<td>auth, AdminPanel, mega</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/version/status</code></td>
 <td><code>admin.version.status</code></td>
-<td>auth, mega</td>
+<td>auth, AdminPanel, mega</td>
 </tr>
 </tbody>
 </table>
@@ -2257,79 +2005,55 @@
 <td>POST</td>
 <td><code>/admin/help/{id}/close</code></td>
 <td><code>admin.help.close</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/help/{id}/reopen</code></td>
 <td><code>admin.help.reopen</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/help/{id}/download</code></td>
 <td><code>admin.help.download</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/help</code></td>
 <td><code>admin.help.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/help/{help}</code></td>
 <td><code>admin.help.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/help/{help}</code></td>
 <td><code>admin.help.destroy</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/help/{help_id}/comment/{comment_id}/download</code></td>
 <td><code>admin.help.comment.download</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/help/{help}/comment/create</code></td>
-<td><code>admin.help.comment.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/help/{help}/comment</code></td>
 <td><code>admin.help.comment.store</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/help/{help}/comment/{comment}</code></td>
-<td><code>admin.help.comment.show</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/help/{help}/comment/{comment}/edit</code></td>
-<td><code>admin.help.comment.edit</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>PUT, PATCH</td>
-<td><code>/admin/help/{help}/comment/{comment}</code></td>
-<td><code>admin.help.comment.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/help/{help}/comment/{comment}</code></td>
 <td><code>admin.help.comment.destroy</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 </tbody>
 </table>
@@ -2346,58 +2070,52 @@
 </thead>
 <tbody>
 <tr>
-<td>GET</td>
-<td><code>/admin/link/list</code></td>
-<td><code>admin.link.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/link/data</code></td>
-<td><code>admin.link.data</code></td>
-<td>auth, author</td>
+<td>POST</td>
+<td><code>/admin/link/sort</code></td>
+<td><code>admin.link.sort</code></td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/link</code></td>
 <td><code>admin.link.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/link/create</code></td>
 <td><code>admin.link.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/link</code></td>
 <td><code>admin.link.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/link/{link}</code></td>
 <td><code>admin.link.show</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/link/{link}/edit</code></td>
 <td><code>admin.link.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/link/{link}</code></td>
 <td><code>admin.link.update</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/link/{link}</code></td>
 <td><code>admin.link.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 </tbody>
 </table>
@@ -2417,31 +2135,31 @@
 <td>GET</td>
 <td><code>/admin/log/index</code></td>
 <td><code>admin.log.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/log/access</code></td>
 <td><code>admin.log.access</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/log/activity</code></td>
 <td><code>admin.log.activity</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/log/url</code></td>
 <td><code>admin.log.url</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/log/view</code></td>
 <td><code>admin.log.view</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 </tbody>
 </table>
@@ -2532,75 +2250,57 @@
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/admin/media/list</code></td>
-<td><code>admin.media.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/media/data</code></td>
-<td><code>admin.media.data</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>PUT</td>
-<td><code>/admin/media/{id}/name</code></td>
-<td><code>admin.media.name</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/admin/media</code></td>
 <td><code>admin.media.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/media/create</code></td>
 <td><code>admin.media.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/media</code></td>
 <td><code>admin.media.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/media/{medium}</code></td>
 <td><code>admin.media.show</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/media/{medium}/edit</code></td>
 <td><code>admin.media.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/media/{medium}</code></td>
 <td><code>admin.media.update</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/media/{medium}</code></td>
 <td><code>admin.media.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/media/{medium}/image</code></td>
 <td><code>admin.media.image.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/media/{medium}/image</code></td>
 <td><code>admin.media.image.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 </tbody>
 </table>
@@ -2620,13 +2320,13 @@
 <td>GET</td>
 <td><code>/admin/image-modifier/{image_modifier}/image</code></td>
 <td><code>admin.image-modifier.image.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/image-modifier/{image_modifier}/image</code></td>
 <td><code>admin.image-modifier.image.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 </tbody>
 </table>
@@ -2717,135 +2417,99 @@
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/admin/page/list</code></td>
-<td><code>admin.page.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/page/data</code></td>
-<td><code>admin.page.data</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/admin/page/full</code></td>
 <td><code>admin.page.full.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/page/full/{id}</code></td>
 <td><code>admin.page.full.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/page</code></td>
 <td><code>admin.page.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/page/create</code></td>
 <td><code>admin.page.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/page</code></td>
 <td><code>admin.page.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/page/{page}</code></td>
 <td><code>admin.page.show</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/page/{page}/edit</code></td>
 <td><code>admin.page.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/page/{page}</code></td>
 <td><code>admin.page.update</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/page/{page}</code></td>
 <td><code>admin.page.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/page/{id}/image/media</code></td>
 <td><code>admin.page.image.media</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/page/{id}/image/media</code></td>
 <td><code>admin.page.image.storeMedia</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/page/{page}/image</code></td>
 <td><code>admin.page.image.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/page/{page}/image</code></td>
 <td><code>admin.page.image.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/page/{id}/media/data</code></td>
 <td><code>admin.page.media.data</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/page/{id}/media/list</code></td>
 <td><code>admin.page.media.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/page/{page}/media</code></td>
-<td><code>admin.page.media.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/page/{page}/media</code></td>
 <td><code>admin.page.media.store</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/page/{page}/media/{medium}</code></td>
-<td><code>admin.page.media.show</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/admin/page/{page}/media/{medium}</code></td>
-<td><code>admin.page.media.destroy</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/page/section-count/{reference}</code></td>
-<td><code>admin.page.section-count</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 </tbody>
 </table>
@@ -2966,135 +2630,99 @@
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/admin/post/quick</code></td>
-<td><code>admin.post.quick</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/post/list</code></td>
-<td><code>admin.post.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/post/data</code></td>
-<td><code>admin.post.data</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/admin/post/full</code></td>
 <td><code>admin.post.full.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/post/full/{id}</code></td>
 <td><code>admin.post.full.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/post</code></td>
 <td><code>admin.post.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/post/create</code></td>
 <td><code>admin.post.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/post</code></td>
 <td><code>admin.post.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/post/{post}</code></td>
 <td><code>admin.post.show</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/post/{post}/edit</code></td>
 <td><code>admin.post.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/post/{post}</code></td>
 <td><code>admin.post.update</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/post/{post}</code></td>
 <td><code>admin.post.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/post/{id}/image/media</code></td>
 <td><code>admin.post.image.media</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/post/{id}/image/media</code></td>
 <td><code>admin.post.image.storeMedia</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/post/{post}/image</code></td>
 <td><code>admin.post.image.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/post/{post}/image</code></td>
 <td><code>admin.post.image.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/post/{id}/media/data</code></td>
 <td><code>admin.post.media.data</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/post/{id}/media/list</code></td>
 <td><code>admin.post.media.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/post/{post}/media</code></td>
-<td><code>admin.post.media.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/post/{post}/media</code></td>
 <td><code>admin.post.media.store</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/post/{post}/media/{medium}</code></td>
-<td><code>admin.post.media.show</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/admin/post/{post}/media/{medium}</code></td>
-<td><code>admin.post.media.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 </tbody>
 </table>
@@ -3269,275 +2897,171 @@
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/admin/product/list</code></td>
-<td><code>admin.product.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product/data</code></td>
-<td><code>admin.product.data</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product/select</code></td>
-<td><code>admin.product.select</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product-option-type/list</code></td>
-<td><code>admin.product-option-type.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product-attribute-type/list</code></td>
-<td><code>admin.product-attribute-type.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/admin/product</code></td>
 <td><code>admin.product.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product/create</code></td>
 <td><code>admin.product.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/product</code></td>
 <td><code>admin.product.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product/{product}</code></td>
 <td><code>admin.product.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product/{product}/edit</code></td>
 <td><code>admin.product.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/product/{product}</code></td>
 <td><code>admin.product.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/product/{product}</code></td>
 <td><code>admin.product.destroy</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product-option-type</code></td>
 <td><code>admin.product-option-type.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product-option-type/create</code></td>
 <td><code>admin.product-option-type.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/product-option-type</code></td>
 <td><code>admin.product-option-type.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product-option-type/{product_option_type}</code></td>
 <td><code>admin.product-option-type.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product-option-type/{product_option_type}/edit</code></td>
 <td><code>admin.product-option-type.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/product-option-type/{product_option_type}</code></td>
 <td><code>admin.product-option-type.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/product-option-type/{product_option_type}</code></td>
 <td><code>admin.product-option-type.destroy</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product-option-type-value/create</code></td>
-<td><code>admin.product-option-type-value.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product-attribute-type</code></td>
 <td><code>admin.product-attribute-type.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product-attribute-type/create</code></td>
 <td><code>admin.product-attribute-type.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/product-attribute-type</code></td>
 <td><code>admin.product-attribute-type.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product-attribute-type/{product_attribute_type}</code></td>
 <td><code>admin.product-attribute-type.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product-attribute-type/{product_attribute_type}/edit</code></td>
 <td><code>admin.product-attribute-type.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/product-attribute-type/{product_attribute_type}</code></td>
 <td><code>admin.product-attribute-type.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/product-attribute-type/{product_attribute_type}</code></td>
 <td><code>admin.product-attribute-type.destroy</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product/{product}/attribute/create</code></td>
-<td><code>admin.product.attribute.create</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product/{product}/attribute/{attribute}/edit</code></td>
-<td><code>admin.product.attribute.edit</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product/{product}/option/create</code></td>
-<td><code>admin.product.option.create</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product/{product}/option/{option}/edit</code></td>
-<td><code>admin.product.option.edit</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product/{product}/option/{option}/image</code></td>
-<td><code>admin.product.option.image.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/product/{product}/option/{option}/image</code></td>
 <td><code>admin.product.option.image.store</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/product/{product}/option/{option}/image/{image}</code></td>
-<td><code>admin.product.option.image.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product/{id}/image/media</code></td>
 <td><code>admin.product.image.media</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/product/{id}/image/media</code></td>
 <td><code>admin.product.image.storeMedia</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product/{product}/image</code></td>
 <td><code>admin.product.image.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/product/{product}/image</code></td>
 <td><code>admin.product.image.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/product/{product}/file</code></td>
 <td><code>admin.product.file.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/product/{product}/file</code></td>
 <td><code>admin.product.file.store</code></td>
-<td>auth, admin</td>
-</tr>
-</tbody>
-</table>
-<h2 id="purchase">purchase<a class="anchor" href="#purchase" aria-label="Link to this section">#</a></h2>
-<h3 id="admin">Admin<a class="anchor" href="#admin" aria-label="Link to this section">#</a></h3>
-<table>
-<thead>
-<tr>
-<th>Method</th>
-<th>Address</th>
-<th>Name</th>
-<th>Middleware</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>GET</td>
-<td><code>/admin/purchase-url</code></td>
-<td><code>admin.purchase-url.index</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/purchase-url/create</code></td>
-<td><code>admin.purchase-url.create</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/purchase-url/{purchase_url}/edit</code></td>
-<td><code>admin.purchase-url.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 </tbody>
 </table>
@@ -3554,58 +3078,52 @@
 </thead>
 <tbody>
 <tr>
-<td>GET</td>
-<td><code>/admin/registration-token/list</code></td>
-<td><code>admin.registration-token.list</code></td>
-<td>auth, admin</td>
-</tr>
-<tr>
 <td>POST</td>
 <td><code>/admin/registration-token/{id}/resend</code></td>
 <td><code>admin.registration-token.resend</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/registration-token</code></td>
 <td><code>admin.registration-token.index</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/registration-token/create</code></td>
 <td><code>admin.registration-token.create</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/registration-token</code></td>
 <td><code>admin.registration-token.store</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/registration-token/{registration_token}</code></td>
 <td><code>admin.registration-token.show</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/registration-token/{registration_token}/edit</code></td>
 <td><code>admin.registration-token.edit</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/registration-token/{registration_token}</code></td>
 <td><code>admin.registration-token.update</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/registration-token/{registration_token}</code></td>
 <td><code>admin.registration-token.destroy</code></td>
-<td>auth, admin</td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 </tbody>
 </table>
@@ -3623,64 +3141,72 @@
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/admin/text/list</code></td>
-<td><code>admin.text.list</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/admin/text/data</code></td>
-<td><code>admin.text.data</code></td>
-<td>auth, author</td>
-</tr>
-<tr>
-<td>GET</td>
 <td><code>/admin/text</code></td>
 <td><code>admin.text.index</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/text/create</code></td>
 <td><code>admin.text.create</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/admin/text</code></td>
 <td><code>admin.text.store</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/text/{text}</code></td>
 <td><code>admin.text.show</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/admin/text/{text}/edit</code></td>
 <td><code>admin.text.edit</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>PUT, PATCH</td>
 <td><code>/admin/text/{text}</code></td>
 <td><code>admin.text.update</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/admin/text/{text}</code></td>
 <td><code>admin.text.destroy</code></td>
-<td>auth, author</td>
+<td>auth, AdminPanel, author</td>
+</tr>
+</tbody>
+</table>
+<h2 id="visits">visits<a class="anchor" href="#visits" aria-label="Link to this section">#</a></h2>
+<h3 id="admin">Admin<a class="anchor" href="#admin" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Address</th>
+<th>Name</th>
+<th>Middleware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/admin/visit</code></td>
+<td><code>admin.visit.index</code></td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 </tbody>
 </table>
 
     <nav class="pager" aria-label="Previous and next page"><a class="previous" href="troubleshooting.html"><span>Previous</span>Troubleshooting</a><a class="next" href="reference-config.html"><span>Next</span>Configuration file</a></nav>
   </main>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#account">account</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#article">article</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#billing">billing</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#calendar">calendar</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#category">category</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#commerce">commerce</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#faq">faq</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#form">form</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#gallery">gallery</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#general">general</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#guide">guide</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#help">help</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#link">link</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#log">log</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#media">media</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#modifier">modifier</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#page">page</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#post">post</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#product">product</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#purchase">purchase</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#registration">registration</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#text">text</a></li><li class="level-3"><a href="#admin">Admin</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#account">account</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#article">article</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#billing">billing</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#calendar">calendar</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#category">category</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#commerce">commerce</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#faq">faq</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#form">form</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#gallery">gallery</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#general">general</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#guide">guide</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#help">help</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#link">link</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#log">log</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#media">media</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#modifier">modifier</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#page">page</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#post">post</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#product">product</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#registration">registration</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#text">text</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#visits">visits</a></li><li class="level-3"><a href="#admin">Admin</a></li></ul></nav>
 </div>
 <script src="search-index.js"></script>
 <script src="docs.js"></script>

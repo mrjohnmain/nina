@@ -12,6 +12,8 @@ use MrJohnMain\Nina\Observers\TagObserver;
 #[ObservedBy([TagObserver::class])]
 class Tag extends Base
 {
+    use \MrJohnMain\Nina\Traits\CountsCollateral;
+
     /*
      * Product relationship
      */
@@ -115,25 +117,6 @@ class Tag extends Base
      */
     public function registeredLiveArticles() {
         return $this->articles()->registered();
-    }
-
-    /*
-     * Cache
-     */
-    public function cache() {
-        $data = [
-            'product_count' => $this->products()->count(),
-            'post_count' => $this->posts()->count(),
-            'article_count' => $this->articles()->count(),
-            'unregistered_live_product_count' => $this->unregisteredLiveProducts()->count(),
-            'unregistered_live_post_count' => $this->unregisteredLivePosts()->count(),
-            'unregistered_live_article_count' => $this->unregisteredLiveArticles()->count(),
-            'registered_live_product_count' => $this->liveProducts()->count(),
-            'registered_live_post_count' => $this->livePosts()->count(),
-            'registered_live_article_count' => $this->liveArticles()->count(),
-        ];
-
-        \DB::table('tags')->where('id', $this->id)->update($data);
     }
 
     /*

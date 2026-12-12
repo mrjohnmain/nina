@@ -52,7 +52,9 @@ class AdminMenuTest extends FeatureTestCase
         $order = Order::create(['currency_id' => Currency::main()->id]);
         $this->actingAs($this->user(['level' => 2]));
 
-        $this->get(route('admin.order.show', $order->id))->assertSeeInOrder(['aria-current="true"', 'Shop', 'aria-current="page"', '>Orders'], false);
+        $this->menu(route('admin.order.show', $order->id), $current);
+
+        $this->assertSame(['Shop', 'Orders'], $current);
     }
 
     public function test_a_page_outside_the_menu_is_under_home(): void
@@ -66,15 +68,6 @@ class AdminMenuTest extends FeatureTestCase
         Order::create(['currency_id' => Currency::main()->id]);
 
         $this->assertSame(1, $this->areas(2)['Shop']['count']);
-    }
-
-    public function test_each_page_has_one_heading(): void
-    {
-        $this->actingAs($this->user(['level' => 4]));
-
-        foreach (['/admin', '/admin/order', '/admin/commerce', '/admin/user', '/admin/post/full'] as $path) {
-            $this->assertSame(1, substr_count($this->get($path)->assertOk()->getContent(), '<h1'), $path);
-        }
     }
 
     public function test_its_script_is_allowed_by_the_content_security_policy(): void

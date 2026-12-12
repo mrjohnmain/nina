@@ -43,3 +43,12 @@ blockquote { margin:16px 0; padding:10px 16px; background:var(--note); border-le
   .content { padding:20px 16px 40px; } h1 { font-size:28px; }
 }
 @media print { .top, .sidebar, .toc, .pager { display:none; } .layout { display:block; } }
+
+main img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5rem 0;
+    border: 1px solid rgb(128 128 128 / 35%);
+    border-radius: 8px;
+}

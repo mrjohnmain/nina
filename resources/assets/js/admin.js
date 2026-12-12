@@ -5,4 +5,4 @@ window.$ = window.jQuery = $;
 import './modules/app.js';
 import './modules/layout.js';
 import './modules/admin.js';
-import './modules/chart.js';
+import './panel/island.js';

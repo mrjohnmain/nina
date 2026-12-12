@@ -24,7 +24,19 @@ class ProductOptionType extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required'
+            'name' => 'required',
+            'product_option_type_value_name.*' => 'required',
+            'product_option_type_value_reference.*' => 'required',
         ];
+    }
+
+    /**
+     * What to call those that are in rows
+     *
+     * @return array
+     */
+    public function attributes()
+    {
+        return ['product_option_type_value_name.*' => 'name', 'product_option_type_value_reference.*' => 'reference'];
     }
 }

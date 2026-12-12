@@ -27,23 +27,22 @@ class AdminTest extends CommerceTestCase
     {
         $order = $this->paidOrder();
 
-        $this->admin()->get(route('admin.order.show', $order->id))->assertOk()
-            ->assertSee('sam@example.invalid')->assertSee('Scarf')->assertSee('AB45 1AA')->assertSee('pi_cs1')
-            ->assertSee('Mark as Shipped')->assertSee('Cancel and Refund')->assertSee('value="25.00"', false);
+        $this->admin()->assertPanelSees($page = route('admin.order.show', $order->id), ['sam@example.invalid', 'Scarf', 'AB45 1AA', 'pi_cs1', 'Mark as shipped', 'Cancel and refund']);
+        $this->assertSame('25.00', $this->panelField($page, 'amount')['value']);
     }
 
     public function test_an_unfinished_order_cannot_be_marked_as_shipped_or_paid(): void
     {
         $order = $this->placedOrder();
 
-        $this->admin()->get(route('admin.order.show', $order->id))->assertOk()->assertDontSee('Mark as')->assertSee('Cancel Order');
+        $this->admin()->assertPanelSees(route('admin.order.show', $order->id), ['Cancel order'], ['Mark as']);
     }
 
     public function test_an_order_from_elsewhere_can_be_marked_as_paid(): void
     {
         $order = Order::create(['currency_id' => Currency::main()->id, 'cost' => 5]);
 
-        $this->admin()->get(route('admin.order.show', $order->id))->assertSee('Mark as Paid')->assertSee('None through this site.');
+        $this->admin()->assertPanelSees(route('admin.order.show', $order->id), ['Mark as paid', 'There are no payments through this site.']);
         $this->admin()->post(route('admin.order.charge', $order->id))->assertOk();
 
         $this->assertSame('Paid', $order->fresh()->status);
@@ -157,7 +156,8 @@ class AdminTest extends CommerceTestCase
 
         $this->assertSame([550, 'Partly refunded', 5.5], [$this->stripe->sent('refunds')[0]['params']['amount'], $payment->fresh()->status, $order->fresh()->refunded]);
         Notification::assertSentTo($order, Refunded::class);
-        $this->get(route('admin.order.show', $order->id))->assertSee('£5.50 refunded')->assertSee('value="19.50"', false);
+        $this->assertPanelSees($page = route('admin.order.show', $order->id), ['£5.50']);
+        $this->assertSame('19.50', $this->panelField($page, 'amount')['value']);
     }
 
     public function test_the_rest_can_be_refunded_later(): void
@@ -220,7 +220,7 @@ class AdminTest extends CommerceTestCase
 
         $this->admin()->get(route('admin.payment.show', $this->payment($order)->id))->assertRedirect(route('admin.order.show', $order->id));
         $this->get(route('admin.payment.show', $loose->id))->assertRedirect(route('admin.payment.index'));
-        $this->get(route('admin.payment.index'))->assertOk()->assertSee($order->reference)->assertSee('loose');
+        $this->assertPanelSees(route('admin.payment.index'), [$order->reference, 'loose']);
     }
 
     public function test_a_payment_never_taken_says_so(): void
@@ -270,13 +270,11 @@ class AdminTest extends CommerceTestCase
     {
         $this->admin();
 
-        $this->get(route("admin.$route.create"), self::AJAX)->assertOk()->assertSee('name="name"', false)->assertSee('modal-header');
+        $this->assertSame('', (string) $this->panelField(route("admin.$route.create"), 'name')['value']);
         $this->post(route("admin.$route.store"), $record, self::AJAX)->assertOk();
         $saved = $class::latest('id')->first();
-        $this->get(route("admin.$route.index"))->assertOk();
-        $this->get(route("admin.$route.list"))->assertOk();
-        $this->get(route("admin.$route.data"))->assertOk()->assertSee($record['name']);
-        $this->get(route("admin.$route.edit", $saved->id), self::AJAX)->assertOk()->assertSee($record['name'])->assertSee('modal-header');
+        $this->assertPanelSees(route("admin.$route.index"), [$record['name']]);
+        $this->assertSame($record['name'], $this->panelField(route("admin.$route.edit", $saved->id), 'name')['value']);
         $this->put(route("admin.$route.update", $saved->id), array_merge($record, $change), self::AJAX)->assertOk();
 
         $this->assertEquals(current($change), $saved->fresh()->{key($change)});
@@ -286,8 +284,8 @@ class AdminTest extends CommerceTestCase
     {
         $voucher = $this->voucher(['start_at' => '2026-01-01 09:00', 'max_uses' => 5]);
 
-        $this->admin()->get(route('admin.voucher.index'))->assertSee('SALE')->assertSee('0 of 5')->assertSee('01/01/2026 09:00');
-        $this->delete(route('admin.voucher.destroy', $voucher->id))->assertOk();
+        $this->admin()->assertPanelSees(route('admin.voucher.index'), ['SALE', '0 of 5', '2026-01-01T09:00']);
+        $this->delete(route('admin.voucher.destroy', $voucher->id))->assertRedirect(route('admin.voucher.index'));
 
         $this->assertNull(Voucher::findByCode('SALE'));
     }
@@ -300,7 +298,7 @@ class AdminTest extends CommerceTestCase
 
         $voucher->delete();
 
-        $this->postJson(route('admin.voucher.store'), $another)->assertRedirect();
+        $this->postJson(route('admin.voucher.store'), $another)->assertOk();
     }
 
     public function test_a_voucher_cannot_take_off_more_than_everything(): void
@@ -341,7 +339,8 @@ class AdminTest extends CommerceTestCase
         $this->assertEquals([9.99, 150, 11.49, 3], [$product->cost, $product->quantity, $product->options->first()->cost, $product->options->first()->quantity]);
         $this->assertSame([$product->id, 'Size'], [$rate->products()->first()->id, $value->type()->first()->name]);
         $this->assertSame([1, 1], [$type->valuesForProduct($product)->count(), $type->activeValuesForProduct($product)->count()]);
-        $this->get(route('admin.product.edit', $product->id), self::AJAX)->assertOk()->assertSee('value="9.99"', false)->assertSee('value="150"', false)->assertSee('value="11.49"', false);
+        $page = route('admin.product.edit', $product->id);
+        $this->assertEquals([9.99, 150, 11.49], [$this->panelField($page, 'cost')['value'], $this->panelField($page, 'quantity')['value'], $this->panelField($page, 'options')['items'][0]['values']['product_option_cost']]);
     }
 
     public function test_saving_options_without_prices_leaves_them_alone(): void
@@ -375,27 +374,44 @@ class AdminTest extends CommerceTestCase
         $this->admin()->postJson(route('admin.product.store'), ['name' => 'Hat', 'reference' => 'hat', 'cost' => -1])->assertJsonValidationErrors('cost');
     }
 
-    public function test_the_parts_of_the_product_form_load(): void
+    public function test_the_product_form_has_its_options_attributes_and_links(): void
     {
         $product = $this->product();
         $option = $this->option($product);
         $attribute = $product->attributes()->create(['product_attribute_type_id' => \MrJohnMain\Nina\Models\ProductAttributeType::create(['name' => 'Cloth', 'reference' => 'cloth', 'active' => true])->id, 'content' => 'Wool', 'active' => true]);
+        $product->purchaseUrls()->create(['url' => 'https://example.com/scarf']);
+        $page = route('admin.product.edit', $product->id);
         $this->admin();
 
-        $this->get(route('admin.product-option-type-value.create'))->assertOk();
-        $this->get(route('admin.product.option.create', $product->id))->assertOk();
-        $this->get(route('admin.product.option.create', 'new-product'))->assertOk();
-        $this->get(route('admin.product.option.edit', [$product->id, $option->id]))->assertOk();
-        $this->get(route('admin.product.option.edit', [$product->id, 999]))->assertNotFound();
-        $this->get(route('admin.product.attribute.create', $product->id))->assertOk();
-        $this->get(route('admin.product.attribute.edit', [$product->id, $attribute->id]))->assertOk()->assertSee('Wool');
-        $this->get(route('admin.product.attribute.edit', [$product->id, 999]))->assertNotFound();
+        $this->assertSame([$option->id, $attribute->id], [$this->panelField($page, 'options')['items'][0]['id'], $this->panelField($page, 'attributes')['items'][0]['id']]);
+        $this->assertSame(['Wool', 'https://example.com/scarf'], [$this->panelField($page, 'attributes')['items'][0]['values']['product_attribute_content'], $this->panelField($page, 'purchase_urls')['items'][0]['values']['purchase_url_url']]);
+    }
+
+    public function test_an_options_image_is_saved_with_it(): void
+    {
+        $directory = sys_get_temp_dir().'/nina-option-'.uniqid();
+        config(['nina.path.image.upload.product-option' => $directory.'/upload', 'nina.path.image.full.product-option' => $directory.'/full', 'nina.path.image.archive.product-option' => $directory.'/archive']);
+        $product = $this->product();
+        $value = $this->option($this->product())->product_option_type_value_id;
+        $this->admin()->post(route('admin.product.option.image.store', [$product->identifier, 'new-1']), ['file' => \Illuminate\Http\UploadedFile::fake()->image('new-1-hat.png', 20, 20)])->assertOk();
+
+        $this->put(route('admin.product.update', $product->id), [
+            'name' => 'Scarf', 'reference' => $product->reference, 'product_option_id' => ['new-1'], 'product_option_type_value_id' => ['new-1' => $value], 'product_option_active' => ['new-1' => 1],
+            'image-product-option' => ['new-1' => ['new-1-hat.png']],
+        ], self::AJAX)->assertOk();
+
+        $this->assertSame(1, $product->options()->first()->images()->count());
+        \Illuminate\Support\Facades\File::deleteDirectory($directory);
     }
 
     public function test_option_types_can_be_edited(): void
     {
         $type = ProductOptionType::create(['name' => 'Size', 'reference' => 'size', 'active' => true]);
 
-        $this->admin()->get(route('admin.product-option-type.edit', $type->id), self::AJAX)->assertOk();
+        $value = $type->values()->create(['name' => 'Large', 'reference' => 'large', 'active' => true]);
+
+        $this->assertSame('Large', $this->admin()->panelField(route('admin.product-option-type.edit', $type->id), 'values')['items'][0]['values']['product_option_type_value_name']);
+        $this->put(route('admin.product-option-type.update', $type->id), ['name' => 'Size', 'reference' => 'size', 'active' => 1, 'product_option_type_value_id' => ['new-1'], 'product_option_type_value_delete' => [$value->id], 'product_option_type_value_name' => ['new-1' => 'Small'], 'product_option_type_value_reference' => ['new-1' => 'small'], 'product_option_type_value_active' => ['new-1' => 1]], self::AJAX)->assertOk();
+        $this->assertSame(['Small'], $type->values()->pluck('name')->all());
     }
 }

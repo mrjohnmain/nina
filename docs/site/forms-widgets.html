@@ -71,10 +71,10 @@
 <p>With the <code>form</code> component on, people can build forms at <code>/admin/form</code>, without a developer.</p>
 <ol>
 <li>Create a form, with a reference such as <code>contact</code>, and text to show above it.</li>
-<li>Add fields, each with a type, placeholder and whether it is required.</li>
-<li>Add recipients, who get an email for each response.</li>
-<li>Optionally, add blacklisted words and turn on the captcha.</li>
+<li>Add its fields, which come next, each with a kind, a placeholder and whether it is required. Drag them into order.</li>
+<li>Optionally, on its Details, add words that hold a response back as spam, and turn on the captcha.</li>
 </ol>
+<p>Each response is emailed to <a href="users.html#who-to-notify">whoever is notified</a>.</p>
 <p>Then show it in any view:</p>
 <pre><code class="language-blade">{!! Widget::form('contact') !!}
 </code></pre>
@@ -83,8 +83,8 @@
 <ol>
 <li>A filled-in honeypot field makes it look like it worked, and stores nothing.</li>
 <li>Required fields are validated, and the captcha outside the local environment.</li>
-<li>The response is stored, and shown at <code>/admin/form/{id}/response</code>.</li>
-<li>Recipients are emailed, unless a blacklisted word holds the response back.</li>
+<li>The response is stored, and shown at <code>/admin/form/{id}/response</code>, and with every other form's at <code>/admin/response</code>.</li>
+<li>They are emailed, unless one of those words holds the response back.</li>
 </ol>
 <p>Held responses can be released from the admin area. Each step is logged. Submissions are rate limited.</p>
 <h2 id="widgets">Widgets<a class="anchor" href="#widgets" aria-label="Link to this section">#</a></h2>

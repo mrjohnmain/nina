@@ -16,41 +16,7 @@ use MrJohnMain\Nina\Models\Product;
  * @package NINA
  * @author John Main <john@johnmain.co.uk>
  */
-class SalesReport {
-
-    public const DEFAULT_RANGE = '30-days';
-
-    /** Each with its name, how many columns, and what each column is */
-    public const RANGES = [
-        '7-days' => ['Last 7 days', 7, 'day'],
-        '30-days' => ['Last 30 days', 30, 'day'],
-        '13-weeks' => ['Last 13 weeks', 13, 'week'],
-        '12-months' => ['Last 12 months', 12, 'month'],
-    ];
-
-    protected const DATE_FORMATS = ['day' => 'j M', 'week' => 'j M', 'month' => 'M Y'];
-
-    public string $range;
-
-    /** @var \Carbon\CarbonImmutable */
-    public $from;
-
-    /** @var \Carbon\CarbonImmutable */
-    public $to;
-
-    protected int $columns;
-
-    protected string $unit;
-
-    /**
-     * @param string [$range] One of RANGES
-     */
-    public function __construct($range = self::DEFAULT_RANGE) {
-        $this->range = is_string($range) && isset(self::RANGES[$range]) ? $range : self::DEFAULT_RANGE;
-        [, $this->columns, $this->unit] = self::RANGES[$this->range];
-        $this->to = now()->toImmutable();
-        $this->from = $this->to->startOf($this->unit)->sub($this->unit, $this->columns - 1);
-    }
+class SalesReport extends Report {
 
     /**
      * The main figures, each with what it was over the same length of time before
@@ -65,25 +31,15 @@ class SalesReport {
 
     /**
      * Sales for each day, week or month, including those with none
+     * @param boolean [$earlier=false] For the same length of time before, to compare
      * @return \Illuminate\Support\Collection Each with a label, orders and sales
      */
-    public function timeline() {
-        $columns = collect(range(0, $this->columns - 1))->mapWithKeys(function($index) {
-            $start = $this->from->add($this->unit, $index);
+    public function timeline($earlier = false) {
+        [$from, $to] = $earlier ? [$this->earlier($this->from), $this->earlier($this->to)] : [$this->from, $this->to];
 
-            return [$start->toDateString() => ['label' => ($this->unit === 'week' ? 'Week of ' : '') . $start->format(self::DATE_FORMATS[$this->unit]), 'orders' => 0, 'sales' => 0.0]];
-        })->all();
+        $days = $this->sales($from, $to)->selectRaw('date(orders.charged_at) as day, count(*) as orders, ' . $this->takings() . ' as sales')->groupByRaw('date(orders.charged_at)')->get();
 
-        // Grouped by day in the database, which every kind can do, and then into weeks or months
-        $days = $this->sales($this->from, $this->to)->selectRaw('date(orders.charged_at) as day, count(*) as orders, ' . $this->takings() . ' as sales')->groupByRaw('date(orders.charged_at)')->get();
-
-        foreach($days as $day) {
-            $column = \Carbon\CarbonImmutable::parse($day->day)->startOf($this->unit)->toDateString();
-            $columns[$column]['orders'] += $day->orders;
-            $columns[$column]['sales'] += $day->sales;
-        }
-
-        return collect($columns)->values();
+        return $this->spread($days, ['orders' => 0, 'sales' => 0.0], $from);
     }
 
     /**
@@ -172,10 +128,6 @@ class SalesReport {
             'refunds' => (float) $this->sales($from, $to)->selectRaw('sum(coalesce(returned.refunded, 0) * 1.0 / orders.exchange_rate) as refunds')->value('refunds'),
             'finished' => $count ? 100 * (clone $started)->complete()->count() / $count : null,
         ];
-    }
-
-    protected function earlier($date) {
-        return $this->unit === 'month' ? $date->subMonthsNoOverflow($this->columns) : $date->sub($this->unit, $this->columns);
     }
 
     protected function sales($from, $to) {

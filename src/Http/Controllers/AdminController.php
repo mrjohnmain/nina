@@ -3,88 +3,64 @@
 namespace MrJohnMain\Nina\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Inertia\Inertia;
+use MrJohnMain\Nina\Interfaces\VuePage;
+use MrJohnMain\Nina\Library\Component;
+use MrJohnMain\Nina\Library\Dashboard;
 
-class AdminController extends Controller
+class AdminController extends Controller implements VuePage
 {
     /**
      * Show the application dashboard.
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Inertia\Response
      */
     public function index(Request $request)
     {
-        $search_data = $this->searchData();
+        $dashboard = new Dashboard($request->user(), $request->query('range'));
 
-        $has_search_data = $search_data->filter(function($element) {
-            return $element && $element->isNotEmpty(); 
-        })->isNotEmpty();
-
-        return view('nina::admin.index')
-                    ->with('title', 'Administration')
-                    ->with('charts', \MrJohnMain\Nina\Library\AdminCharts::on('dashboard'))
-                    ->with('access_logs', \MrJohnMain\Nina\Helpers\Log::accessByUser())
-                    ->with('search_term', session('search_term'))
-                    ->with('search_data', $search_data)
-                    ->with('has_search_data', $has_search_data);
+        return Inertia::render('Dashboard', [
+            'title' => 'Dashboard',
+            'range' => $dashboard->range,
+            'ranges' => collect(Dashboard::RANGES)->map(fn($range, $key) => ['key' => $key, 'name' => $range[0]])->values(),
+            'widgets' => fn() => $dashboard->widgets(),
+            'library' => fn() => $dashboard->library()->map(fn($widget, $key) => ['key' => $key] + \Illuminate\Support\Arr::only($widget, ['name', 'description', 'group', 'type']))->values(),
+            'widths' => Dashboard::WIDTHS,
+            'shortcuts' => $dashboard->shortcuts(),
+            'notes' => Component::enabled('text') ? \MrJohnMain\Nina\Models\Text::textFromReference('admin') : '',
+        ]);
     }
 
     /**
-     * Perform search and get the data
-     * @return array
+     * Keep the widgets someone has chosen
+     *
+     * @return \Illuminate\Http\RedirectResponse
      */
-    protected function searchData() {
+    public function update(Request $request)
+    {
+        $dashboard = new Dashboard($request->user());
 
-        if($search_term = session('search_term')) {
-
-            $users = \MrJohnMain\Nina\Helpers\User::model()::where('name', 'like', '%' . $search_term . '%')
-                                        ->orWhere('email', 'like', '%' . $search_term . '%')
-                                        ->orderby('name', 'asc')
-                                        ->limit(50)
-                                        ->get();
-
-            $posts = \MrJohnMain\Nina\Models\Post::where('name', 'like', '%' . $search_term . '%')
-                                        ->orderby('name', 'asc')
-                                        ->limit(50)
-                                        ->get();
-
-            $pages = \MrJohnMain\Nina\Models\Page::where('name', 'like', '%' . $search_term . '%')
-                                        ->orderby('name', 'asc')
-                                        ->limit(50)
-                                        ->get();
-
-            $articles = \MrJohnMain\Nina\Models\Article::where('name', 'like', '%' . $search_term . '%')
-                                        ->orderby('name', 'asc')
-                                        ->limit(50)
-                                        ->get();
-
-            $text = \MrJohnMain\Nina\Models\Text::where('name', 'like', '%' . $search_term . '%')
-                                        ->orWhere('reference', 'like', '%' . $search_term . '%')
-                                        ->orderby('name', 'asc')
-                                        ->limit(50)
-                                        ->get();
-
-            $faqs = \MrJohnMain\Nina\Models\Faq::where('name', 'like', '%' . $search_term . '%')
-                                        ->orderby('name', 'asc')
-                                        ->limit(50)
-                                        ->get();
-
-            return collect([
-                'users' => $users,
-                'posts' => $posts,
-                'pages' => $pages,
-                'articles' => $articles,
-                'text' => $text,
-                'faqs' => $faqs
-            ]);
-        }
-
-        return collect([
-            'users' => false,
-            'posts' => false,
-            'pages' => false,
-            'articles' => false,
-            'text' => false,
-            'faqs' => false
+        $chosen = $request->validate([
+            'widgets' => 'present|array|max:100',
+            'widgets.*.key' => ['required', 'string', Rule::in($dashboard->library()->keys())],
+            'widgets.*.width' => ['required', 'string', Rule::in(array_keys(Dashboard::WIDTHS))],
         ]);
+
+        $dashboard->save($chosen['widgets']);
+
+        return redirect()->back(fallback: route('admin.index'));
+    }
+
+    /**
+     * Go back to the widgets everyone starts with
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function destroy(Request $request)
+    {
+        (new Dashboard($request->user()))->reset();
+
+        return redirect()->back(fallback: route('admin.index'));
     }
 }

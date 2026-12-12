@@ -2,155 +2,64 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Admin\Calendar;
 
-use MrJohnMain\Nina\Models\Calendar;
-use MrJohnMain\Nina\Models\Appointment;
-use MrJohnMain\Nina\Http\Requests\Calendar\Appointment as AppointmentRequest;
-use Illuminate\Http\Request;
+use MrJohnMain\Nina\Http\Controllers\Admin\NestedResourceController;
 
-class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
+class AppointmentController extends NestedResourceController
 {
-    /**
-     * Show the appointment listing
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function list(Request $request, $calendar_id)
-    {
-        if($calendar = Calendar::find($calendar_id)) {
+    protected const PARENT = \MrJohnMain\Nina\Models\Calendar::class;
 
-            if(!$calendar->authorised)
-                abort(403);
+    protected const RELATION = 'appointments';
 
-            return view('nina::admin.calendar.appointment.list')
-                        ->with('calendar', $calendar);
-        }
+    protected const SEARCHED = ['name'];
 
-        abort(404);
+    protected const DATE_FORMAT = 'Y-m-d\TH:i';
+
+    protected $default_sort_column = 'start_at';
+    protected $default_sort_direction = 'desc';
+
+    protected function getRouteName() {
+        return 'calendar.appointment';
     }
 
-    /**
-     * Create a record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function create(Request $request, $calendar_id)
-    {
-        if($calendar = Calendar::find($calendar_id)) {
-
-            if(!$calendar->authorised)
-                abort(403);
-
-            return view('nina::admin.calendar.appointment.edit')
-                            ->with('title', 'Create Appointment')
-                            ->with('calendar', $calendar)
-                            ->with('appointment', new Appointment());
-        }
-
-        abort(404);
+    protected function getRequestClassName() {
+        return \MrJohnMain\Nina\Http\Requests\Calendar\Appointment::class;
     }
 
-    /**
-     * Store a record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function store(AppointmentRequest $request, $calendar_id)
-    {
-        if($calendar = Calendar::find($calendar_id)) {
-
-            if(!$calendar->authorised)
-                abort(403);
-
-            if($appointment = $calendar->appointments()->create($request->all())) {
-
-                return $this->sendSuccess('The Appointment has been created');
-            }
-        }
-
-        abort(404);
+    protected function back() {
+        return ['Calendars', route('admin.calendar.index')];
     }
 
-    /**
-     * Show the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function show(Request $request, $calendar_id, $appointment_id)
-    {
-        return redirect()->route('admin.calendar.appointment.edit', [$calendar_id, $appointment_id]);
+    protected function tabs($appointment = null) {
+        return $appointment ? [] : [$this->tab('Details', route('admin.calendar.edit', $this->parent->id)), $this->tab('Appointments', $this->to('index'), true)];
     }
 
-    /**
-     * Edit the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function edit(Request $request, $calendar_id, $appointment_id)
-    {
-        if($calendar = Calendar::find($calendar_id)) {
-
-            if(!$calendar->authorised)
-                abort(403);
-
-            if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
-
-                return view('nina::admin.calendar.appointment.edit')
-                                ->with('title', 'Editing ' . $calendar->title)
-                                ->with('calendar', $calendar)
-                                ->with('appointment', $appointment);
-            }
-
-        }
-
-        abort(404);
+    protected function filters() {
+        return ['coming' => ['Coming up', fn($query) => $query->where('end_at', '>=', now())]] + parent::filters();
     }
 
-    /**
-     * Update the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function update(AppointmentRequest $request, $calendar_id, $appointment_id)
-    {
-        if($calendar = Calendar::find($calendar_id)) {
-
-            if(!$calendar->authorised)
-                abort(403);
-
-            if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
-
-                if($appointment->update($request->all()))
-                    return $this->sendSuccess('The Appointment has been updated');
-
-                return $this->sendFailure();
-            }
-
-        }
-
-        abort(404);
+    protected function columns() {
+        return [
+            ['key' => 'name', 'label' => 'Name'],
+            ['key' => 'start_at', 'label' => 'Starts', 'type' => 'datetime'],
+            ['key' => 'end_at', 'label' => 'Ends', 'type' => 'datetime'],
+            ['key' => 'repeats', 'label' => 'Repeats', 'sortable' => false, 'value' => fn($appointment) => $appointment->recur_weekly ? 'Weekly' : ($appointment->recur_monthly ? 'Monthly' : 'No')],
+            ['key' => 'active', 'label' => 'Active', 'type' => 'boolean'],
+        ];
     }
 
-    /**
-     * Delete the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function destroy(Request $request, $calendar_id, $appointment_id)
-    {
-        if($calendar = Calendar::find($calendar_id)) {
-
-            if(!$calendar->authorised)
-                abort(403);
-
-            if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
-
-                $appointment->delete();
-
-                return $this->sendSuccess('The appointment has been deleted');
-            }
-
-        }
-
-        abort(404);
+    protected function sections($appointment) {
+        return [
+            ['title' => 'Appointment', 'fields' => [
+                $this->field('name', 'Name', 'text', $appointment->name, ['required' => true]),
+                $this->field('start_at', 'Starts', 'datetime-local', $appointment->start_at?->format(self::DATE_FORMAT), ['required' => true, 'half' => true]),
+                $this->field('end_at', 'Ends', 'datetime-local', $appointment->end_at?->format(self::DATE_FORMAT), ['required' => true, 'half' => true]),
+                $this->field('content', 'Description', 'richtext', $appointment->content),
+            ]],
+            ['title' => 'Repeats', 'aside' => true, 'fields' => [
+                $this->field('recur_weekly', 'Every week', 'switch', (bool) $appointment->recur_weekly),
+                $this->field('recur_monthly', 'Every month', 'switch', (bool) $appointment->recur_monthly),
+            ]],
+            $this->activeSection($appointment, null, true),
+        ];
     }
 }

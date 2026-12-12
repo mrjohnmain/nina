@@ -127,7 +127,7 @@ All of them are in the [route reference](reference-routes.html). The patterns ar
 | `/post/publish-date/{name}` | `post.publish-date.show` | Records from a month |
 | `/page/{page}` | `page.show` | A page, by ID or reference |
 | `/admin` | `admin.index` | The dashboard |
-| `/admin/post`, with `/list` and `/data` | `admin.post.*` | An admin resource, with a table and its data |
+| `/admin/post` | `admin.post.*` | An admin resource, with a table and a form |
 | `/guide/{page?}` | `guide` | The site's guide |
 | `/pricing`, `/billing/*` | `pricing`, `billing.*` | Paid plans |
 | `/account` | `account`, `account.destroy` | Viewing and closing an account |

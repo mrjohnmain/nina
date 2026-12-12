@@ -159,6 +159,8 @@ webhooks that were missed while a site was down.
 
 ## Seeing how it is going
 
+![The sales page, with figures and charts compared with the period before](admin-sales.jpg)
+
 `/admin/commerce` is where to start each day. It shows, for the last 7 or 30 days, 13 weeks or 12 months:
 
 | Part | What it counts |
@@ -181,6 +183,8 @@ order was placed at. Days follow `app.timezone`. Page views come from the `log_v
 
 ## Looking after orders
 
+![An order, with what was bought, its payment and a form to refund it](admin-order.jpg)
+
 | Admin page | What it does |
 | --- | --- |
 | `/admin/order` | Every order. The menu counts those paid for but not sent |
@@ -193,7 +197,7 @@ order was placed at. Days follow `app.timezone`. Page views come from the `log_v
   A shipped order can only be refunded.
 - **Refunding** can return part of a payment, and more than once. It does not put stock back.
 - A refund made in Stripe's dashboard is recorded and emailed too.
-- **Mark as Paid** is for an order your own code created, and takes no money. Orders from the checkout do not have it, as
+- **Mark as paid** is for an order your own code created, and takes no money. Orders from the checkout do not have it, as
   they are either paid for through Stripe or cancelled. See [Take payment in person](shop-recipes.html#take-payment-in-person).
 
 An order copies its prices, VAT, names and addresses, so later changes to a product or an account leave it

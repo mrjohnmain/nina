@@ -27,6 +27,7 @@ the data alone. A site can test for one with `\MrJohnMain\Nina\Library\Component
 | [help](#help) | A help ticket system | `help` |
 | [guide](#guide) | A site's own help pages | |
 | [log](#log) | Activity logging | Always there |
+| [visits](#visits) | Who visits, and how they found the site | `log_visits` |
 
 Users, categories, tags, images, settings and information are always available.
 
@@ -35,7 +36,7 @@ Users, categories, tags, images, settings and information are always available.
 Standalone pages with a [template](templates.html) that sets how many text areas they have.
 
 - Public: `/page/{id or reference}`, using the page's template
-- Admin: `/admin/page`, with a full-screen editor at `/admin/page/full`
+- Admin: `/admin/page`
 - Parts: images, media, a publish date, a view count and a preview for those who can edit it
 - The default menu lists them with `nina::common.nav.page`
 
@@ -44,7 +45,7 @@ Standalone pages with a [template](templates.html) that sets how many text areas
 Dated content for a blog or news section.
 
 - Public: `/post`, `/post/{id}`, and listings by category, tag and month
-- Admin: `/admin/post`, with a quick form at `/admin/post/quick` and a full-screen editor
+- Admin: `/admin/post`, with categories, tags and images
 - Parts: subtitle, abstract, images, media, categories, tags, view count, RSS through [Feedable](content.html)
 - Listing options: `nina.display.post`
 - Can be created from YouTube videos with `php artisan youtube:sync --post`
@@ -54,7 +55,7 @@ Dated content for a blog or news section.
 Like posts, with attached files, for longer pieces.
 
 - Public: `/article`, `/article/{id}`, listings by category, tag and month, and `/article/{id}/file/{file}`
-- Admin: `/admin/article`, with a full-screen editor
+- Admin: `/admin/article`
 - Listing options: `nina.display.article`
 
 ## text
@@ -184,12 +185,30 @@ A site's own help pages from its views. See [Templates and views](templates.html
 
 Records access, activity, addresses, categories and record views.
 
-- Admin: `/admin/log`
+- Admin: `/admin/log/access`
 - Which routes it covers: those with the `log` middleware
 - Library: `MrJohnMain\Nina\Helpers\Log`
 - `php artisan nina:prune-logs` removes old rows, using `nina.log.retention-days`
 
 Choose a retention period that matches your privacy policy, as the default keeps them for ever.
+
+## visits
+
+Records each page that is looked at, for the [dashboard](admin.html#the-dashboard). It covers every page of the site, rather than only NINA's.
+
+- What is kept: the page, when, the IP address, the account if they are logged in, the device, browser and operating system, and the
+  page that linked there, without anything after its question mark
+- How people arrived: search engines, AI assistants, social media, email, other sites, or a campaign. It is worked out from the site or
+  app that linked there, `utm_` parameters, and what others add to their links, such as Google's and Facebook's `gclid` and `fbclid`
+- Admin: `/admin/visit` has every one, and the [dashboard](admin.html#the-dashboard) adds them up
+- Search terms: Google and most others no longer pass them on, so there are only those from the few that do, and `utm_term`. *Pages found by
+  searching* is a better guide
+- Unique visitors: an account counts once, and so does a browser at one IP address. It does not set a cookie, so people who share both are
+  one visitor, and someone whose address changes is another
+- Left out: robots, authors and admins, missing pages that nothing links to, addresses with a token in, and those in `nina.visits.except`
+- `php artisan nina:prune-logs` removes those older than `nina.visits.retention-days`, and closing an account removes that person's
+
+This is personal data, so say what is kept, why and for how long in the site's privacy policy.
 
 ## Always available
 
@@ -197,7 +216,7 @@ Choose a retention period that matches your privacy policy, as the default keeps
 | --- | --- | --- |
 | Users | `/admin/user` | Accounts, levels, parameters and permissions |
 | Categories | `/admin/category` | Nested, with `content` and `registered` flags. Available when any content component is on |
-| Tags | `/admin/tag/edit` | Tags for posts, articles and products |
+| Tags | On each record's form | Tags for posts, articles and products |
 | Settings | `/admin/setting` | Technical values, for super users |
 | Information | `/admin/information` | Facts about the site, for super users |
 | Search | `/admin/search` | Searches the admin area |

@@ -26,7 +26,7 @@ class FormObserver
         $form->blacklists()->delete();
 
         if(request()->blacklist_pattern && is_array(request()->blacklist_pattern)) {
-            foreach (request()->blacklist_pattern as $pattern) {
+            foreach (array_filter(request()->blacklist_pattern) as $pattern) {
                 $form->blacklists()->create(['pattern' => $pattern]);
             }
         }

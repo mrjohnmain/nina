@@ -19,7 +19,7 @@ return [
 
     'article.index' => 'Articles are like extended posts, with the ability to add images and downloadable files.',
     'category.index' => 'Categories are hierarchical grouping structure for posts, articles and products. They can be used for filtering, and to build navigation menus, sitemaps, and search tools.',
-    'form.index' => 'Forms are widgets that allow the site to take input from visitors. The forms can be set up here, and then embedded anywhere in the site. Responses saved in the database, and also emailed to the site\s primary administrator',
+    'form.index' => 'Forms are widgets that allow the site to take input from visitors. The forms can be set up here, and then embedded anywhere in the site. Responses are saved, and emailed to the site\'s administrators, unless they look like spam',
     'response.index' => 'This provides easy access to all responses received against active forms. The forms themselves can be managed by administrators via the \'Forms\' menu.',
     'calendar.index' => 'Calendars allow you to display scheduling and availability information to your visitors',
     'faq.index' => 'Frequently Asked Questions are a way of providing help',

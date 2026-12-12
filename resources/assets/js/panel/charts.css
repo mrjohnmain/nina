@@ -1,0 +1,239 @@
+/* Charts, on the Vue pages and on those a site has made with Blade views, where Bootstrap also has a .card */
+
+.chart-card {
+    padding: 1.25rem;
+
+    :where(h2, p, ol) {
+        margin: 0;
+    }
+
+    :where(ol) {
+        padding: 0;
+        list-style: none;
+    }
+
+    .quiet {
+        color: var(--admin-quiet);
+    }
+}
+
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--admin-quiet) !important;
+    cursor: pointer;
+
+    &:hover, &[aria-pressed=true] {
+        background: var(--admin-page);
+        color: var(--admin-ink) !important;
+    }
+}
+
+.chart-note {
+    margin-block: 0.25rem 0.75rem !important;
+}
+
+
+.chart-card {
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 2.25rem;
+        margin-bottom: 0.5rem;
+    }
+
+    h2 {
+        font-size: 1.05rem;
+        font-weight: 600;
+    }
+}
+
+.chart-quiet {
+    padding: 2rem 0;
+}
+
+.chart-table {
+    max-height: 16rem;
+    overflow: auto;
+
+    &.whole {
+        max-height: none;
+    }
+
+    tfoot th {
+        text-align: right;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 0.35rem 0.5rem;
+        border-bottom: 1px solid var(--admin-line);
+        font-variant-numeric: tabular-nums;
+        text-align: left;
+    }
+
+    :is(th, td):not(:first-child) {
+        text-align: right;
+    }
+
+    th {
+        color: var(--admin-quiet);
+        font-weight: 600;
+    }
+}
+
+.legend {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--admin-quiet);
+    font-size: 0.9375rem;
+}
+
+.key-now, .key-before {
+    &::before {
+        content: "";
+        display: inline-block;
+        width: 1rem;
+        height: 2px;
+        margin-right: 0.45rem;
+        background: var(--admin-chart);
+        vertical-align: middle;
+    }
+}
+
+.key-before::before {
+    background: var(--admin-chart-before);
+}
+
+.plot {
+    position: relative;
+    min-height: 220px;
+    border-radius: 4px;
+    touch-action: pan-y;
+
+    svg {
+        display: block;
+        overflow: visible;
+    }
+
+    text {
+        fill: var(--admin-quiet);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .grid, .axis, .crosshair {
+        stroke: var(--admin-line);
+        stroke-width: 1;
+        shape-rendering: crispEdges;
+    }
+
+    .axis, .crosshair {
+        stroke: var(--admin-control-line);
+    }
+
+    .wash {
+        fill: var(--admin-chart);
+        opacity: 0.1;
+    }
+
+    .line {
+        fill: none;
+        stroke: var(--admin-chart);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2;
+
+        &.before {
+            stroke: var(--admin-chart-before);
+        }
+    }
+
+    .dot {
+        fill: var(--admin-chart);
+        stroke: var(--admin-surface);
+        stroke-width: 2;
+
+        &.before {
+            fill: var(--admin-chart-before);
+        }
+    }
+
+    .bar {
+        fill: var(--admin-chart);
+
+        &.lifted {
+            opacity: 0.8;
+        }
+    }
+}
+
+.tip {
+    position: absolute;
+    top: 0;
+    z-index: 5;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--admin-line);
+    border-radius: 8px;
+    background: var(--admin-surface);
+    box-shadow: 0 4px 16px rgb(11 16 32 / 16%);
+    color: var(--admin-quiet);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    pointer-events: none;
+    translate: 12px 0;
+
+    &.flipped {
+        translate: calc(-100% - 12px) 0;
+    }
+
+    strong {
+        color: var(--admin-ink);
+    }
+}
+
+.ranked {
+    display: grid;
+    gap: 0.8rem;
+
+    li > div:first-child {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    small {
+        margin-left: 0.5rem;
+        color: var(--admin-quiet);
+        font-size: 0.875rem;
+    }
+}
+
+.ranked-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ranked-value {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.ranked-bar {
+    height: 8px;
+    margin-top: 0.3rem;
+    border-radius: 0 4px 4px 0;
+    background: var(--admin-chart);
+}

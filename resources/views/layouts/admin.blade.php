@@ -10,14 +10,7 @@
 
     <title>{{ $title }} | {{ config('app.name') }}</title>
 
-    {{-- Before anything is drawn, so that a dark page does not flash white --}}
-    <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
-        (function() {
-            var theme = null;
-            try { theme = localStorage.getItem('nina-admin-theme'); } catch(e) {}
-            document.documentElement.setAttribute('data-bs-theme', theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-        })();
-    </script>
+    @include('nina::admin.common.theme')
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,9 +24,8 @@
 
     <a class="visually-hidden-focusable admin-skip" href="#admin-content">Skip to the page</a>
 
-    {? $areas = \MrJohnMain\Nina\Library\AdminMenu::areas($user) ?}
-
-    @include('nina::admin.common.header')
+    {{-- The navigation, which the Vue pages share --}}
+    <div id="admin-shell" data-shell="{{ json_encode(\MrJohnMain\Nina\Library\AdminShell::props($user)) }}"></div>
 
     @yield('prefix')
 
@@ -44,8 +36,8 @@
             <div>
                 <h1>{{ $title }}</h1>
 
-                @if(\Illuminate\Support\Facades\Lang::has('nina::' . \Route::currentRouteName()))
-                    <p>{!! __('nina::' . \Route::currentRouteName()) !!}</p>
+                @if($description = \MrJohnMain\Nina\Library\AdminShell::description())
+                    <p>{!! $description !!}</p>
                 @endif
             </div>
 

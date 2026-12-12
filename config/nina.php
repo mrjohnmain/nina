@@ -140,6 +140,17 @@ return [
         'tables' => [],
     ],
 
+    'visits' => [
+        // How many days to keep them, when nina:prune-logs runs. The default is enough for the dashboard to
+        // compare a year with the one before. Null keeps them for ever. Say which in the site's privacy policy
+        'retention-days' => 760,
+        // Sites that people are sent to and come back from, which is not arriving again
+        'returning-from' => ['checkout.stripe.com', 'billing.stripe.com', 'accounts.google.com', 'appleid.apple.com', 'login.microsoftonline.com'],
+        // Addresses that are never recorded, as they are not for visitors, or would let whoever read them into
+        // an account. Any with a token in is left out anyway
+        'except' => ['admin', 'admin/*', 'ajax/*', 'password/*', 'email/*', 'stripe/*', 'health', 'up'],
+    ],
+
     'upgrade' => [
         // detached: the web account starts the job, and needs write access to vendor
         // scheduled: run "artisan nina:upgrade --pending" every minute from the deployment
@@ -179,6 +190,7 @@ return [
         'guide' => env('COMPONENT_GUIDE', false),
         'account' => env('COMPONENT_ACCOUNT', false),
         'billing' => env('COMPONENT_BILLING', false),
+        'visits' => env('COMPONENT_VISITS', false),
     ],
 
     /*

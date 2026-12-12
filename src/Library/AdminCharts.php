@@ -15,19 +15,23 @@ class AdminCharts
     public const TYPES = ['columns', 'bars', 'figure'];
 
     /**
-     * Those for a page, with what they show
+     * Those for a page, before finding what they show
      * @param string $page One of PAGES
-     * @param array [$arguments=[]] What the page knows, such as the report
-     * @return \Illuminate\Support\Collection Each with a name, type and either marks or a figure. Both are null if its code failed
+     * @return \Illuminate\Support\Collection Definitions by key
      */
-    public static function on($page, array $arguments = []) {
+    public static function definitions($page) {
         return collect(SiteFile::section('admin.charts'))
-                    ->filter(fn($chart) => ($chart->on ?? 'dashboard') === $page && in_array($chart->type ?? 'bars', self::TYPES) && !empty($chart->source))
-                    ->map(fn($chart, $key) => self::fill($chart, $key, $arguments))
-                    ->values();
+                    ->filter(fn($chart) => ($chart->on ?? 'dashboard') === $page && in_array($chart->type ?? 'bars', self::TYPES) && !empty($chart->source));
     }
 
-    protected static function fill($chart, $key, $arguments) {
+    /**
+     * Find what one shows
+     * @param \stdClass $chart Definition
+     * @param string $key Its key
+     * @param array [$arguments=[]] What the page knows
+     * @return array
+     */
+    protected static function fill($chart, $key, array $arguments = []) {
         $filled = ['name' => $chart->name ?? $key, 'type' => $chart->type ?? 'bars', 'prefix' => $chart->prefix ?? '', 'marks' => null, 'figure' => null];
 
         // A site's mistake must not take NINA's page with it
@@ -43,6 +47,23 @@ class AdminCharts
 
             return $filled;
         }
+    }
+
+    /**
+     * The same, as the dashboard's widgets have it
+     * @param \stdClass $chart Definition
+     * @param string $key Its key
+     * @param array [$arguments=[]] What the page knows
+     * @return array|null Null if its code failed
+     */
+    public static function widget($chart, $key, array $arguments = []) {
+        $filled = self::fill($chart, $key, $arguments);
+
+        if($filled['type'] === 'figure' && $filled['figure']) {
+            return ['shown' => $filled['figure']['shown']] + (isset($filled['figure']['figure']) ? ['change' => \MrJohnMain\Nina\Helpers\Chart::change(...$filled['figure']['figure'])] : ['note' => '']);
+        }
+
+        return $filled['marks'] === null ? null : ['prefix' => $filled['prefix'], 'rows' => $filled['marks']->map(fn($mark) => $mark + ['detail' => $mark['note'] ?? null, 'url' => null, 'vue' => false])];
     }
 
     /**

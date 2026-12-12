@@ -10,28 +10,6 @@ use Illuminate\Http\Request;
  */
 trait Media {
 
-    public function index(Request $request, $id) {
-
-        $record = $this->getRecord($id, true);
-
-        return view('nina::admin.media.embed.index')
-                    ->with('title', 'Media for ' . ($record->exists ? $record->name : 'New Record'))
-                    ->with('record', $record);
-    }
-
-    public function show(Request $request, $record_id, $media_id) {
-
-        $record = $this->getRecord($record_id, true);
-
-        if($media = \MrJohnMain\Nina\Models\Media::find($media_id)) {
-            return view('nina::admin.media.embed.show')
-                        ->with('record', $record)
-                        ->with('media', $media);
-        }
-
-        abort(404);
-    }
-
     public function store(Request $request, $id) {
 
         $record = $this->getRecord($id, true);
@@ -52,7 +30,7 @@ trait Media {
             collect($request->input('image-media.' . $record->identifier))->each(function($filename) use ($record) {
                 $image = new \MrJohnMain\Nina\Models\Image;
                 $image->type = 'media';
-                $image->new_filename = $filename;
+                $image->new_filename = basename($filename);
 
                 if($image->hasNewFile()) {
 
@@ -73,39 +51,26 @@ trait Media {
     }
 
     /**
-     * Get datatables
-     * @return \Collection
+     * What a record has from the library
+     * @return \Illuminate\Http\JsonResponse
      */
     public function data(Request $request, $id) {
-
         $record = $this->getRecord($id, true);
 
-        return datatables()->of($record->getMedia())
-                    ->addColumn('thumbnail', function($media) {
-                        return route('media.thumbnail', $media->id);
-                    })
-                    ->addColumn('selected', function($media) use ($record) {
-                        return $record->hasMedia($media);
-                    })
-                    ->toJson();
+        return $this->listed($record->getMedia(), $record);
     }
 
     /**
-     * Get datatables
-     * @return \Collection
+     * Everything it could have
+     * @return \Illuminate\Http\JsonResponse
      */
     public function list(Request $request, $id) {
-
-        $record = $this->getRecord($id, true);
-
-        return datatables()->of(\MrJohnMain\Nina\Models\Media::all())
-                    ->addColumn('thumbnail', function($media) {
-                        return route('media.thumbnail', $media->id);
-                    })
-                    ->addColumn('selected', function($media) use ($record) {
-                        return $record->hasMedia($media);
-                    })
-                    ->toJson();
+        return $this->listed(\MrJohnMain\Nina\Models\Media::orderBy('name')->get(), $this->getRecord($id, true));
     }
 
+    protected function listed($media, $record) {
+        $selected = $record->getMedia()->pluck('id');
+
+        return $this->sendResponse($media->map(fn($item) => ['id' => $item->id, 'name' => $item->name, 'thumbnail' => route('media.thumbnail', $item->id), 'selected' => $selected->contains($item->id)])->values());
+    }
 }

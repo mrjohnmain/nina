@@ -25,7 +25,8 @@ class Field extends FormRequest
     {
         return [
             'name' => 'required',
-            'reference' => 'required'
+            'reference' => 'required',
+            'type' => 'required|in:text,textarea,checkbox',
         ];
     }
 }

@@ -1,0 +1,570 @@
+/*
+ * The admin area's colours, and the navigation that is around every page of it. Pages that are still
+ * Blade views load this with Bootstrap, so everything is inside .shell to come before its styles
+ */
+:root {
+    --shell-rail: 5rem;
+    --shell-list: 13rem;
+    --shell-top: 3.75rem;
+    --shell-left: calc(var(--shell-rail) + var(--shell-list));
+    --shell-bottom: 0px;
+}
+
+[data-bs-theme=light] {
+    --admin-nav: #1e2a44;
+    --admin-nav-ink: #cfd7e8;
+    --admin-nav-active: #34456b;
+    --admin-nav-mark: #8fb4ff;
+    --admin-pages: #e9edf5;
+    --admin-pages-ink: #36415a;
+    --admin-pages-active: #ffffff;
+    --admin-page: #f3f5f9;
+    --admin-surface: #ffffff;
+    --admin-raised: #f8f9fc;
+    --admin-primary: #2457c5;
+    --admin-primary-hover: #1b4296;
+    --admin-link: #2457c5;
+    --admin-ink: #1a2233;
+    --admin-quiet: #56617a;
+    --admin-line: #d5dbe7;
+    --admin-control-line: #8590a8;
+    --admin-good: #17663a;
+    --admin-good-wash: #e0f3e7;
+    --admin-info: #1b4296;
+    --admin-info-wash: #e3ebfc;
+    --admin-warning: #7a4b00;
+    --admin-warning-wash: #fdf1d8;
+    --admin-bad: #b3372c;
+    --admin-bad-wash: #fcebe9;
+    --admin-chart: #2457c5;
+    --admin-chart-before: #8590a8;
+}
+
+[data-bs-theme=dark] {
+    --admin-nav: #0b1020;
+    --admin-nav-ink: #b9c3da;
+    --admin-nav-active: #26324f;
+    --admin-nav-mark: #8fb4ff;
+    --admin-pages: #161d2d;
+    --admin-pages-ink: #c3cce0;
+    --admin-pages-active: #2b3854;
+    --admin-page: #12161f;
+    --admin-surface: #1b212d;
+    --admin-raised: #232b3a;
+    --admin-primary: #3766cf;
+    --admin-primary-hover: #4a78df;
+    --admin-link: #9dbcff;
+    --admin-ink: #e4e8f1;
+    --admin-quiet: #a5afc4;
+    --admin-line: #364055;
+    --admin-control-line: #66728c;
+    --admin-good: #86dba6;
+    --admin-good-wash: #173826;
+    --admin-info: #b3caff;
+    --admin-info-wash: #22335c;
+    --admin-warning: #ffd58a;
+    --admin-warning-wash: #43310f;
+    --admin-bad: #ff9d92;
+    --admin-bad-wash: #43201e;
+    --admin-chart: #5b8def;
+    --admin-chart-before: #7a859d;
+}
+
+/* An area with one page does not need a list of them */
+:root:has(.shell-single) {
+    --shell-list: 0rem;
+}
+
+body.admin, body.panel {
+    padding: var(--shell-top) 0 var(--shell-bottom) var(--shell-left);
+}
+
+.shell {
+    font-family: Figtree, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--admin-ink);
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    a, a:visited, a:hover {
+        text-decoration: none;
+    }
+
+    button {
+        font: inherit;
+        cursor: pointer;
+    }
+
+    :is(a, button, input):focus-visible {
+        outline: 2px solid var(--admin-nav-mark);
+        outline-offset: -2px;
+    }
+
+    .shell-skip {
+        position: fixed;
+        top: -5rem;
+        left: 1rem;
+        z-index: 1100;
+        padding: 0.75rem 1rem;
+        border-radius: 0 0 6px 6px;
+        background: var(--admin-surface);
+        color: var(--admin-link);
+
+        &:focus {
+            top: 0;
+        }
+    }
+
+    /* Areas */
+
+    .shell-rail {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 1032;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        width: var(--shell-rail);
+        padding: 0.75rem 0.5rem;
+        overflow-y: auto;
+        scrollbar-width: none;
+        background: var(--admin-nav);
+    }
+
+    .shell-brand, .shell-brand:visited {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        margin: 0 auto 0.75rem;
+        border-radius: 8px;
+        background: var(--admin-nav-mark);
+        color: #0b1020;
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    .shell-area, .shell-area:visited {
+        position: relative;
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3rem;
+        min-height: 3.75rem;
+        border-radius: 8px;
+        color: var(--admin-nav-ink);
+        font-size: 0.8125rem;
+        font-weight: 500;
+
+        i {
+            font-size: 1.1rem;
+        }
+
+        > span:not(.shell-count) {
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .shell-count {
+            position: absolute;
+            top: 0.3rem;
+            left: calc(50% + 0.6rem);
+        }
+
+        &:hover, &.active {
+            background: var(--admin-nav-active);
+            color: #fff;
+        }
+    }
+
+    .shell-count {
+        min-width: 1.25rem;
+        padding: 0 0.3rem;
+        border-radius: 0.7rem;
+        background: #b3372c;
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        line-height: 1.25rem;
+        text-align: center;
+    }
+
+    .shell-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* The current area's pages */
+
+    .shell-pages {
+        position: fixed;
+        inset: 0 auto 0 var(--shell-rail);
+        z-index: 1031;
+        width: var(--shell-list);
+        padding: 1rem 0.75rem;
+        overflow-y: auto;
+        border-right: 1px solid var(--admin-line);
+        background: var(--admin-pages);
+
+        h2 {
+            margin: 0 0 0.75rem;
+            padding: 0 0.75rem;
+            color: var(--admin-ink);
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.75rem;
+        }
+    }
+
+    &.shell-single .shell-pages {
+        display: none;
+    }
+
+    .shell-page, .shell-page:visited {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 2px;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        color: var(--admin-pages-ink);
+
+        &:hover {
+            background: color-mix(in srgb, var(--admin-pages-active) 55%, transparent);
+            color: var(--admin-ink);
+        }
+
+        &.active {
+            background: var(--admin-pages-active);
+            color: var(--admin-ink);
+            font-weight: 600;
+        }
+    }
+
+    /* Along the top */
+
+    .shell-bar {
+        position: fixed;
+        inset: 0 0 auto var(--shell-left);
+        z-index: 1030;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        height: var(--shell-top);
+        padding: 0 1.5rem;
+        border-bottom: 1px solid var(--admin-line);
+        background: var(--admin-surface);
+    }
+
+    .shell-search, .shell-tool, .shell-menu {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        min-height: 2.5rem;
+        padding: 0 0.8rem;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--admin-quiet);
+
+        &:hover {
+            background: var(--admin-page);
+            color: var(--admin-ink);
+        }
+    }
+
+    .shell-search {
+        flex: 0 1 22rem;
+        border-color: var(--admin-line);
+        background: var(--admin-raised);
+
+        kbd {
+            margin-left: auto;
+            padding: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            font-size: 0.8125rem;
+        }
+    }
+
+    .shell-menu {
+        display: none;
+        min-width: 0;
+        color: var(--admin-ink);
+        font-weight: 600;
+
+        span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    .shell-tools {
+        display: flex;
+        gap: 0.25rem;
+        margin-left: auto;
+    }
+
+    .shell-account {
+        position: relative;
+    }
+
+    .shell-dropdown {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        width: 14rem;
+        padding: 0.4rem;
+        border: 1px solid var(--admin-line);
+        border-radius: 8px;
+        background: var(--admin-surface);
+        box-shadow: 0 8px 24px rgb(11 16 32 / 18%);
+
+        p {
+            margin: 0 0 0.4rem;
+            padding: 0.5rem 0.6rem;
+            border-bottom: 1px solid var(--admin-line);
+            font-weight: 600;
+        }
+
+        small {
+            display: block;
+            color: var(--admin-quiet);
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+
+        a, a:visited, button {
+            display: block;
+            width: 100%;
+            padding: 0.5rem 0.6rem;
+            border: 0;
+            border-radius: 6px;
+            background: none;
+            color: var(--admin-ink);
+            text-align: left;
+
+            &:hover {
+                background: var(--admin-page);
+            }
+        }
+    }
+
+    .shell-backdrop {
+        display: none;
+    }
+
+    /* Search */
+
+    .palette {
+        width: min(38rem, calc(100vw - 2rem));
+        max-width: none;
+        max-height: none;
+        margin: min(12vh, 6rem) auto auto;
+        padding: 0;
+        border: 1px solid var(--admin-line);
+        border-radius: 12px;
+        background: var(--admin-surface);
+        color: var(--admin-ink);
+        box-shadow: 0 20px 60px rgb(11 16 32 / 35%);
+
+        &::backdrop {
+            background: rgb(11 16 32 / 50%);
+        }
+
+        ul {
+            max-height: min(26rem, 55vh);
+            margin: 0;
+            padding: 0.5rem;
+            overflow-y: auto;
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.55rem 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+
+            &[aria-selected=true] {
+                background: var(--admin-info-wash);
+            }
+
+            span {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            small {
+                margin-left: 0.6rem;
+                color: var(--admin-quiet);
+                font-size: 0.875rem;
+            }
+
+            em {
+                flex: none;
+                color: var(--admin-quiet);
+                font-size: 0.875rem;
+                font-style: normal;
+            }
+        }
+
+        p {
+            margin: 0;
+            padding: 0.5rem 1.25rem 1.25rem;
+            color: var(--admin-quiet);
+        }
+    }
+
+    .palette-input {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0.25rem 0.75rem 0.25rem 1.25rem;
+        border-bottom: 1px solid var(--admin-line);
+        color: var(--admin-quiet);
+
+        input {
+            flex: 1;
+            min-width: 0;
+            height: 3rem;
+            padding: 0;
+            border: 0;
+            outline: 0 !important;
+            background: none;
+            color: var(--admin-ink);
+            font: inherit;
+            font-size: 1.1rem;
+
+            &::placeholder {
+                color: var(--admin-quiet);
+            }
+        }
+    }
+
+    .palette-close {
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 0;
+        border-radius: 6px;
+        background: none;
+        color: var(--admin-quiet);
+    }
+}
+
+/* The list of pages slides over the page on a tablet, and the areas go along the bottom of a telephone */
+
+@media (max-width: 1023.98px) {
+    :root, :root:has(.shell-single) {
+        --shell-list: 0rem;
+    }
+
+    .shell {
+        .shell-pages {
+            width: 15rem;
+            visibility: hidden;
+            transform: translateX(-100%);
+            transition: transform 0.18s ease-out, visibility 0.18s;
+        }
+
+        &.shell-open .shell-pages {
+            visibility: visible;
+            transform: none;
+        }
+
+        &.shell-open .shell-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1030;
+            display: block;
+            border: 0;
+            background: rgb(11 16 32 / 50%);
+        }
+
+        .shell-menu {
+            display: flex;
+        }
+
+        .shell-bar {
+            padding: 0 1rem;
+        }
+    }
+}
+
+@media (max-width: 639.98px) {
+    :root, :root:has(.shell-single) {
+        --shell-rail: 0rem;
+        --shell-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .shell {
+        .shell-rail {
+            inset: auto 0 0;
+            flex-direction: row;
+            width: auto;
+            height: var(--shell-bottom);
+            padding: 0.25rem 0.25rem calc(0.25rem + env(safe-area-inset-bottom, 0px));
+            overflow: auto hidden;
+        }
+
+        .shell-brand {
+            display: none;
+        }
+
+        .shell-area {
+            flex: 1 0 4rem;
+            min-height: 0;
+        }
+
+        .shell-pages {
+            bottom: var(--shell-bottom);
+        }
+
+        .shell-search {
+            flex: none;
+            margin-left: auto;
+
+            span, kbd {
+                display: none;
+            }
+        }
+
+        .shell-tools {
+            margin-left: 0;
+        }
+
+        .shell-bar {
+            gap: 0.25rem;
+            padding: 0 0.5rem;
+        }
+
+        .shell-name {
+            display: none;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shell .shell-pages {
+        transition: none;
+    }
+}

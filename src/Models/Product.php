@@ -460,6 +460,7 @@ class Product extends Base implements Feedable, Collateral
                         $option->active = $request->input('product_option_active.' . $id) ?: false;
 
                         $option = $this->options()->save($option);
+                        $option->form_id = $id;
                         $option->saveImages($request);
                     }
                 }

@@ -120,7 +120,7 @@ class ShortUrlTest extends FeatureTestCase
     {
         Url::generate(self::TARGET, 'SUMMER');
 
-        $this->admin()->get(route('admin.url.data'))->assertOk()->assertJsonPath('data.0.full_url', url('/url/SUMMER'));
+        $this->admin()->assertPanelSees(route('admin.url.index'), [url('/url/SUMMER')]);
     }
 
     public function test_an_admin_can_create_one_with_a_generated_code(): void

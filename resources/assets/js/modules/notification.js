@@ -181,10 +181,6 @@ window.nina = window.nina || {};
                                 cb(response);
                             }
 
-                            try {
-                                $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
-                            }
-                            catch(e) {}
                         }
                         else {
                             window.nina.notification.errorNoticePopup(response.message);

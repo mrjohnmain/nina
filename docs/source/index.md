@@ -38,7 +38,7 @@ the package. Turning one on registers its behaviour, adds its admin pages and cr
 at the next migration. See [Components](components.html).
 
 **Everything comes in two halves.** Most features have a public side, in `resources/views/post`
-for example, and an admin side under `/admin`, with its views in `resources/views/admin/post`.
+for example, and an admin side under `/admin`, which a [controller describes](admin.html#how-its-pages-are-made).
 
 **Access is a level.** Each user has a level from 0 to 4, and each admin page needs a minimum.
 See [Users and access](users.html).

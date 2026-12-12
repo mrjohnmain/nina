@@ -1,18 +1,7 @@
 @use 'variables' as *;
 @use 'app' as *;
-@use 'modules/datatables';
 @use 'modules/admin-layout';
 
-
-.edit-navigation {
-    font-size: 0.8em;
-}
-
-.full-edit-container {
-
-    min-height: 100%;
-
-}
 
 .text-primary, .text-primary a {
     color: #3490dc !important;
@@ -39,14 +28,6 @@
   margin-right: 2px;
 }
 
-.option-container:after, .attribute-container:after, .product-option-type-value-container:after {
-    content: ".";
-    display: block;
-    height: 0;
-    clear: both;
-    visibility: hidden;
-}
-
 .form-check-label {
     font-weight: 700;
 }
@@ -55,54 +36,8 @@
     margin-top: 6px;
 }
 
-.currency {
-
-    .symbol {
-        position: relative;
-        left: 8px;
-        top: -25px;
-        color: var(--bs-secondary-color);
-    }
-
-    input[type=number] {
-        padding-left: 2rem;
-        height: 28px;
-    }
-}
-
-.file-input {
-    width: 100%;
-    text-align: center;
-    border: 1px dashed var(--bs-secondary-color);
-    padding: 1rem;
-    background-color: var(--admin-surface);
-}
-
-.file-input:empty:before {
-   content: 'Drop files here or click to browse';
-}
-
-.dropzone {
-    min-height: 2rem;
-    padding: 1rem;
-}
-
-.dropzone .dz-preview .dz-image {
-    width: 100px;
-    height: 100px;
-}
-
-.product-option, .product-attribute, .purchase-url {
-    margin-bottom: 1.2rem;
-    border-bottom: 1px solid var(--bs-border-color);
-}
-
 .table-responsive .narrow {
     width: 1rem;
-}
-
-.sortable-element {
-    cursor: pointer;
 }
 
 .clear-container:after {
@@ -111,15 +46,6 @@
     height: 0;
     clear: both;
     visibility: hidden;
-}
-
-.list-nested {
-    list-style: none;
-    padding-left: 0;
-}
-
-.list-nested .list-nested {
-    padding-left: 1rem;
 }
 
 .ts-wrapper.custom-select {
@@ -131,10 +57,6 @@
     border: 0;
     background: transparent;
     box-shadow: none;
-}
-
-.table-response {
-    width: 100% !important;
 }
 
 .nav-pills {
@@ -159,299 +81,4 @@
 
     }
 
-}
-
-.media-container {
-
-    margin: 1rem 0;
-
-    .media-thumbnail-container {
-
-        float: left;
-
-        .media-thumbnail {
-
-            width: 10rem;
-            height: 10rem;
-            border: 1px solid $grey-400;
-            text-align: center;
-            margin-right: 1rem;
-            margin-top: 1rem;
-            position: relative;
-
-            &.highlight {
-
-                border: 2px solid $blue;
-
-            }
-
-            .button-container {
-
-                position: absolute;
-                right: 5px;
-                top: 5px;
-
-                .media-thumbnail-select, .media-featured-select {
-
-                    .fa-check-square {
-
-                        display: none;
-
-                    }
-
-                    &.selected {
-
-                        .fa-check-square {
-
-                            display: inline;
-
-                        }
-
-                        .fa-square {
-
-                            display: none;
-
-                        }
-
-                    }
-
-                }
-
-            }
-
-            img {
-
-                width: 100%;
-
-            }
-
-            h4 {
-
-                position: relative;
-                bottom: 3rem;
-                text-shadow: 0 0 3px #fff;
-                font-weight: 700;
-                font-size: 0.8rem;
-
-            }
-
-        }
-
-    }
-
-    &:after {
-        content: ".";
-        display: block;
-        height: 0;
-        clear: both;
-        visibility: hidden;
-    }
-
-}
-
-.media-embed {
-    
-    .media-detail {
-
-        label {
-
-            display: block;
-
-        }
-
-    }
-
-}
-
-.media-container {
-    
-    .pagination {
-
-        justify-content: center;
-
-        margin-bottom: 1rem;
-
-    }
-
-}
-/*
- * Charts, which are drawn in HTML so need no library. Both colours have been checked for contrast on their theme's surface
- */
-.chart {
-    --chart-mark: #2a78d6;
-    --chart-mark-hover: #1c5cab;
-    --chart-grid: var(--bs-border-color);
-    --chart-baseline: var(--bs-secondary-color);
-    --chart-ink: var(--bs-body-color);
-    --chart-ink-secondary: var(--bs-secondary-color);
-    --chart-height: 180px;
-
-    position: relative;
-    margin: 0;
-    color: var(--chart-ink);
-
-    details {
-        margin-top: 0.75rem;
-        color: var(--chart-ink-secondary);
-    }
-
-    table {
-        font-variant-numeric: tabular-nums;
-    }
-}
-
-[data-bs-theme=dark] .chart {
-    --chart-mark: #3987e5;
-    --chart-mark-hover: #6da7ec;
-}
-
-.chart-plot {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0.5rem;
-    padding-top: 0.6rem;
-}
-
-.chart-ticks {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: var(--chart-height);
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 0;
-    text-align: right;
-    color: var(--chart-ink-secondary);
-}
-
-.chart-columns {
-    display: flex;
-    height: var(--chart-height);
-    border-bottom: 1px solid var(--chart-baseline);
-    background: linear-gradient(var(--chart-grid), var(--chart-grid)) top / 100% 1px no-repeat, linear-gradient(var(--chart-grid), var(--chart-grid)) center / 100% 1px no-repeat;
-}
-
-// Wider than what is drawn, so that it is easy to point at
-.chart-column {
-    flex: 1 1 0;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    min-width: 0;
-    padding: 0 1px;
-
-    span {
-        width: 100%;
-        max-width: 24px;
-        border-radius: 4px 4px 0 0;
-        background: var(--chart-mark);
-    }
-
-    &.active span {
-        background: var(--chart-mark-hover);
-    }
-
-    &.active {
-        background: var(--bs-tertiary-bg);
-    }
-}
-
-.chart-labels {
-    grid-column: 2;
-    display: flex;
-    margin-top: 0.4rem;
-    font-size: 0.75rem;
-    color: var(--chart-ink-secondary);
-
-    span {
-        flex: 1 1 0;
-        min-width: 0;
-        display: flex;
-        justify-content: center;
-        white-space: nowrap;
-    }
-}
-
-.chart-bars {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.chart-bar {
-    padding: 0.3rem 0.25rem;
-
-    &:hover {
-        background: var(--bs-tertiary-bg);
-    }
-}
-
-.chart-bar-name {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
-    overflow-wrap: anywhere;
-}
-
-.chart-bar-track {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-
-    span {
-        flex: none;
-        height: 10px;
-        min-width: 2px;
-        // Leaves the same room for every value, as a bar that was cut short would lie about its size
-        width: calc((100% - 7rem) * var(--share));
-        border-radius: 0 4px 4px 0;
-        background: var(--chart-mark);
-    }
-
-    strong {
-        font-weight: 600;
-        white-space: nowrap;
-    }
-}
-
-.chart-tip {
-    position: absolute;
-    z-index: 10;
-    padding: 0.4rem 0.6rem;
-    border: 1px solid var(--bs-border-color);
-    border-radius: 4px;
-    background: var(--admin-raised);
-    box-shadow: 0 2px 8px rgba(11, 11, 11, 0.15);
-    font-size: 0.8rem;
-    pointer-events: none;
-
-    strong {
-        display: block;
-    }
-}
-
-.figure-tile {
-    .figure-value {
-        font-size: 1.75rem;
-        font-weight: 600;
-        line-height: 1.2;
-    }
-}
-
-.stock-status {
-    white-space: nowrap;
-
-    .fa-circle-xmark {
-        color: #d03b3b;
-    }
-
-    .fa-triangle-exclamation {
-        color: #fab219;
-    }
-}
-
-@media (forced-colors: active) {
-    .chart-column span, .chart-bar-track span {
-        background: CanvasText;
-    }
 }

@@ -13,11 +13,11 @@ class Url extends Base {
     use \MrJohnMain\Nina\Traits\Editable;
 
     /**
-     * A code is made for anything created without one
+     * A code is made for anything without one
      */
     protected static function booted()
     {
-        static::creating(function($url) {
+        static::saving(function($url) {
             $url->code = $url->code ?: self::generateCode();
         });
     }

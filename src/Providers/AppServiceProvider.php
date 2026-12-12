@@ -24,6 +24,11 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::useBootstrapFive();
 
+        // Otherwise Inertia keeps a copy of what every admin page was given, in storage, on a local site
+        if(config('inertia.devtools.enabled') === null) {
+            config(['inertia.devtools.enabled' => false]);
+        }
+
         \Laravel\Cashier\Cashier::useCustomerModel(\MrJohnMain\Nina\Helpers\User::model());
 
         \Illuminate\Support\Facades\Event::listen(Registered::class, SendEmailVerificationNotification::class);
@@ -80,6 +85,10 @@ class AppServiceProvider extends ServiceProvider
 
         // Through the kernel, because anything that later syncs the kernel to the router drops middleware pushed there directly
         $kernel = $this->app->make(\Illuminate\Contracts\Http\Kernel::class);
+        if(config('nina.components.visits')) {
+            $kernel->pushMiddleware(\MrJohnMain\Nina\Http\Middleware\RecordVisit::class);
+        }
+
         $kernel->appendMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\ContentSecurityPolicy::class);
         $kernel->appendMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\EnsureActive::class);
         $kernel->appendMiddlewareToGroup('web', \MrJohnMain\Nina\Http\Middleware\View::class);
@@ -160,7 +169,6 @@ class AppServiceProvider extends ServiceProvider
         $loader->alias('Git', \MrJohnMain\Nina\Library\Git::class);
         $loader->alias('Information', \MrJohnMain\Nina\Library\Information::class);
         $loader->alias('Media', \MrJohnMain\Nina\Library\Media::class);
-        $loader->alias('Menu', \MrJohnMain\Nina\Library\Menu::class);
         $loader->alias('Prices', \MrJohnMain\Nina\Library\Prices::class);
         $loader->alias('Product', \MrJohnMain\Nina\Library\Product::class);
         $loader->alias('PublishDate', \MrJohnMain\Nina\Library\PublishDate::class);

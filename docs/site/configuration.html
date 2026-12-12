@@ -398,6 +398,21 @@ really changes. All of the defaults are in the <a href="reference-config.html">c
 <td><code>[]</code></td>
 </tr>
 <tr>
+<td><code>visits.retention-days</code></td>
+<td>How long to keep <a href="components.html#visits">visits</a>, where null is for ever</td>
+<td><code>760</code></td>
+</tr>
+<tr>
+<td><code>visits.returning-from</code></td>
+<td>Sites that people are sent to and come back from, such as to pay</td>
+<td>Stripe's, and where people log in with Google, Apple or Microsoft</td>
+</tr>
+<tr>
+<td><code>visits.except</code></td>
+<td>Addresses that are never recorded, which can have <code>*</code> in</td>
+<td>The admin area, passwords and others that are not for visitors</td>
+</tr>
+<tr>
 <td><code>upgrade.runner</code></td>
 <td><code>detached</code> or <code>scheduled</code>, from <code>NINA_UPGRADE_RUNNER</code></td>
 <td><code>detached</code></td>

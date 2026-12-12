@@ -151,7 +151,7 @@ copy of it working.
 | Codes | Stored in capitals, and typed in any case. One is made if you leave it empty |
 | Allowed characters | Letters, numbers, dashes and underscores |
 | Where they go | Only `http` and `https` addresses, through the admin form |
-| Counting visits | Only with the `log` component on, which excludes robots. See `/admin/log` |
+| Counting visits | Only with the `log` component on, which excludes robots. See `/admin/log/access` |
 
 From code:
 

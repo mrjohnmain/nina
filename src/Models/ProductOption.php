@@ -15,6 +15,14 @@ class ProductOption extends Base
 
     protected $temp_id;
 
+    /** What a form called this, which for a new one is not the ID it was saved with */
+    public $form_id;
+
+    /** What its images are sent under */
+    public function getIdentifierAttribute() {
+        return $this->form_id ?? $this->id;
+    }
+
     /*
      * Product relationship
      */

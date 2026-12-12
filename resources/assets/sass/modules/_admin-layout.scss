@@ -1,21 +1,8 @@
 /*
- * The admin area's layout and themes. Bootstrap's own light and dark themes do most of it, with these colours
+ * The admin pages that are still Blade views. Their colours and the navigation around them are in
+ * js/panel/shell.css, which the Vue pages share
  */
 [data-bs-theme=light] {
-    --admin-nav: #1e2a44;
-    --admin-nav-ink: #cfd7e8;
-    --admin-nav-active: #34456b;
-    --admin-nav-mark: #8fb4ff;
-    --admin-pages: #dfe5f0;
-    --admin-pages-ink: #36415a;
-    --admin-pages-active: #ffffff;
-    --admin-page: #f3f5f9;
-    --admin-surface: #ffffff;
-    --admin-raised: #f8f9fc;
-    --admin-primary: #2457c5;
-    --admin-primary-hover: #1b4296;
-    --admin-ink: #1a2233;
-
     --bs-body-color-rgb: 26, 34, 51;
     --bs-border-color: #d5dbe7;
     --bs-secondary-color: #56617a;
@@ -25,20 +12,6 @@
 }
 
 [data-bs-theme=dark] {
-    --admin-nav: #0b1020;
-    --admin-nav-ink: #b9c3da;
-    --admin-nav-active: #26324f;
-    --admin-nav-mark: #8fb4ff;
-    --admin-pages: #1a2338;
-    --admin-pages-ink: #c3cce0;
-    --admin-pages-active: #31405f;
-    --admin-page: #12161f;
-    --admin-surface: #1b212d;
-    --admin-raised: #232b3a;
-    --admin-primary: #3766cf;
-    --admin-primary-hover: #4a78df;
-    --admin-ink: #e4e8f1;
-
     --bs-body-color-rgb: 228, 232, 241;
     --bs-border-color: #364055;
     --bs-secondary-color: #a5afc4;
@@ -116,155 +89,6 @@ body.admin {
         --bs-btn-active-bg: #8f2a21;
         background-color: var(--bs-btn-bg);
     }
-}
-
-// Navigation, which always has a background of its own
-
-.admin-header {
-    position: sticky;
-    top: 0;
-    z-index: 1020;
-}
-
-.admin-bar {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 0 max(var(--admin-gutter), calc((100% - var(--admin-width)) / 2));
-    background: var(--admin-nav);
-}
-
-body.admin a.admin-brand, body.admin a.admin-brand:visited {
-    color: #fff;
-    font-size: 1.15rem;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.admin-areas {
-    display: flex;
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-body.admin .admin-areas a, body.admin .admin-areas a:visited {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 1rem;
-    color: var(--admin-nav-ink);
-    font-weight: 500;
-    white-space: nowrap;
-
-    i {
-        display: none;
-    }
-
-    &:hover {
-        color: #fff;
-        background: var(--admin-nav-active);
-        text-decoration: none;
-    }
-
-    &.active {
-        color: #fff;
-        font-weight: 700;
-        background: var(--admin-nav-active);
-        box-shadow: inset 0 -4px 0 var(--admin-nav-mark);
-    }
-}
-
-.admin-count {
-    display: inline-block;
-    min-width: 1.4rem;
-    margin-left: 0.4rem;
-    padding: 0 0.35rem;
-    border-radius: 0.7rem;
-    background: #b3372c;
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 700;
-    line-height: 1.4rem;
-    text-align: center;
-}
-
-.admin-tools {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-
-    .admin-tool {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        min-height: 2.5rem;
-        padding: 0 0.75rem;
-        border: 1px solid #66779e;
-        border-radius: 4px;
-        background: transparent;
-        color: #fff;
-
-        &:hover {
-            background: var(--admin-nav-active);
-        }
-    }
-
-    .admin-search input {
-        width: 10rem;
-        min-height: 2.5rem;
-        border-color: #66779e;
-        background: transparent;
-        color: #fff;
-
-        &::placeholder {
-            color: var(--admin-nav-ink);
-        }
-    }
-}
-
-.admin-pages {
-    padding: 0 max(var(--admin-gutter), calc((100% - var(--admin-width)) / 2));
-    background: var(--admin-pages);
-    border-bottom: 1px solid var(--bs-border-color);
-
-    > div {
-        display: flex;
-        gap: 0.25rem;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-}
-
-body.admin .admin-pages a, body.admin .admin-pages a:visited {
-    margin: 0.4rem 0;
-    padding: 0.45rem 0.8rem;
-    border-radius: 4px;
-    color: var(--admin-pages-ink);
-    white-space: nowrap;
-
-    &:hover, &.active {
-        background: var(--admin-pages-active);
-        color: var(--admin-ink);
-        text-decoration: none;
-    }
-
-    &.active {
-        font-weight: 700;
-    }
-}
-
-.admin-header a:focus-visible, .admin-header button:focus-visible {
-    outline: 3px solid var(--admin-nav-mark);
-    outline-offset: -3px;
-}
-
-.admin-skip:focus {
-    position: absolute;
-    z-index: 1100;
-    padding: 1rem;
-    background: var(--admin-surface);
 }
 
 // The page
@@ -404,19 +228,6 @@ body.admin .table {
     }
 }
 
-// DataTables' own controls
-
-body.admin .dt-length select, body.admin .dt-search input {
-    display: inline-block;
-    width: auto;
-    margin: 0 0.4rem;
-}
-
-body.admin .dt-container .row {
-    align-items: center;
-    row-gap: 0.75rem;
-}
-
 body.admin .pagination {
     --bs-pagination-color: var(--admin-ink);
     --bs-pagination-bg: var(--admin-surface);
@@ -476,11 +287,13 @@ body.admin .modal-footer .btn {
 }
 
 body.admin .remote-modal-wide {
-    top: var(--admin-header-height, 0);
-    height: calc(100% - var(--admin-header-height, 0px));
+    inset: var(--shell-top) 0 var(--shell-bottom) var(--shell-left);
+    width: auto;
+    height: auto;
 }
 
-body.admin:has(.remote-modal-wide.show) .admin-header {
+body.admin:has(.remote-modal-wide.show) .shell {
+    position: relative;
     z-index: 1060;
 }
 
@@ -593,46 +406,6 @@ body.admin .form-check-input:checked {
     background-color: var(--admin-primary);
 }
 
-body.admin .dropzone {
-    border: 1px solid var(--bs-border-color);
-    border-radius: 6px;
-    background: transparent;
-}
-
-// The dashboard
-
-.admin-tiles {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-body.admin .admin-tile, body.admin .admin-tile:visited {
-    display: flex;
-    flex-direction: column;
-    padding: 1rem;
-    border: 1px solid var(--bs-border-color);
-    border-radius: 6px;
-    background: var(--admin-raised);
-    color: var(--admin-ink);
-
-    strong {
-        font-size: 1.75rem;
-        line-height: 1.2;
-    }
-
-    i {
-        margin-right: 0.35rem;
-        color: var(--bs-secondary-color);
-    }
-
-    &:hover {
-        border-color: var(--admin-primary);
-        text-decoration: none;
-    }
-}
-
 // What comes from elsewhere without a dark theme
 
 [data-bs-theme=dark] {
@@ -668,72 +441,6 @@ body.admin .admin-tile, body.admin .admin-tile:visited {
 
     body.admin {
         --admin-gutter: 1rem;
-
-        // Room for the areas along the bottom
-        padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
-    }
-
-    .admin-bar {
-        justify-content: space-between;
-        gap: 0.75rem;
-        padding-block: 0.5rem;
-    }
-
-    body.admin .admin-brand {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    .admin-name {
-        display: none;
-    }
-
-    .admin-tools .admin-search input {
-        width: 7rem;
-    }
-
-    .admin-areas {
-        position: fixed;
-        inset: auto 0 0;
-        z-index: 1030;
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-        background: var(--admin-nav);
-    }
-
-    body.admin .admin-areas a, body.admin .admin-areas a:visited {
-        position: relative;
-        flex: 1 0 4.5rem;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.15rem;
-        min-height: 4rem;
-        padding: 0.5rem 0.25rem;
-        font-size: 0.85rem;
-
-        i {
-            display: block;
-            font-size: 1.1rem;
-        }
-
-        &.active {
-            box-shadow: inset 0 4px 0 var(--admin-nav-mark);
-        }
-
-        .admin-count {
-            position: absolute;
-            top: 0.25rem;
-            left: calc(50% + 0.1rem);
-        }
-    }
-
-    // Clear of the areas, so that its buttons can be reached
-    body.admin .remote-modal-wide {
-        height: calc(100% - var(--admin-header-height, 0px) - 4rem - env(safe-area-inset-bottom, 0px));
-    }
-
-    .admin-tiles {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .admin-main {

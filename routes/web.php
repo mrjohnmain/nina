@@ -345,37 +345,33 @@ Route::group(['middleware' => ['web']], function() {
 
         });
 
-        Route::group(['prefix' => 'admin', 'as' => 'admin.'], function() {
+        Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => [\MrJohnMain\Nina\Http\Middleware\AdminPanel::class]], function() {
 
             Route::group(['middleware' => ['author']], function() {
 
                 Route::get('/', 'AdminController@index')->name('index');
+                Route::get('profile', 'Admin\ProfileController@edit')->name('profile.edit');
+                Route::put('profile', 'Admin\ProfileController@update')->name('profile.update');
+                Route::put('dashboard', 'AdminController@update')->name('dashboard.update');
+                Route::delete('dashboard', 'AdminController@destroy')->name('dashboard.destroy');
 
                 Route::get('site/{key}', 'Admin\SiteController@show')->name('site.show');
 
-                Route::group(['prefix' => 'search'], function() {
-                    Route::any('/', 'Admin\SearchController@index')->name('search.index');
-                    Route::post('clear', 'Admin\SearchController@clear')->name('search.clear');
-                });
+                Route::get('search', 'Admin\SearchController@index')->name('search.index');
 
                 \MrJohnMain\Nina\Library\Component::routes('text', function() {
 
-                    Route::get('text/list', 'Admin\TextController@list')->name('text.list');
-                    Route::get('text/data', 'Admin\TextController@data')->name('text.data');
                     Route::resource('text', Admin\TextController::class);
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('link', function() {
 
-                    Route::get('link/list', 'Admin\LinkController@list')->name('link.list');
-                    Route::get('link/data', 'Admin\LinkController@data')->name('link.data');
+                    Route::post('link/sort', 'Admin\LinkController@doSort')->name('link.sort');
                     Route::resource('link', Admin\LinkController::class);
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('page', function() {
 
-                    Route::get('page/list', 'Admin\PageController@list')->name('page.list');
-                    Route::get('page/data', 'Admin\PageController@data')->name('page.data');
                     Route::get('page/full', 'Admin\PageController@fullCreate')->name('page.full.create');
                     Route::get('page/full/{id}', 'Admin\PageController@fullEdit')->name('page.full.edit');
                     Route::resource('page', Admin\PageController::class);
@@ -386,17 +382,13 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('page/{id}/media/data', 'Admin\Record\MediaController@data')->name('page.media.data');
                     Route::get('page/{id}/media/list', 'Admin\Record\MediaController@list')->name('page.media.list');
-                    Route::resource('page.media', Admin\Record\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+                    Route::resource('page.media', Admin\Record\MediaController::class, ['only' => ['store']]);
 
-                    Route::get('page/section-count/{reference}', 'Admin\PageController@sectionCount')->name('page.section-count');
 
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('post', function() {
 
-                    Route::get('post/quick', 'Admin\PostController@quick')->name('post.quick');
-                    Route::get('post/list', 'Admin\PostController@list')->name('post.list');
-                    Route::get('post/data', 'Admin\PostController@data')->name('post.data');
                     Route::get('post/full', 'Admin\PostController@fullCreate')->name('post.full.create');
                     Route::get('post/full/{id}', 'Admin\PostController@fullEdit')->name('post.full.edit');
                     Route::resource('post', Admin\PostController::class);
@@ -407,14 +399,12 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('post/{id}/media/data', 'Admin\Record\MediaController@data')->name('post.media.data');
                     Route::get('post/{id}/media/list', 'Admin\Record\MediaController@list')->name('post.media.list');
-                    Route::resource('post.media', Admin\Record\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+                    Route::resource('post.media', Admin\Record\MediaController::class, ['only' => ['store']]);
 
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('article', function() {
 
-                    Route::get('article/list', 'Admin\ArticleController@list')->name('article.list');
-                    Route::get('article/data', 'Admin\ArticleController@data')->name('article.data');
                     Route::get('article/full', 'Admin\ArticleController@fullCreate')->name('article.full.create');
                     Route::get('article/full/{id}', 'Admin\ArticleController@fullEdit')->name('article.full.edit');
                     Route::resource('article', Admin\ArticleController::class);
@@ -426,7 +416,7 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('article/{id}/media/data', 'Admin\Record\MediaController@data')->name('article.media.data');
                     Route::get('article/{id}/media/list', 'Admin\Record\MediaController@list')->name('article.media.list');
-                    Route::resource('article.media', Admin\Record\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+                    Route::resource('article.media', Admin\Record\MediaController::class, ['only' => ['store']]);
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('faq', function() {
@@ -437,10 +427,8 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::get('faq/{id}/media/data', 'Admin\Record\MediaController@data')->name('faq.media.data');
                     Route::get('faq/{id}/media/list', 'Admin\Record\MediaController@list')->name('faq.media.list');
-                    Route::resource('faq.media', Admin\Record\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+                    Route::resource('faq.media', Admin\Record\MediaController::class, ['only' => ['store']]);
 
-                    Route::get('faq/list', 'Admin\FaqController@list')->name('faq.list');
-                    Route::get('faq/data', 'Admin\FaqController@data')->name('faq.data');
                     Route::post('faq/sort', 'Admin\FaqController@doSort')->name('faq.sort');
                     Route::resource('faq', Admin\FaqController::class);
 
@@ -448,23 +436,18 @@ Route::group(['middleware' => ['web']], function() {
 
                 \MrJohnMain\Nina\Library\Component::routes('gallery', function() {
 
-                    Route::get('gallery/list', 'Admin\GalleryController@list')->name('gallery.list');
-                    Route::get('gallery/data', 'Admin\GalleryController@data')->name('gallery.data');
 
                     Route::resource('gallery', Admin\GalleryController::class);
                     Route::resource('gallery.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
 
                     Route::get('gallery/{id}/media/data', 'Admin\Record\MediaController@data')->name('gallery.media.data');
                     Route::get('gallery/{id}/media/list', 'Admin\Record\MediaController@list')->name('gallery.media.list');
-                    Route::resource('gallery.media', Admin\Record\MediaController::class, ['only' => ['index', 'store', 'show', 'destroy']]);
+                    Route::resource('gallery.media', Admin\Record\MediaController::class, ['only' => ['store']]);
 
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('media', function() {
 
-                    Route::get('media/list', 'Admin\MediaController@list')->name('media.list');
-                    Route::get('media/data', 'Admin\MediaController@data')->name('media.data');
-                    Route::put('media/{id}/name', 'Admin\MediaController@name')->name('media.name');
 
                     Route::resource('media', Admin\MediaController::class);
                     Route::resource('media.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
@@ -474,14 +457,10 @@ Route::group(['middleware' => ['web']], function() {
                 \MrJohnMain\Nina\Library\Component::routes('category', function() {
 
                     Route::post('category/resync', 'Admin\CategoryController@resync')->name('category.resync');
-                    Route::get('category/list', 'Admin\CategoryController@list')->name('category.list');
-                    Route::get('category/data', 'Admin\CategoryController@data')->name('category.data');
-                    Route::get('category/select/{type}', 'Admin\CategoryController@select')->name('category.select');
                     Route::resource('category', Admin\CategoryController::class);
 
                 });
                 
-                Route::get('tag/edit', 'Admin\TagController@edit')->name('tag.edit');
 
                 Route::resource('qr', Admin\QrController::class, ['only' => ['index', 'store']]);
                 Route::get('qr/simple', 'Admin\QrController@simple')->name('qr.simple');
@@ -489,12 +468,8 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::group(['middleware' => ['admin']], function() {
 
-                Route::get('user/list', 'Admin\UserController@list')->name('user.list');
-                Route::get('user/data', 'Admin\UserController@data')->name('user.data');
                 Route::resource('user', Admin\UserController::class);
 
-                Route::get('url/list', 'Admin\UrlController@list')->name('url.list');
-                Route::get('url/data', 'Admin\UrlController@data')->name('url.data');
                 Route::resource('url', Admin\UrlController::class);
 
                 Route::resource('image-modifier', Admin\ImageModifierController::class)->only(['index', 'store', 'show']);
@@ -504,36 +479,26 @@ Route::group(['middleware' => ['web']], function() {
 
                 \MrJohnMain\Nina\Library\Component::routes('registration', function() {
 
-                    Route::get('registration-token/list', 'Admin\RegistrationTokenController@list')->name('registration-token.list');
                     Route::post('registration-token/{id}/resend', 'Admin\RegistrationTokenController@resend')->name('registration-token.resend');
                     Route::resource('registration-token', Admin\RegistrationTokenController::class);
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('calendar', function() {
 
-                    Route::get('calendar/list', 'Admin\CalendarController@list')->name('calendar.list');
-                    Route::get('calendar/data', 'Admin\CalendarController@data')->name('calendar.data');
                     Route::resource('calendar', Admin\CalendarController::class);
 
-                    Route::get('calendar/{id}/appointment/list', 'Admin\Calendar\AppointmentController@list')->name('calendar.appointment.list');
-                    Route::resource('calendar.appointment', Admin\Calendar\AppointmentController::class)->except(['index']);
+                    Route::resource('calendar.appointment', Admin\Calendar\AppointmentController::class);
 
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('form', function() {
 
-                    Route::get('form/list', 'Admin\FormController@list')->name('form.list');
-                    Route::get('form/data', 'Admin\FormController@data')->name('form.data');
                     Route::resource('form', Admin\FormController::class);
 
-                    Route::get('form/{id}/field/list', 'Admin\Form\FieldController@list')->name('form.field.list');
                     Route::post('form/{id}/field/sort', 'Admin\Form\FieldController@sort')->name('form.field.sort');
-                    Route::resource('form.field', Admin\Form\FieldController::class)->except(['index']);
+                    Route::resource('form.field', Admin\Form\FieldController::class);
 
-                    Route::resource('form.blacklist', Admin\Form\BlacklistController::class)->only(['create']);
 
-                    Route::get('form/{id}/response/list', 'Admin\Form\ResponseController@list')->name('form.response.list');
-                    Route::get('form/{id}/response/data', 'Admin\Form\ResponseController@data')->name('form.response.data');
 
                     Route::post('form/{form_id}/response/{response_id}/release', 'Admin\Form\ResponseController@release')->name('form.response.release');
                     Route::post('form/{form_id}/response/{response_id}/resend', 'Admin\Form\ResponseController@resend')->name('form.response.resend');
@@ -546,20 +511,12 @@ Route::group(['middleware' => ['web']], function() {
 
                 \MrJohnMain\Nina\Library\Component::routes('product', function() {
 
-                    Route::get('product/list', 'Admin\ProductController@list')->name('product.list');
-                    Route::get('product/data', 'Admin\ProductController@data')->name('product.data');
-                    Route::get('product/select', 'Admin\ProductController@select')->name('product.select');
 
-                    Route::get('product-option-type/list', 'Admin\ProductOptionTypeController@list')->name('product-option-type.list');
-                    Route::get('product-attribute-type/list', 'Admin\ProductAttributeTypeController@list')->name('product-attribute-type.list');
 
                     Route::resource('product', Admin\ProductController::class);
                     Route::resource('product-option-type', Admin\ProductOptionTypeController::class);
-                    Route::resource('product-option-type-value', Admin\ProductOptionTypeValueController::class, ['only' => ['create']]);
                     Route::resource('product-attribute-type', Admin\ProductAttributeTypeController::class);
-                    Route::resource('product.attribute', Admin\Product\AttributeController::class, ['only' => ['create', 'edit']]);
-                    Route::resource('product.option', Admin\Product\OptionController::class, ['only' => ['create', 'edit']]);
-                    Route::resource('product.option.image', Admin\Product\Option\ImageController::class, ['only' => ['index', 'show', 'store']]);
+                    Route::resource('product.option.image', Admin\Product\Option\ImageController::class, ['only' => ['store']]);
 
                     Route::get('product/{id}/image/media', 'Admin\Record\ImageController@media')->name('product.image.media');
                     Route::post('product/{id}/image/media', 'Admin\Record\ImageController@storeMedia')->name('product.image.storeMedia');
@@ -567,46 +524,28 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('product.file', Admin\Record\FileController::class, ['only' => ['index', 'store']]);
                 });
 
-                \MrJohnMain\Nina\Library\Component::routes('purchase', function() {
-
-                    Route::resource('purchase-url', Admin\PurchaseUrlController::class, ['only' => ['index', 'create', 'edit']]);
-
-                });
-
                 \MrJohnMain\Nina\Library\Component::routes('commerce', function() {
 
                     Route::get('commerce', 'Admin\CommerceController@index')->name('commerce.index');
 
-                    Route::get('vat-rate/list', 'Admin\VatRateController@list')->name('vat-rate.list');
-                    Route::get('vat-rate/data', 'Admin\VatRateController@data')->name('vat-rate.data');
                     Route::resource('vat-rate', Admin\VatRateController::class);
 
-                    Route::get('currency/list', 'Admin\CurrencyController@list')->name('currency.list');
-                    Route::get('currency/data', 'Admin\CurrencyController@data')->name('currency.data');
                     Route::resource('currency', Admin\CurrencyController::class);
 
                     Route::post('order/{id}/ship', 'Admin\OrderController@ship')->name('order.ship');
                     Route::post('order/{id}/charge', 'Admin\OrderController@charge')->name('order.charge');
                     Route::post('order/{id}/cancel', 'Admin\OrderController@cancel')->name('order.cancel');
                     Route::put('order/{id}/parameters', 'Admin\OrderController@parameters')->name('order.parameters');
-                    Route::get('order/list', 'Admin\OrderController@list')->name('order.list');
-                    Route::get('order/data', 'Admin\OrderController@data')->name('order.data');
                     Route::post('order/{id}/payment/{payment_id}/refund', 'Admin\Order\PaymentController@refund')->name('order.payment.refund');
                     Route::resource('order', Admin\OrderController::class)->only(['index', 'show']);
                     Route::resource('order.payment', Admin\Order\PaymentController::class)->only(['index', 'show']);
 
                     Route::post('payment/{id}/charge', 'Admin\PaymentController@charge')->name('payment.charge');
                     Route::post('payment/{id}/refund', 'Admin\PaymentController@refund')->name('payment.refund');
-                    Route::get('payment/list', 'Admin\PaymentController@list')->name('payment.list');
-                    Route::get('payment/data', 'Admin\PaymentController@data')->name('payment.data');
                     Route::resource('payment', Admin\PaymentController::class)->only(['index', 'show']);
 
-                    Route::get('voucher/list', 'Admin\VoucherController@list')->name('voucher.list');
-                    Route::get('voucher/data', 'Admin\VoucherController@data')->name('voucher.data');
                     Route::resource('voucher', Admin\VoucherController::class)->except(['show']);
 
-                    Route::get('shop/list', 'Admin\ShopController@list')->name('shop.list');
-                    Route::get('shop/data', 'Admin\ShopController@data')->name('shop.data');
                     Route::resource('shop', Admin\ShopController::class)->except(['show']);
 
                 });
@@ -618,7 +557,12 @@ Route::group(['middleware' => ['web']], function() {
                     Route::get('help/{id}/download', 'Admin\HelpController@download')->name('help.download');
                     Route::resource('help', Admin\HelpController::class)->only(['index', 'show', 'destroy']);
                     Route::get('help/{help_id}/comment/{comment_id}/download', 'Admin\Help\CommentController@download')->name('help.comment.download');
-                    Route::resource('help.comment', Admin\Help\CommentController::class)->except(['index']);
+                    Route::resource('help.comment', Admin\Help\CommentController::class)->only(['store', 'destroy']);
+                });
+
+                \MrJohnMain\Nina\Library\Component::routes('visits', function() {
+
+                    Route::get('visit', 'Admin\VisitController@index')->name('visit.index');
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('log', function() {
@@ -636,11 +580,8 @@ Route::group(['middleware' => ['web']], function() {
 
             Route::group(['middleware' => ['super']], function() {
 
-                Route::get('setting/list', 'Admin\SettingController@list')->name('setting.list');
                 Route::resource('setting', Admin\SettingController::class);
 
-                Route::get('information/list', 'Admin\InformationController@list')->name('information.list');
-                Route::get('information/data', 'Admin\InformationController@data')->name('information.data');
                 Route::resource('information', Admin\InformationController::class);
 
             });

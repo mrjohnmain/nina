@@ -158,13 +158,16 @@ class CommerceActionsTest extends FeatureTestCase
         $this->currency();
         $order = $this->order();
 
-        $this->admin()->get(route('admin.order.index'))->assertOk()->assertSee($order->reference);
+        $this->admin()->assertPanelSees(route('admin.order.index'), [$order->reference]);
     }
 
     public function test_the_newest_orders_and_payments_come_first(): void
     {
-        $this->admin()->get(route('admin.order.index'))->assertSee('data-order=\'[[0, "desc"]]\'', false);
-        $this->get(route('admin.payment.index'))->assertSee('data-order=\'[[0, "desc"]]\'', false);
+        $this->admin();
+
+        foreach (['order', 'payment'] as $type) {
+            $this->assertSame(['created_at', 'desc'], array_values(array_slice($this->panel(route("admin.$type.index"))['state'], 2)));
+        }
     }
 
     public function test_a_new_order_does_not_break_the_rest_of_the_admin_area(): void
@@ -172,7 +175,7 @@ class CommerceActionsTest extends FeatureTestCase
         $order = $this->order();
         $order->update(['charged_at' => now()]);
 
-        $this->admin()->get(route('admin.user.index'))->assertOk()->assertSee('admin-count">1<', false);
+        $this->assertSame(1, collect($this->admin()->panel(route('admin.user.index'))['shell']['areas'])->firstWhere('name', 'Shop')['count']);
     }
 
     public function test_the_order_list_marks_a_charged_order(): void
@@ -180,7 +183,7 @@ class CommerceActionsTest extends FeatureTestCase
         $this->currency();
         $this->order()->update(['charged_at' => now()]);
 
-        $this->admin()->get(route('admin.order.index'))->assertSee('title="Charged"', false);
+        $this->assertSame(['Paid', 'info'], $this->admin()->panel(route('admin.order.index'))['records']['data'][0]['cells']['status']);
     }
 
     public function test_the_payment_list_marks_a_charged_payment(): void
@@ -188,7 +191,7 @@ class CommerceActionsTest extends FeatureTestCase
         $this->currency();
         $this->chargedPayment();
 
-        $this->admin()->get(route('admin.payment.index'))->assertSee('title="Charged"', false);
+        $this->assertSame(['Paid', 'good'], $this->admin()->panel(route('admin.payment.index'))['records']['data'][0]['cells']['status']);
     }
 
     public function test_an_orders_payments_go_to_the_order_payment_controller(): void

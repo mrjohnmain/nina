@@ -23,6 +23,11 @@ class PruneLogs extends Command
             DB::table('usage_events')->where('created_at', '<', now()->subMonths(self::USAGE_MONTHS))->delete();
         }
 
+        // These have a period of their own, as the dashboard compares years
+        if (Schema::hasTable('log_visits') && ($visits = config('nina.visits.retention-days')) !== null) {
+            $this->line('log_visits: '.DB::table('log_visits')->where('created_at', '<', now()->subDays((int) $visits))->delete());
+        }
+
         $days = $this->option('days') ?? config('nina.log.retention-days');
 
         if ($days === null) {

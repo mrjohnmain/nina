@@ -182,7 +182,9 @@
 </code></pre>
 <h3 id="invitations">Invitations<a class="anchor" href="#invitations" aria-label="Link to this section">#</a></h3>
 <p>With the <code>registration</code> component on, <code>/admin/registration-token</code> creates invitations, which can set
-the new user's level and categories. They last for <code>nina.registration-token.expiry-days</code>.</p>
+the new user's level and categories. They last for <code>nina.registration-token.expiry-days</code>, unless another date is chosen, and are
+emailed straight away if <strong>Email it now</strong> is on. They can also be sent later, or again, from the list. Nobody can make, change or send
+one for a level above their own.</p>
 <h3 id="confirming-email-addresses">Confirming email addresses<a class="anchor" href="#confirming-email-addresses" aria-label="Link to this section">#</a></h3>
 <p>Set <code>nina.auth.email-verification</code>, and have the site's user implement <code>MustVerifyEmail</code>:</p>
 <pre><code class="language-php">class User extends \MrJohnMain\Nina\Models\User implements \Illuminate\Contracts\Auth\MustVerifyEmail
@@ -197,7 +199,7 @@ the new user's level and categories. They last for <code>nina.registration-token
 $user-&gt;setParameter('max_designs', 5);
 </code></pre>
 <h2 id="permissions">Permissions<a class="anchor" href="#permissions" aria-label="Link to this section">#</a></h2>
-<p>Named abilities, separate from levels, ticked for each user in <code>/admin/user</code>. They are also defined in
+<p>Named abilities, separate from levels, turned on for each user in <code>/admin/user</code>. They are also defined in
 <a href="nina-json.html#permissions">nina.json</a>.</p>
 <pre><code class="language-php">$user-&gt;hasPermission('full_access');
 \MrJohnMain\Nina\Library\Permission::usersWithPermission('full_access');

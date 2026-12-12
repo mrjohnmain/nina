@@ -19,6 +19,7 @@ class Erasure {
      */
     protected const TABLES = [
         'addresses' => ['user_id'],
+        'dashboard_layouts' => ['user_id'],
         'form_response_recipients' => ['user_id'],
         'help_comments' => ['user_id'],
         'help' => ['user_id'],
@@ -28,6 +29,7 @@ class Erasure {
         'log_commands' => ['user_id'],
         'log_urls' => ['user_id'],
         'log_views' => ['user_id'],
+        'log_visits' => ['user_id'],
         'password_resets' => ['email'],
         'permissions' => ['user_id'],
         'registration_tokens' => ['email'],

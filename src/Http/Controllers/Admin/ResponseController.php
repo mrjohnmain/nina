@@ -2,22 +2,33 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
-use MrJohnMain\Nina\Models\Form;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
+use MrJohnMain\Nina\Models\FormResponse;
 
-class ResponseController extends \MrJohnMain\Nina\Http\Controllers\Controller
+/**
+ * Every form's responses together.
+ */
+class ResponseController extends ResourceController
 {
-    /**
-     * Show the form response dashboard.
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index(Request $request)
-    {
-        return view('nina::admin.response.index')
-                    ->with('title', 'Form Responses')
-                    ->with('forms', Form::active()->ordered()->get())
-                    ->with('blacklist', $request->blacklist);
+    use \MrJohnMain\Nina\Traits\Controller\ListsResponses;
+
+    protected $title = 'Form Response';
+
+    protected $default_sort_column = 'created_at';
+    protected $default_sort_direction = 'desc';
+
+    protected function columns() {
+        $columns = $this->responseColumns();
+
+        array_splice($columns, 1, 0, [['key' => 'form', 'label' => 'Form', 'sortable' => false, 'value' => fn($response) => $response->form?->name]]);
+
+        return $columns;
+    }
+
+    protected function getClassName() {
+        return FormResponse::class;
+    }
+
+    protected function query() {
+        return parent::query()->whereHas('form')->with('form', 'responseValues');
     }
 }

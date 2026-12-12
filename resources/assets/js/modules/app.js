@@ -255,66 +255,9 @@ window.nina = window.nina || {};
             /*
              * Handles ajax form submission
              */
-            function watchVersionUpgrade() {
-                var container = $('.version-upgrade-status');
-
-                if (!container.length) {
-                    return;
-                }
-
-                function poll() {
-                    fetch(container.data('url'), { headers: { Accept: 'application/json' } })
-                        .then(function(response) {
-                            // The status page is unavailable while the site is in maintenance mode
-                            return response.ok ? response.json() : null;
-                        })
-                        .then(function(state) {
-                            if (state && state.status && state.status !== 'queued' && state.status !== 'running') {
-                                window.location.reload();
-                                return;
-                            }
-
-                            if (state && state.step) {
-                                $('.version-release-step').text(state.step);
-                            }
-
-                            setTimeout(poll, 3000);
-                        })
-                        .catch(function() {
-                            setTimeout(poll, 3000);
-                        });
-                }
-
-                $('.version-release-progress').removeClass('d-none');
-                poll();
-            }
-
-            if (['queued', 'running'].indexOf($('.version-upgrade-status').data('status')) !== -1) {
-                watchVersionUpgrade();
-            }
-
             $('body').on('submit', '.ajax-form', function() {
                 var form = $(this);
                 var modal = form.parents('.modal');
-                var isVersionRelease = form.hasClass('version-release');
-                var submitButton = form.find(':submit').first();
-                var originalButtonHtml = submitButton.html();
-
-                if (isVersionRelease) {
-                    if (submitButton.prop('disabled') || !window.confirm(submitButton.data('confirm'))) {
-                        return false;
-                    }
-
-                    submitButton.prop('disabled', true)
-                        .html('<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Upgrading NINA...');
-                }
-
-                function restoreVersionReleaseButton() {
-                    if (isVersionRelease) {
-                        submitButton.prop('disabled', false).html(originalButtonHtml);
-                        form.find('.version-release-progress').addClass('d-none');
-                    }
-                }
 
                 $.ajax({
                     type: form.attr('method'),
@@ -322,12 +265,7 @@ window.nina = window.nina || {};
                     data: form.serialize(),
                     success: function(response, text_response, xhr) {
                         if(xhr.status == 200 || response.success) {
-                            if (isVersionRelease) {
-                                watchVersionUpgrade();
-                            }
-                            else {
-                                window.nina.notification.successNoticePopup(response.message, isVersionRelease);
-                            }
+                            window.nina.notification.successNoticePopup(response.message);
 
                             if(!modal.data('sub-modal')) {
                                 window.nina.notification.dirty = false;
@@ -338,16 +276,9 @@ window.nina = window.nina || {};
                                 bootstrap.Modal.getOrCreateInstance(modal.get(0)).hide();
                             }
 
-                            try {
-                                $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
-                            }
-                            catch(e) {}
-
                             if(form.data('load')) {
                                 $.each(form.data('load').split(' '), function(index, selector) {
-                                    window.nina.app.loadAjax($(selector), function() {
-                                        $('.admin-table').dataTable();
-                                    });
+                                    window.nina.app.loadAjax($(selector));
                                 });
                             }
 
@@ -359,13 +290,11 @@ window.nina = window.nina || {};
                             // administrator can reload deliberately after reading it.
                         }
                         else {
-                            restoreVersionReleaseButton();
-                            window.nina.notification.errorResponse(response, isVersionRelease);
+                            window.nina.notification.errorResponse(response);
                         }
                     },
                     error: function(response, text_response, xhr) {
-                        restoreVersionReleaseButton();
-                        window.nina.notification.errorResponse(response, isVersionRelease);
+                        window.nina.notification.errorResponse(response);
                     }
                 });
 
@@ -466,9 +395,7 @@ window.nina = window.nina || {};
 
                                 if(form.data('load')) {
                                     $.each(form.data('load').split(' '), function(index, selector) {
-                                        window.nina.app.loadAjax($(selector), function() {
-                                            $('.admin-table').dataTable();
-                                        });
+                                        window.nina.app.loadAjax($(selector));
                                     });
                                 }
 
@@ -606,13 +533,6 @@ window.nina = window.nina || {};
                 if(response.success) {
 
                     window.nina.notification.successNoticePopup(response.message);
-
-                    if(trigger.data('table-reload')) {
-                        try {
-                            $('.dataTable').not('.simple').dataTable().api().ajax.reload(null, false);
-                        }
-                        catch(e) {}
-                    }
 
                     if(trigger.data('reload')) {
                         window.location.reload();

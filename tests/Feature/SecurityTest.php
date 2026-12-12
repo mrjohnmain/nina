@@ -94,7 +94,7 @@ class SecurityTest extends FeatureTestCase
         $this->actingAs($admin)
             ->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class)
             ->put('/admin/user/'.$target->id, ['id' => $target->id, 'name' => 'Updated Name', 'email' => $target->email, 'password' => '', 'password_confirmation' => ''])
-            ->assertOk();
+            ->assertRedirect()->assertSessionHasNoErrors();
 
         $this->assertSame('Updated Name', $target->fresh()->name);
         $this->assertSame('existing-hash', $target->fresh()->password);
@@ -128,7 +128,7 @@ class SecurityTest extends FeatureTestCase
 
         $this->actingAs($admin)
             ->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class)
-            ->postJson('/admin/registration-token', ['email' => 'invited@example.invalid', 'level' => 4]);
+            ->postJson('/admin/registration-token', ['email' => 'invited@example.invalid', 'level' => 4, 'expires_at' => '2030-01-01'])->assertJsonValidationErrors('level');
 
         $this->assertSame(0, \MrJohnMain\Nina\Models\RegistrationToken::where('level', '>', 2)->count());
     }

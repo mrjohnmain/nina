@@ -33,6 +33,7 @@ class AdminMenu
 
         return $areas->filter->isNotEmpty()->map(fn($pages, $name) => [
             'url' => $pages->first()['url'],
+            'vue' => $pages->first()['vue'],
             'icon' => self::AREA_ICONS[$name] ?? $pages->pluck('icon')->filter()->first() ?? self::DEFAULT_AREA_ICON,
             'count' => $pages->sum('count'),
             'active' => $name === $current,
@@ -92,7 +93,8 @@ class AdminMenu
                 $when($admin, 'Image Modifier', 'admin.image-modifier.index'),
                 $when($user->isSuper(), 'Information', 'admin.information.index'),
                 $when($user->isSuper(), 'Settings', 'admin.setting.index'),
-                $when($admin && $uses('log'), 'Access Log', 'admin.log.access'),
+                $when($admin && $uses('visits'), 'Visits', 'admin.visit.index'),
+                $when($admin && $uses('log'), 'Logs', 'admin.log.access'),
                 $when($user->isMega(), 'Updates', 'admin.version.release'),
             ],
         ];
@@ -104,6 +106,6 @@ class AdminMenu
     protected static function page($name, $route, $count = null) {
         $under = $route === 'admin.index' ? $route : substr($route, 0, strrpos($route, '.')) . '.*';
 
-        return ['name' => $name, 'url' => route($route), 'count' => $count ? $count() : 0, 'active' => request()->routeIs($under)];
+        return ['name' => $name, 'url' => route($route), 'count' => $count ? $count() : 0, 'active' => request()->routeIs($under), 'vue' => AdminShell::isVue($route)];
     }
 }

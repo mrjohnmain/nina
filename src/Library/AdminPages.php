@@ -28,6 +28,7 @@ class AdminPages
                         'icon' => $page->icon ?? null,
                         'url' => !empty($page->view) ? route('admin.site.show', $key) : route($page->route),
                         'count' => 0,
+                        'vue' => false,
                         'active' => !empty($page->view)
                             ? request()->routeIs('admin.site.show') && request()->route()->parameter('key') === $key
                             : request()->routeIs(preg_replace('/\.[^.]+$/', '.*', $page->route)),

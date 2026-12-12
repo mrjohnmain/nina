@@ -5,9 +5,10 @@
 With the `form` component on, people can build forms at `/admin/form`, without a developer.
 
 1. Create a form, with a reference such as `contact`, and text to show above it.
-2. Add fields, each with a type, placeholder and whether it is required.
-3. Add recipients, who get an email for each response.
-4. Optionally, add blacklisted words and turn on the captcha.
+2. Add its fields, which come next, each with a kind, a placeholder and whether it is required. Drag them into order.
+3. Optionally, on its Details, add words that hold a response back as spam, and turn on the captcha.
+
+Each response is emailed to [whoever is notified](users.html#who-to-notify).
 
 Then show it in any view:
 
@@ -21,8 +22,8 @@ The argument is the form's reference.
 
 1. A filled-in honeypot field makes it look like it worked, and stores nothing.
 2. Required fields are validated, and the captcha outside the local environment.
-3. The response is stored, and shown at `/admin/form/{id}/response`.
-4. Recipients are emailed, unless a blacklisted word holds the response back.
+3. The response is stored, and shown at `/admin/form/{id}/response`, and with every other form's at `/admin/response`.
+4. They are emailed, unless one of those words holds the response back.
 
 Held responses can be released from the admin area. Each step is logged. Submissions are rate limited.
 

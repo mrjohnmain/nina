@@ -17,6 +17,7 @@
         "php": "^8.4|^9.0",
         "anhskohbo/no-captcha": "^3.5",
         "aws/aws-sdk-php": "^3.275",
+        "inertiajs/inertia-laravel": "^3.0",
         "intervention/image": "^3.10",
         "jenssegers/agent": "^2.6",
         "laravel/cashier": "^15.0",
@@ -29,8 +30,7 @@
         "spatie/laravel-cookie-consent": "^3.2",
         "spatie/laravel-feed": "^4.4",
         "spatie/laravel-sitemap": "^7.3",
-        "symfony/html-sanitizer": "^7.4",
-        "yajra/laravel-datatables-oracle": "^13.0"
+        "symfony/html-sanitizer": "^7.4"
     },
     "require-dev": {
         "ext-pdo_sqlite": "*",
@@ -50,10 +50,6 @@
         {
             "type": "git",
             "url": "https://github.com/mrjohnmain/html.git"
-        },
-        {
-            "type": "git",
-            "url": "https://github.com/mrjohnmain/laravel-datatables.git"
         }
     ],
     "config": {

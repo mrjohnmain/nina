@@ -83,7 +83,7 @@ class RegistrationToken extends Base
      * @return boolean
      */
     public function getExpiredAttribute() {
-        return !$this->used && $this->expires_at->lt(now());
+        return !$this->used && (!$this->expires_at || $this->expires_at->lt(now()));
     }
 
     /*

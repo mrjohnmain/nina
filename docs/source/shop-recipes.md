@@ -246,7 +246,7 @@ To show what it used to cost, add a product parameter for it in `nina.json`, as 
 
 ## Give one customer a discount
 
-Create a voucher at `/admin/voucher` with **Most orders** at 1, and send them the code. A voucher is for whoever has its
+Create a voucher at `/admin/voucher` with **Most orders that can use it** at 1, and send them the code. A voucher is for whoever has its
 code. It cannot be kept to one person or product, and its limit counts everyone's orders together.
 
 ## Handle a return

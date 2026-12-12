@@ -2,19 +2,23 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
-use Illuminate\Http\Request;
-use MrJohnMain\Nina\Models\Post;
-
-class PostController extends Controller
+class PostController extends CollateralController
 {
-    /**
-     * Resend
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function quick(Request $request)
-    {
-        return view('nina::admin.post.quick')
-                        ->with('post', new Post);
+    protected function sections($record) {
+        return [
+            ['title' => 'Post', 'fields' => [
+                ...$this->titleFields($record),
+                $this->field('abstract', 'Abstract', 'textarea', $record->abstract, ['help' => 'A short introduction, for lists of posts.']),
+                $this->richText($record, 'content', 'Content'),
+            ]],
+            $this->images($record),
+            $this->siteFields($record),
+            $this->publishing($record),
+            $this->grouping($record),
+        ];
+    }
+
+    protected function viewUrl($record) {
+        return route('post.category.index', [$record->path, 'preview' => true]);
     }
 }

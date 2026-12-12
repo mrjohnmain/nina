@@ -2,12 +2,13 @@
 
 ## How the build works
 
-Vite builds two bundles, whose entry points are generated each time from what is in the site:
+Vite builds three bundles, whose entry points are generated each time from what is in the site:
 
 | Bundle | Entry | Loaded by | Contains |
 | --- | --- | --- | --- |
 | Public | `resources/js/nina-app.js` | `nina::common.head` | NINA's scripts and styles, then the site's |
-| Admin | `resources/js/nina-admin.js` | `nina::layouts.admin` | NINA's admin scripts and styles, then the site's |
+| NINA's admin pages | `resources/js/nina-panel.js` | `nina::layouts.panel` | NINA's Vue pages. A site cannot add to it, as they are the same everywhere |
+| A site's own admin pages | `resources/js/nina-admin.js` | `nina::layouts.admin` | Bootstrap, the navigation and NINA's scripts, then the site's |
 
 NINA's come first, so a site can override them. A layout of your own loads a bundle with:
 
@@ -15,7 +16,7 @@ NINA's come first, so a site can override them. A layout of your own loads a bun
 @vite('resources/js/nina-app.js')
 ```
 
-The script loads the CSS as well, so there is no separate call for it. Never edit either entry file.
+The script loads the CSS as well, so there is no separate call for it. Never edit an entry file.
 
 ## What goes where
 
@@ -63,7 +64,7 @@ The theme is Bootstrap 5, so a site's own styles usually only need its variables
 
 ## Libraries available
 
-These load on every page, and all but Font Awesome are available as globals: jQuery, Bootstrap 5,
+These load on every page apart from NINA's own admin ones, and all but Font Awesome are available as globals: jQuery, Bootstrap 5,
 Tom Select, Flatpickr, Autosize, Day.js and Font Awesome. Bootstrap has no jQuery plugins, so use
 its own API:
 
@@ -73,27 +74,26 @@ bootstrap.Modal.getOrCreateInstance(document.querySelector('#thing')).show();
 
 | Library | Where it loads | How to use it elsewhere |
 | --- | --- | --- |
-| DataTables | Admin pages | `import` it from `datatables.net-bs5` in your own script |
-| TinyMCE | On demand, on admin pages with a `textarea.editor` | `import` `tinymce` in your own script |
+| TinyMCE | On demand, on a site's own admin pages with a `textarea.editor` | `import` `tinymce` in your own script |
 | FullCalendar | On demand | `window.nina.calendar().then(function() { ... })` |
 
 ## Behaviour you get from class names
 
-NINA's scripts add behaviour to any element with these classes, on any page.
+NINA's scripts add behaviour to any element with these classes, on public pages and those a site adds to the admin area.
 
 ### Links
 
 | Class | What it does | Options |
 | --- | --- | --- |
 | `post-link` | Submits a POST to its `href`, with the CSRF token. For logging out and similar | |
-| `ajax-link` | POSTs to its `href` in the background and shows the result | `data-confirmation="Are you sure?"`, `data-table-reload` |
+| `ajax-link` | POSTs to its `href` in the background and shows the result | `data-confirmation="Are you sure?"` |
 | `modal-toggle` | Loads its `href` into a modal | `data-wide`, `data-full-width`, `data-sub-modal` |
 | `navigate` | Makes any element go to its `href` when clicked | |
 
 ```blade
 <a href="{{ route('logout') }}" class="post-link">Log out</a>
 
-<a href="{{ route('admin.category.resync') }}" class="ajax-link" data-confirmation="Resync now?">Resync</a>
+<a href="{{ route('workshop.restart') }}" class="ajax-link" data-confirmation="Restart now?">Restart</a>
 
 <a href="{{ route('user.address.create', $user->id) }}" class="modal-toggle" data-wide="1">Add an address</a>
 ```

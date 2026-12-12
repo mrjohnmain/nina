@@ -42,11 +42,11 @@ const loaded = (fragment) => page.evaluate((name) => performance.getEntriesByTyp
 await pageIsClean('/login');
 check('public pages do not load the calendar library', !(await loaded('calendar-')));
 check('public pages do not load the rich text editor', !(await loaded('tinymce-')));
-check('public pages do not load DataTables', await page.evaluate(() => typeof window.$.fn.dataTable === 'undefined'));
+check('Bootstrap 5 components are available', await page.evaluate(() => typeof window.bootstrap?.Modal === 'function' && typeof window.bootstrap?.Popover === 'function'));
 
 await page.fill('input[name=email]', process.env.NINA_EMAIL);
 await page.fill('input[name=password]', process.env.NINA_PASSWORD);
-await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('button[type=submit], input[type=submit]')]);
+await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.locator('form').filter({ has: page.locator('input[name=password]') }).locator('[type=submit]').first().click()]);
 check('logging in works', !page.url().includes('/login'), page.url());
 
 for (const path of ['/admin', '/admin/user', '/admin/category', '/admin/faq', '/admin/setting', '/admin/text']) {
@@ -54,13 +54,10 @@ for (const path of ['/admin', '/admin/user', '/admin/category', '/admin/faq', '/
 }
 
 await visit('/admin/user');
-check('admin tables are drawn by DataTables', await page.evaluate(() => typeof window.$.fn.dataTable === 'function'));
+check('admin pages do without jQuery', await page.evaluate(() => typeof window.$ === 'undefined'));
 check('admin pages without an editor skip it', !(await loaded('tinymce-')));
 
-const labels = await page.evaluate(() => document.querySelectorAll('.form-group label:not([for])').length);
-check('form labels are tied to their controls', labels === 0, `${labels} unlabelled`);
-
-await visit('/admin/page/full');
+await visit('/admin/page/create');
 await page.waitForSelector('.tox-tinymce', { timeout: 15000 }).catch(() => {});
 check('pages with an editor load it', (await page.locator('.tox-tinymce').count()) > 0, errors.join('; ').slice(0, 300));
 
@@ -69,19 +66,10 @@ await page.waitForSelector('[id^=calendar-] [role=table]', { timeout: 10000 }).c
 check('calendars load their library and draw', (await page.locator('[id^=calendar-] [role=table]').count()) > 0 && await loaded('calendar-'));
 
 await visit('/admin');
-check('Bootstrap 5 components are available', await page.evaluate(() => typeof window.bootstrap?.Modal === 'function' && typeof window.bootstrap?.Popover === 'function'));
-
-const notice = await page.evaluate(() => {
-    const element = document.querySelector('a.post-link');
-    return element ? element.getAttribute('href') : null;
-});
-check('logout is a POST link', Boolean(notice));
-
-if (notice) {
-    await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.click('a.post-link', { force: true }).catch(() => page.evaluate(() => document.querySelector('a.post-link').click()))]);
-    const guest = await page.evaluate(() => fetch('/admin', { redirect: 'manual' }).then((response) => response.type));
-    check('logging out works', guest === 'opaqueredirect', guest);
-}
+await page.locator('.shell-account > button').click();
+await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle' }), page.getByRole('button', { name: 'Log out' }).click()]);
+const guest = await page.evaluate(() => fetch('/admin', { redirect: 'manual' }).then((response) => response.type));
+check('logging out works', guest === 'opaqueredirect', guest);
 
 await browser.close();
 

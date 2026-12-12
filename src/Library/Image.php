@@ -158,27 +158,6 @@ class Image
     }
 
     /*
-     * Transform and save
-     * @param \MrJohnMain\Nina\Models\Image $image Source image
-     * @param string $operation Operation
-     * @param array [$arguments = []] Arguments
-     * @return string|false
-     */
-    public static function save($image, $operation, $arguments = []) {
-        if($image->hasFile()) {
-            $image_renderer = new self($image);
-
-            if(method_exists($image_renderer, $operation)) {
-                return $image_renderer->$operation($arguments, true);
-            }
-
-            return false;
-        }
-
-        return false;
-    }
-
-    /*
      * Passthrough (null operation)
      * @param array $arguments Arguments
      * @param boolean [$output=true] Output image

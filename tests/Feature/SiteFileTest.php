@@ -86,8 +86,9 @@ class SiteFileTest extends CommerceTestCase
         $this->paidOrder();
 
         $this->assertSame([], SiteFile::problems());
-        $this->admin()->get('/admin/site/workshop')->assertOk()->assertSee('1 orders are waiting to be made.')->assertSee('Workshop')->assertSee('class="admin-areas"', false);
-        $this->get('/admin')->assertSee('Making')->assertSee(url('/admin/site/workshop'))->assertSee('fa-hammer');
+        $this->admin()->get('/admin/site/workshop')->assertOk()->assertSee('1 orders are waiting to be made.')->assertSee('Workshop');
+        $this->assertSame(url('/admin/site/workshop'), $this->menu('/admin/site/workshop')['Making']['Workshop']);
+        $this->assertSame('hammer', collect($this->panel('/admin')['shell']['areas'])->firstWhere('name', 'Making')['icon']);
     }
 
     public function test_a_page_can_lead_to_a_route_as_documented(): void
@@ -100,7 +101,8 @@ class SiteFileTest extends CommerceTestCase
         Route::getRoutes()->refreshNameLookups();
 
         $this->assertSame([], SiteFile::problems());
-        $this->get('/admin')->assertSee(url('/admin/batch'))->assertSee('fa-boxes-stacked');
+        $this->assertContains(url('/admin/batch'), collect($this->menu('/admin'))->collapse()->all());
+        $this->assertContains('boxes-stacked', array_column($this->panel('/admin')['shell']['areas'], 'icon'));
         $this->get('/admin/site/batches')->assertNotFound();
     }
 
@@ -158,11 +160,9 @@ class SiteFileTest extends CommerceTestCase
         $this->siteFile(['parameters' => [$type => ['extra' => ['name' => 'Something extra', 'type' => 'text', 'help' => 'Some help']]]]);
         $this->admin();
 
-        $page = $type === 'order'
-            ? $this->get(route('admin.order.show', $this->placedOrder()->id))
-            : $this->get(route('admin.'.$type.'.create'), self::AJAX);
+        $field = $this->panelField($type === 'order' ? route('admin.order.show', $this->placedOrder()->id) : route('admin.'.$type.'.create'), 'parameters.extra');
 
-        $page->assertOk()->assertSee('Something extra')->assertSee('name="parameters[extra]"', false)->assertSee('Some help');
+        $this->assertSame(['Something extra', 'text', 'Some help'], [$field['label'], $field['type'], $field['help']]);
     }
 
     #[DataProvider('records')]
@@ -187,7 +187,7 @@ class SiteFileTest extends CommerceTestCase
         $this->saveProduct(['weight' => '2.5', 'care' => 'hand'])->assertSessionHasNoErrors();
 
         $this->assertSame(['Weight in kg' => '2.5', 'How to wash it' => 'By hand'], Parameter::shown(Product::first()));
-        $this->get(route('admin.product.edit', Product::first()->id), self::AJAX)->assertSee('value="2.5"', false);
+        $this->assertSame('2.5', $this->panelField(route('admin.product.edit', Product::first()->id), 'parameters.weight')['value']);
     }
 
     public static function wrong(): array
@@ -328,7 +328,7 @@ class SiteFileTest extends CommerceTestCase
 
         $this->admin()->put(route('admin.order.parameters', $order->id), ['parameters' => ['packed_by' => 'Ada']])->assertOk();
 
-        $this->get(route('admin.order.show', $order->id))->assertSee('value="Ada"', false);
+        $this->assertSame('Ada', $this->panelField(route('admin.order.show', $order->id), 'parameters.packed_by')['value']);
         $this->get($order->url)->assertDontSee('Packed by');
     }
 
@@ -356,20 +356,20 @@ class SiteFileTest extends CommerceTestCase
         $this->page([]);
         $this->get('/admin/site/extra')->assertRedirect('/login');
         $this->actingAs($this->user(['level' => 1]))->get('/admin/site/extra')->assertForbidden();
-        $this->get('/admin')->assertDontSee('/admin/site/extra');
+        $this->assertNotContains(url('/admin/site/extra'), collect($this->menu('/admin'))->collapse()->all());
         $this->actingAs($this->user(['level' => 2]))->get('/admin/site/extra')->assertOk()->assertSee('The extra page');
 
         $this->page(['level' => 'author']);
         $this->actingAs($this->user(['level' => 1]))->get('/admin/site/extra')->assertOk();
-        $this->get('/admin')->assertSee('/admin/site/extra')->assertSee('This Site');
+        $this->assertSame(['Extra' => url('/admin/site/extra')], $this->menu('/admin')['This Site']);
     }
 
     public function test_a_page_can_join_one_of_ninas_areas(): void
     {
         $this->page(['section' => 'shop']);
 
-        $this->admin()->get('/admin/order')->assertOk()->assertSeeInOrder(['aria-label="Shop"', 'VAT Rates', 'Extra'], false);
-        $this->get('/admin/site/extra')->assertSeeInOrder(['aria-label="Shop"', 'aria-current="page"', '>Extra'], false);
+        $this->assertSame(['VAT Rates', 'Extra'], array_slice(array_keys($this->admin()->menu('/admin/site/extra', $current)['Shop']), -2));
+        $this->assertSame(['Shop', 'Extra'], $current);
     }
 
     public function test_a_mistyped_level_lets_in_fewer_people_rather_than_more(): void
@@ -404,25 +404,40 @@ class SiteFileTest extends CommerceTestCase
         $this->siteFile(['admin' => ['charts' => ['extra' => $chart + ['name' => 'Extra chart', 'source' => SiteFileFixture::class.'::result']]]]);
     }
 
+    private function siteWidget(): ?array
+    {
+        return collect($this->admin()->panel('/admin')['widgets'])->firstWhere('key', 'site.extra')['data'];
+    }
+
+    public function test_a_sites_own_page_can_have_charts(): void
+    {
+        $this->siteView('admin.extra', '@include("nina::admin.commerce.chart.bars", ["name" => "Made", "marks" => collect([["label" => "<Hats>", "value" => 2, "shown" => "2 made"]])])');
+        $this->siteFile(['admin' => ['pages' => ['extra' => ['name' => 'Extra', 'view' => 'admin.extra']]]]);
+
+        preg_match('/data-admin-chart="([^"]+)"/', $this->admin()->get('/admin/site/extra')->assertOk()->getContent(), $chart);
+
+        $this->assertSame(['bars', '<Hats>'], [json_decode(html_entity_decode($chart[1]), true)['type'], json_decode(html_entity_decode($chart[1]), true)['rows'][0]['label']]);
+    }
+
     public function test_a_mark_needs_only_a_label_and_a_value(): void
     {
-        $this->chart(['type' => 'columns', 'prefix' => '£'], [['label' => 'June', 'value' => 1234]]);
+        $this->chart(['on' => 'sales', 'type' => 'columns', 'prefix' => '£'], [['label' => 'June', 'value' => 1234]]);
 
-        $this->admin()->get('/admin')->assertOk()->assertSee('Extra chart')->assertSee('data-tip="1,234"', false)->assertSee('June')->assertSee('£2,000');
+        $this->admin()->assertPanelSees('/admin/commerce', ['Extra chart', 'June', '1,234', '"prefix":"£"']);
     }
 
     public function test_a_chart_with_nothing_to_show_says_so(): void
     {
         $this->chart([]);
 
-        $this->admin()->get('/admin')->assertSee('Nothing to show.');
+        $this->assertSame([], $this->siteWidget()['rows']);
     }
 
     public function test_a_figure_can_be_compared(): void
     {
         $this->chart(['type' => 'figure'], ['shown' => '42', 'figure' => [42, 21]]);
 
-        $this->admin()->get('/admin')->assertSee('42')->assertSee('Up 100%');
+        $this->assertSame(['shown' => '42', 'change' => ['up', 'Up 100%']], $this->siteWidget());
     }
 
     public function test_a_chart_that_fails_leaves_the_page_alone(): void
@@ -430,7 +445,10 @@ class SiteFileTest extends CommerceTestCase
         Exceptions::fake();
         $this->chart(['on' => 'sales', 'source' => SiteFileFixture::class.'::fails']);
 
-        $this->admin()->get('/admin/commerce')->assertOk()->assertSee('This could not be shown.')->assertSee('Best sellers');
+        $widgets = array_column($this->admin()->panel('/admin/commerce')['widgets'], 'data', 'key');
+
+        $this->assertNull($widgets['site.extra']);
+        $this->assertNotNull($widgets['best-sellers']);
 
         Exceptions::assertReported(\LogicException::class);
     }
@@ -440,7 +458,7 @@ class SiteFileTest extends CommerceTestCase
         Exceptions::fake();
         $this->chart([], [['name' => 'June']]);
 
-        $this->admin()->get('/admin')->assertOk()->assertSee('This could not be shown.');
+        $this->assertNull($this->siteWidget());
     }
 
     // The admin area itself stays NINA's
@@ -448,7 +466,7 @@ class SiteFileTest extends CommerceTestCase
     public function test_a_sites_copy_of_an_admin_page_is_ignored(): void
     {
         $this->siteView('vendor.nina.admin.order.index', 'Hijacked');
-        $this->siteView('vendor.nina.layouts.admin', 'Hijacked');
+        $this->siteView('vendor.nina.layouts.panel', 'Hijacked');
         $this->siteView('vendor.nina.admin.common.menu', 'Hijacked');
 
         $this->admin()->get('/admin/order')->assertOk()->assertDontSee('Hijacked');

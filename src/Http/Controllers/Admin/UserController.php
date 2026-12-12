@@ -2,53 +2,94 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
-use Illuminate\Http\Request;
-use MrJohnMain\Nina\Http\Requests\User as UserRequest;
+use MrJohnMain\Nina\Library\Component;
+use MrJohnMain\Nina\Library\Permission;
+use MrJohnMain\Nina\Models\User;
 
-class UserController extends Controller
+class UserController extends ResourceController
 {
-    /**
-     * Store a new user
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function store(Request $request)
-    {
-        $request = resolve($this->getRequestClassName());
-        $request->validated();
-        $this->validateParameters($request, \MrJohnMain\Nina\Helpers\User::newModel());
+    protected const SEARCHED = ['name', 'email'];
 
-        if(\DB::transaction(fn() => forward_static_call([$this->getClassName(), 'create'], $this->userInput($request)))) {
-            return $this->sendSuccess('The User has been created');
-        }
+    protected const LEVELS = ['Standard', 'Author', 'Admin', 'Super', 'Mega'];
 
-        return $this->sendFailure();
+    protected const ADMIN_LEVEL = 2;
+
+    protected function columns() {
+        return [
+            ['key' => 'name', 'label' => 'Name'],
+            ['key' => 'email', 'label' => 'Email'],
+            ['key' => 'level', 'label' => 'Level', 'value' => 'text_level'],
+            ['key' => 'created_at', 'label' => 'Joined', 'type' => 'date'],
+            ['key' => 'active', 'label' => 'Active', 'type' => 'boolean'],
+        ];
     }
 
-    /**
-     * Update the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        $request = resolve($this->getRequestClassName());
-        $request->validated();
-        $this->validateParameters($request, \MrJohnMain\Nina\Helpers\User::model()::find($id) ?? abort(404));
+    protected function filters() {
+        return parent::filters() + ['staff' => ['Staff', fn($query) => $query->where('level', '>', 0)]];
+    }
 
-        if($user = forward_static_call([$this->getClassName(), 'find'], $id)) {
+    protected function sections($user) {
+        $highest = min(request()->user()->level, count(self::LEVELS) - 1);
 
-            if($user->level > \Auth::user()->level)
-                return $this->sendFailure('You cannot edit any user with a higher admin level than yourself');
+        return [
+            ['title' => 'Details', 'fields' => [
+                $this->field('name', 'Name', 'text', $user->name, ['required' => true]),
+                $this->field('email', 'Email', 'email', $user->email, ['required' => true]),
+                $this->field('alias', 'Alias', 'text', $user->getRawOriginal('alias'), ['half' => true, 'help' => 'Shown in place of their name.']),
+                $this->field('role', 'Role', 'text', $user->role, ['half' => true]),
+                ...$this->addressFields($user, 'billing', ['telephone_home' => 'Home telephone', 'telephone_mobile' => 'Mobile telephone']),
+            ]],
+            $user->exists ? ['title' => 'Password', 'fields' => [
+                $this->field('password', 'New password', 'password', '', ['half' => true, 'help' => 'Leave this empty to keep the one they have.']),
+                $this->field('password_confirmation', 'New password again', 'password', '', ['half' => true]),
+            ]] : null,
+            ...$this->addresses($user),
+            $this->siteFields($user),
+            ['title' => 'Access', 'aside' => true, 'fields' => [
+                $this->field('active', 'Active', 'switch', $user->exists ? (bool) $user->active : true, ['help' => 'They cannot log in otherwise.']),
+                $this->field('level', 'Level', 'select', (int) $user->level, ['options' => $this->options(array_slice(self::LEVELS, 0, $highest + 1)), 'required' => true]),
+                $this->field('notifications', 'Email them notifications', 'switch', (bool) $user->notifications, ['when' => ['field' => 'level', 'in' => range(self::ADMIN_LEVEL, count(self::LEVELS) - 1)]]),
+            ]],
+            ...$this->permissions($user),
+            Component::enabled('category') ? $this->categories($user) : null,
+        ];
+    }
 
-            if(\DB::transaction(fn() => $user->update($this->userInput($request)))) {
-                return $this->sendSuccess('The User has been updated');
-            }
+    protected function addressFields($user, $type, array $fields) {
+        $address = $user->getAddress($type);
 
-            return $this->sendFailure();
+        return collect($fields)->map(fn($label, $name) => $this->field([$name, $type], $label, 'text', $address->$name, ['half' => !str_starts_with($name, 'line')]))->values()->all();
+    }
+
+    /** Only a shop has anywhere to deliver to */
+    protected function addresses($user) {
+        $lines = ['line_1' => 'Address line 1', 'line_2' => 'Address line 2', 'town' => 'Town', 'county' => 'County', 'postcode' => 'Postcode'];
+
+        if(!Component::enabled('commerce')) {
+            return [['title' => 'Address', 'fields' => $this->addressFields($user, 'billing', $lines)]];
         }
 
-        abort(404);
+        $only_for_another_address = ['when' => ['field' => 'use_address_billing', 'in' => [false]]];
+
+        return [
+            ['title' => 'Billing address', 'fields' => $this->addressFields($user, 'billing', $lines)],
+            ['title' => 'Delivery address', 'fields' => [
+                $this->field('use_address_billing', 'Deliver to the billing address', 'switch', !$user->addresses()->delivery()->exists()),
+                ...array_map(fn($field) => $field + $only_for_another_address, $this->addressFields($user, 'delivery', $lines)),
+            ]],
+        ];
+    }
+
+    /** Those in the site's nina.json, which can be in groups */
+    protected function permissions($user) {
+        $config = Permission::load();
+        $groups = array_filter(['Permissions' => (array) ($config->permissions ?? [])] + array_map(fn($group) => (array) $group, (array) ($config->permission_groups ?? [])));
+
+        return collect($groups)->map(fn($permissions, $title) => [
+            'title' => $title,
+            'aside' => true,
+            'fields' => collect($permissions)->map(fn($name, $key) => $this->field(['permissions', $key], $name, 'switch', (bool) $user->hasPermission($key)))->values()->all(),
+        ])->values()->all();
     }
 
     /**
@@ -56,9 +97,9 @@ class UserController extends Controller
      * @param \Illuminate\Http\Request $request Request
      * @return array
      */
-    protected function userInput($request)
+    protected function input($request)
     {
-        $input = $request->except(\MrJohnMain\Nina\Models\User::PROTECTED_FROM_FORMS);
+        $input = $request->except(User::PROTECTED_FROM_FORMS);
 
         unset($input['password']);
 
@@ -67,18 +108,6 @@ class UserController extends Controller
         }
 
         return $input;
-    }
-
-    /**
-     * Get datatables
-     * @return \Collection
-     */
-    public function data(Request $request) {
-        return $this->datatables()
-                        ->addColumn('text_level', function($user) {
-                            return $user->text_level;
-                        })
-                        ->toJson();
     }
 
     /**

@@ -145,6 +145,23 @@ class DocsTest extends TestCase
         $this->assertSame([], array_values(array_unique($missing)));
     }
 
+    public function test_every_image_is_there_and_described(): void
+    {
+        $wrong = [];
+
+        foreach (glob(self::SITE.'*.html') as $page) {
+            preg_match_all('/<img src="([\w-]+\.jpg)" alt="([^"]*)"/', file_get_contents($page), $images, PREG_SET_ORDER);
+
+            foreach ($images as [, $file, $description]) {
+                if (! is_file(self::SITE.$file) || $description === '') {
+                    $wrong[] = basename($page).' -> '.$file;
+                }
+            }
+        }
+
+        $this->assertSame([], $wrong);
+    }
+
     public function test_the_built_site_is_up_to_date(): void
     {
         $built = sys_get_temp_dir().'/nina-docs-'.uniqid();

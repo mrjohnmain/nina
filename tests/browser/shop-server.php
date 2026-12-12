@@ -7,7 +7,9 @@
  *   php tests/browser/shop-server.php ../mysite/public/build [port]
  *
  * Log in as admin@example.invalid or customer@example.invalid, with the password correct-password.
- * Everything is forgotten when it starts again. tests/browser/shop.mjs drives it in a real browser.
+ * Everything is forgotten when it starts again. tests/browser/shop.mjs and panel.mjs drive it in a real browser.
+ * NINA_MEDIA=1 gives records images from the media library.
+ * NINA_WITHOUT=form,help turns components off, and NINA_CSP=enforce turns the Content Security Policy on.
  */
 
 use Illuminate\Contracts\Http\Kernel;
@@ -15,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Mail\Events\MessageSent;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
+use MrJohnMain\Nina\Library\Component;
 use MrJohnMain\Nina\Models\Currency;
 use MrJohnMain\Nina\Models\Order;
 use MrJohnMain\Nina\Models\Product;
@@ -43,6 +46,7 @@ if (PHP_SAPI === 'cli') {
     }
 
     symlink($build, $home.'/public/build');
+    symlink(dirname($build).'/vendor', $home.'/public/vendor');
     touch($home.'/shop.sqlite');
     echo "http://127.0.0.1:$port/product\n";
     passthru('NINA_SHOP='.escapeshellarg($home).' '.escapeshellarg(PHP_BINARY)." -S 127.0.0.1:$port ".escapeshellarg(__FILE__));
@@ -53,7 +57,9 @@ $home = getenv('NINA_SHOP');
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $asset = realpath($home.'/public'.$path);
 
-if (str_starts_with($path, '/build/') && $asset && str_starts_with($asset, realpath($home.'/public/build').'/')) {
+$directory = in_array(explode('/', $path)[1], ['build', 'vendor']) ? realpath($home.'/public/'.explode('/', $path)[1]) : false;
+
+if ($directory && $asset && str_starts_with($asset, $directory.'/')) {
     header('Content-Type: '.(['js' => 'text/javascript', 'css' => 'text/css', 'woff2' => 'font/woff2'][pathinfo($asset, PATHINFO_EXTENSION)] ?? 'application/octet-stream'));
     readfile($asset);
 
@@ -84,10 +90,16 @@ $shop = new class('shop') extends CommerceTestCase
             'cache.default' => 'file',
             'cache.stores.file.path' => $home.'/storage/framework/cache',
             'cookie-consent.enabled' => false,
+            'nina.path' => json_decode(str_replace(trim(json_encode(base_path()), '"'), trim(json_encode($home), '"'), json_encode(config('nina.path'))), true),
+            'nina.media-for-images' => (bool) getenv('NINA_MEDIA'),
             'nina.commerce.countries' => ['GB' => 'United Kingdom', 'IE' => 'Ireland'],
             'nina.commerce.delivery' => ['post' => ['name' => 'Post', 'cost' => 3.95, 'free-from' => 100, 'countries' => ['GB']], 'courier' => ['name' => 'Courier', 'cost' => 9, 'countries' => ['GB']], 'air' => ['name' => 'Airmail', 'cost' => 12, 'countries' => ['IE']]],
             'nina.commerce.delivery-vat' => 20,
         ]);
+
+        foreach (array_filter(explode(',', getenv('NINA_WITHOUT') ?: '')) as $component) {
+            $app['config']->set('nina.components.'.$component, false);
+        }
     }
 
     /** A year of orders, the same each time, so that the sales page has something to show */
@@ -114,14 +126,88 @@ $shop = new class('shop') extends CommerceTestCase
         }
     }
 
+    /** Something for each part of the dashboard */
+    private function pretendThatPeopleVisit(): void
+    {
+        $content = [];
+
+        foreach (['Autumn opening hours', 'How our jumpers are knitted', 'Meet the makers', 'A guide to washing wool', 'Winter market dates'] as $index => $name) {
+            $content[] = \MrJohnMain\Nina\Models\Post::create(['name' => $name, 'reference' => \Illuminate\Support\Str::slug($name), 'content' => '<p>'.$name.'.</p>', 'published_at' => now()->subDays(20 * $index + 3), 'active' => true]);
+        }
+
+        \MrJohnMain\Nina\Models\Post::create(['name' => 'Spring collection preview', 'reference' => 'spring', 'content' => '<p>Soon.</p>', 'published_at' => now()->addWeeks(3), 'active' => true]);
+        \MrJohnMain\Nina\Models\Post::create(['name' => 'Notes for the new year', 'reference' => 'new-year', 'content' => '<p>To finish.</p>', 'active' => false]);
+
+        foreach (['About us', 'Delivery and returns', 'Find us'] as $name) {
+            $content[] = \MrJohnMain\Nina\Models\Page::create(['name' => $name, 'reference' => \Illuminate\Support\Str::slug($name), 'content' => '<p>'.$name.'.</p>', 'published_at' => now()->subYear(), 'active' => true]);
+        }
+
+        foreach (range(0, 90) as $days) {
+            foreach (range(1, mt_rand(2, 9) + (int) ((90 - $days) / 15)) as $visit) {
+                $content[min(mt_rand(0, 7), mt_rand(0, 7))]->logs()->create(['ip' => '127.0.0.1'])->forceFill(['created_at' => now()->subDays($days)])->saveQuietly();
+            }
+
+            if (mt_rand(1, 3) > 1) {
+                $this->user(['name' => 'Visitor '.$days, 'email' => 'visitor'.$days.'@example.invalid'])->forceFill(['created_at' => now()->subDays($days)])->saveQuietly();
+            }
+        }
+
+        if (Component::enabled('visits')) {
+            $this->pretendThatTheyCameFromSomewhere();
+        }
+
+        if (! Component::enabled('help')) {
+            return;
+        }
+
+        $customer = \MrJohnMain\Nina\Models\User::firstWhere('email', 'customer@example.invalid');
+        \MrJohnMain\Nina\Models\Help::withoutEvents(fn () => \MrJohnMain\Nina\Models\Help::create(['user_id' => $customer->id, 'name' => 'Where is my hat?', 'content' => 'It has been a week.']));
+    }
+
+    private function pretendThatTheyCameFromSomewhere(): void
+    {
+        $pages = ['/', '/post/autumn-opening-hours', '/page/about-us', '/post/how-our-jumpers-are-knitted', '/page/find-us', '/post', '/post/a-guide-to-washing-wool', '/register'];
+        $from = [['direct', null], ['search', 'google.com'], ['search', 'google.com'], ['search', 'bing.com'], ['social', 'facebook.com'], ['social', 'instagram.com'], ['assistant', 'chatgpt.com'], ['email', 'mail.google.com'], ['referral', 'knittingclub.example'], ['campaign', null]];
+        $devices = [['Phone', 'Safari', 'iOS'], ['Phone', 'Chrome', 'AndroidOS'], ['Computer', 'Chrome', 'Windows'], ['Computer', 'Safari', 'OS X'], ['Computer', 'Edge', 'Windows'], ['Tablet', 'Safari', 'iOS']];
+        $rows = [];
+
+        foreach (range(0, 120) as $days) {
+            foreach (range(1, mt_rand(8, 20) + (int) ((120 - $days) / 6)) as $turn) {
+                $person = mt_rand(1, 400);
+                [$source, $host] = $from[mt_rand(0, 9)];
+                [$device, $browser, $platform] = $devices[$person % 6];
+                $when = now()->subDays($days)->setTime(min(mt_rand(7, 23), mt_rand(10, 23)), mt_rand(0, 59));
+
+                foreach (range(1, mt_rand(1, 4)) as $page) {
+                    $entry = $page === 1;
+                    $rows[] = ['visitor' => md5($person), 'ip' => '192.0.2.'.($person % 250), 'path' => $pages[min(mt_rand(0, 7), mt_rand(0, 7))], 'found' => true, 'entry' => $entry, 'source' => $entry ? $source : null, 'referrer' => $entry ? $host : null, 'referrer_url' => $entry && $host ? "https://$host/" : null, 'search_term' => $entry && $host === 'bing.com' ? ['wool shop', 'hand knitted jumper', 'how to wash wool'][mt_rand(0, 2)] : null, 'campaign' => $entry && $source === 'campaign' ? 'winter-newsletter' : null, 'device' => $device, 'browser' => $browser, 'platform' => $platform, 'created_at' => $when->min(now())];
+                }
+            }
+        }
+
+        $rows[] = array_merge($rows[0], ['path' => '/old-catalogue', 'found' => false, 'entry' => false, 'referrer' => '/page/about-us', 'referrer_url' => null]);
+        array_map(fn ($some) => \MrJohnMain\Nina\Models\LogVisit::insert($some), array_chunk($rows, 50));
+    }
+
     public function fill(): void
+    {
+        $this->user(['name' => 'Ada Admin', 'email' => 'admin@example.invalid', 'level' => 4]);
+        $this->user(['name' => 'Cam Customer', 'email' => 'customer@example.invalid']);
+
+        if (Component::enabled('commerce') && Component::enabled('product')) {
+            $this->stockTheShop();
+            $this->pretendThatItHasBeenBusy();
+        }
+
+        $this->pretendThatPeopleVisit();
+    }
+
+    private function stockTheShop(): void
     {
         $rate = $this->vatRate(20);
         $this->currency();
         $this->currency(['name' => 'Yen', 'symbol' => '¥', 'code' => 'JPY', 'exchange_rate' => 190]);
         $this->voucher();
-        $this->user(['name' => 'Ada Admin', 'email' => 'admin@example.invalid', 'level' => 4]);
-        $this->user(['name' => 'Cam Customer', 'email' => 'customer@example.invalid']);
         $this->product(['name' => 'Scarf', 'reference' => 'scarf', 'vat_rate_id' => $rate->id]);
         $hat = $this->product(['name' => 'Hat', 'reference' => 'hat', 'cost' => 10, 'vat_rate_id' => $rate->id]);
         $this->option($hat, ['cost' => 12]);
@@ -134,7 +220,6 @@ $shop = new class('shop') extends CommerceTestCase
         $jumper->combinations()->create(['options' => ProductCombination::key([$large, $green]), 'quantity' => 2]);
         $jumper->combinations()->create(['options' => ProductCombination::key([$small, $grey]), 'quantity' => 3]);
         $this->product(['name' => 'Gloves', 'reference' => 'gloves', 'quantity' => 0]);
-        $this->pretendThatItHasBeenBusy();
     }
 };
 
@@ -158,6 +243,9 @@ Event::listen(MessageSent::class, function (MessageSent $event) use ($home) {
     $email = $event->message;
     file_put_contents(sprintf('%s/mail/%03d.html', $home, count(glob($home.'/mail/*')) + 1), '<p><b>To:</b> '.e($email->getTo()[0]->getAddress()).' <b>Subject:</b> <span class="subject">'.e($email->getSubject()).'</span></p>'.$email->getHtmlBody());
 });
+
+// Such as a site adds to the admin area, with Bootstrap and the scripts in modules/admin.js
+Route::middleware(['web', 'auth'])->get('pretend/admin', fn () => \Illuminate\Support\Facades\Blade::render('@extends("nina::layouts.admin") @section("content") <p>A page of the site\'s own</p> <select><option>One</option></select> <textarea class="editor-minimal"></textarea> <a class="btn btn-primary modal-toggle" href="/user/edit">Open</a> @include("nina::admin.commerce.chart.bars", ["name" => "Made"]) @include("nina::admin.commerce.chart.columns", ["name" => "By month", "prefix" => "£"]) @endsection', ['title' => 'Workshop', 'marks' => collect([['label' => 'Hats', 'value' => 4, 'shown' => '4 made', 'note' => 'This week'], ['label' => 'Scarves', 'value' => 2, 'shown' => '2 made']])]));
 
 Route::get('pretend/mail', fn () => implode('<hr>', array_map('file_get_contents', glob($home.'/mail/*.html'))) ?: 'Nothing yet');
 

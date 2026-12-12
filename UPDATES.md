@@ -127,3 +127,42 @@ fields, which the checkout can ask for. NINA's own admin pages can no longer be 
 The admin area has a new layout, with light and dark themes, and works on a telephone. It replaces SB Admin, of which two
 versions had been mixed together, along with a second copy of Bootstrap. See `docs/source/admin.md`. Run `./compile` in each
 site for it.
+
+
+## A Vue admin area
+
+The whole admin area has a new layout, and its pages are Vue ones through Inertia. Only the pages a site adds with a view of its own
+are still Blade, inside the same navigation. See `docs/source/admin.md`, which has how to add a kind of record.
+
+After updating, run `composer update`, `php artisan migrate`, update `nina-config`, and then `./compile`. The admin area does not work
+without all four.
+
+The dashboard is made of widgets, which each person can choose from a library. The new `visits` component records visitors by page,
+how they arrived, search terms and more for it. A component that is off is not shown or looked for anywhere in the admin area.
+
+Tables no longer use DataTables. `datatables.net` and its plugins, `dropzone` and `yajra/laravel-datatables-oracle` have gone, so a site
+that uses one in its own code needs to add it to its own packages.
+
+Removed: `Admin\Controller` and `Admin\NestedController`, for `Admin\ResourceController` and `Admin\NestedResourceController`;
+`Library\Menu`; `Models\TempImage`; `Library\Image::save`; everything in `Helpers\Chart` but `change`; every admin `list` and `data`
+route, and those for parts of forms, such as `admin.tag.edit`.
+
+Also changed: the dashboard no longer has a form for a quick post, and media is renamed under Media rather than from the records
+that use it. Everyone can change their own details at `/admin/profile`.
+
+Where people come back from, such as Stripe, is in `nina.visits.returning-from`, so that it is not counted as a referrer.
+
+Corrected along the way:
+
+- Adding a tag that did not exist failed, on every kind of record
+- Saving a tag or a publish date failed on a site without products or articles, as their tables do not exist
+- Authors could find users, with their email addresses, through the search
+- A user's last category could not be removed, and nor could a form's last blacklisted word
+- Saving a user's address could leave an empty delivery address behind
+- The images of a product's options were uploaded and never saved
+- A field of a form could not be saved without a placeholder
+- An invitation was only emailed by pressing Resend. Its form now asks
+- The image modifier sent back the first image and stopped, whatever was asked for
+- Links can be put in order, which the site already followed
+- An administrator could send an invitation for a level above their own, or change or resend one
+- An invitation with no expiry date broke any page that showed it. It now counts as expired

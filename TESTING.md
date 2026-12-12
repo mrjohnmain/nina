@@ -82,6 +82,19 @@ php tests/browser/shop-server.php ../mysite/public/build &
 NINA_BROWSER_CHANNEL=chrome node tests/browser/shop.mjs
 ```
 
+`tests/browser/panel.mjs` uses the admin area's Vue pages against the same pretend shop, which has to be started again first.
+`NINA_WITHOUT=commerce,help` before the command starts one without those components:
+
+```bash
+NINA_CSP=enforce php tests/browser/shop-server.php ../mysite/public/build &
+NINA_BROWSER_CHANNEL=chrome node tests/browser/panel.mjs
+```
+
+`tests/browser/media.mjs` does the same for choosing images from the media library, with `NINA_MEDIA=1` before the command.
+
+`tests/browser/docs-screenshots.mjs` retakes the screenshots in the documentation. Run it after changing how the admin area
+looks, and then `composer docs`.
+
 ## CI
 
 Bitbucket Pipelines (`bitbucket-pipelines.yml`) validates `composer.json`, audits

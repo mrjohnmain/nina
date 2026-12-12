@@ -69,7 +69,8 @@
 <h1>The admin area</h1>
 <p>At <code>/admin</code>, for users at level 1 and above.</p>
 <h2 id="finding-your-way-around">Finding your way around<a class="anchor" href="#finding-your-way-around" aria-label="Link to this section">#</a></h2>
-<p>Areas are along the top, or along the bottom on a telephone, and each area's pages are in the bar below:</p>
+<p>Areas are down the side, with the current one's pages beside them. On a tablet the pages are behind a menu button, and on a
+telephone the areas are along the bottom:</p>
 <table>
 <thead>
 <tr>
@@ -80,7 +81,7 @@
 <tbody>
 <tr>
 <td>Home</td>
-<td>The dashboard, with a count of everything, and the site's own <a href="nina-json.html#charts">charts</a></td>
+<td>The <a href="#the-dashboard">dashboard</a></td>
 </tr>
 <tr>
 <td>Shop</td>
@@ -104,10 +105,139 @@
 <a href="nina-json.html#pages">pages of its own</a>. A red number is what is waiting, such as orders to send.</p>
 <p>The moon or sun at the top changes between the dark and light themes. Until someone chooses, it follows their computer, and
 their choice is kept in that browser.</p>
-<p>Longer forms open below the navigation with every part on one page, and links to each. Leaving one with changes that have
-not been saved asks first.</p>
-<h2 id="standard-screens">Standard screens<a class="anchor" href="#standard-screens" aria-label="Link to this section">#</a></h2>
-<p>Most resources have the same parts:</p>
+<p>The search, or Ctrl+K or ⌘K, finds any page of the admin area, and users, content and products by name. In a form, Ctrl+S or
+⌘S saves. Leaving one with changes that have not been saved asks first.</p>
+<p><strong>Your details</strong>, under your name at the top, is for changing your own name, email and password, whatever your level.</p>
+<p>On a telephone, each row of a table becomes a block:</p>
+<p><img src="admin-telephone.jpg" alt="The dashboard, a table and a form on a telephone" /></p>
+<h2 id="components-that-are-off">Components that are off<a class="anchor" href="#components-that-are-off" aria-label="Link to this section">#</a></h2>
+<p>A <a href="components.html">component</a> that is off is not in the admin area at all: not in the menu, the search, the dashboard or other
+records' forms, and its addresses lead to the site's home page. Nothing looks for its tables either, which may not exist.</p>
+<h2 id="the-dashboard">The dashboard<a class="anchor" href="#the-dashboard" aria-label="Link to this section">#</a></h2>
+<p><img src="admin-dashboard.jpg" alt="The dashboard, with what needs attention, and visitors and new users compared with the period before" /></p>
+<p>Everyone has their own, made of widgets. <em>Customise</em> adds them from a library, removes them, changes their width, and moves them by
+dragging or with the arrows. It is saved as it is changed, and <em>Start again</em> goes back to the widgets it began with.</p>
+<p><img src="admin-widgets.jpg" alt="Adding widgets from the library" /></p>
+<p>It covers the last 7 days, 30 days, 13 weeks or 12 months, compared with the period before. The library has:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Has</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overview</td>
+<td>What is waiting for someone, such as orders to send, open help tickets and drafts</td>
+<td>Always</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>Sales, orders, average order, checkouts finished and best sellers</td>
+<td><code>commerce</code> is on</td>
+</tr>
+<tr>
+<td>Visitors</td>
+<td>Unique visitors, page views, visitors by page, referrers, search terms, campaigns, devices, busiest hours, broken links and the latest visits</td>
+<td><a href="components.html#visits"><code>visits</code></a> is on</td>
+</tr>
+<tr>
+<td>Subscriptions</td>
+<td>Subscribers, what they bring in a month, and users by plan. Income is the paid plan's <code>price</code> in <code>nina.plans</code> for each, rather than what Stripe took</td>
+<td><code>billing</code> is on</td>
+</tr>
+<tr>
+<td>People</td>
+<td>New users, form responses and help tickets</td>
+<td>For admins, with <code>form</code> and <code>help</code> for the last two</td>
+</tr>
+<tr>
+<td>Content</td>
+<td>Views of pages, posts, articles and products</td>
+<td>Any of them is on</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>Logins, failed logins and short links</td>
+<td><code>log</code> is on</td>
+</tr>
+<tr>
+<td>This site</td>
+<td>The site's own <a href="nina-json.html#charts">charts</a></td>
+<td>They are in <code>nina.json</code></td>
+</tr>
+</tbody>
+</table>
+<p>Authors only have Overview, Content and This site. A new dashboard starts with a few of each kind, for what the site uses.</p>
+<p>A widget is described once, in <code>MrJohnMain\Nina\Library\Dashboard</code>, as a <code>figure</code>, <code>trend</code>, <code>bars</code>, <code>columns</code> or <code>table</code>, with a function that
+finds what it shows. That only runs for people who have chosen it, and if it fails, the rest of the page is still shown.</p>
+<h2 id="how-its-pages-are-made">How its pages are made<a class="anchor" href="#how-its-pages-are-made" aria-label="Link to this section">#</a></h2>
+<p><img src="admin-table.jpg" alt="A table of posts, with ways to search, sort and narrow it down" /></p>
+<p>Every page is a Vue one, through <a href="https://inertiajs.com">Inertia</a>, in <code>resources/assets/js/panel</code>. Laravel keeps the routes, permissions
+and validation, and does the sorting, searching and paging of tables, so there is no table library. They are built into each
+site's <code>resources/js/nina-panel.js</code>.</p>
+<p>A kind of record needs only a controller that extends <code>Admin\ResourceController</code> and describes its table and form. There is no
+JavaScript to write:</p>
+<pre><code class="language-php">class LinkController extends ResourceController
+{
+    protected function columns() {
+        return [['key' =&gt; 'name', 'label' =&gt; 'Name'], ['key' =&gt; 'active', 'label' =&gt; 'Active', 'type' =&gt; 'boolean']];
+    }
+
+    protected function sections($link) {
+        return [
+            ['title' =&gt; 'Link', 'fields' =&gt; [$this-&gt;field('name', 'Name', 'text', $link-&gt;name, ['required' =&gt; true])]],
+            $this-&gt;siteFields($link),
+            $this-&gt;activeSection($link),
+        ];
+    }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>columns</code></td>
+<td>The table. A column can be <code>text</code>, <code>short</code>, <code>number</code>, <code>date</code>, <code>datetime</code>, <code>badge</code>, <code>boolean</code>, <code>link</code> or <code>image</code></td>
+</tr>
+<tr>
+<td><code>filters</code></td>
+<td>The buttons above it</td>
+</tr>
+<tr>
+<td><code>reorder</code></td>
+<td>Putting records in order by dragging, with <code>saveOrder</code> for what is sent</td>
+</tr>
+<tr>
+<td><code>actions</code>, <code>rowActions</code></td>
+<td>Buttons that do something, with a question to confirm it</td>
+</tr>
+<tr>
+<td><code>sections</code></td>
+<td>The form</td>
+</tr>
+<tr>
+<td><code>tabs</code></td>
+<td>Links between pages about the same record</td>
+</tr>
+</tbody>
+</table>
+<p>A field can be <code>text</code>, <code>email</code>, <code>url</code>, <code>number</code>, <code>date</code>, <code>datetime-local</code>, <code>password</code>, <code>textarea</code>, <code>select</code>, <code>switch</code>, <code>choices</code>, <code>tags</code>,
+<code>richtext</code>, <code>images</code>, <code>files</code>, <code>media</code>, <code>file</code> or <code>repeater</code>, which is rows that are saved with the record. <code>when</code> shows one only for
+some values of another, and <code>half</code> puts two side by side.</p>
+<ul>
+<li><code>NestedResourceController</code> is for records within another, such as a form's fields</li>
+<li>The <code>ShowsDetails</code> trait is for a page about a record that is not a form, such as an order</li>
+<li>An action that answers with <code>sendSuccess()</code> or <code>sendFailure()</code> says so on the page it came from</li>
+</ul>
+<p>Only the pages a site adds with a view of its own are Blade ones, in the same navigation, with Bootstrap.</p>
 <table>
 <thead>
 <tr>
@@ -117,29 +247,19 @@ not been saved asks first.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>/admin/post</code></td>
-<td>A page with a table</td>
+<td><code>/admin/article</code></td>
+<td>A table</td>
 </tr>
 <tr>
-<td><code>/admin/post/list</code></td>
-<td>The table alone, for reloading</td>
+<td><code>/admin/article/create</code>, <code>/admin/article/{id}/edit</code></td>
+<td>A form</td>
 </tr>
 <tr>
-<td><code>/admin/post/data</code></td>
-<td>The table's JSON, for DataTables</td>
-</tr>
-<tr>
-<td><code>/admin/post/create</code>, <code>/admin/post/{id}/edit</code></td>
-<td>Forms, usually in a modal</td>
-</tr>
-<tr>
-<td><code>/admin/post/full</code>, <code>/admin/post/full/{id}</code></td>
-<td>A full-screen editor, for content</td>
+<td><code>/admin/search</code></td>
+<td>What the search finds, as JSON</td>
 </tr>
 </tbody>
 </table>
-<p>They are built on <code>MrJohnMain\Nina\Http\Controllers\Admin\Controller</code>, which provides <code>index</code>, <code>list</code>,
-<code>data</code> and <code>show</code>, and whose views are <code>nina::admin.{route name}.*</code>.</p>
 <h2 id="adding-to-it">Adding to it<a class="anchor" href="#adding-to-it" aria-label="Link to this section">#</a></h2>
 <p>A site can add <a href="nina-json.html#fields-on-records">fields</a>, <a href="nina-json.html#pages">pages</a> and
 <a href="nina-json.html#charts">charts</a>, all through its <code>nina.json</code>.</p>
@@ -179,7 +299,7 @@ their way around the rest, and upgrading cannot break a copy. <code>nina:view</c
 
     <nav class="pager" aria-label="Previous and next page"><a class="previous" href="background-tasks.html"><span>Previous</span>Background tasks</a><a class="next" href="nina-json.html"><span>Next</span>nina.json</a></nav>
   </main>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#finding-your-way-around">Finding your way around</a></li><li class="level-2"><a href="#standard-screens">Standard screens</a></li><li class="level-2"><a href="#adding-to-it">Adding to it</a></li><li class="level-2"><a href="#who-can-see-what">Who can see what</a></li><li class="level-2"><a href="#releases">Releases</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#finding-your-way-around">Finding your way around</a></li><li class="level-2"><a href="#components-that-are-off">Components that are off</a></li><li class="level-2"><a href="#the-dashboard">The dashboard</a></li><li class="level-2"><a href="#how-its-pages-are-made">How its pages are made</a></li><li class="level-2"><a href="#adding-to-it">Adding to it</a></li><li class="level-2"><a href="#who-can-see-what">Who can see what</a></li><li class="level-2"><a href="#releases">Releases</a></li></ul></nav>
 </div>
 <script src="search-index.js"></script>
 <script src="docs.js"></script>

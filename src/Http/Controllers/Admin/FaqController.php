@@ -3,24 +3,42 @@
 namespace MrJohnMain\Nina\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use MrJohnMain\Nina\Models\Faq;
 
-class FaqController extends Controller
+class FaqController extends ResourceController
 {
+    use \MrJohnMain\Nina\Traits\Controller\DescribesUploads;
+
+    protected const SEARCHED = ['name', 'content'];
+
+    protected function columns() {
+        return [
+            ['key' => 'name', 'label' => 'Question'],
+            ['key' => 'active', 'label' => 'Active', 'type' => 'boolean'],
+        ];
+    }
+
+    protected function reorder() {
+        return ['url' => route('admin.faq.sort'), 'name' => 'faq_id'];
+    }
+
+    protected function sections($faq) {
+        return [
+            ['title' => 'Question', 'fields' => [
+                $this->field('name', 'Question', 'text', $faq->name, ['required' => true]),
+                $this->richText($faq, 'content', 'Answer'),
+            ]],
+            $this->images($faq),
+            $this->siteFields($faq),
+            $this->activeSection($faq),
+        ];
+    }
+
     /**
      * Sort
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
     public function doSort(Request $request) {
-        if($request->faq_id && is_array($request->faq_id)) {
-            foreach($request->faq_id as $index => $faq_id) {
-                Faq::where('id', $faq_id)->update(['sequence' => $index + 1]);
-            }
-
-            return $this->sendSuccess();
-        }
-
-        abort(403);
+        return $this->saveOrder($request->faq_id);
     }
 }

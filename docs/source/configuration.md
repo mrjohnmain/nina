@@ -110,6 +110,9 @@ really changes. All of the defaults are in the [configuration file](reference-co
 | `routes.only-enabled-components` | See [Routing](routing.html) | `false` |
 | `log.retention-days` | How long to keep logs, where null is for ever | `null` |
 | `log.tables` | A site's own log tables to prune | `[]` |
+| `visits.retention-days` | How long to keep [visits](components.html#visits), where null is for ever | `760` |
+| `visits.returning-from` | Sites that people are sent to and come back from, such as to pay | Stripe's, and where people log in with Google, Apple or Microsoft |
+| `visits.except` | Addresses that are never recorded, which can have `*` in | The admin area, passwords and others that are not for visitors |
 | `upgrade.runner` | `detached` or `scheduled`, from `NINA_UPGRADE_RUNNER` | `detached` |
 | `upgrade.composer-binary` | From `COMPOSER_BINARY` | `composer` |
 | `upgrade.ssh-key` | From `NINA_GIT_SSH_KEY` | `/etc/ssh/nina_bitbucket` |

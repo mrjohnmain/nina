@@ -2,148 +2,84 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Admin\Form;
 
-use MrJohnMain\Nina\Models\Form;
-use MrJohnMain\Nina\Models\FormField;
-use MrJohnMain\Nina\Http\Requests\Form\Field as FormFieldRequest;
 use Illuminate\Http\Request;
+use MrJohnMain\Nina\Http\Controllers\Admin\NestedResourceController;
 
-class FieldController extends \MrJohnMain\Nina\Http\Controllers\Controller
+class FieldController extends NestedResourceController
 {
-    /**
-     * Show the field listing
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function list(Request $request, $form_id)
-    {
-        if($form = Form::find($form_id)) {
-            return view('nina::admin.form.field.list')
-                        ->with('form', $form);
-        }
+    use \MrJohnMain\Nina\Traits\Controller\TabsOfForm;
 
-        abort(404);
+    protected const PARENT = \MrJohnMain\Nina\Models\Form::class;
+
+    protected const RELATION = 'fields';
+
+    protected const TYPES = ['text' => 'One line', 'textarea' => 'Several lines', 'checkbox' => 'Tick box'];
+
+    protected function getRouteName() {
+        return 'form.field';
+    }
+
+    protected function getRequestClassName() {
+        return \MrJohnMain\Nina\Http\Requests\Form\Field::class;
+    }
+
+    protected function back() {
+        return ['Forms', route('admin.form.index')];
+    }
+
+    protected function tabs($field = null) {
+        return $field ? [] : $this->tabsOf($this->parent, 'Fields');
+    }
+
+    protected function reorder() {
+        return ['url' => route('admin.form.field.sort', $this->parent->id), 'name' => 'field'];
+    }
+
+    protected function columns() {
+        return [
+            ['key' => 'name', 'label' => 'Name'],
+            ['key' => 'type', 'label' => 'Kind', 'value' => fn($field) => self::TYPES[$field->type] ?? $field->type],
+            ['key' => 'required', 'label' => 'Required', 'type' => 'boolean'],
+            ['key' => 'active', 'label' => 'Active', 'type' => 'boolean'],
+        ];
+    }
+
+    protected function sections($field) {
+        $only_for_text = ['when' => ['field' => 'type', 'in' => ['text']]];
+
+        return [
+            ['title' => 'Field', 'fields' => [
+                ...$this->nameFields($field),
+                // Without one, its type is what kind of record it is
+                $this->field('type', 'Kind', 'select', $field->exists ? $field->type : 'text', ['options' => $this->options(self::TYPES), 'required' => true]),
+                $this->field('placeholder', 'Placeholder', 'text', $field->placeholder, ['help' => 'Shown until someone types something.']),
+                $this->field('email', 'Must be an email address', 'switch', (bool) $field->email, $only_for_text),
+                $this->field('numeric', 'Must be a number', 'switch', (bool) $field->numeric, $only_for_text),
+            ]],
+            ['title' => 'Publishing', 'aside' => true, 'fields' => [
+                $this->field('active', 'Active', 'switch', $field->exists ? (bool) $field->active : true),
+                $this->field('required', 'Required', 'switch', (bool) $field->required),
+            ]],
+        ];
+    }
+
+    /** Its column cannot be null, which is what an empty one is sent as */
+    protected function input($request) {
+        return ['placeholder' => (string) $request->placeholder] + parent::input($request);
+    }
+
+    protected function afterSaving($field) {
+        return $this->to('index');
     }
 
     /**
      * Sort the fields
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function sort(Request $request) {
-        if($request->field && is_array($request->field)) {
-            foreach($request->field as $index => $field_id) {
-                FormField::where('id', $field_id)->update(['sequence' => $index + 1]);
-            }
+    public function sort(Request $request, $form_id) {
+        $this->under($form_id);
 
-            return $this->sendSuccess('Fields reordered');
-        }
-
-        return $this->sendFailure('Invalid data');
-    }
-
-    /**
-     * Create a record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function create(Request $request, $form_id)
-    {
-        if($form = Form::find($form_id)) {
-            return view('nina::admin.form.field.edit')
-                            ->with('title', 'Create Field')
-                            ->with('form', $form)
-                            ->with('field', new FormField());
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Store a record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function store(FormFieldRequest $request, $form_id)
-    {
-        if($form = Form::find($form_id)) {
-            if($field = $form->fields()->create($request->all())) {
-
-                return $this->sendSuccess('The Field has been created');
-            }
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Show the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function show(Request $request, $form_id, $field_id)
-    {
-        return redirect()->route('admin.form.field.edit', [$form_id, $field_id]);
-    }
-
-    /**
-     * Edit the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function edit(Request $request, $form_id, $field_id)
-    {
-        if($form = Form::find($form_id)) {
-            if($field = $form->fields()->where('form_fields.id', $field_id)->first()) {
-
-                return view('nina::admin.form.field.edit')
-                                ->with('title', 'Editing ' . $form->title)
-                                ->with('form', $form)
-                                ->with('field', $field);
-            }
-
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Update the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function update(FormFieldRequest $request, $form_id, $field_id)
-    {
-        if($form = Form::find($form_id)) {
-            if($field = $form->fields()->where('form_fields.id', $field_id)->first()) {
-
-                if($field->update($request->all()))
-                    return $this->sendSuccess('The Field has been updated');
-
-                return $this->sendFailure();
-            }
-
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Delete the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function destroy(Request $request, $form_id, $field_id)
-    {
-        if($form = Form::find($form_id)) {
-            if($field = $form->fields()->where('form_fields.id', $field_id)->first()) {
-
-                $field->delete();
-
-                return $this->sendSuccess('The field has been deleted');
-            }
-
-        }
-
-        abort(404);
+        return $this->saveOrder($request->field);
     }
 }

@@ -56,12 +56,14 @@ Choose the currency before you take any orders, as costs are not converted if it
 
 Log in at `/admin`, with the password that `nina-new` showed you.
 
-1. **VAT rates** are under Finance. The usual ones are there already.
-2. **Categories**, if you want them. Tick that they are for products.
-3. **Option types**, under Products, if anything comes in sizes or colours. Add a type such as Size, and its values
-   such as Small and Large on its Values tab. Types are shared by every product.
-4. **Products**. On the Details tab, give each a name, quantity, cost and VAT rate, and turn on Active. On
-   Options, add each size and colour it comes in. Pictures are on Images, and the description on Content.
+1. **VAT Rates** are under Shop. The usual ones are there already.
+2. **Categories**, under Content, if you want them. Turn on Products for those that are for products.
+3. **Option Types**, under Shop, if anything comes in sizes or colours. Add a type such as Size, with values such as Small and
+   Large. Types are shared by every product.
+4. **Products**, under Shop. Give each a name, description, cost, quantity and VAT rate, and turn on Active. Add each size and
+   colour it comes in under Options, which can have images of their own. The product's are under Images.
+
+![A product's form, with an option open](admin-product.jpg)
 
 A product only has a price and a button once it is active, its publish date has come and it costs something. See
 [Pricing products](commerce.html#pricing-products) for how options change the price, and

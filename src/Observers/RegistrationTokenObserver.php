@@ -37,7 +37,7 @@ class RegistrationTokenObserver
             $registration_token->categories()->detach();
         }
         elseif(request()->category_id && is_array(request()->category_id)) {
-            $registration_token->categories()->sync(request()->category_id);
+            $registration_token->categories()->sync(array_filter(request()->category_id));
         }
     }
 }

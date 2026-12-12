@@ -31,7 +31,7 @@ trait Fileable {
                         $file->delete();
                 }
                 else {
-                    $path = config('nina.path.file.upload.' . $this->type) . DIRECTORY_SEPARATOR . $id;
+                    $path = config('nina.path.file.upload.' . $this->type) . DIRECTORY_SEPARATOR . basename($id);
 
                     if(file_exists($path)) {
                         unlink($path);

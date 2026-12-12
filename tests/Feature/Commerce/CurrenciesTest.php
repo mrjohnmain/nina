@@ -109,7 +109,8 @@ class CurrenciesTest extends CommerceTestCase
 
         $this->assertSame([2377, '¥4,754'], [$this->stripe->sent('checkout/sessions')[0]['params']['line_items'][0]['price_data']['unit_amount'], $order->display($order->cost)]);
 
-        $this->admin()->get(route('admin.order.show', $order->id))->assertSee('JPY, at 190.1234 to the GBP')->assertSee('value="4754"', false)->assertSee('step="1"', false);
+        $this->admin()->assertPanelSees($page = route('admin.order.show', $order->id), ['JPY, at 190.1234 to the GBP']);
+        $this->assertEquals(['4754', 1], [$this->panelField($page, 'amount')['value'], $this->panelField($page, 'amount')['step']]);
         app(Checkout::class)->refund($this->payment($order), 754);
 
         $this->assertSame([754, 'Partly refunded'], [$this->stripe->sent('refunds')[0]['params']['amount'], $this->payment($order)->status]);
@@ -122,7 +123,7 @@ class CurrenciesTest extends CommerceTestCase
         $order = $this->paidOrder();
 
         $this->admin()->post(route('admin.payment.refund', $this->payment($order)->id), ['amount' => 31])->assertJsonPath('message', 'The most that can be refunded is €30.00');
-        $this->get(route('admin.payment.index'))->assertSee('€30.00');
+        $this->assertPanelSees(route('admin.payment.index'), ['€30.00']);
     }
 
     public function test_a_later_rate_leaves_orders_alone(): void
@@ -141,7 +142,7 @@ class CurrenciesTest extends CommerceTestCase
         $this->choose('EUR');
         $order = $this->paidOrder();
 
-        $this->admin()->delete(route('admin.currency.destroy', $currency->id))->assertOk();
+        $this->admin()->delete(route('admin.currency.destroy', $currency->id))->assertRedirect(route('admin.currency.index'));
 
         $this->assertSame('€30.00', $order->fresh()->display($order->cost));
     }

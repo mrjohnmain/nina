@@ -61,7 +61,9 @@ With `open`, also set:
 ### Invitations
 
 With the `registration` component on, `/admin/registration-token` creates invitations, which can set
-the new user's level and categories. They last for `nina.registration-token.expiry-days`.
+the new user's level and categories. They last for `nina.registration-token.expiry-days`, unless another date is chosen, and are
+emailed straight away if **Email it now** is on. They can also be sent later, or again, from the list. Nobody can make, change or send
+one for a level above their own.
 
 ### Confirming email addresses
 
@@ -87,7 +89,7 @@ $user->setParameter('max_designs', 5);
 
 ## Permissions
 
-Named abilities, separate from levels, ticked for each user in `/admin/user`. They are also defined in
+Named abilities, separate from levels, turned on for each user in `/admin/user`. They are also defined in
 [nina.json](nina-json.html#permissions).
 
 ```php

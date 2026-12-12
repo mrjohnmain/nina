@@ -68,7 +68,7 @@
   <main id="content" class="content">
 <h1>Frontend assets</h1>
 <h2 id="how-the-build-works">How the build works<a class="anchor" href="#how-the-build-works" aria-label="Link to this section">#</a></h2>
-<p>Vite builds two bundles, whose entry points are generated each time from what is in the site:</p>
+<p>Vite builds three bundles, whose entry points are generated each time from what is in the site:</p>
 <table>
 <thead>
 <tr>
@@ -86,17 +86,23 @@
 <td>NINA's scripts and styles, then the site's</td>
 </tr>
 <tr>
-<td>Admin</td>
+<td>NINA's admin pages</td>
+<td><code>resources/js/nina-panel.js</code></td>
+<td><code>nina::layouts.panel</code></td>
+<td>NINA's Vue pages. A site cannot add to it, as they are the same everywhere</td>
+</tr>
+<tr>
+<td>A site's own admin pages</td>
 <td><code>resources/js/nina-admin.js</code></td>
 <td><code>nina::layouts.admin</code></td>
-<td>NINA's admin scripts and styles, then the site's</td>
+<td>Bootstrap, the navigation and NINA's scripts, then the site's</td>
 </tr>
 </tbody>
 </table>
 <p>NINA's come first, so a site can override them. A layout of your own loads a bundle with:</p>
 <pre><code class="language-blade">@vite('resources/js/nina-app.js')
 </code></pre>
-<p>The script loads the CSS as well, so there is no separate call for it. Never edit either entry file.</p>
+<p>The script loads the CSS as well, so there is no separate call for it. Never edit an entry file.</p>
 <h2 id="what-goes-where">What goes where<a class="anchor" href="#what-goes-where" aria-label="Link to this section">#</a></h2>
 <table>
 <thead>
@@ -179,7 +185,7 @@ NINA's own, so these all work:</p>
 <p>Webpack's <code>~</code> prefix, as in <code>@import '~bootstrap/...'</code>, does not work. <code>nina-upgrade</code> removes it.</p>
 <p>The theme is Bootstrap 5, so a site's own styles usually only need its variables and additions.</p>
 <h2 id="libraries-available">Libraries available<a class="anchor" href="#libraries-available" aria-label="Link to this section">#</a></h2>
-<p>These load on every page, and all but Font Awesome are available as globals: jQuery, Bootstrap 5,
+<p>These load on every page apart from NINA's own admin ones, and all but Font Awesome are available as globals: jQuery, Bootstrap 5,
 Tom Select, Flatpickr, Autosize, Day.js and Font Awesome. Bootstrap has no jQuery plugins, so use
 its own API:</p>
 <pre><code class="language-js">bootstrap.Modal.getOrCreateInstance(document.querySelector('#thing')).show();
@@ -194,13 +200,8 @@ its own API:</p>
 </thead>
 <tbody>
 <tr>
-<td>DataTables</td>
-<td>Admin pages</td>
-<td><code>import</code> it from <code>datatables.net-bs5</code> in your own script</td>
-</tr>
-<tr>
 <td>TinyMCE</td>
-<td>On demand, on admin pages with a <code>textarea.editor</code></td>
+<td>On demand, on a site's own admin pages with a <code>textarea.editor</code></td>
 <td><code>import</code> <code>tinymce</code> in your own script</td>
 </tr>
 <tr>
@@ -211,7 +212,7 @@ its own API:</p>
 </tbody>
 </table>
 <h2 id="behaviour-you-get-from-class-names">Behaviour you get from class names<a class="anchor" href="#behaviour-you-get-from-class-names" aria-label="Link to this section">#</a></h2>
-<p>NINA's scripts add behaviour to any element with these classes, on any page.</p>
+<p>NINA's scripts add behaviour to any element with these classes, on public pages and those a site adds to the admin area.</p>
 <h3 id="links">Links<a class="anchor" href="#links" aria-label="Link to this section">#</a></h3>
 <table>
 <thead>
@@ -230,7 +231,7 @@ its own API:</p>
 <tr>
 <td><code>ajax-link</code></td>
 <td>POSTs to its <code>href</code> in the background and shows the result</td>
-<td><code>data-confirmation=&quot;Are you sure?&quot;</code>, <code>data-table-reload</code></td>
+<td><code>data-confirmation=&quot;Are you sure?&quot;</code></td>
 </tr>
 <tr>
 <td><code>modal-toggle</code></td>
@@ -246,7 +247,7 @@ its own API:</p>
 </table>
 <pre><code class="language-blade">&lt;a href=&quot;{{ route('logout') }}&quot; class=&quot;post-link&quot;&gt;Log out&lt;/a&gt;
 
-&lt;a href=&quot;{{ route('admin.category.resync') }}&quot; class=&quot;ajax-link&quot; data-confirmation=&quot;Resync now?&quot;&gt;Resync&lt;/a&gt;
+&lt;a href=&quot;{{ route('workshop.restart') }}&quot; class=&quot;ajax-link&quot; data-confirmation=&quot;Restart now?&quot;&gt;Restart&lt;/a&gt;
 
 &lt;a href=&quot;{{ route('user.address.create', $user-&gt;id) }}&quot; class=&quot;modal-toggle&quot; data-wide=&quot;1&quot;&gt;Add an address&lt;/a&gt;
 </code></pre>

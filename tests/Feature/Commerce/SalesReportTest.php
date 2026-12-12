@@ -203,17 +203,14 @@ class SalesReportTest extends CommerceTestCase
         $euros = $this->paidOrder($scarf, 1);
         $this->sale('2026-06-16', 30, [], $scarf);
 
-        $this->admin()->get('/admin/commerce')->assertOk()
-            ->assertSee('£42.50')->assertSee('2 sold')->assertSee('1 view')->assertSee($euros->reference)
-            ->assertSee('1 sold out, and 1 with 5 or fewer left.')->assertSee('Gloves')->assertSee('Sales by currency')
-            ->assertSee('data-tip="£12.50"', false)->assertSee('17 Jun, 1 order')->assertDontSee('Nobody can pay yet');
+        $this->admin()->assertPanelSees('/admin/commerce', ['£42.50', '2 sold', '1 view', $euros->reference, '1 sold out, and 1 with 5 or fewer left.', 'Gloves', 'Sales by currency', '"label":"17 Jun","now":12.5'], ['Nobody can pay yet']);
     }
 
     public function test_a_shop_that_is_not_ready_says_what_is_missing(): void
     {
         config(['cashier.secret' => null]);
 
-        $this->admin()->get('/admin/commerce')->assertOk()->assertSee('Nobody can pay yet')->assertSee('There is nothing to buy yet')->assertSee('Everything paid for has been sent')->assertSee('Nothing before to compare');
+        $this->admin()->assertPanelSees('/admin/commerce', ['Nobody can pay yet', 'There is nothing to buy yet', 'Everything paid for has been sent']);
     }
 
     public function test_a_shop_that_does_not_count_stock_says_so(): void
@@ -246,26 +243,11 @@ class SalesReportTest extends CommerceTestCase
 
     public function test_the_menu_leads_to_it(): void
     {
-        $this->admin()->get('/admin')->assertOk()->assertSee(route('admin.commerce.index'))->assertSee('Orders to Send');
-    }
-
-    public function test_an_axis_ends_at_a_round_number(): void
-    {
-        $this->assertSame([2, 2, 4, 10, 20, 200, 2000], array_map(Chart::ceiling(...), [0, 1.5, 3, 9, 11, 120, 2000]));
-    }
-
-    public function test_numbers_are_short_enough_for_an_axis(): void
-    {
-        $this->assertSame(['0', '9,000', '12.5K', '3M'], array_map(Chart::compact(...), [0, 9000, 12500, 3000000]));
+        $this->assertSame(route('admin.commerce.index'), $this->admin()->menu('/admin')['Shop']['Sales']);
     }
 
     public function test_changes_are_described(): void
     {
         $this->assertSame([['up', 'Up 50%'], ['down', 'Down 25%'], ['level', 'No change'], null, null], [Chart::change(15, 10), Chart::change(7.5, 10), Chart::change(10, 10), Chart::change(10, 0), Chart::change(null, 10)]);
-    }
-
-    public function test_a_column_can_never_be_less_than_nothing(): void
-    {
-        $this->assertEquals([0, 0, 50], [Chart::share(-5, 10), Chart::share(5, 0), Chart::share(5, 10)]);
     }
 }

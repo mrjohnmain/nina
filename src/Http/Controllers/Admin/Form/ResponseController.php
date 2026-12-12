@@ -2,154 +2,89 @@
 
 namespace MrJohnMain\Nina\Http\Controllers\Admin\Form;
 
-use MrJohnMain\Nina\Models\Form;
-use MrJohnMain\Nina\Models\FormResponse;
 use Illuminate\Http\Request;
+use MrJohnMain\Nina\Http\Controllers\Admin\NestedResourceController;
 
-class ResponseController extends \MrJohnMain\Nina\Http\Controllers\Controller
+class ResponseController extends NestedResourceController
 {
-    /**
-     * Show the response listing
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index(Request $request, $form_id)
-    {
-        if($form = Form::find($form_id)) {
-            return view('nina::admin.form.response.index')
-                        ->with('title', 'Responses for ' . $form->name)
-                        ->with('form', $form);
-        }
+    use \MrJohnMain\Nina\Traits\Controller\ListsResponses;
+    use \MrJohnMain\Nina\Traits\Controller\TabsOfForm;
 
-        abort(404);
-    }
-    /**
-     * Show the response listing
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function list(Request $request, $form_id)
-    {
-        if($form = Form::find($form_id)) {
-            return view('nina::admin.form.response.list')
-                        ->with('form', $form);
-        }
+    protected const PARENT = \MrJohnMain\Nina\Models\Form::class;
 
-        abort(404);
+    protected const RELATION = 'responses';
+
+    protected $title = 'Response';
+
+    protected $default_sort_column = 'created_at';
+    protected $default_sort_direction = 'desc';
+
+    protected function getRouteName() {
+        return 'form.response';
     }
 
-    /**
-     * Get datatables
-     * @return \Collection
-     */
-    public function data(Request $request, $form_id) {
+    protected function query() {
+        return parent::query()->with('form', 'responseValues');
+    }
 
-        if($form = Form::find($form_id)) {
+    protected function columns() {
+        return $this->responseColumns();
+    }
 
-            $field = $form->activeFields()->first();
+    protected function back() {
+        return ['Forms', route('admin.form.index')];
+    }
 
-            switch($request->blacklist) {
-
-                case '1':
-                    $responses = $form->responses()->valid();
-                    break;
-
-                case '2':
-                    $responses = $form->responses()->blacklisted();
-                    break;
-
-                default:
-                    $responses = $form->responses();
-            }
-
-            return datatables()->of($responses)
-                            ->addColumn('first_field', function($response) use ($field) {
-                                return $field ? $response->valueFor($field) : '';
-                            })
-                            ->toJson();
-        }
-
-        abort(404);
+    protected function tabs($response = null) {
+        return $this->tabsOf($this->parent, 'Responses');
     }
 
     /**
      * Show the record
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Inertia\Response
      */
-    public function show(Request $request, $form_id, $response_id)
+    public function show(Request $request, $form_id, $id = null)
     {
-        if($form = Form::find($form_id)) {
-            if($response = $form->responses()->where('form_responses.id', $response_id)->first()) {
+        $this->under($form_id);
+        $response = $this->findRecord($id);
 
-                return view('nina::admin.form.response.show')
-                                ->with('title', 'Response')
-                                ->with('form', $form)
-                                ->with('response', $response);
-            }
-
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Delete the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function destroy(Request $request, $form_id, $response_id)
-    {
-        if($form = Form::find($form_id)) {
-            if($response = $form->responses()->where('form_responses.id', $response_id)->first()) {
-
-                $response->delete();
-
-                return $this->sendSuccess('The response has been deleted');
-            }
-
-        }
-
-        abort(404);
+        return $this->details('Response to ' . $this->parent->name, [
+            'back' => ['Form responses', route('admin.response.index')],
+            'badge' => $response->blacklist ? ['Held as spam', 'neutral'] : null,
+            'actions' => $this->rowActions($response),
+            'delete' => $this->to('destroy', $response),
+            'blocks' => [
+                ...($response->blacklist ? [$this->notice('This was held back because it matched “' . $response->blacklist_match . '”. Nobody has been emailed about it.', 'warning')] : []),
+                $this->detailList('What they said', $this->parent->activeFields->mapWithKeys(fn($field) => [$field->name => $field->isCheckbox() ? ($response->valueFor($field) ? 'Yes' : 'No') : $response->valueFor($field)])),
+                $this->detailList('About it', ['Received' => $response->created_at, 'Emailed' => $response->sent_at, 'Sent again' => $response->resent_at, 'Released' => $response->released_at, 'IP address' => $response->ip], true),
+            ],
+        ]);
     }
 
     /**
      * Resend the record
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
     public function resend(Request $request, $form_id, $response_id)
     {
-        if($form = Form::find($form_id)) {
-            if($response = $form->responses()->where('form_responses.id', $response_id)->first()) {
+        $this->under($form_id);
+        $this->findRecord($response_id)->resend();
 
-                $response->resend();
-
-                return $this->sendSuccess('The response has been resent');
-            }
-
-        }
-
-        abort(404);
+        return $this->sendSuccess('The response has been resent');
     }
 
     /**
      * Release the record
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\JsonResponse
      */
     public function release(Request $request, $form_id, $response_id)
     {
-        if($form = Form::find($form_id)) {
-            if($response = $form->responses()->where('form_responses.id', $response_id)->first()) {
+        $this->under($form_id);
+        $this->findRecord($response_id)->release();
 
-                $response->release();
-
-                return $this->sendSuccess('The response has been released');
-            }
-
-        }
-
-        abort(404);
+        return $this->sendSuccess('The response has been released');
     }
 }

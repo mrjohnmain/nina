@@ -13,7 +13,7 @@ class RequestSafetyTest extends FeatureTestCase
     public function test_actions_that_change_things_cannot_be_triggered_by_a_get(): void
     {
         $names = [
-            'logout', 'help.close', 'help.reopen', 'admin.help.close', 'admin.help.reopen', 'admin.search.clear', 'admin.category.resync',
+            'logout', 'help.close', 'help.reopen', 'admin.help.close', 'admin.help.reopen', 'admin.category.resync',
             'admin.registration-token.resend', 'admin.form.field.sort', 'admin.form.response.release', 'admin.form.response.resend',
             'admin.order.ship', 'admin.order.charge', 'admin.order.cancel', 'admin.order.payment.refund', 'admin.payment.charge', 'admin.payment.refund',
         ];

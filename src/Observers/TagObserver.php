@@ -28,6 +28,6 @@ class TagObserver
      */
     public function saved(Tag $tag)
     {
-        \MrJohnMain\Nina\Jobs\Cache\Tag::dispatch($tag);
+        \MrJohnMain\Nina\Jobs\Cache\Recache::dispatch($tag);
     }
 }

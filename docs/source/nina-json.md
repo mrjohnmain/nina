@@ -266,4 +266,5 @@ NINA draws them, so they match its own, work on a telephone and can be read as a
 that it could not be shown, the reason goes to the site's log, and the rest of the page carries on.
 
 For a chart on a page of your own, include `nina::admin.commerce.chart.bars` or `.columns` with a `name` and a collection of
-`marks`, each with a `label`, `value` and `shown`.
+`marks`, each with a `label`, `value` and `shown`, and a `note` if there is more to say. Bars can have a `url`, and columns
+take a `prefix`.

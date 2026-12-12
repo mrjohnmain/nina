@@ -3,44 +3,10 @@
 namespace MrJohnMain\Nina\Http\Controllers\Admin\Product\Option;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 
 class ImageController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
-    public function index(Request $request, $product_id, $product_option_id) {
-        if(!is_numeric($product_id) || !is_numeric($product_option_id))
-            return $this->sendResponse([]);
-
-        if($product = \MrJohnMain\Nina\Models\Product::find($product_id)) {
-
-            if($product_option = $product->options()->where('product_options.id', $product_option_id)->first())
-
-            $images = $product_option->images->map(function($image) use ($product, $product_option) {
-                return ['id' => $image->id, 'name' => $image->name, 'size' => $image->size, 'dataURL' => route('product.option.image.thumbnail', [$product->id, $product_option->id, $image->id])];
-            });
-
-            return $this->sendResponse($images);
-        }
-
-        abort(404);
-    }
-
-    public function show(Request $request, $product_id, $product_option_id) {
-        if(is_numeric($id))
-            $image = \MrJohnMain\Nina\Models\Image::withTrashed()->find($id);
-        else
-            $image = \MrJohnMain\Nina\Models\Image::withTrashed()->where('temp_id', $id)->first();
-
-        if(!$image)
-            return response('File not found');
-
-        if(!$image->hasFile())
-            return response('File not found');
-
-        return response()->download($image->path(), $image->clean_filename);
-    }
-
-    public function store(Request $request, $id) {
+    public function store(Request $request, $product_id, $product_option_id) {
         if($this->importFiles($request, 'file', $error))
             return $this->sendSuccess();
         else {

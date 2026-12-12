@@ -8,16 +8,12 @@
     "dependencies": {
         "@fortawesome/fontawesome-free": "^7.3.1",
         "@fullcalendar/google-calendar": "^7.1.4",
+        "@inertiajs/vue3": "^3.11.0",
         "@popperjs/core": "^2.11.8",
         "autosize": "^6.0.1",
         "bootstrap": "^5.3.8",
         "core-js": "^3.45.1",
-        "datatables.net": "^2.3.8",
-        "datatables.net-bs5": "^2.3.8",
-        "datatables.net-plugins": "^2.3.6",
-        "datatables.net-responsive-bs5": "^3.0.8",
         "dayjs": "^1.11.23",
-        "dropzone": "^6.3.5",
         "flatpickr": "^4.6.13",
         "fullcalendar": "7.1.4",
         "jqcloud2": "^2.0.3",
@@ -27,7 +23,8 @@
         "pnotify": "^4.0.1",
         "temporal-polyfill": "^1.0.6",
         "tinymce": "^8.10.1",
-        "tom-select": "^2.6.2"
+        "tom-select": "^2.6.2",
+        "vue": "^3.5.47"
     },
     "version": "1.0.0"
 }

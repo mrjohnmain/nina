@@ -24,7 +24,7 @@ abstract class FeatureTestCase extends TestCase
             \Anhskohbo\NoCaptcha\NoCaptchaServiceProvider::class,
             \Spatie\CookieConsent\CookieConsentServiceProvider::class,
             \Spatie\Feed\FeedServiceProvider::class,
-            \Yajra\DataTables\DataTablesServiceProvider::class,
+            \Inertia\ServiceProvider::class,
         ];
     }
 
@@ -33,7 +33,6 @@ abstract class FeatureTestCase extends TestCase
         return [
             'Form' => \MrJohnMain\Html\FormFacade::class,
             'Html' => \MrJohnMain\Html\HtmlFacade::class,
-            'DataTables' => \Yajra\DataTables\Facades\DataTables::class,
         ];
     }
 
@@ -56,6 +55,56 @@ abstract class FeatureTestCase extends TestCase
         parent::setUp();
 
         $this->withoutVite();
+    }
+
+    /** What one of the admin area's Vue pages is given */
+    protected function panel(string $url): array
+    {
+        return $this->get($url, ['X-Inertia' => 'true'])->assertOk()->json('props');
+    }
+
+    /** Check for words anywhere in what one is given, as a person would see them */
+    protected function assertPanelSees(string $url, array $words, array $without = []): void
+    {
+        $text = json_encode($this->panel($url), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+        foreach ($words as $word) {
+            $this->assertStringContainsString($word, $text);
+        }
+
+        foreach ($without as $word) {
+            $this->assertStringNotContainsString($word, $text);
+        }
+    }
+
+    /** A field of a form, or of any part of a page */
+    protected function panelField(string $url, string $name): ?array
+    {
+        $found = null;
+        $look = function ($part) use (&$look, &$found, $name) {
+            if (is_array($part)) {
+                if (isset($part['path']) && implode('.', $part['path']) === $name) {
+                    $found ??= $part;
+                }
+
+                array_walk($part, $look);
+            }
+        };
+        $look($this->panel($url));
+
+        return $found;
+    }
+
+    /** The navigation around an admin page, as [area => [page => url]]. Those someone is on are in $current */
+    protected function menu(string $url, ?array &$current = null): array
+    {
+        $response = $this->get($url)->assertOk();
+        preg_match('/data-shell="([^"]+)"/', $response->getContent(), $shell);
+        $areas = $shell ? json_decode(html_entity_decode($shell[1], ENT_QUOTES), true)['areas'] : $this->panel($url)['shell']['areas'];
+        $active = collect($areas)->firstWhere('active', true);
+        $current = [$active['name'], collect($active['pages'])->firstWhere('active', true)['name'] ?? null];
+
+        return collect($areas)->mapWithKeys(fn ($area) => [$area['name'] => array_column($area['pages'], 'url', 'name')])->all();
     }
 
     protected function user(array $attributes = []): User

@@ -52,7 +52,7 @@ class UserObserver
             $user->savePermissions(request());
 
             if(request()->category_id && is_array(request()->category_id)) {
-                $user->categories()->sync(request()->category_id);
+                $user->categories()->sync(array_filter(request()->category_id));
             }
         }
 

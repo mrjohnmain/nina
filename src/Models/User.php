@@ -334,13 +334,17 @@ class User extends Authenticatable
 
         foreach($address_types as $address_type) {
 
+            // The profile and the checkout ask for different things, so each leaves the rest alone
+            $fields = array_filter(['line_1', 'line_2', 'town', 'county', 'postcode', 'country', 'telephone_home', 'telephone_mobile'], fn($field) => $request->has($field . '.' . $address_type));
+
+            if(!$fields) {
+                continue;
+            }
+
             $address = $this->getAddress($address_type);
 
-            // The profile and the checkout ask for different things, so each leaves the rest alone
-            foreach(['line_1', 'line_2', 'town', 'county', 'postcode', 'country', 'telephone_home', 'telephone_mobile'] as $field) {
-                if($request->has($field . '.' . $address_type)) {
-                    $address->$field = $request->input($field . '.' . $address_type);
-                }
+            foreach($fields as $field) {
+                $address->$field = $request->input($field . '.' . $address_type);
             }
 
             $address->save();

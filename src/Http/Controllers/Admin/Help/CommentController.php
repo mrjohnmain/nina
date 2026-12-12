@@ -10,26 +10,6 @@ use Illuminate\Http\Request;
 class CommentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 {
     /**
-     * Create a record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function create(Request $request, $help_id)
-    {
-        if($help = \MrJohnMain\Nina\Models\Help::find($help_id)) {
-
-            if(!$help->authorised)
-                abort(403);
-
-            return view('nina::admin.help.comment.create')
-                            ->with('title', 'Create Ticket Comment')
-                            ->with('help', $help);
-        }
-
-        abort(404);
-    }
-
-    /**
      * Store a record
      *
      * @return \Illuminate\Contracts\Support\Renderable
@@ -52,64 +32,6 @@ class CommentController extends \MrJohnMain\Nina\Http\Controllers\Controller
 
                 return redirect()->route('admin.help.show', $help->id)->with('message', 'Ticket comment created');
             }
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Show the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function show(Request $request, $help_id, $comment_id)
-    {
-        return redirect()->route('admin.help.comment.edit', [$help_id, $comment_id]);
-    }
-
-    /**
-     * Edit the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function edit(Request $request, $help_id, $comment_id)
-    {
-        if($help = Help::find($help_id)) {
-
-            if($comment = HelpComment::find($comment_id)) {
-
-                if(!$comment->authorised)
-                    abort(403);
-
-                return $this->sendResponse($comment->attributesToArray());
-
-            }
-
-        }
-
-        abort(404);
-    }
-
-    /**
-     * Update the record
-     *
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function update(HelpCommentRequest $request, $help_id, $comment_id)
-    {
-        if($help = Help::find($help_id)) {
-
-            if($comment = HelpComment::find($comment_id)) {
-
-                if(!$comment->authorised)
-                    abort(403);
-
-                if($comment->update($request->all()))
-                    return $this->sendResponse($comment->attributesToArray());
-
-                return $this->sendFailure();
-            }
-
         }
 
         abort(404);

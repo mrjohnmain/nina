@@ -99,7 +99,7 @@ In your own shell, `umask 0002` keeps new files writable by the group.
 ## Logs
 
 Requests are logged only with the `log` component on, for routes with the `log` middleware. View them
-at `/admin/log`. Application errors go to Laravel's log, as usual.
+at `/admin/log/access`. Application errors go to Laravel's log, as usual.
 
 ## Testing NINA
 

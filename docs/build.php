@@ -245,6 +245,12 @@ foreach ($pages as $name => $page) {
 
 copy(__DIR__.'/assets/docs.css', $output.'/docs.css');
 copy(__DIR__.'/assets/docs.js', $output.'/docs.js');
+
+// Taken by tests/browser/docs-screenshots.mjs
+foreach (glob(__DIR__.'/assets/*.jpg') as $image) {
+    copy($image, $output.'/'.basename($image));
+}
+
 // A script rather than JSON, as a page opened from a file cannot fetch one
 file_put_contents($output.'/search-index.js', 'window.NINA_DOCS_SEARCH='.json_encode($search, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE).";\n");
 
