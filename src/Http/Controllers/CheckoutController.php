@@ -37,10 +37,10 @@ class CheckoutController extends Controller
         }
 
         $view = view()->exists('checkout.index') ? view('checkout.index') : view('nina::checkout.index');
-        $methods = config('nina.commerce.delivery');
+        $methods = Checkout::deliveryMethods(null, $basket);
         $address = \Auth::user()?->address_delivery;
         $country = old('country.' . (old('use_address_billing', 1) ? 'billing' : 'delivery'), $address?->country) ?: array_key_first(Checkout::countries());
-        $chosen = old('delivery_method', array_key_first(Checkout::deliveryMethods($country)));
+        $chosen = old('delivery_method', array_key_first(Checkout::deliveryMethods($country, $basket)));
 
         return $view->with('title', 'Checkout')
                     ->with('basket', $basket)

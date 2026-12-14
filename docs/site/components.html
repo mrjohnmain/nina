@@ -236,8 +236,9 @@ the data alone. A site can test for one with <code>\MrJohnMain\Nina\Library\Comp
 </ul>
 <h2 id="link">link<a class="anchor" href="#link" aria-label="Link to this section">#</a></h2>
 <ul>
-<li>Admin: <code>/admin/link</code></li>
-<li>Use: <code>nina::common.nav.link</code> in a menu, or <code>\MrJohnMain\Nina\Models\Link</code></li>
+<li>Admin: <code>/admin/link</code>, with images</li>
+<li>Use: <code>nina::common.nav.link</code> in a menu, <code>nina::common.embed.link.tiles</code> for a grid of pictures, or <code>\MrJohnMain\Nina\Models\Link</code></li>
+<li>Images: <code>/link/image/{identifier}/{image}/{size}</code>, only while the link is active</li>
 </ul>
 <h2 id="calendar">calendar<a class="anchor" href="#calendar" aria-label="Link to this section">#</a></h2>
 <p>Calendars of appointments, which can repeat weekly or monthly, or come from Google Calendar.</p>
@@ -253,6 +254,7 @@ the data alone. A site can test for one with <code>\MrJohnMain\Nina\Library\Comp
 <ul>
 <li>Admin: <code>/admin/form</code>, with fields, recipients, a blacklist and responses</li>
 <li>Use: <code>{!! Widget::form('contact') !!}</code> in any view</li>
+<li>Public: <code>/form/{id or reference}</code>, named <code>form.show</code>. A link to it with class <code>modal-toggle</code> opens the form in a modal</li>
 <li>Parts: honeypot, optional captcha, blacklisted words that hold a response back for release</li>
 </ul>
 <h2 id="product">product<a class="anchor" href="#product" aria-label="Link to this section">#</a></h2>

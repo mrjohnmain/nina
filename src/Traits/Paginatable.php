@@ -13,6 +13,15 @@ use Illuminate\Pagination\LengthAwarePaginator;
 trait Paginatable {
 
     /**
+     * The record type whose nina.display settings apply, such as product. A controller's type is
+     * otherwise only known, capitalised, once something has asked for it
+     * @return string
+     */
+    protected function paginationType() {
+        return strtolower($this->type ?: $this->getBaseName());
+    }
+
+    /**
      * Get shuffled products
      * @param mixed  $items
      * @return \Collection
@@ -28,7 +37,7 @@ trait Paginatable {
 
         mt_srand($seed);
 
-        $records = forward_static_call(['\MrJohnMain\Nina\Models\\' . ucwords($this->type), 'visible'])->get();
+        $records = forward_static_call(['\MrJohnMain\Nina\Models\\' . ucwords($this->paginationType()), 'visible'])->get();
 
         $range = range(0, $records->count() - 1);
         shuffle($range);
@@ -47,24 +56,27 @@ trait Paginatable {
         }
 
         if(!$per_page)
-            $per_page = config('nina.display.' . $this->type . '.pagination.per-page', 10);
+            $per_page = config('nina.display.' . $this->paginationType() . '.pagination.per-page', 10);
 
-        $sort_order = config('nina.display.' . $this->type . '.pagination.order', 'default');
+        // Narrowed by whatever filters the visitor has chosen, which the page links keep
+        $items = \MrJohnMain\Nina\Library\Filters::apply($items, $this->paginationType());
+
+        $sort_order = config('nina.display.' . $this->paginationType() . '.pagination.order', 'default');
 
         switch($sort_order) {
 
             case 'date':
-                return $items->orderBy('published_at', 'desc')->paginate($per_page);
+                return $items->orderBy('published_at', 'desc')->paginate($per_page)->withQueryString();
 
             case 'random':
                 return $this->paginateCollection($this->randomise());
 
             case 'alphabetical':
-                return $items->orderBy('name', 'asc')->paginate($per_page);
+                return $items->orderBy('name', 'asc')->paginate($per_page)->withQueryString();
 
             case 'default':
             default:
-                return $items->paginate($per_page);
+                return $items->paginate($per_page)->withQueryString();
 
         }
 
@@ -84,7 +96,7 @@ trait Paginatable {
         $current_page = $current_page ?: (Paginator::resolveCurrentPage() ?: 1);
 
         if(!$per_page)
-            $per_page = config('nina.display.' . $this->type . '.pagination.per-page', 10);
+            $per_page = config('nina.display.' . $this->paginationType() . '.pagination.per-page', 10);
 
         return new LengthAwarePaginator($items->forPage($current_page, $per_page), $items->count(), $per_page, $current_page, $options);
     }

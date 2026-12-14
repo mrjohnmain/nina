@@ -6,6 +6,8 @@
 
     @include('nina::common.embed.category.navigation', ['type' => 'product', 'show_home' => true])
 
+    @include('nina::common.embed.filters-note', ['record' => $product])
+
     <div class="card">
 
         <div class="card-header">

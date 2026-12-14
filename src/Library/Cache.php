@@ -45,24 +45,14 @@ class Cache
     }
 
     /*
-     * Recache all collateral
+     * Recache all collateral, of the components the site uses, as only they have tables
      */
     public static function collateral() {
 
-        Article::cursor()->each(function($article) {
-            $article->cache();
-        });
-
-        Page::cursor()->each(function($page) {
-            $page->cache();
-        });
-
-        Post::cursor()->each(function($post) {
-            $post->cache();
-        });
-
-        Product::cursor()->each(function($product) {
-            $product->cache();
-        });
+        foreach(['article' => Article::class, 'page' => Page::class, 'post' => Post::class, 'product' => Product::class] as $component => $class) {
+            if(Component::enabled($component)) {
+                $class::cursor()->each(fn($record) => $record->cache());
+            }
+        }
     }
 }

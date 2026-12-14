@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="container auth-page">
+<div class="container auth-page verify-page">
     <div class="card">
         <div class="card-header"><h1>Confirm your email address</h1></div>
 
@@ -17,7 +17,7 @@
             <p>If it has not arrived, check your spam folder or ask for another one.</p>
 
             {!! Form::open(['route' => 'verification.resend', 'method' => 'POST']) !!}
-                <button type="submit" class="btn btn-primary">Send another link</button>
+                <button type="submit" class="btn btn-primary w-100">Send another link</button>
             {!! Form::close() !!}
 
         </div>

@@ -24,15 +24,11 @@ class Image
             return $next($request);
         }
 
-        if($cache = ImageCache::findByUrl(request()->url())) {
+        // Only while it can still be seen, as its record may have been hidden since it was cached
+        $cache = ImageCache::findByUrl(request()->url());
 
-            if(file_exists($cache->path)) {
-
-                header('Content-Type: image/jpeg');
-                header('Content-Length: ' . filesize($cache->path));
-                readfile($cache->path);
-                exit();
-            }
+        if($cache && $cache->image?->is_visible && file_exists($cache->path)) {
+            return response()->file($cache->path, ['Content-Type' => 'image/jpeg']);
         }
 
         // Making a new size is expensive, and anyone can ask for one

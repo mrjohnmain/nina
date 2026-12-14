@@ -69,7 +69,7 @@ class GalleryController extends Controller
                 return $image;
             }
 
-            $this->defaultThumbnail();
+            return $this->defaultThumbnail();
         }
 
         abort(404);

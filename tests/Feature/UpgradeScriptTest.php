@@ -89,6 +89,20 @@ class UpgradeScriptTest extends TestCase
         $this->assertStringContainsString('getOrCreateInstance', $this->run_script());
     }
 
+    public function test_it_finds_bootstrap_4_class_names(): void
+    {
+        file_put_contents($this->site.'/resources/views/page.blade.php', '<div class="form-group"><button class="close"></button></div>');
+
+        $this->assertStringContainsString('btn-close for close', $this->run_script());
+    }
+
+    public function test_it_leaves_bootstrap_5_class_names_alone(): void
+    {
+        file_put_contents($this->site.'/resources/views/page.blade.php', '<div class="mb-3 ms-2 text-end"><button class="btn-close" data-bs-dismiss="modal"></button></div>');
+
+        $this->assertStringNotContainsString('Bootstrap 4 name', $this->run_script());
+    }
+
     public function test_it_finds_calendars_that_need_loading(): void
     {
         file_put_contents($this->site.'/resources/views/page.blade.php', 'var c = new Calendar(el, {});');

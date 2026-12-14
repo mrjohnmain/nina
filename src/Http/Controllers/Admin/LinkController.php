@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 
 class LinkController extends ResourceController
 {
+    use \MrJohnMain\Nina\Traits\Controller\DescribesUploads;
+
     protected const SEARCHED = ['name', 'url'];
 
     protected function columns() {
@@ -28,6 +30,7 @@ class LinkController extends ResourceController
                 $this->field('content', 'Description', 'textarea', $link->content),
                 $this->field('new_window', 'Open in a new window', 'switch', (bool) $link->new_window),
             ]],
+            $this->images($link),
             $this->siteFields($link),
             $this->activeSection($link),
         ];

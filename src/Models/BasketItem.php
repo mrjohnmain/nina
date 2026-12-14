@@ -110,7 +110,7 @@ class BasketItem extends Base
         if($this->product->combines($this->options)) {
             $stock = $this->product->stockFor($this->options);
 
-            return $this->quantity <= $stock ? null : ($stock ? 'There are only ' . $stock . ' of ' . $this->name . ' left.' : $this->name . ' has sold out.');
+            return $this->quantity <= $stock ? null : ($stock ? 'There ' . ($stock === 1 ? 'is' : 'are') . ' only ' . $stock . ' of ' . $this->name . ' left.' : $this->name . ' has sold out.');
         }
 
         $others = $this->basket ? $this->basket->items()->whereKeyNot($this->id)->where('product_id', $this->product_id)->with('options')->get() : collect();
@@ -124,7 +124,7 @@ class BasketItem extends Base
             }
 
             if($this->quantity > $stock - $used) {
-                return 'There are only ' . $stock . ' of ' . ($option ? $this->product->name . ' in ' . $option->name : $this->name) . ' left' . ($used ? ', and your basket already has ' . $used . '.' : '.');
+                return 'There ' . ($stock === 1 ? 'is' : 'are') . ' only ' . $stock . ' of ' . ($option ? $this->product->name . ' in ' . $option->name : $this->name) . ' left' . ($used ? ', and your basket already has ' . $used . '.' : '.');
             }
         }
 

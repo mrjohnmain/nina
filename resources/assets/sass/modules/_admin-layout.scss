@@ -272,9 +272,14 @@ body.admin .modal-header {
         font-size: 1.35rem;
     }
 
-    .close, .close:hover, .close:focus {
-        padding: 0 0.75rem;
-        color: var(--admin-ink);
+    // The admin area's header is light, or dark with Bootstrap's dark theme, which sets its own filter
+    .btn-close {
+        filter: none;
+        margin-right: 0.25rem;
+    }
+
+    [data-bs-theme=dark] & .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
     }
 
     .full-width-toggle {

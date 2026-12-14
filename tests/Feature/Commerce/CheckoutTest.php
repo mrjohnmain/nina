@@ -46,7 +46,7 @@ class CheckoutTest extends CommerceTestCase
     {
         $this->addToBasket($this->product(['vat_rate_id' => $this->vatRate(20)->id]), 2);
 
-        $this->get('/checkout')->assertOk()->assertSee('2 x Scarf')->assertSee('£25.00')->assertSee('£4.17')->assertSee('Place order and pay');
+        $this->get('/checkout')->assertOk()->assertSee('Scarf')->assertSee('2 × £12.50')->assertSee('£25.00')->assertSee('£4.17')->assertSee('Place order and pay');
     }
 
     public function test_the_checkout_fills_in_what_it_knows(): void
@@ -182,6 +182,48 @@ class CheckoutTest extends CommerceTestCase
         }
 
         $this->post('/checkout', $details)->assertSessionHasErrors('delivery_method');
+    }
+
+    private function collectBulkyThings(): Product
+    {
+        config(['nina.commerce.delivery' => [
+            'post' => ['name' => 'Post', 'cost' => 4, 'not-with' => 'collection_only'],
+            'collect' => ['name' => 'Collect', 'cost' => 0],
+        ]]);
+
+        $bike = $this->product(['name' => 'Bike', 'reference' => 'bike']);
+        $bike->setParameter('collection_only', 1);
+
+        return $bike;
+    }
+
+    public function test_a_way_of_delivering_can_be_ruled_out_by_what_is_in_the_basket(): void
+    {
+        $this->addToBasket($this->collectBulkyThings());
+        $this->addToBasket($this->product());
+
+        $this->get('/checkout')->assertSee('Collect, free')->assertDontSee('Post, £4.00');
+        $this->checkout(['delivery_method' => 'post'])->assertSessionHasErrors('delivery_method');
+        $this->checkout(['delivery_method' => 'collect'])->assertSessionHasNoErrors();
+
+        $this->assertEquals(0, Order::first()->delivery);
+    }
+
+    public function test_a_way_of_delivering_is_offered_without_what_rules_it_out(): void
+    {
+        $this->collectBulkyThings();
+        $this->addToBasket($this->product());
+
+        $this->get('/checkout')->assertSee('Post, £4.00')->assertSee('Collect, free');
+        $this->checkout(['delivery_method' => 'post'])->assertSessionHasNoErrors();
+    }
+
+    public function test_a_parameter_switched_off_rules_nothing_out(): void
+    {
+        $this->collectBulkyThings()->setParameter('collection_only', 0);
+        $this->addToBasket(Product::where('reference', 'bike')->first());
+
+        $this->get('/checkout')->assertSee('Post, £4.00');
     }
 
     public function test_the_checkout_starts_with_a_way_of_delivering_to_the_customer(): void

@@ -69,6 +69,13 @@ does much of this in a real browser, if you have Playwright.
 | A record in any registered category is hidden from guests, even if it is also in a public one | Change `isRegisteredOnly` in `Traits/Categorisable.php` |
 | A site's `config/nina.php` now gains every default it omits, so a component named in `.env` but missing from that file starts working | Remove the setting from `.env` |
 | Public pages no longer load DataTables, and pages load FullCalendar and TinyMCE on demand | See what `nina-upgrade` lists |
+| Bootstrap 4 names such as `form-group`, `close`, `sr-only` and `input-group-append` are no longer styled | Use Bootstrap 5's. `nina-upgrade` lists them |
+| Rich text no longer gains a line break for each line of its HTML, which broke up tables and added space | None |
+| Images are sent as ordinary responses, and a cached size is only sent while its record can still be seen | None |
+| NINA's order page adds its meta tags to the `assets` section, so a site layout's `head` section is no longer replaced on it | None |
+| Product listings and category listings follow `nina.display.{type}.pagination`, which they ignored before, so a site's `per-page` and `order` there now apply | Remove them from the site's `config/nina.php` |
+| The basket and checkout summary show each product's picture | Replace `basket.item` or `checkout.summary` in the site |
+| The login and password pages are one narrow card like the register page, with labels above the fields and no Information panel beside them. Their classes are `auth-page` and, for example, `login-page`, in place of `auth-container` and `login-container` | Replace the `auth` views in the site, or restyle them by the new classes |
 | Each component's tables are only created on sites using it. Turning one on later needs `php artisan migrate` | None |
 | Passport, Socialite, Pheanstalk, Browsershot, Disqus, the Google API client and DBAL are not installed | `composer require` them in the site |
 | PHP 8.4 is the minimum | None |

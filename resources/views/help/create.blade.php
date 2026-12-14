@@ -12,19 +12,19 @@
 
                     {!! Form::open(['route' => ['help.store'], 'method' => 'post', 'files' => true, 'class' => 'help-update']) !!}
 
-                        <div class="form-group">
+                        <div class="mb-3">
 
                             {!! Form::text('name', '', ['placeholder' => 'Subject', 'class' => 'form-control', 'required' => 'required']) !!}
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
 
                             {!! Form::textarea('content', '', ['placeholder' => 'Help Request', 'class' => 'form-control', 'required' => 'required']) !!}
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
 
                             {!! Form::label('Supporting File') !!}
                             {!! Form::file('file') !!}

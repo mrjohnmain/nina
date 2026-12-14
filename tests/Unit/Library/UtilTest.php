@@ -16,6 +16,36 @@ class UtilTest extends TestCase
         $this->assertSame('<hr />', Util::parse('---', false));
     }
 
+    public function test_plain_text_keeps_its_line_breaks(): void
+    {
+        $this->assertSame("The Bothy<br />\nBanff", Util::parse("The Bothy\nBanff"));
+    }
+
+    public function test_the_slim_version_of_plain_text_has_no_line_breaks(): void
+    {
+        $this->assertSame('OneTwo', Util::parse('One<br />Two', false));
+    }
+
+    public function test_indented_plain_text_keeps_its_line_breaks(): void
+    {
+        $this->assertStringContainsString('<br />', Util::parse("Intro\n|One\nAfter"));
+    }
+
+    public function test_rich_text_gets_no_line_breaks_between_its_tags(): void
+    {
+        $html = "<p>Prices</p>\n<table>\n<tbody>\n<tr><td>Service</td><td>£30</td></tr>\n</tbody>\n</table>";
+
+        $this->assertSame($html, Util::parse($html));
+    }
+
+    public function test_rich_text_keeps_the_line_breaks_it_was_written_with(): void
+    {
+        $html = '<p>The Bothy<br />Banff</p>';
+
+        $this->assertSame($html, Util::parse($html, false));
+        $this->assertSame($html, Util::parse($html));
+    }
+
     public function test_it_converts_indented_lines(): void
     {
         $this->assertSame('<ul><li class="indent_one">One</li></ul>', Util::parse('|One', false));

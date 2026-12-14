@@ -8,7 +8,7 @@
 
             {!! Form::text('hny', '', ['class' => 'hny']) !!}
 
-            <div class="form-group">
+            <div class="mb-3">
 
                 <label>Style</label>
                 {!! Form::radio('style', 'square', true) !!} Square
@@ -16,7 +16,7 @@
                 {!! Form::radio('style', 'round') !!} Round
 
             </div>
-            <div class="form-group">
+            <div class="mb-3">
 
                 <label>Eye</label>
                 {!! Form::radio('eye', 'square', true) !!} Square
@@ -24,7 +24,7 @@
 
             </div>
             <!--
-            <div class="form-group">
+            <div class="mb-3">
 
                 <label>Margin</label>
                 {!! Form::radio('margin', '1', true) !!} 1
@@ -33,7 +33,7 @@
                 {!! Form::radio('margin', '4') !!} 4
 
             </div>
-            <div class="form-group">
+            <div class="mb-3">
 
                 <label>Size</label>
                 {!! Form::radio('size', '1', true) !!} 1
@@ -43,14 +43,14 @@
 
             </div>
             -->
-            <div class="form-group">
+            <div class="mb-3">
 
                 <label>Gradient</label>
                 {!! Form::checkbox('gradient', 1, false) !!}
 
             </div>
 
-            <div class="form-group">
+            <div class="mb-3">
 
                 <label>Text/URL</label>
                 {!! Form::text('url', '', ['class' => 'url']) !!}
@@ -59,7 +59,7 @@
 
             @if(!app()->isLocal())
 
-                <div class="form-group">
+                <div class="mb-3">
 
                     {!! NoCaptcha::display() !!}
 

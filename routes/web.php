@@ -111,6 +111,16 @@ Route::group(['middleware' => ['web']], function() {
 
     });
 
+    \MrJohnMain\Nina\Library\Component::routes('link', function() {
+
+        Route::group(['prefix' => 'link/image', 'middleware' => ['image']], function() {
+
+            \MrJohnMain\Nina\Library\Component::imageRoutes('link');
+
+        });
+
+    });
+
     \MrJohnMain\Nina\Library\Component::routes('page', function() {
 
         Route::group(['middleware' => ['log']], function() {
@@ -184,6 +194,9 @@ Route::group(['middleware' => ['web']], function() {
     \MrJohnMain\Nina\Library\Component::routes('form', function() {
 
         Route::post('widget/{reference}/{id?}', 'WidgetController@store')->name('widget.store')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':10,1,widget');
+
+        // A link with class modal-toggle opens it in a modal
+        Route::get('form/{form}', 'FormController@show')->name('form.show');
 
     });
 
@@ -368,6 +381,7 @@ Route::group(['middleware' => ['web']], function() {
 
                     Route::post('link/sort', 'Admin\LinkController@doSort')->name('link.sort');
                     Route::resource('link', Admin\LinkController::class);
+                    Route::resource('link.image', Admin\Record\ImageController::class, ['only' => ['index', 'store']]);
                 });
 
                 \MrJohnMain\Nina\Library\Component::routes('page', function() {

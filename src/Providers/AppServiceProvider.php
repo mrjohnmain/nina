@@ -113,6 +113,7 @@ class AppServiceProvider extends ServiceProvider
                 \MrJohnMain\Nina\Console\Commands\PruneLogs::class,
                 \MrJohnMain\Nina\Console\Commands\AdoptMigrations::class,
                 \MrJohnMain\Nina\Console\Commands\PruneTasks::class,
+                \MrJohnMain\Nina\Console\Commands\TestEmail::class,
                 \MrJohnMain\Nina\Console\Commands\ReconcileOrders::class,
                 \MrJohnMain\Nina\Console\Commands\Install::class,
                 \MrJohnMain\Nina\Console\Commands\MigrateData::class,

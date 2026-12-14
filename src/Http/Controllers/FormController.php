@@ -4,28 +4,24 @@ namespace MrJohnMain\Nina\Http\Controllers;
 
 use Illuminate\Http\Request;
 use MrJohnMain\Nina\Models\Form;
-use Illuminate\Support\Facades\Validator;
 
 class FormController extends Controller
 {
     /**
-     * Show a form
+     * Show a form, by its ID or reference. A request from a modal gets it without the page's layout
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function show(Request $request, $id)
+    public function show(Request $request, $form)
     {
-        if($form = Form::find($id)) {
+        $form = Form::findByReference($form);
 
-            if(!$form->active)
-                abort(403);
+        abort_unless($form && $form->active, 404);
 
-            $view = view()->exists('form.show') ? view('form.show') : view('nina::form.show');
+        $name = $request->ajax() ? 'form.modal' : 'form.show';
+        $view = view()->exists($name) ? view($name) : view('nina::' . $name);
 
-            return $view->with('title', $form->name)
-                        ->with('form', $form);
-        }
-
-        abort(404);
+        return $view->with('title', $form->name)
+                    ->with('form', $form);
     }
 }

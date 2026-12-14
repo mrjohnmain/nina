@@ -95,7 +95,7 @@ class OptionsTest extends CommerceTestCase
         $this->red->update(['quantity' => 1]);
 
         $this->assertSame(1, $this->hat->stockFor([$this->large, $this->red->fresh()]));
-        $this->addToBasket($this->hat, 2, $this->large, $this->red)->assertSessionHas('error', 'There are only 1 of Hat in Colour: Red left.');
+        $this->addToBasket($this->hat, 2, $this->large, $this->red)->assertSessionHas('error', 'There is only 1 of Hat in Colour: Red left.');
     }
 
     public function test_lines_that_share_an_option_share_its_stock(): void

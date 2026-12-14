@@ -56,6 +56,7 @@ Records that can have them are `article`, `calendar`, `category`, `faq`, `galler
 | `help` | A line under it |
 | `checkout` | On an `order`, asks the customer for it at the checkout. See below |
 | `customer` | On an `order`, shows it to the customer once someone has filled it in |
+| `filter` | On a `product`, `post` or `article`, lets visitors narrow their listings by it. See below |
 
 ```php
 $product->getParameterValue('weight');    // Null if it has not been filled in
@@ -66,6 +67,26 @@ MrJohnMain\Nina\Library\Parameter::shown($product);   // Those filled in, as ['H
 
 Values are stored as text, up to 255 characters, or 5,000 for a `textarea`. Only administrators' changes are saved, and
 not authors'. Deleting a field from here leaves its values alone.
+
+### Filtering listings
+
+A field with `"filter": true` narrows listings of its records, through `filter[key][]=value` in the address. Several values of
+one field widen it, and each field narrows it further. Show the form for them with:
+
+```blade
+@include('nina::common.embed.filters', ['type' => 'product', 'category' => $base_category ?? null])
+```
+
+Each field is a list of choices to tick, offered only if the records being listed have more than one value for it, in the
+order a `select` gives its options, or numbers by size. The Filter button applies them, and each listing remembers its own
+until it is filtered again, so they last while someone looks around. Clear forgets them.
+
+On a record's own page, `nina::common.embed.filters-note` says what the listings it is in were filtered by, whether it is
+in the filtered list, and links back to it:
+
+```blade
+@include('nina::common.embed.filters-note', ['record' => $product])
+```
 
 ### Fields on orders
 

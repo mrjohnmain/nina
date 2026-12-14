@@ -104,6 +104,8 @@ this off with <code>nina.content.sanitise</code>, only if every editor is truste
 <pre><code class="language-blade">{!! $post-&gt;content_parsed !!}
 {!! $post-&gt;abstract_parsed !!}
 </code></pre>
+<p>Rich text is shown as it was written. Plain text, such as information, has its line breaks kept, and the
+<code>_slim</code> versions, such as <code>content_parsed_slim</code> and <code>content_2_parsed_slim</code>, take them out.</p>
 <h2 id="categories">Categories<a class="anchor" href="#categories" aria-label="Link to this section">#</a></h2>
 <p>Nested, and each can be used for products, posts, articles or any mix. They can be marked as
 registered, which hides everything in them from guests, and users can be given categories too.</p>

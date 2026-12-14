@@ -19,6 +19,10 @@
         <p class="alert alert-success">Your order was sent on {{ $order->shipped_at->format('d/m/Y') }}.</p>
         @break
 
+    @case('Refunded')
+        <p class="alert alert-info">This order was refunded, and {{ $order->display($order->refunded) }} returned to you.</p>
+        @break
+
     @case('Cancelled')
         <p class="alert alert-warning">This order was cancelled{{ $order->refunded > 0 ? ', and ' . $order->display($order->refunded) . ' returned to you' : ($order->charged_at ? '' : ', and you were not charged') }}.</p>
         @break

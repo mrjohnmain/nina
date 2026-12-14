@@ -21,7 +21,7 @@ class Checkout extends FormRequest
     {
         $countries = array_keys(\MrJohnMain\Nina\Library\Checkout::countries());
         $country = $this->input('country.' . $this->deliveryType());
-        $methods = array_keys(\MrJohnMain\Nina\Library\Checkout::deliveryMethods(is_string($country) ? $country : null));
+        $methods = array_keys(\MrJohnMain\Nina\Library\Checkout::deliveryMethods(is_string($country) ? $country : null, \MrJohnMain\Nina\Library\Basket::current()));
 
         $rules = [
             'name' => 'required|string|max:255',

@@ -33,7 +33,9 @@ class Util {
      * @return string
      */
     public static function parse($text, $use_br = true) {
-    
+        // Rich text is already laid out, and line breaks between its tags would break up tables and add space
+        $rich = preg_match('/<(?:p|div|table|ul|ol|h[1-6]|blockquote|pre)[\s>]/i', (string) $text);
+
         $pattern = '/\|\|\|([^\|\n\r$]+)(\n|\r|$)/i';
         $replace = '<ul><li class="indent_three">$1</li></ul>';
         $text = preg_replace($pattern, $replace, $text);
@@ -67,6 +69,10 @@ class Util {
         $pattern = '/\-\-\-/i';
         $replace = '<hr />';
         $text = preg_replace($pattern, $replace, $text);
+
+        if($rich) {
+            return self::parseUrl($text);
+        }
 
         if($use_br) {
             //replace multiple BRs in a row with a single

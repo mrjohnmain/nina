@@ -1,6 +1,7 @@
 @extends(view()->exists('layouts.app') ? 'layouts.app' : 'nina::layouts.app')
 
-@section('head')
+{{-- In assets rather than head, which a site's own layout uses for its fonts --}}
+@section('assets')
     {{-- The address lets in anyone who has it, so must not be passed on --}}
     <meta name="robots" content="noindex">
     <meta name="referrer" content="no-referrer">

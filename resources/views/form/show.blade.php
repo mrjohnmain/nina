@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="form-show-container">
+<div class="container form-show-container">
 
     <h1>{{ $form->name }}</h1>
 

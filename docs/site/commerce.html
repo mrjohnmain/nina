@@ -113,7 +113,7 @@
 </tr>
 <tr>
 <td><code>max-quantity</code></td>
-<td>The most of one thing in an order</td>
+<td>The most of one thing in an order. A product with only one left, and nothing to choose, is never asked how many</td>
 <td><code>99</code></td>
 </tr>
 <tr>
@@ -172,6 +172,10 @@
 <tr>
 <td><code>countries</code></td>
 <td>Offers it only for these, as a list of codes. Everywhere if it has none</td>
+</tr>
+<tr>
+<td><code>not-with</code></td>
+<td>The name of a product field from <a href="nina-json.html">nina.json</a>, such as <code>collection_only</code>. Not offered while the basket holds a product with it ticked, for things too big to post</td>
 </tr>
 </tbody>
 </table>

@@ -60,7 +60,7 @@ trait Category {
             return $view->with('title', '')
                         ->with('categories', $categories)
                         ->with('base_category', $base_category)
-                        ->with(\Str::plural($this->type), $base_category->recordsHierarchy($this->type, 'visible')->simplePaginate());
+                        ->with(\Str::plural($this->type), $this->paginate($base_category->recordsHierarchy($this->type, 'visible')));
         }
 
         return redirect('/');

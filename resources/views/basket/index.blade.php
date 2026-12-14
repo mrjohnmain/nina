@@ -1,10 +1,12 @@
 @extends(view()->exists('layouts.app') ? 'layouts.app' : 'nina::layouts.app')
 
-@section('sidebar-content')
+{? $basket_text = trim(Text::embed('basket-index', false)) ?}
 
-    <p>{!! Text::embed('basket-index') !!}</p>
-
-@endsection
+@if($basket_text !== '')
+    @section('sidebar-content')
+        {!! $basket_text !!}
+    @endsection
+@endif
 
 @section('content')
 
@@ -60,11 +62,15 @@
             </div>
         </div>
 
-        <div class="col-md-4">
+        @if($basket_text !== '')
 
-            @include('nina::common.sidebar')
+            <div class="col-md-4">
 
-        </div>
+                @include('nina::common.sidebar')
+
+            </div>
+
+        @endif
     </div>
 </div>
 

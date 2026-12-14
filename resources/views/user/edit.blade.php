@@ -2,25 +2,23 @@
 
     <div class="modal-header">
         <h4 class="modal-title" id="generic-label">{{ $title }}</h4>
-        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-        </button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
     </div>
     <div class="modal-body">
 
-        <div class="form-group">
+        <div class="mb-3">
 
             {!! Form::text('name', $user->name, ['placeholder' => 'Name', 'class' => 'form-control', 'required' => 'required']) !!}
 
         </div>
 
-        <div class="form-group">
+        <div class="mb-3">
 
             {!! Form::text('email', $user->email, ['placeholder' => 'Email', 'class' => 'form-control required email']) !!}
 
         </div>
 
-        <div class="form-group">
+        <div class="mb-3">
 
             <label>Alias</label>
 
@@ -30,7 +28,7 @@
 
         @if($user->isAuthor())
 
-            <div class="form-group">
+            <div class="mb-3">
 
                 <label>Role</label>
 
@@ -40,18 +38,18 @@
 
         @endif
 
-        <div class="form-group">
+        <div class="mb-3">
             <label for="current-password">Current Password <small class="text-muted">(needed to change your email address or password)</small></label>
             {!! Form::password('current_password', ['class' => 'form-control ignore', 'id' => 'current-password', 'autocomplete' => 'current-password']) !!}
         </div>
 
         <div class="password-container collapse" id="password-{{ $user->id }}">
 
-            <div class="form-group">
+            <div class="mb-3">
                 {!! Form::password('password', ['class' => 'form-control ignore password', 'placeholder' => 'Password']) !!}
             </div>
 
-            <div class="form-group">
+            <div class="mb-3">
                 {!! Form::password('password_confirmation', ['class' => 'form-control ignore password', 'placeholder' => 'Repeat Password']) !!}
             </div>
 
@@ -64,13 +62,13 @@
             </button>
         </div>
 
-        <div class="form-group">
+        <div class="mb-3">
 
             {!! Form::text('telephone_home[billing]', $user->address_billing->telephone_home, ['placeholder' => 'Home Telephone', 'class' => 'form-control required email']) !!}
 
         </div>
 
-        <div class="form-group">
+        <div class="mb-3">
 
             {!! Form::text('telephone_mobile[billing]', $user->address_billing->telephone_mobile, ['placeholder' => 'Mobile Telephone', 'class' => 'form-control required email']) !!}
 

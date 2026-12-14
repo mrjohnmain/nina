@@ -25,7 +25,7 @@ Everything about the `commerce` component. To set one up from nothing, start wit
 | `prices-include-vat` | Whether the costs you enter include VAT. Customers always see prices with it | `true` |
 | `track-stock` | Stops more being sold than there are | `true` |
 | `guest-checkout` | Lets people buy without an account | `true` |
-| `max-quantity` | The most of one thing in an order | `99` |
+| `max-quantity` | The most of one thing in an order. A product with only one left, and nothing to choose, is never asked how many | `99` |
 | `payment-minutes` | How long someone has to pay, while their stock is held. Stripe allows 30 minutes to a day | `60` |
 | `countries` | Where orders can go, as code and name. Only asked for if there are several | United Kingdom |
 | `delivery` | The ways of sending an order. Nothing is asked or charged if there are none | None |
@@ -41,6 +41,7 @@ Each way of delivering can have:
 | `cost` | What it costs, in the main currency |
 | `free-from` | Makes it free once this much is spent, after any discount |
 | `countries` | Offers it only for these, as a list of codes. Everywhere if it has none |
+| `not-with` | The name of a product field from [nina.json](nina-json.html), such as `collection_only`. Not offered while the basket holds a product with it ticked, for things too big to post |
 
 `nina.sections.product`, `.commerce`, `.voucher` and `.shop` rename those parts of the site and admin area.
 

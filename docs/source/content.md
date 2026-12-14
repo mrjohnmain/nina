@@ -30,6 +30,9 @@ this off with `nina.content.sanitise`, only if every editor is trusted. Show it 
 {!! $post->abstract_parsed !!}
 ```
 
+Rich text is shown as it was written. Plain text, such as information, has its line breaks kept, and the
+`_slim` versions, such as `content_parsed_slim` and `content_2_parsed_slim`, take them out.
+
 ## Categories
 
 Nested, and each can be used for products, posts, articles or any mix. They can be marked as

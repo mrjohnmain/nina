@@ -19,10 +19,6 @@ th.narrow, td.narrow {
     white-space: nowrap;
 }
 
-.text-right {
-    margin: 0;
-}
-
 .clickable, .navigate, [data-bs-toggle=modal] {
     cursor: pointer;
 }
@@ -132,7 +128,14 @@ input.hny {
 
 .modal-header {
 
-    .close, .close:focus, .close:hover, .full-width-toggle {
+    // Light on the dark header
+    .btn-close {
+        // Bootstrap's own white filter, whose variable is only set within its dark theme
+        filter: invert(1) grayscale(100%) brightness(200%);
+        opacity: 0.8;
+    }
+
+    .full-width-toggle {
         text-shadow: none;
         font-size: 22pt;
         color: #ffffff;
@@ -190,30 +193,3 @@ input.hny {
     white-space: nowrap;
 }
 
-// Bootstrap 4 names that Bootstrap 5 dropped, kept for forms across NINA and sites' own views
-.form-group {
-    margin-bottom: 1rem;
-}
-
-.input-group-append,
-.input-group-prepend {
-    display: flex;
-}
-
-.close {
-    background: transparent;
-    border: 0;
-    font-size: 1.5rem;
-    line-height: 1;
-    opacity: 0.6;
-    padding: 0;
-}
-
-.close:hover,
-.close:focus {
-    opacity: 1;
-}
-
-.sr-only {
-    @extend .visually-hidden;
-}

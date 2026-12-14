@@ -106,6 +106,22 @@ trait Contentable {
     }
 
     /*
+     * Parsed second, third and fourth sections slim, without the line breaks that would break up HTML such as tables
+     * @return string
+     */
+    public function getContent2ParsedSlimAttribute() {
+        return $this->parseContent($this->content_2 ?: $this->content, false);
+    }
+
+    public function getContent3ParsedSlimAttribute() {
+        return $this->parseContent($this->content_3 ?: $this->content, false);
+    }
+
+    public function getContent4ParsedSlimAttribute() {
+        return $this->parseContent($this->content_4 ?: $this->content, false);
+    }
+
+    /*
      * Parsed abstract slim
      * @return string
      */

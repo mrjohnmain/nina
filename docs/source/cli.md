@@ -138,6 +138,7 @@ NINA's console kernel schedules `nina:prune-logs` and `queue:prune-failed` daily
 | `php artisan nina:prune-logs` | Deletes log rows older than `nina.log.retention-days`. `--days=N` overrides it |
 | `php artisan nina:reconcile-orders` | Asks Stripe about orders that should have finished, settling those paid for and returning the stock of the rest. Also clears baskets guests left a month ago |
 | `php artisan nina:prune-tasks` | Removes background task results nobody collected, and work a crashed worker abandoned |
+| `php artisan nina:test-email` | Sends a test email to whoever is notified, or to an address given after it, to check the site can send them |
 
 ## Releases
 

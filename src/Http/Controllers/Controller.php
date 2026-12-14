@@ -31,6 +31,7 @@ class Controller extends BaseController
 
     /**
      * Render default thumbnail
+     * @return \Illuminate\Http\Response
      */
     protected function defaultThumbnail() {
         $text = 'No Thumbnail';
@@ -50,9 +51,10 @@ class Controller extends BaseController
 
         imagestring($image, $font, $x , $y, $text, $color);
 
-        header('Content-type: image/png');
+        ob_start();
         imagepng($image);
-        exit();
+
+        return response(ob_get_clean(), 200, ['Content-Type' => 'image/png']);
     }
 
     /**

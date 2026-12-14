@@ -373,16 +373,14 @@ class Image
     }
 
     /*
-     * Output the image
+     * The image, as a response that goes back through the middleware like any other
      * @param string $path Path
+     * @return \Symfony\Component\HttpFoundation\BinaryFileResponse
      */
     protected function output($path)
     {
         $this->image->cache($path);
 
-        header('Content-Type: image/jpeg');
-        header('Content-Length: ' . filesize($path));
-        readfile($path);
-        exit();
+        return response()->file($path, ['Content-Type' => 'image/jpeg']);
     }
 }

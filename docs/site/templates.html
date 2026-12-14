@@ -233,6 +233,30 @@ NINA's views rely on:</p>
 <td>Cards and lists for embedding content in any page</td>
 </tr>
 <tr>
+<td><code>nina::common.embed.link.tiles</code></td>
+<td>Links as a grid, each with its first image and description. Takes <code>$links</code>, otherwise every active link</td>
+</tr>
+<tr>
+<td><code>nina::common.embed.product.gallery</code></td>
+<td>A product's photos, the first one large and zooming to full size under the pointer, with thumbnails that take its place when chosen. Takes <code>$sizes</code> for the main photo</td>
+</tr>
+<tr>
+<td><code>nina::common.embed.filters</code></td>
+<td>A form for narrowing a listing by the fields marked <code>filter</code> in nina.json, which the listing remembers. Takes <code>$type</code>, and <code>$category</code></td>
+</tr>
+<tr>
+<td><code>nina::common.embed.filters-note</code></td>
+<td>On a record's page, what its listings were filtered by, with a link back. Needs <code>$record</code></td>
+</tr>
+<tr>
+<td><code>nina::common.embed.opening-hours</code></td>
+<td>The <code>opening-hours</code> information as a table, from one line for each row such as <code>Tuesday to Saturday: 11am to 3pm</code></td>
+</tr>
+<tr>
+<td><code>nina::form.modal</code></td>
+<td>A form for one of the modals, which <code>/form/{form}</code> returns to a <code>modal-toggle</code> link</td>
+</tr>
+<tr>
 <td><code>nina::common.nav.*</code></td>
 <td>Menu entries for each kind of content</td>
 </tr>

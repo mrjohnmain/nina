@@ -8,7 +8,7 @@
 
 @section('content')
 
-<div class="container auth-page">
+<div class="container auth-page register-page">
     <div class="card">
         <div class="card-header"><h1>Create your account</h1></div>
 
@@ -22,6 +22,14 @@
                     @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
 
+                @if(empty($registration_token) && config('nina.registration.mode') !== 'open')
+                    <div class="mb-3">
+                        <label for="reference" class="form-label">Registration code</label>
+                        <input id="reference" type="text" class="form-control @error('reference') is-invalid @enderror" name="reference" value="{{ old('reference') }}" required>
+                        @error('reference')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+                    </div>
+                @endif
+
                 <div class="mb-3">
                     <label for="email" class="form-label">Email address</label>
 
@@ -30,12 +38,6 @@
                         <input id="email" type="email" class="form-control" name="email" value="{{ $registration_token->email }}" readonly>
                         @error('reference')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                     @else
-                        @if(config('nina.registration.mode') !== 'open')
-                            <label for="reference" class="form-label">Registration code</label>
-                            <input id="reference" type="text" class="form-control @error('reference') is-invalid @enderror mb-2" name="reference" value="{{ old('reference') }}" required>
-                            @error('reference')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
-                        @endif
-
                         <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
                         <div class="form-text">We will send you a link to confirm this address.</div>
                     @endif
@@ -66,7 +68,7 @@
                 <p class="form-text">By creating an account, you agree to our <a href="{{ route('legal.terms') }}">terms of use</a> and <a href="{{ route('legal.copyright') }}">copyright policy</a>. Our <a href="{{ route('legal.privacy') }}">privacy policy</a> explains how we use your data.</p>
                 @endif
 
-                <button type="submit" class="btn btn-primary">Create account</button>
+                <button type="submit" class="btn btn-primary w-100">Create account</button>
 
             {!! Form::close() !!}
 

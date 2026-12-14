@@ -10,17 +10,17 @@
 
                     <div class="modal-header">
                         <h4 class="modal-title" id="login-modal-label">Login</h4>
-                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <div class="panel">
                             <p class="help-block">Your session has timed out. Re-enter your login details here to continue working.</p>
 
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label>Email Address</label>
                                 {!! Form::text('email', \Auth::user()->email, ['class' => 'form-control email']) !!}
                             </div>
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <label>Password</label>
                                 {!! Form::password('password', ['class' => 'form-control password']) !!}
                             </div>

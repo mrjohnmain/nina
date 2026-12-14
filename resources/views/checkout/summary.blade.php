@@ -5,13 +5,31 @@
 
     <div class="card-body">
 
-        <ul class="list-unstyled">
+        <ul class="list-unstyled checkout-summary-items">
 
             @foreach($basket->items as $item)
 
-                <li class="d-flex justify-content-between">
-                    <span>{{ $item->quantity }} x {{ $item->name }}</span>
-                    <span class="ms-2">{{ Prices::display($item->price * $item->quantity) }}</span>
+                {? $product = $item->product?->is_visible ? $item->product : null ?}
+                {? $image = $product?->image ?}
+
+                <li class="d-flex align-items-center gap-3 py-2 checkout-summary-item">
+
+                    @if($image)
+                        <img class="rounded checkout-summary-image" src="{{ route('product.image.crop', [$product->id, $image->id, 80, 60]) }}" alt="" width="80" height="60" loading="lazy">
+                    @endif
+
+                    <span class="flex-grow-1">
+                        <span class="d-block checkout-summary-name">{{ $item->product?->name ?? $item->name }}</span>
+                        @foreach($item->options->sortBy('name') as $option)
+                            <span class="d-block small text-muted">{{ $option->name }}</span>
+                        @endforeach
+                        @if($item->quantity > 1)
+                            <span class="d-block small text-muted">{{ $item->quantity }} × {{ Prices::display($item->price) }}</span>
+                        @endif
+                    </span>
+
+                    <span class="checkout-summary-price">{{ Prices::display($item->price * $item->quantity) }}</span>
+
                 </li>
 
             @endforeach

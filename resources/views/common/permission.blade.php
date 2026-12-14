@@ -6,7 +6,7 @@
 
         @foreach($config->permissions as $field => $name)
 
-            <div class="form-group">
+            <div class="mb-3">
                 {!! Form::hidden('permissions[' . $field . ']', false) !!}
                 <div class="form-check form-switch">
 {!! Form::checkbox('permissions[' . $field . ']', 1, $record->hasPermission($field), ['class' => 'form-check-input ' . $field . ' toggle-switch', 'role' => 'switch', 'aria-label' => $name]) !!}
@@ -28,7 +28,7 @@
 
             @foreach($permissions as $field => $name)
 
-                <div class="form-group">
+                <div class="mb-3">
                     {!! Form::hidden('permissions[' . $field . ']', false) !!}
                     <div class="form-check form-switch">
 {!! Form::checkbox('permissions[' . $field . ']', 1, $record->hasPermission($field), ['class' => 'form-check-input ' . $field . ' toggle-switch', 'role' => 'switch', 'aria-label' => $name]) !!}

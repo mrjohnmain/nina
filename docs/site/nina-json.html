@@ -146,6 +146,10 @@ admin views in <code>resources/views/vendor/nina</code> are ignored, as are copi
 <td><code>customer</code></td>
 <td>On an <code>order</code>, shows it to the customer once someone has filled it in</td>
 </tr>
+<tr>
+<td><code>filter</code></td>
+<td>On a <code>product</code>, <code>post</code> or <code>article</code>, lets visitors narrow their listings by it. See below</td>
+</tr>
 </tbody>
 </table>
 <pre><code class="language-php">$product-&gt;getParameterValue('weight');    // Null if it has not been filled in
@@ -155,6 +159,18 @@ MrJohnMain\Nina\Library\Parameter::shown($product);   // Those filled in, as ['H
 </code></pre>
 <p>Values are stored as text, up to 255 characters, or 5,000 for a <code>textarea</code>. Only administrators' changes are saved, and
 not authors'. Deleting a field from here leaves its values alone.</p>
+<h3 id="filtering-listings">Filtering listings<a class="anchor" href="#filtering-listings" aria-label="Link to this section">#</a></h3>
+<p>A field with <code>&quot;filter&quot;: true</code> narrows listings of its records, through <code>filter[key][]=value</code> in the address. Several values of
+one field widen it, and each field narrows it further. Show the form for them with:</p>
+<pre><code class="language-blade">@include('nina::common.embed.filters', ['type' =&gt; 'product', 'category' =&gt; $base_category ?? null])
+</code></pre>
+<p>Each field is a list of choices to tick, offered only if the records being listed have more than one value for it, in the
+order a <code>select</code> gives its options, or numbers by size. The Filter button applies them, and each listing remembers its own
+until it is filtered again, so they last while someone looks around. Clear forgets them.</p>
+<p>On a record's own page, <code>nina::common.embed.filters-note</code> says what the listings it is in were filtered by, whether it is
+in the filtered list, and links back to it:</p>
+<pre><code class="language-blade">@include('nina::common.embed.filters-note', ['record' =&gt; $product])
+</code></pre>
 <h3 id="fields-on-orders">Fields on orders<a class="anchor" href="#fields-on-orders" aria-label="Link to this section">#</a></h3>
 <p>An order's fields are on its page in the admin area.</p>
 <pre><code class="language-json">{
@@ -421,7 +437,7 @@ take a <code>prefix</code>.</p>
 
     <nav class="pager" aria-label="Previous and next page"><a class="previous" href="admin.html"><span>Previous</span>The admin area</a><a class="next" href="security.html"><span>Next</span>Security</a></nav>
   </main>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#fields-on-records">Fields on records</a></li><li class="level-3"><a href="#fields-on-orders">Fields on orders</a></li><li class="level-2"><a href="#permissions">Permissions</a></li><li class="level-2"><a href="#pages">Pages</a></li><li class="level-3"><a href="#pages-with-forms-or-several-screens">Pages with forms, or several screens</a></li><li class="level-2"><a href="#charts">Charts</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#fields-on-records">Fields on records</a></li><li class="level-3"><a href="#filtering-listings">Filtering listings</a></li><li class="level-3"><a href="#fields-on-orders">Fields on orders</a></li><li class="level-2"><a href="#permissions">Permissions</a></li><li class="level-2"><a href="#pages">Pages</a></li><li class="level-3"><a href="#pages-with-forms-or-several-screens">Pages with forms, or several screens</a></li><li class="level-2"><a href="#charts">Charts</a></li></ul></nav>
 </div>
 <script src="search-index.js"></script>
 <script src="docs.js"></script>

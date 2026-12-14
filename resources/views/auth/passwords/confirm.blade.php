@@ -2,62 +2,30 @@
 
 @section('content')
 
-<div class="auth-container password-confirm-container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Confirm Password') }}</div>
+<div class="container auth-page password-confirm-page">
+    <div class="card">
+        <div class="card-header"><h1>{{ __('Confirm Password') }}</h1></div>
 
-                <div class="card-body">
-                    {{ __('Please confirm your password before continuing.') }}
+        <div class="card-body">
 
-                    {!! Form::open(['route' => ['password.confirm'], 'method' => 'POST', 'class' => 'password-confirm auth']) !!}
+            <p class="auth-intro">{!! __('nina::sidebar.auth.password.confirm') !!}</p>
 
-                        @csrf
+            {!! Form::open(['route' => ['password.confirm'], 'method' => 'POST', 'class' => 'password-confirm auth']) !!}
 
-                        <div class="form-group row">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
-
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="form-group row mb-0">
-                            <div class="col-md-8 offset-md-4">
-                                {!! Form::submit(__('Confirm Password'), ['class' => 'btn btn-primary']) !!}
-
-                                @if (Route::has('password.request'))
-                                    <a class="btn btn-link" href="{{ route('password.request') }}">
-                                        {{ __('Forgot Your Password?') }}
-                                    </a>
-                                @endif
-                            </div>
-                        </div>
-
-                    {!! Form::close() !!}
-
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">Information</div>
-
-                <div class="card-body">
-
-                    {!! __('nina::sidebar.auth.password.confirm') !!}
-
+                <div class="mb-3">
+                    <label for="password" class="form-label">{{ __('Password') }}</label>
+                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password" autofocus>
+                    @error('password')<div class="invalid-feedback" role="alert">{{ $message }}</div>@enderror
                 </div>
 
-            </div>
+                <button type="submit" class="btn btn-primary w-100">{{ __('Confirm Password') }}</button>
+
+            {!! Form::close() !!}
+
+            @if(Route::has('password.request'))
+                <p class="auth-switch"><a href="{{ route('password.request') }}">{{ __('Forgot Your Password?') }}</a></p>
+            @endif
+
         </div>
     </div>
 </div>

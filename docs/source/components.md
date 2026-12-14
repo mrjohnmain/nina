@@ -91,8 +91,9 @@ A shared library, so that one image or file can be used by many records.
 
 ## link
 
-- Admin: `/admin/link`
-- Use: `nina::common.nav.link` in a menu, or `\MrJohnMain\Nina\Models\Link`
+- Admin: `/admin/link`, with images
+- Use: `nina::common.nav.link` in a menu, `nina::common.embed.link.tiles` for a grid of pictures, or `\MrJohnMain\Nina\Models\Link`
+- Images: `/link/image/{identifier}/{image}/{size}`, only while the link is active
 
 ## calendar
 
@@ -110,6 +111,7 @@ Forms built in the admin area, whose answers are stored and emailed. See
 
 - Admin: `/admin/form`, with fields, recipients, a blacklist and responses
 - Use: `{!! Widget::form('contact') !!}` in any view
+- Public: `/form/{id or reference}`, named `form.show`. A link to it with class `modal-toggle` opens the form in a modal
 - Parts: honeypot, optional captcha, blacklisted words that hold a response back for release
 
 ## product

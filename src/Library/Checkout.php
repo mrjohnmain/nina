@@ -43,10 +43,15 @@ class Checkout {
     /**
      * How orders can be sent
      * @param string [$country=null] ISO code of where to, or null for anywhere
-     * @return array Those in nina.commerce.delivery that go there
+     * @param \MrJohnMain\Nina\Models\Basket [$basket=null] What is being sent, which a method's not-with can rule it out for
+     * @return array Those in nina.commerce.delivery that go there, and can take everything in the basket
      */
-    public static function deliveryMethods($country = null) {
-        return array_filter(config('nina.commerce.delivery'), fn($method) => !$country || empty($method['countries']) || in_array($country, $method['countries']));
+    public static function deliveryMethods($country = null, $basket = null) {
+        $items = $basket ? $basket->items : collect();
+
+        return array_filter(config('nina.commerce.delivery'), fn($method) =>
+            (!$country || empty($method['countries']) || in_array($country, $method['countries']))
+            && (empty($method['not-with']) || !$items->contains(fn($item) => $item->product?->getParameterValue($method['not-with']))));
     }
 
     /**

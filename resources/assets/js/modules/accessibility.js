@@ -10,7 +10,7 @@ function labelFormControls(root) {
             return;
         }
 
-        const container = label.closest('.form-group, .mb-3') || label.parentElement;
+        const container = label.closest('.mb-3') || label.parentElement;
         const control = container?.querySelector('input:not([type=hidden]), select, textarea');
 
         if (control) {

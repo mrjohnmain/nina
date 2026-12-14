@@ -40,6 +40,20 @@ class AccessorTraitsTest extends TestCase
         $this->assertSame('<strong>Main content</strong>', $record->content_parsed_slim);
     }
 
+    public function test_each_section_has_a_slim_version_without_added_line_breaks(): void
+    {
+        $record = new ContentFixture([
+            'content' => "<p>One</p>\n<p>Two</p>",
+            'content_2' => "<table>\n<tr><td>£30</td></tr>\n</table>",
+        ]);
+
+        $this->assertStringContainsString('<td>£30</td>', $record->content_2_parsed_slim);
+        $this->assertStringNotContainsString('<br', $record->content_2_parsed_slim);
+        $this->assertSame($record->content_parsed_slim, $record->content_3_parsed_slim);
+        $this->assertSame($record->content_parsed_slim, $record->content_4_parsed_slim);
+        $this->assertStringContainsString('<br', (new ContentFixture(['content_2' => "Line one\nLine two"]))->content_2_parsed);
+    }
+
     public function test_file_trait_builds_paths_and_strips_the_numeric_prefix(): void
     {
         $record = new FileFixture(['filename' => '123_original-document.pdf']);

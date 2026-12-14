@@ -14,7 +14,7 @@
 
         @foreach($form->activeFields as $field)
 
-            <div class="form-group">
+            <div class="mb-3">
 
                 <label>{{ $field->name }}</label>
 
@@ -46,7 +46,7 @@
 
         @if($form->captcha && config('app.env') != 'local')
         
-            <div class="form-group">
+            <div class="mb-3">
 
                 {!! NoCaptcha::display() !!}
 

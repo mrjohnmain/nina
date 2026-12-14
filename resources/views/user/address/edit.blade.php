@@ -1,4 +1,4 @@
-<div class="form-group mt-3">
+<div class="mb-3 mt-3">
 
     <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
@@ -17,31 +17,31 @@
 
                 @if($address_billing = $user_record->getAddress('billing'))
 
-                    <div class="form-group">
+                    <div class="mb-3">
 
                         {!! Form::text('line_1[billing]', $address_billing->line_1, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
 
                         {!! Form::text('line_2[billing]', $address_billing->line_2, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
 
                         {!! Form::text('town[billing]', $address_billing->town, ['placeholder' => 'Town', 'class' => 'form-control']) !!}
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
 
                         {!! Form::text('county[billing]', $address_billing->county, ['placeholder' => 'County', 'class' => 'form-control']) !!}
 
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
 
                         {!! Form::text('postcode[billing]', $address_billing->postcode, ['placeholder' => 'Postcode', 'class' => 'form-control']) !!}
 
@@ -59,7 +59,7 @@
 
                 @if($address_delivery = $user_record->getAddress('delivery'))
 
-                    <div class="form-group">
+                    <div class="mb-3">
 
                         <label>
                             {!! Form::hidden('use_address_billing', 0) !!}
@@ -70,31 +70,31 @@
 
                     <div class="address-delivery {{ $address_delivery->use_billing ? 'hidden' : '' }}">
 
-                        <div class="form-group">
+                        <div class="mb-3">
 
                             {!! Form::text('line_1[delivery]', $address_delivery->line_1, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
 
                             {!! Form::text('line_2[delivery]', $address_delivery->line_2, ['placeholder' => 'Address Line 1', 'class' => 'form-control']) !!}
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
 
                             {!! Form::text('town[delivery]', $address_delivery->town, ['placeholder' => 'Town', 'class' => 'form-control']) !!}
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
 
                             {!! Form::text('county[delivery]', $address_delivery->county, ['placeholder' => 'County', 'class' => 'form-control']) !!}
 
                         </div>
 
-                        <div class="form-group">
+                        <div class="mb-3">
 
                             {!! Form::text('postcode[delivery]', $address_delivery->postcode, ['placeholder' => 'Postcode', 'class' => 'form-control']) !!}
 

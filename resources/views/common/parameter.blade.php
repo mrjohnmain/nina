@@ -2,7 +2,7 @@
 
     {? $attributes = ['id' => 'parameter-' . $record->type . '-' . $key] + ($parameter->required ? ['class' => 'form-control ' . $key, 'required' => 'required'] : ['class' => 'form-control ' . $key]) ?}
 
-    <div class="form-group">
+    <div class="mb-3">
 
         @switch($parameter->type)
 

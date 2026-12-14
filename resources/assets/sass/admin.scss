@@ -32,10 +32,6 @@
     font-weight: 700;
 }
 
-.form-group.centered {
-    margin-top: 6px;
-}
-
 .table-responsive .narrow {
     width: 1rem;
 }
@@ -46,17 +42,6 @@
     height: 0;
     clear: both;
     visibility: hidden;
-}
-
-.ts-wrapper.custom-select {
-    padding: 0;
-    background: transparent;
-}
-
-.ts-wrapper.custom-select .ts-control {
-    border: 0;
-    background: transparent;
-    box-shadow: none;
 }
 
 .nav-pills {
@@ -71,7 +56,7 @@
     }
 }
 
-.form-group {
+.mb-3 {
 
     & > label {
 

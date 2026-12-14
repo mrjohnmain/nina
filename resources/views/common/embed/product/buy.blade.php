@@ -28,10 +28,15 @@
 
                     @endforeach
 
-                    <div class="mb-2">
-                        <label for="buy-quantity-{{ $product->id }}" class="form-label">Quantity</label>
-                        <input type="number" id="buy-quantity-{{ $product->id }}" name="quantity" value="1" min="1" max="{{ config('nina.commerce.max-quantity') }}" class="form-control" required>
-                    </div>
+                    {{-- Nobody is asked how many of the last one, such as a second-hand bike --}}
+                    @if($groups->isEmpty() && $product->stockFor() === 1)
+                        <input type="hidden" name="quantity" value="1">
+                    @else
+                        <div class="mb-2">
+                            <label for="buy-quantity-{{ $product->id }}" class="form-label">Quantity</label>
+                            <input type="number" id="buy-quantity-{{ $product->id }}" name="quantity" value="1" min="1" max="{{ config('nina.commerce.max-quantity') }}" class="form-control" required>
+                        </div>
+                    @endif
 
                     <button type="submit" class="btn btn-primary">Add to basket</button>
 
