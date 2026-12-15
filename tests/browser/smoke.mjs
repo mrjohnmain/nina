@@ -62,8 +62,8 @@ await page.waitForSelector('.tox-tinymce', { timeout: 15000 }).catch(() => {});
 check('pages with an editor load it', (await page.locator('.tox-tinymce').count()) > 0, errors.join('; ').slice(0, 300));
 
 await pageIsClean('/calendar');
-await page.waitForSelector('[id^=calendar-] [role=table]', { timeout: 10000 }).catch(() => {});
-check('calendars load their library and draw', (await page.locator('[id^=calendar-] [role=table]').count()) > 0 && await loaded('calendar-'));
+await page.waitForSelector('[data-nina-calendar] [role=table]', { timeout: 10000 }).catch(() => {});
+check('calendars load their library and draw', (await page.locator('[data-nina-calendar] [role=table]').count()) > 0 && await loaded('calendar-'));
 
 await visit('/admin');
 await page.locator('.shell-account > button').click();

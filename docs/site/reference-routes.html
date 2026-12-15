@@ -377,6 +377,12 @@
 <tbody>
 <tr>
 <td>GET</td>
+<td><code>/calendar/{calendar}/events</code></td>
+<td><code>calendar.events</code></td>
+<td></td>
+</tr>
+<tr>
+<td>GET</td>
 <td><code>/calendar</code></td>
 <td><code>calendar.index</code></td>
 <td>log</td>
@@ -1126,12 +1132,6 @@
 </thead>
 <tbody>
 <tr>
-<td>POST</td>
-<td><code>/widget/{reference}/{id?}</code></td>
-<td><code>widget.store</code></td>
-<td></td>
-</tr>
-<tr>
 <td>GET</td>
 <td><code>/form/{form}</code></td>
 <td><code>form.show</code></td>
@@ -1510,6 +1510,18 @@
 <td></td>
 </tr>
 <tr>
+<td>POST</td>
+<td><code>/widget-usage/{type}</code></td>
+<td><code>widget.usage</code></td>
+<td></td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/widget/{reference}/{id?}</code></td>
+<td><code>widget.store</code></td>
+<td></td>
+</tr>
+<tr>
 <td>GET</td>
 <td><code>/ajax/ping</code></td>
 <td><code>ajax.ping</code></td>
@@ -1784,6 +1796,12 @@
 <td>GET</td>
 <td><code>/admin/image-modifier/{image_modifier}</code></td>
 <td><code>admin.image-modifier.show</code></td>
+<td>auth, AdminPanel, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/widget-usage</code></td>
+<td><code>admin.widget-usage.index</code></td>
 <td>auth, AdminPanel, admin</td>
 </tr>
 <tr>
@@ -2415,6 +2433,63 @@
 </tr>
 </tbody>
 </table>
+<h2 id="newsletter">newsletter<a class="anchor" href="#newsletter" aria-label="Link to this section">#</a></h2>
+<h3 id="public">Public<a class="anchor" href="#public" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Address</th>
+<th>Name</th>
+<th>Middleware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET, POST</td>
+<td><code>/newsletter/{token}/confirm</code></td>
+<td><code>newsletter.confirm</code></td>
+<td></td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/newsletter/{token}/unsubscribe</code></td>
+<td><code>newsletter.unsubscribe</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="admin">Admin<a class="anchor" href="#admin" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Address</th>
+<th>Name</th>
+<th>Middleware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/admin/newsletter-subscriber/export</code></td>
+<td><code>admin.newsletter-subscriber.export</code></td>
+<td>auth, AdminPanel, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/newsletter-subscriber</code></td>
+<td><code>admin.newsletter-subscriber.index</code></td>
+<td>auth, AdminPanel, admin</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/admin/newsletter-subscriber/{newsletter_subscriber}</code></td>
+<td><code>admin.newsletter-subscriber.destroy</code></td>
+<td>auth, AdminPanel, admin</td>
+</tr>
+</tbody>
+</table>
 <h2 id="page">page<a class="anchor" href="#page" aria-label="Link to this section">#</a></h2>
 <h3 id="public">Public<a class="anchor" href="#public" aria-label="Link to this section">#</a></h3>
 <table>
@@ -2595,6 +2670,62 @@
 <td><code>/admin/page/{page}/media</code></td>
 <td><code>admin.page.media.store</code></td>
 <td>auth, AdminPanel, author</td>
+</tr>
+</tbody>
+</table>
+<h2 id="poll">poll<a class="anchor" href="#poll" aria-label="Link to this section">#</a></h2>
+<h3 id="admin">Admin<a class="anchor" href="#admin" aria-label="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Address</th>
+<th>Name</th>
+<th>Middleware</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/admin/poll</code></td>
+<td><code>admin.poll.index</code></td>
+<td>auth, AdminPanel, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/poll/create</code></td>
+<td><code>admin.poll.create</code></td>
+<td>auth, AdminPanel, admin</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/admin/poll</code></td>
+<td><code>admin.poll.store</code></td>
+<td>auth, AdminPanel, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/poll/{poll}</code></td>
+<td><code>admin.poll.show</code></td>
+<td>auth, AdminPanel, admin</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/poll/{poll}/edit</code></td>
+<td><code>admin.poll.edit</code></td>
+<td>auth, AdminPanel, admin</td>
+</tr>
+<tr>
+<td>PUT, PATCH</td>
+<td><code>/admin/poll/{poll}</code></td>
+<td><code>admin.poll.update</code></td>
+<td>auth, AdminPanel, admin</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/admin/poll/{poll}</code></td>
+<td><code>admin.poll.destroy</code></td>
+<td>auth, AdminPanel, admin</td>
 </tr>
 </tbody>
 </table>
@@ -3291,7 +3422,7 @@
 
     <nav class="pager" aria-label="Previous and next page"><a class="previous" href="troubleshooting.html"><span>Previous</span>Troubleshooting</a><a class="next" href="reference-config.html"><span>Next</span>Configuration file</a></nav>
   </main>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#account">account</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#article">article</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#billing">billing</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#calendar">calendar</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#category">category</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#commerce">commerce</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#faq">faq</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#form">form</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#gallery">gallery</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#general">general</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#guide">guide</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#help">help</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#link">link</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#log">log</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#media">media</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#modifier">modifier</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#page">page</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#post">post</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#product">product</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#registration">registration</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#text">text</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#visits">visits</a></li><li class="level-3"><a href="#admin">Admin</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#account">account</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#article">article</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#billing">billing</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#calendar">calendar</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#category">category</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#commerce">commerce</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#faq">faq</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#form">form</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#gallery">gallery</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#general">general</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#guide">guide</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-2"><a href="#help">help</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#link">link</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#log">log</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#media">media</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#modifier">modifier</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#newsletter">newsletter</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#page">page</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#poll">poll</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#post">post</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#product">product</a></li><li class="level-3"><a href="#public">Public</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#registration">registration</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#text">text</a></li><li class="level-3"><a href="#admin">Admin</a></li><li class="level-2"><a href="#visits">visits</a></li><li class="level-3"><a href="#admin">Admin</a></li></ul></nav>
 </div>
 <script src="search-index.js"></script>
 <script src="docs.js"></script>

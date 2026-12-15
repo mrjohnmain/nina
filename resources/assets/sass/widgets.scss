@@ -1,0 +1,328 @@
+// Every widget is a small app of its own: a card on its own surface, with a title bar in the site's colour.
+// A site can restyle them all by setting these variables, such as --nina-app-accent, on .nina-app.
+
+.nina-app {
+    --nina-app-accent: var(--bs-primary, #1f2b63);
+    --nina-app-accent-ink: #fff;
+    --nina-app-surface: #fff;
+    --nina-app-sunken: #f3f4f7;
+    --nina-app-ink: #1c2230;
+    --nina-app-muted: #667085;
+    --nina-app-line: rgb(16 24 40 / 9%);
+    --nina-app-radius: 1rem;
+    --nina-app-inner-radius: .65rem;
+    --nina-app-shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 16px 36px -18px rgb(16 24 40 / 35%);
+    --nina-app-good: #16794c;
+    --nina-app-warn-bg: #fff4d6;
+    --nina-app-warn-ink: #8a5a00;
+
+    margin-block: 1.5rem;
+    overflow: hidden;
+    color: var(--nina-app-ink);
+    background: var(--nina-app-surface);
+    border: 1px solid var(--nina-app-line);
+    border-radius: var(--nina-app-radius);
+    box-shadow: var(--nina-app-shadow);
+
+    .btn { border-radius: var(--nina-app-inner-radius); }
+    .form-control, .form-select { border-radius: var(--nina-app-inner-radius); background-color: var(--nina-app-surface); }
+    .btn-primary, .btn-primary:hover, .btn-primary:focus { background: var(--nina-app-accent); border-color: var(--nina-app-accent); color: var(--nina-app-accent-ink); }
+    .btn-primary:hover { filter: brightness(1.12); }
+    .btn-outline-primary { --bs-btn-color: var(--nina-app-accent); --bs-btn-border-color: var(--nina-app-accent); --bs-btn-hover-bg: var(--nina-app-accent); --bs-btn-hover-border-color: var(--nina-app-accent); --bs-btn-active-bg: var(--nina-app-accent); }
+    .form-check-input:checked { background-color: var(--nina-app-accent); border-color: var(--nina-app-accent); }
+    .progress { --bs-progress-bar-bg: var(--nina-app-accent); background: var(--nina-app-sunken); }
+    a:not(.btn) { color: var(--nina-app-accent); }
+    table { width: 100%; }
+}
+
+.nina-app-bar {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .7rem 1.1rem;
+    color: var(--nina-app-accent-ink);
+    background: var(--nina-app-accent);
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+
+.nina-app-icon {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: .55rem;
+    background: rgb(255 255 255 / 16%);
+}
+
+.nina-app-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nina-app-aside { flex: none; font-size: .85rem; font-weight: 500; opacity: .85; }
+
+.nina-app-body { display: grid; gap: 1rem; padding: 1.1rem; }
+.nina-app-body-flush { padding: 0; }
+
+.nina-app-foot {
+    padding: .6rem 1.1rem;
+    color: var(--nina-app-muted);
+    background: var(--nina-app-sunken);
+    border-top: 1px solid var(--nina-app-line);
+    font-size: .8rem;
+}
+
+// Parts each app uses
+.nina-app-panel { padding: .9rem; background: var(--nina-app-sunken); border-radius: var(--nina-app-inner-radius); }
+.nina-app-label { margin-bottom: .3rem; color: var(--nina-app-muted); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.nina-app-display { font-size: clamp(1.9rem, 5vw, 2.6rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.05; letter-spacing: -.02em; }
+.nina-app-time { font-family: var(--bs-font-monospace); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.nina-app-muted { color: var(--nina-app-muted); }
+.nina-app-empty { padding: 1.25rem .5rem; color: var(--nina-app-muted); text-align: center; }
+.nina-app-needs-script { margin: 0; padding: 1.1rem; color: var(--nina-app-muted); }
+
+.nina-app-add { display: flex; gap: .5rem; }
+.nina-app-add .form-control { flex: 1; }
+
+// Rows of timers, countdowns and checklist items
+.nina-app-list { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+
+.nina-app-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+    padding: .65rem .75rem .65rem .9rem;
+    background: var(--nina-app-sunken);
+    border-left: 4px solid transparent;
+    border-radius: var(--nina-app-inner-radius);
+    transition: background-color .2s, border-color .2s;
+
+    &.running { background: color-mix(in srgb, var(--nina-app-accent) 8%, var(--nina-app-surface)); border-left-color: var(--nina-app-accent); }
+    &.running .nina-app-time { color: var(--nina-app-accent); }
+    &.finished { background: var(--nina-app-warn-bg); border-left-color: var(--nina-app-warn-ink); }
+    &.finished .nina-app-time { color: var(--nina-app-warn-ink); font-family: inherit; }
+}
+
+.nina-app-row-main { flex: 1 1 10rem; min-width: 0; }
+.nina-app-row-name { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.nina-app-row-detail { display: block; color: var(--nina-app-muted); font-size: .8rem; }
+
+// Round buttons with an icon, for actions on a row
+.nina-app-actions { display: flex; gap: .3rem; }
+
+.nina-app-icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    padding: 0;
+    color: var(--nina-app-ink);
+    background: var(--nina-app-surface);
+    border: 1px solid var(--nina-app-line);
+    border-radius: 50%;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { color: var(--nina-app-accent-ink); background: var(--nina-app-accent); border-color: var(--nina-app-accent); }
+    &:disabled { opacity: .35; cursor: default; }
+    &.primary { color: var(--nina-app-accent-ink); background: var(--nina-app-accent); border-color: var(--nina-app-accent); }
+    &.danger:hover:not(:disabled) { background: #b42318; border-color: #b42318; }
+    &[hidden] { display: none; }
+}
+
+// Segmented choices, such as the kind of countdown
+.nina-app-segments {
+    display: inline-flex;
+    padding: .2rem;
+    background: var(--nina-app-sunken);
+    border-radius: 999px;
+
+    input { position: absolute; opacity: 0; pointer-events: none; }
+
+    label {
+        padding: .35rem .9rem;
+        white-space: nowrap;
+        text-align: center;
+        border-radius: 999px;
+        color: var(--nina-app-muted);
+        font-size: .9rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    input:checked + label { color: var(--nina-app-accent-ink); background: var(--nina-app-accent); }
+    input:focus-visible + label { outline: 2px solid var(--nina-app-accent); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nina-app-row { transition: none; }
+}
+
+// Less padding on a phone, where every pixel counts
+@media (max-width: 575.98px) {
+    .nina-app-bar { padding: .6rem .8rem; }
+    .nina-app-body { padding: .8rem; }
+    .nina-app-foot { padding: .55rem .8rem; }
+    .nina-app-row { padding: .55rem .6rem .55rem .7rem; }
+    .nina-calendar-widget .nina-app-body { padding: .5rem; }
+    .nina-app-segments { display: flex; }
+    .nina-app-segments label { flex: 1; padding: .35rem .5rem; font-size: .85rem; }
+}
+
+// Timer
+
+.nina-timer .nina-app-time { min-width: 5.5em; text-align: end; }
+
+// Countdowns
+
+.nina-countdowns {
+    .nina-countdowns-unit { width: 4.25rem; text-align: center; }
+    .nina-app-time { min-width: 6.5em; text-align: end; }
+}
+
+// A countdown to one moment
+
+.nina-countdown {
+    .nina-countdown-parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+
+    .nina-countdown-part {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: .75rem .25rem;
+        color: var(--nina-app-accent-ink);
+        background: var(--nina-app-accent);
+        border-radius: var(--nina-app-inner-radius);
+    }
+
+    .nina-countdown-number { font-size: clamp(1.6rem, 6vw, 2.4rem); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .nina-countdown-unit { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+
+    &.done .nina-countdown-part { opacity: .45; }
+}
+
+// Checklist
+
+.nina-checklist {
+    .nina-checklist-progress { display: flex; justify-content: space-between; margin-bottom: .35rem; font-size: .85rem; }
+    .progress { height: .5rem; }
+    .done .nina-app-row-name { color: var(--nina-app-muted); text-decoration: line-through; }
+    .form-check-input { width: 1.35em; height: 1.35em; margin: 0; flex: none; }
+}
+
+// Notes
+
+.nina-notes {
+    .nina-notes-body { display: grid; min-height: 22rem; }
+    .nina-notes-index { display: flex; flex-direction: column; gap: .5rem; padding: .9rem; background: var(--nina-app-sunken); }
+    .nina-notes-list { display: grid; gap: .3rem; max-height: 24rem; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+
+    .nina-notes-item {
+        display: block;
+        width: 100%;
+        padding: .55rem .7rem;
+        color: var(--nina-app-ink);
+        text-align: start;
+        background: transparent;
+        border: 0;
+        border-radius: var(--nina-app-inner-radius);
+
+        &:hover { background: var(--nina-app-surface); }
+        &.active { color: var(--nina-app-accent-ink); background: var(--nina-app-accent); }
+        &.active .nina-notes-when { color: inherit; opacity: .8; }
+    }
+
+    .nina-notes-when { display: block; color: var(--nina-app-muted); font-size: .75rem; }
+    .nina-notes-editor { display: flex; flex-direction: column; gap: .5rem; padding: 1rem 1.1rem; }
+
+    .nina-notes-title, .nina-notes-text {
+        padding: .25rem 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .nina-notes-title { font-size: 1.25rem; font-weight: 800; border-bottom: 1px solid var(--nina-app-line); }
+    .nina-notes-text { flex: 1; min-height: 14rem; resize: vertical; }
+    .nina-notes-status { display: flex; align-items: center; justify-content: space-between; color: var(--nina-app-muted); font-size: .8rem; }
+
+    @media (min-width: 768px) {
+        .nina-notes-body { grid-template-columns: minmax(13rem, 1fr) 2.6fr; }
+        .nina-notes-index { border-right: 1px solid var(--nina-app-line); }
+
+        // Until there is a note to edit, the list has the room
+        .nina-notes-body:has([data-notes-editor][hidden]) { grid-template-columns: 1fr; }
+        .nina-notes-body:has([data-notes-editor][hidden]) .nina-notes-index { border-right: 0; }
+    }
+
+    .nina-notes-body:has([data-notes-editor][hidden]) { min-height: 0; }
+}
+
+// Opening hours
+
+.nina-opening-hours {
+    .nina-opening-hours-status {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        justify-self: start;
+        margin: 0;
+        padding: .35rem .85rem;
+        color: #b42318;
+        background: #fde8e7;
+        border-radius: 999px;
+        font-weight: 700;
+
+        &::before { content: ''; width: .6em; height: .6em; border-radius: 50%; background: currentColor; }
+        &.open { color: var(--nina-app-good); background: #e3f5ec; }
+    }
+
+    .opening-hours { margin: 0; }
+    .opening-hours th, .opening-hours td { padding: .45rem 0; border-bottom: 1px solid var(--nina-app-line); }
+    .opening-hours tr:last-child th, .opening-hours tr:last-child td { border-bottom: 0; }
+    .opening-hours td { text-align: end; }
+    .opening-hours td[colspan] { color: var(--nina-app-muted); text-align: start; }
+}
+
+// Feed
+
+.nina-feed {
+    .nina-feed-item { display: block; padding: .75rem .9rem; color: inherit; text-decoration: none; background: var(--nina-app-sunken); border-radius: var(--nina-app-inner-radius); }
+    a.nina-feed-item:hover { background: color-mix(in srgb, var(--nina-app-accent) 8%, var(--nina-app-surface)); }
+    .nina-feed-item h3 { margin: 0 0 .15rem; color: var(--nina-app-accent); font-size: 1rem; }
+}
+
+// Poll
+
+.nina-poll {
+    .nina-poll-option {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        padding: .65rem .85rem;
+        background: var(--nina-app-sunken);
+        border: 2px solid transparent;
+        border-radius: var(--nina-app-inner-radius);
+        cursor: pointer;
+
+        &:has(input:checked) { background: color-mix(in srgb, var(--nina-app-accent) 8%, var(--nina-app-surface)); border-color: var(--nina-app-accent); }
+        .form-check-input { margin: 0; }
+    }
+
+    .progress { height: .65rem; }
+}
+
+// Map
+
+.nina-map iframe { display: block; border: 0; }
+
+// QR codes: the code beside what made it, or below it on a phone
+
+.nina-qr {
+    .nina-app-body { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .widget-image-container { display: grid; gap: .5rem; justify-items: center; }
+    .widget-image img { width: 100%; max-width: 16rem; height: auto; }
+
+    @media (min-width: 768px) {
+        .nina-app-body:has(.widget-image-container:not(.d-none)) { grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem); }
+    }
+}

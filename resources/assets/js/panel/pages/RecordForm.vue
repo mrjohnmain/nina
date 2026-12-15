@@ -7,7 +7,7 @@ import { followNames, useFields } from '../fields/useFields.js';
 import PageTabs from '../PageTabs.vue';
 import { dateTime } from '../format.js';
 
-const props = defineProps({ title: String, exists: Boolean, hidden: Object, sections: Array, updated: String, actions: Array, tabs: Array, back: Array, urls: Object });
+const props = defineProps({ title: String, exists: Boolean, hidden: Object, sections: Array, updated: String, actions: Array, tabs: Array, back: Array, urls: Object, deleteWarning: { type: String, default: null } });
 
 // What the form started with, which only being saved changes. An answer that says what is wrong also has a new identifier for
 // a new record, and what stock is now, but uploads have the first identifier, and what was typed was about the first stock
@@ -99,7 +99,7 @@ onBeforeUnmount(() => {
 
                 <div v-if="index && exists" class="form-end">
                     <p v-if="updated">Last changed {{ dateTime(updated) }}</p>
-                    <ActionButton v-if="urls.delete" :action="{ name: 'Delete', icon: 'trash', url: urls.delete, method: 'delete', style: 'quiet-danger', confirm: `Delete ${title}? It will no longer be on the site or in the admin area's lists.` }" />
+                    <ActionButton v-if="urls.delete" :action="{ name: 'Delete', icon: 'trash', url: urls.delete, method: 'delete', style: 'quiet-danger', confirm: `Delete ${title}? It will no longer be on the site or in the admin area's lists.` + (deleteWarning ? ' ' + deleteWarning : '') }" />
                 </div>
             </div>
         </div>

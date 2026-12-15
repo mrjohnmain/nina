@@ -20,9 +20,8 @@ return new class extends Migration
             $table->text('content');
             $table->string('filename')->nullable();
             $table->timestamp('completed_at')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['responder_id'], 'help_responder_id_index');
             $table->index(['user_id'], 'help_user_id_index');
@@ -34,9 +33,8 @@ return new class extends Migration
             $table->unsignedInteger('user_id');
             $table->text('content');
             $table->string('filename')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['help_id'], 'help_comments_help_id_index');
             $table->index(['user_id'], 'help_comments_user_id_index');

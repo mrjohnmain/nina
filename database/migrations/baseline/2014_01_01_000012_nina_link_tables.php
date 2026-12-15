@@ -20,9 +20,8 @@ return new class extends Migration
             $table->boolean('new_window')->default(false);
             $table->boolean('active')->default(false);
             $table->integer('sequence')->default(0);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

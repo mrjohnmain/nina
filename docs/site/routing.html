@@ -322,6 +322,21 @@ deactivated users are logged out, sharing <code>$user</code> with views, and the
 <td>A widget's form submission</td>
 </tr>
 <tr>
+<td><code>/widget-usage/{type}</code></td>
+<td><code>widget.usage</code></td>
+<td>A widget's script reporting a use, such as a roll of the dice</td>
+</tr>
+<tr>
+<td><code>/calendar/{calendar}/events</code></td>
+<td><code>calendar.events</code></td>
+<td>A calendar's events between <code>start</code> and <code>end</code>, for FullCalendar</td>
+</tr>
+<tr>
+<td><code>/newsletter/{token}/confirm</code>, <code>/newsletter/{token}/unsubscribe</code></td>
+<td><code>newsletter.confirm</code>, <code>newsletter.unsubscribe</code></td>
+<td>Joining and leaving a newsletter</td>
+</tr>
+<tr>
 <td><code>/url/{code}</code></td>
 <td><code>url.show</code></td>
 <td>Redirects a <a href="content.html">short link</a></td>

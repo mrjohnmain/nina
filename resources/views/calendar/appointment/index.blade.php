@@ -2,19 +2,24 @@
 
 @section('content')
 
-<div class="appointment-index-container">
+<div class="container appointment-index-container">
 
     <h1>{{ $calendar->name }}</h1>
 
-    <ul>
+    <ul class="list-unstyled">
 
-        @foreach($calendar->appointments as $appointment)
+        @forelse($appointments as $appointment)
 
-            <li>
-                <a href="{{ route('calendar.appointment.show', [$calendar->id, $appointment->id]) }}">{{ $appointment->name }}</a>
+            <li class="mb-2">
+                <a href="{{ route('calendar.appointment.show', [$calendar->reference ?: $calendar->id, $appointment->id]) }}">{{ $appointment->name }}</a>
+                @include('nina::calendar.appointment.when')
             </li>
 
-        @endforeach
+        @empty
+
+            <li>{{ __('nina::calendar.none') }}</li>
+
+        @endforelse
 
     </ul>
 

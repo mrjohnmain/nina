@@ -66,6 +66,14 @@ Unit tests do not run NINA's migrations or register its service providers, and
 database-backed unit tests use explicit SQLite schemas. Anything that crosses those
 layers belongs in a feature test extending `FeatureTestCase`.
 
+## JavaScript
+
+The browser widgets' logic is tested in Node 22 or newer, with nothing to install:
+
+```bash
+npm test
+```
+
 ## In a browser
 
 `tests/browser/smoke.mjs` drives a running site in Chrome, to catch what PHP tests cannot
@@ -91,6 +99,20 @@ NINA_BROWSER_CHANNEL=chrome node tests/browser/panel.mjs
 ```
 
 `tests/browser/media.mjs` does the same for choosing images from the media library, with `NINA_MEDIA=1` before the command.
+
+`tests/browser/widgets.mjs` checks the timer, dice, checklist, notes, countdown and opening hours widgets, drawn
+by their real views: keeping time across reloads and tabs, the dice's tumble, and reduced motion. It needs no site:
+
+```bash
+NINA_BROWSER_CHANNEL=chrome node tests/browser/widgets.mjs
+```
+
+`tests/browser/widget-screenshots.mjs` retakes the widgets' pictures in the documentation, from sample records
+and with a built site's styles. Run it after changing how a widget looks, and then `composer docs`:
+
+```bash
+NINA_BROWSER_CHANNEL=chrome node tests/browser/widget-screenshots.mjs ../mysite/public/build
+```
 
 `tests/browser/docs-screenshots.mjs` retakes the screenshots in the documentation. Run it after changing how the admin area
 looks, and then `composer docs`.

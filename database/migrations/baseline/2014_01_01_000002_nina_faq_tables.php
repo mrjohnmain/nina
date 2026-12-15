@@ -19,9 +19,8 @@ return new class extends Migration
             $table->text('content')->nullable();
             $table->integer('sequence');
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['identifier'], 'faqs_identifier_index');
         });

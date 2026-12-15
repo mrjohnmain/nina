@@ -131,6 +131,16 @@ the data alone. A site can test for one with <code>\MrJohnMain\Nina\Library\Comp
 <td><code>forms</code></td>
 </tr>
 <tr>
+<td><a href="#newsletter">newsletter</a></td>
+<td>Newsletter sign-ups</td>
+<td><code>newsletter_subscribers</code></td>
+</tr>
+<tr>
+<td><a href="#poll">poll</a></td>
+<td>One-question polls</td>
+<td><code>polls</code></td>
+</tr>
+<tr>
 <td><a href="#product">product</a></td>
 <td>A product catalogue</td>
 <td><code>products</code></td>
@@ -243,10 +253,27 @@ the data alone. A site can test for one with <code>\MrJohnMain\Nina\Library\Comp
 <h2 id="calendar">calendar<a class="anchor" href="#calendar" aria-label="Link to this section">#</a></h2>
 <p>Calendars of appointments, which can repeat weekly or monthly, or come from Google Calendar.</p>
 <ul>
-<li>Public: <code>/calendar</code>, <code>/calendar/{id}</code> and <code>/calendar/{calendar}/appointment/{appointment}</code></li>
+<li>Public: <code>/calendar</code>, <code>/calendar/{id}</code>, <code>/calendar/{calendar}/appointment</code>, which lists those still to come, and <code>/calendar/{calendar}/appointment/{appointment}</code>, by ID or reference</li>
+<li>Events: <code>/calendar/{calendar}/events?start=...&amp;end=...</code> gives FullCalendar the appointments in that range, with each repeat as its own event. A range is at most <code>nina.calendar.max-range-days</code> long</li>
 <li>Admin: <code>/admin/calendar</code></li>
-<li>Google: set <code>google</code>, <code>google_api_key</code> and <code>google_calendar_id</code> on the calendar in the admin area</li>
+<li>Google: set <code>google</code> and <code>google_calendar_id</code> on the calendar in the admin area, and <code>google_api_key</code> unless the site has <code>GOOGLE_CALENDAR_API_KEY</code></li>
+<li>Embed one anywhere with <code>{!! Widget::calendar('events') !!}</code>. See <a href="forms-widgets.html#calendars">Forms and widgets</a></li>
+<li>Inactive calendars and appointments can only be seen by their owner and administrators</li>
+<li>A monthly repeat on a day a month lacks, such as the 31st, falls on that month's last day. If both repeats are on, weekly wins</li>
+<li>Bookings: turn on <strong>Take bookings</strong> on an appointment. See <a href="forms-widgets.html#bookings">Forms and widgets</a></li>
 <li>In your own scripts, load the library with <code>window.nina.calendar()</code></li>
+</ul>
+<h2 id="newsletter">newsletter<a class="anchor" href="#newsletter" aria-label="Link to this section">#</a></h2>
+<p>Signing up to newsletters with <code>Widget::newsletter()</code>, confirmed by email. See
+<a href="forms-widgets.html#newsletters">Forms and widgets</a>.</p>
+<ul>
+<li>Public: <code>/newsletter/{token}/confirm</code> and <code>/newsletter/{token}/unsubscribe</code></li>
+<li>Admin: <code>/admin/newsletter-subscriber</code>, with a download for a mailing service</li>
+</ul>
+<h2 id="poll">poll<a class="anchor" href="#poll" aria-label="Link to this section">#</a></h2>
+<p>One-question polls, shown with <code>Widget::poll()</code>. See <a href="forms-widgets.html#polls">Forms and widgets</a>.</p>
+<ul>
+<li>Admin: <code>/admin/poll</code></li>
 </ul>
 <h2 id="form">form<a class="anchor" href="#form" aria-label="Link to this section">#</a></h2>
 <p>Forms built in the admin area, whose answers are stored and emailed. See
@@ -427,7 +454,7 @@ one visitor, and someone whose address changes is another</li>
 
     <nav class="pager" aria-label="Previous and next page"><a class="previous" href="extending.html"><span>Previous</span>Extending a site</a><a class="next" href="content.html"><span>Next</span>Content</a></nav>
   </main>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#page">page</a></li><li class="level-2"><a href="#post">post</a></li><li class="level-2"><a href="#article">article</a></li><li class="level-2"><a href="#text">text</a></li><li class="level-2"><a href="#faq">faq</a></li><li class="level-2"><a href="#gallery">gallery</a></li><li class="level-2"><a href="#media">media</a></li><li class="level-2"><a href="#link">link</a></li><li class="level-2"><a href="#calendar">calendar</a></li><li class="level-2"><a href="#form">form</a></li><li class="level-2"><a href="#product">product</a></li><li class="level-2"><a href="#purchase">purchase</a></li><li class="level-2"><a href="#commerce">commerce</a></li><li class="level-2"><a href="#billing">billing</a></li><li class="level-2"><a href="#account">account</a></li><li class="level-2"><a href="#registration">registration</a></li><li class="level-2"><a href="#help">help</a></li><li class="level-2"><a href="#guide">guide</a></li><li class="level-2"><a href="#log">log</a></li><li class="level-2"><a href="#visits">visits</a></li><li class="level-2"><a href="#always-available">Always available</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#page">page</a></li><li class="level-2"><a href="#post">post</a></li><li class="level-2"><a href="#article">article</a></li><li class="level-2"><a href="#text">text</a></li><li class="level-2"><a href="#faq">faq</a></li><li class="level-2"><a href="#gallery">gallery</a></li><li class="level-2"><a href="#media">media</a></li><li class="level-2"><a href="#link">link</a></li><li class="level-2"><a href="#calendar">calendar</a></li><li class="level-2"><a href="#newsletter">newsletter</a></li><li class="level-2"><a href="#poll">poll</a></li><li class="level-2"><a href="#form">form</a></li><li class="level-2"><a href="#product">product</a></li><li class="level-2"><a href="#purchase">purchase</a></li><li class="level-2"><a href="#commerce">commerce</a></li><li class="level-2"><a href="#billing">billing</a></li><li class="level-2"><a href="#account">account</a></li><li class="level-2"><a href="#registration">registration</a></li><li class="level-2"><a href="#help">help</a></li><li class="level-2"><a href="#guide">guide</a></li><li class="level-2"><a href="#log">log</a></li><li class="level-2"><a href="#visits">visits</a></li><li class="level-2"><a href="#always-available">Always available</a></li></ul></nav>
 </div>
 <script src="search-index.js"></script>
 <script src="docs.js"></script>

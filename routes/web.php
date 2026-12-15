@@ -182,6 +182,9 @@ Route::group(['middleware' => ['web']], function() {
 
     \MrJohnMain\Nina\Library\Component::routes('calendar', function() {
 
+        // Fetched by the calendar script each time the view changes, so not logged as a visit
+        Route::get('calendar/{calendar}/events', 'CalendarController@events')->name('calendar.events');
+
         Route::group(['middleware' => ['log']], function() {
 
             Route::resource('calendar', CalendarController::class)->only(['index', 'show']);
@@ -191,9 +194,21 @@ Route::group(['middleware' => ['web']], function() {
 
     });
 
-    \MrJohnMain\Nina\Library\Component::routes('form', function() {
+    \MrJohnMain\Nina\Library\Component::routes('newsletter', function() {
 
-        Route::post('widget/{reference}/{id?}', 'WidgetController@store')->name('widget.store')->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':10,1,widget');
+        // Each shows a button first and acts when it is pressed, as email scanners follow links
+        Route::match(['get', 'post'], 'newsletter/{token}/confirm', 'NewsletterController@confirm')->name('newsletter.confirm');
+        Route::match(['get', 'post'], 'newsletter/{token}/unsubscribe', 'NewsletterController@unsubscribe')->name('newsletter.unsubscribe');
+
+    });
+
+    // What widgets' scripts report, such as a roll of the dice
+    Route::post('widget-usage/{type}', 'WidgetController@usage')->name('widget.usage')->where('type', \MrJohnMain\Nina\Library\Widget::TYPE_PATTERN)->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':120,1,widget-usage');
+
+    // Any widget's form, such as the QR generator's, not only the form component's
+    Route::post('widget/{reference}/{id?}', 'WidgetController@store')->name('widget.store')->where('reference', \MrJohnMain\Nina\Library\Widget::TYPE_PATTERN)->middleware(\Illuminate\Routing\Middleware\ThrottleRequests::class . ':10,1,widget');
+
+    \MrJohnMain\Nina\Library\Component::routes('form', function() {
 
         // A link with class modal-toggle opens it in a modal
         Route::get('form/{form}', 'FormController@show')->name('form.show');
@@ -502,6 +517,21 @@ Route::group(['middleware' => ['web']], function() {
                     Route::resource('calendar', Admin\CalendarController::class);
 
                     Route::resource('calendar.appointment', Admin\Calendar\AppointmentController::class);
+
+                });
+
+                Route::get('widget-usage', 'Admin\WidgetUsageController@index')->name('widget-usage.index');
+
+                \MrJohnMain\Nina\Library\Component::routes('newsletter', function() {
+
+                    Route::get('newsletter-subscriber/export', 'Admin\NewsletterSubscriberController@export')->name('newsletter-subscriber.export');
+                    Route::resource('newsletter-subscriber', Admin\NewsletterSubscriberController::class)->only(['index', 'destroy']);
+
+                });
+
+                \MrJohnMain\Nina\Library\Component::routes('poll', function() {
+
+                    Route::resource('poll', Admin\PollController::class);
 
                 });
 

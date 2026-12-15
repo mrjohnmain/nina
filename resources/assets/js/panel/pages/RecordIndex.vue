@@ -56,7 +56,7 @@ function open(event, record) {
     if (record.url && !event.target.closest('a, button, dialog') && !window.getSelection().toString()) router.visit(record.url);
 }
 
-const buttons = (record) => [...record.actions, ...(record.delete ? [{ name: 'Delete', icon: 'trash', method: 'delete', url: record.delete, confirm: `Delete ${record.name}? It will no longer be on the site or in this list.` }] : [])];
+const buttons = (record) => [...record.actions, ...(record.delete ? [{ name: 'Delete', icon: 'trash', method: 'delete', url: record.delete, confirm: `Delete ${record.name}? It will no longer be on the site or in this list.` + (record.deleteWarning ? ' ' + record.deleteWarning : '') }] : [])];
 
 function place(id, index) {
     const record = rows.value.find((one) => one.id === id);

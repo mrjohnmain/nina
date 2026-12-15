@@ -25,9 +25,29 @@ class Appointment extends FormRequest
     {
         return [
             'name' => 'required',
-            'start_at' => 'required',
-            'end_at' => 'required',
+            'start_at' => 'required|date',
+            'end_at' => 'required|date|after_or_equal:start_at',
+            'recur_weekly' => 'boolean',
+            'recur_monthly' => 'boolean',
+            'bookable' => 'boolean',
+            'capacity' => 'nullable|integer|min:1',
         ];
+    }
+
+    /**
+     * How it repeats cannot change once people have booked times still to come, as there is no knowing which
+     * new time each booking would be for
+     */
+    public function withValidator($validator)
+    {
+        $validator->after(function($validator) {
+            $appointment = \MrJohnMain\Nina\Models\Appointment::find($this->route()?->parameter('appointment'));
+            $repeats = $this->boolean('recur_weekly') ? 'week' : ($this->boolean('recur_monthly') ? 'month' : null);
+
+            if($appointment && $appointment->repeats !== $repeats && $appointment->bookings()->where('occurs_at', '>=', now())->exists()) {
+                $validator->errors()->add('recur_weekly', __('nina::booking.repeats-booked'));
+            }
+        });
     }
 
     /** 

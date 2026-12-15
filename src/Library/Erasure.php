@@ -19,6 +19,7 @@ class Erasure {
      */
     protected const TABLES = [
         'addresses' => ['user_id'],
+        'appointment_bookings' => ['email'],
         'dashboard_layouts' => ['user_id'],
         'form_response_recipients' => ['user_id'],
         'help_comments' => ['user_id'],
@@ -30,6 +31,7 @@ class Erasure {
         'log_urls' => ['user_id'],
         'log_views' => ['user_id'],
         'log_visits' => ['user_id'],
+        'newsletter_subscribers' => ['email'],
         'password_resets' => ['email'],
         'permissions' => ['user_id'],
         'registration_tokens' => ['email'],
@@ -58,6 +60,7 @@ class Erasure {
         'images' => 'Content an author published, which belongs to the site',
         'media' => 'Content an author published, which belongs to the site',
         'pages' => 'Content an author published, which belongs to the site',
+        'polls' => 'Content an author published, which belongs to the site',
         'posts' => 'Content an author published, which belongs to the site',
         'products' => 'Content an author published, which belongs to the site',
         'shops' => 'Content an author published, which belongs to the site',
@@ -104,7 +107,8 @@ class Erasure {
                 if(Schema::hasTable($table)) {
                     DB::table($table)->where(function($query) use ($columns, $user) {
                         foreach($columns as $column) {
-                            $query->orWhere($column, $column === 'email' ? $user->email : $user->id);
+                            // Addresses are matched whatever their case, as people type them differently
+                            $column === 'email' ? $query->orWhereRaw('lower(' . $column . ') = ?', [strtolower($user->email)]) : $query->orWhere($column, $user->id);
                         }
                     })->delete();
                 }

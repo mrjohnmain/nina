@@ -88,14 +88,14 @@ class Form implements Widget {
      * @return string
      */
     public static function load($reference) {
-        if(is_numeric($reference)) {
-            $form = \MrJohnMain\Nina\Models\Form::find($reference);
-        }
-        else {
-            $form = \MrJohnMain\Nina\Models\Form::findByReference($reference);
+        if(!\MrJohnMain\Nina\Library\Component::enabled('form')) {
+            return false;
         }
 
-        if($form) {
+        $form = is_numeric($reference) ? \MrJohnMain\Nina\Models\Form::find($reference) : \MrJohnMain\Nina\Models\Form::findByReference($reference);
+
+        // An inactive form neither shows nor takes submissions, as on its own page
+        if($form?->active) {
             return new self($form);
         }
 

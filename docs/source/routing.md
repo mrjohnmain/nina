@@ -133,6 +133,9 @@ All of them are in the [route reference](reference-routes.html). The patterns ar
 | `/account` | `account`, `account.destroy` | Viewing and closing an account |
 | `/task/{id}`, `/task/{id}/result` | `task.show`, `task.result` | A background task's progress |
 | `/widget/{reference}/{id?}` | `widget.store` | A widget's form submission |
+| `/widget-usage/{type}` | `widget.usage` | A widget's script reporting a use, such as a roll of the dice |
+| `/calendar/{calendar}/events` | `calendar.events` | A calendar's events between `start` and `end`, for FullCalendar |
+| `/newsletter/{token}/confirm`, `/newsletter/{token}/unsubscribe` | `newsletter.confirm`, `newsletter.unsubscribe` | Joining and leaving a newsletter |
 | `/url/{code}` | `url.show` | Redirects a [short link](content.html) |
 
 ### Images

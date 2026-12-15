@@ -75,7 +75,7 @@ bootstrap.Modal.getOrCreateInstance(document.querySelector('#thing')).show();
 | Library | Where it loads | How to use it elsewhere |
 | --- | --- | --- |
 | TinyMCE | On demand, on a site's own admin pages with a `textarea.editor` | `import` `tinymce` in your own script |
-| FullCalendar | On demand | `window.nina.calendar().then(function() { ... })` |
+| FullCalendar | On demand, on pages with a calendar | `window.nina.calendar().then(function() { ... })` |
 
 ## Behaviour you get from class names
 
@@ -123,7 +123,9 @@ Everything is under `window.nina`:
 | `window.nina.notification` | `successNoticePopup(message)`, `errorNoticePopup(message)`, `errorResponse(response)`, `confirmCallback(message, callback)` |
 | `window.nina.frontend` | Public pages |
 | `window.nina.admin` | Admin pages |
-| `window.nina.calendar()` | Loads FullCalendar |
+| `window.nina.calendar()` | Loads FullCalendar, with `mount(element)` and `mountAll(root)` for NINA's embeds |
+| `window.nina.timer()` | Loads the timer widget's script |
+| `window.nina.widgets(root)` | Starts the widgets inside an element, which happens by itself for those added after the page loaded |
 
 Every AJAX request made with jQuery sends the CSRF token automatically. NINA also handles errors
 from them: a 401 opens the login modal if the page has one, and a 403 or 500 shows a message.

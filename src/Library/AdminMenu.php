@@ -81,12 +81,14 @@ class AdminMenu
                 $when($uses('text'), 'Site Text', 'admin.text.index'),
                 $when($admin && $uses('calendar'), $section('calendar', 'Calendars'), 'admin.calendar.index'),
                 $when($admin && $uses('form'), $section('form', 'Forms'), 'admin.form.index'),
+                $when($admin && $uses('poll'), $section('poll', 'Polls'), 'admin.poll.index'),
             ],
             'People' => [
                 $when($admin, 'Users', 'admin.user.index'),
                 $when($admin && $uses('registration'), 'Invitations', 'admin.registration-token.index'),
                 $when($admin && $uses('help'), 'Help', 'admin.help.index', fn() => \MrJohnMain\Nina\Models\Help::open()->count()),
                 $when($admin && $uses('form'), 'Form Responses', 'admin.response.index'),
+                $when($admin && $uses('newsletter'), $section('newsletter', 'Newsletter'), 'admin.newsletter-subscriber.index'),
             ],
             'Site' => [
                 $when($admin, 'Short Links', 'admin.url.index'),
@@ -94,6 +96,7 @@ class AdminMenu
                 $when($user->isSuper(), 'Information', 'admin.information.index'),
                 $when($user->isSuper(), 'Settings', 'admin.setting.index'),
                 $when($admin && $uses('visits'), 'Visits', 'admin.visit.index'),
+                $when($admin && config('nina.widgets.log-usage', true), 'Widget Usage', 'admin.widget-usage.index'),
                 $when($admin && $uses('log'), 'Logs', 'admin.log.access'),
                 $when($user->isMega(), 'Updates', 'admin.version.release'),
             ],

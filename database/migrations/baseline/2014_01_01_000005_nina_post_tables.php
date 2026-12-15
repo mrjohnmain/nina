@@ -27,9 +27,8 @@ return new class extends Migration
             $table->boolean('quick')->default(false);
             $table->integer('views')->default(0);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['identifier'], 'posts_identifier_index');
             $table->index(['published_at', 'active'], 'posts_published_at_active_index');
@@ -73,8 +72,7 @@ return new class extends Migration
             $table->increments('id');
             $table->unsignedInteger('post_id');
             $table->unsignedInteger('tag_id')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->unique(['post_id', 'tag_id'], 'post_tags_de6cdc6a_unique');
             $table->index(['post_id'], 'post_tags_post_id_index');
@@ -92,9 +90,8 @@ return new class extends Migration
             $table->text('content')->nullable();
             $table->boolean('active')->default(false);
             $table->timestamp('published_at')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['identifier'], 'videos_identifier_index');
             $table->index(['post_id'], 'videos_post_id_index');

@@ -13,8 +13,7 @@ telephone the areas are along the bottom:
 | Shop | Sales, orders, payments, products and their types, vouchers, shops, currencies and VAT |
 | Content | Pages, posts, articles, FAQs, galleries, media, links, categories, site text, calendars and forms |
 | People | Users, invitations, help and form responses |
-| Site | Short links, the image modifier, information, settings, the access log and updates |
-
+| Site | Short links, the image modifier, information, settings, the access log, widget usage and updates |
 People only see what their level and the site's components give them, and a site can add
 [pages of its own](nina-json.html#pages). A red number is what is waiting, such as orders to send.
 

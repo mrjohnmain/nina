@@ -8,6 +8,10 @@
 
 @section('content')
 
-    @include('nina::common.embed.calendar')
+    <div class="container">
+
+        @include('nina::common.embed.calendar')
+
+    </div>
 
 @endsection

@@ -18,6 +18,8 @@ the data alone. A site can test for one with `\MrJohnMain\Nina\Library\Component
 | [link](#link) | A managed list of links | `links` |
 | [calendar](#calendar) | Calendars and appointments | `calendars` |
 | [form](#form) | Forms built in the admin area | `forms` |
+| [newsletter](#newsletter) | Newsletter sign-ups | `newsletter_subscribers` |
+| [poll](#poll) | One-question polls | `polls` |
 | [product](#product) | A product catalogue | `products` |
 | [purchase](#purchase) | Links to buy products elsewhere | With `product` |
 | [commerce](#commerce) | Selling products through Stripe | `baskets`, `orders` |
@@ -99,10 +101,29 @@ A shared library, so that one image or file can be used by many records.
 
 Calendars of appointments, which can repeat weekly or monthly, or come from Google Calendar.
 
-- Public: `/calendar`, `/calendar/{id}` and `/calendar/{calendar}/appointment/{appointment}`
+- Public: `/calendar`, `/calendar/{id}`, `/calendar/{calendar}/appointment`, which lists those still to come, and `/calendar/{calendar}/appointment/{appointment}`, by ID or reference
+- Events: `/calendar/{calendar}/events?start=...&end=...` gives FullCalendar the appointments in that range, with each repeat as its own event. A range is at most `nina.calendar.max-range-days` long
 - Admin: `/admin/calendar`
-- Google: set `google`, `google_api_key` and `google_calendar_id` on the calendar in the admin area
+- Google: set `google` and `google_calendar_id` on the calendar in the admin area, and `google_api_key` unless the site has `GOOGLE_CALENDAR_API_KEY`
+- Embed one anywhere with `{!! Widget::calendar('events') !!}`. See [Forms and widgets](forms-widgets.html#calendars)
+- Inactive calendars and appointments can only be seen by their owner and administrators
+- A monthly repeat on a day a month lacks, such as the 31st, falls on that month's last day. If both repeats are on, weekly wins
+- Bookings: turn on **Take bookings** on an appointment. See [Forms and widgets](forms-widgets.html#bookings)
 - In your own scripts, load the library with `window.nina.calendar()`
+
+## newsletter
+
+Signing up to newsletters with `Widget::newsletter()`, confirmed by email. See
+[Forms and widgets](forms-widgets.html#newsletters).
+
+- Public: `/newsletter/{token}/confirm` and `/newsletter/{token}/unsubscribe`
+- Admin: `/admin/newsletter-subscriber`, with a download for a mailing service
+
+## poll
+
+One-question polls, shown with `Widget::poll()`. See [Forms and widgets](forms-widgets.html#polls).
+
+- Admin: `/admin/poll`
 
 ## form
 

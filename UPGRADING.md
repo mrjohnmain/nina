@@ -93,6 +93,9 @@ does much of this in a real browser, if you have Playwright.
 | A site's copies of admin views are ignored, and `nina:view` will not make them | Add to the admin area through `nina.json` |
 | The menu's basket link also shows for guests, on a site with `commerce` | Replace `common/menu` in the site |
 | `/health` belongs to NINA, and a site's own route of that name wins | None |
+| Calendar pages draw calendars from `data-nina-calendar` with `calendar.js`, rather than inline scripts, and `common/embed/calendar/google` and `simple` are gone | Replace `calendar/show` in the site |
+| Appointment pages are open to everyone while the appointment and its calendar are active, and an inactive calendar is not found rather than forbidden, except to its owner and administrators | Replace `calendar/appointment/show` in the site |
+| `Widget::form()` draws nothing for an inactive form | Make the form active |
 
 ## A site with a customised bootstrap/app.php
 

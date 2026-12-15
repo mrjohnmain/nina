@@ -29,9 +29,8 @@ return new class extends Migration
             $table->boolean('registered_only')->default(false);
             $table->integer('views')->default(0);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['identifier'], 'products_identifier_index');
             $table->index(['published_at', 'active'], 'products_published_at_active_index');
@@ -64,8 +63,7 @@ return new class extends Migration
             $table->increments('id');
             $table->unsignedInteger('product_id');
             $table->unsignedInteger('tag_id')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->unique(['product_id', 'tag_id'], 'product_tags_6bf1a3fd_unique');
             $table->index(['product_id'], 'product_tags_product_id_index');
@@ -89,9 +87,8 @@ return new class extends Migration
             $table->text('content')->nullable();
             $table->integer('cost')->default(0);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['product_attribute_type_id'], 'product_attributes_product_attribute_type_id_index');
             $table->index(['product_id'], 'product_attributes_product_id_index');
@@ -105,9 +102,8 @@ return new class extends Migration
             $table->text('content')->nullable();
             $table->boolean('highlight')->default(false);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['highlight'], 'product_attribute_types_highlight_index');
             $table->index(['shop_id'], 'product_attribute_types_shop_id_index');
@@ -122,9 +118,8 @@ return new class extends Migration
             $table->integer('quantity')->default(0);
             $table->integer('cost')->default(0);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['product_id'], 'product_options_product_id_index');
             $table->index(['product_option_type_id'], 'product_options_product_option_type_id_index');
@@ -139,9 +134,8 @@ return new class extends Migration
             $table->text('content')->nullable();
             $table->boolean('highlight')->default(false);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['highlight'], 'product_option_types_highlight_index');
             $table->index(['shop_id'], 'product_option_types_shop_id_index');
@@ -154,9 +148,8 @@ return new class extends Migration
             $table->string('reference');
             $table->text('content')->nullable();
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['product_option_type_id'], 'product_option_type_values_product_option_type_id_index');
         });
@@ -168,9 +161,8 @@ return new class extends Migration
             $table->string('url');
             $table->string('label')->nullable();
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['purchasable_type', 'purchasable_id'], 'purchase_urls_purchasable_type_purchasable_id_index');
         });

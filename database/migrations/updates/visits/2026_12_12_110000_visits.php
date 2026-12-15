@@ -29,7 +29,7 @@ return new class extends Migration
             $table->string('device', 20)->nullable();
             $table->string('browser', 50)->nullable();
             $table->string('platform', 50)->nullable();
-            $table->timestamp('created_at')->nullable();
+            $table->timestamps();
 
             $table->index(['created_at', 'found', 'visitor'], 'log_visits_created_at_index');
             $table->index(['user_id'], 'log_visits_user_id_index');

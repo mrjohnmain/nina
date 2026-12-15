@@ -1,4 +1,8 @@
-<div class="widget">
+<div class="widget nina-app nina-form">
+
+    @include('nina::widget.partials.bar', ['icon' => 'pen-to-square', 'title' => $form->name ?: __('nina::widget.form')])
+
+    <div class="nina-app-body">
 
     {!! NoCaptcha::renderJs() !!}
 
@@ -50,7 +54,7 @@
 
                 {!! NoCaptcha::display() !!}
 
-                @if ($errors->has('g-recaptcha-response'))
+                @if (isset($errors) && $errors->has('g-recaptcha-response'))
 
                     <span class="help-block">
                         <strong>{{ $errors->first('g-recaptcha-response') }}</strong>
@@ -69,5 +73,7 @@
         </div>
 
     {!! Form::close() !!}
+
+    </div>
 
 </div>

@@ -49,7 +49,7 @@ class AdminComponentsTest extends FeatureTestCase
             'Home' => ['Dashboard'],
             'Content' => ['Posts', 'Categories'],
             'People' => ['Users'],
-            'Site' => ['Short Links', 'Image Modifier', 'Information', 'Settings', 'Updates'],
+            'Site' => ['Short Links', 'Image Modifier', 'Information', 'Settings', 'Widget Usage', 'Updates'],
         ], array_map('array_keys', $this->menu('/admin')));
     }
 

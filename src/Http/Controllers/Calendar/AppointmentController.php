@@ -3,7 +3,6 @@
 namespace MrJohnMain\Nina\Http\Controllers\Calendar;
 
 use MrJohnMain\Nina\Models\Calendar;
-use MrJohnMain\Nina\Models\Appointment;
 use Illuminate\Http\Request;
 
 class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
@@ -15,15 +14,13 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function index(Request $request, $calendar_id)
     {
-        if($calendar = Calendar::find($calendar_id)) {
+        $calendar = Calendar::findVisible($calendar_id) ?? abort(404);
 
-            $view = view()->exists('calendar.appointment.index') ? view('calendar.appointment.index') : view('nina::calendar.appointment.index');
+        $view = view()->exists('calendar.appointment.index') ? view('calendar.appointment.index') : view('nina::calendar.appointment.index');
 
-            return $view->with('title', $calendar->title)
-                            ->with('calendar', $calendar);
-        }
-
-        abort(404);
+        return $view->with('title', $calendar->name)
+                    ->with('calendar', $calendar)
+                    ->with('appointments', ($calendar->authorised ? $calendar->appointments() : $calendar->activeAppointments())->toCome()->reorder('start_at')->get());
     }
 
     /**
@@ -33,22 +30,17 @@ class AppointmentController extends \MrJohnMain\Nina\Http\Controllers\Controller
      */
     public function show(Request $request, $calendar_id, $appointment_id)
     {
-        if($calendar = Calendar::find($calendar_id)) {
+        $calendar = Calendar::findVisible($calendar_id) ?? abort(404);
+        $appointment = $calendar->appointments()->whereKey($appointment_id)->first()?->setRelation('calendar', $calendar);
 
-            if($appointment = $calendar->appointments()->where('appointments.id', $appointment_id)->first()) {
-
-                if(!$appointment->authorised)
-                    abort(403);
-
-                $view = view()->exists('calendar.appointment.show') ? view('calendar.appointment.show') : view('nina::calendar.appointment.show');
-
-                return $view->with('title', $calendar->title)
-                                ->with('calendar', $calendar)
-                                ->with('appointment', $appointment);
-            }
-
+        if(!$appointment?->visible) {
+            abort(404);
         }
 
-        abort(404);
+        $view = view()->exists('calendar.appointment.show') ? view('calendar.appointment.show') : view('nina::calendar.appointment.show');
+
+        return $view->with('title', $appointment->name)
+                    ->with('calendar', $calendar)
+                    ->with('appointment', $appointment);
     }
 }

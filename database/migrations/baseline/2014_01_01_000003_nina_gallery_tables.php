@@ -20,9 +20,8 @@ return new class extends Migration
             $table->string('display');
             $table->text('content')->nullable();
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['identifier'], 'galleries_identifier_index');
             $table->index(['reference'], 'galleries_reference_index');

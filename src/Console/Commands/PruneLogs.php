@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Schema;
 
 class PruneLogs extends Command
 {
-    private const LOG_TABLES = ['log_access', 'log_activity', 'log_categories', 'log_urls', 'log_views', 'log_commands'];
+    private const LOG_TABLES = ['log_access', 'log_activity', 'log_categories', 'log_urls', 'log_views', 'log_commands', 'log_widgets'];
 
     private const USAGE_MONTHS = 2;
 
@@ -41,6 +41,7 @@ class PruneLogs extends Command
                 $this->line($table.': '.DB::table($table)->where('created_at', '<', now()->subDays((int) $days))->delete());
             }
         }
+
 
         return self::SUCCESS;
     }

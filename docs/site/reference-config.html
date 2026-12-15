@@ -183,6 +183,30 @@ return [
         'api-key' =&gt; env('YOUTUBE_API_KEY'),
     ],
 
+    'calendar' =&gt; [
+        // Used by Google calendars without a key of their own, and by Widget::calendar('id@group.calendar.google.com')
+        'google-api-key' =&gt; env('GOOGLE_CALENDAR_API_KEY'),
+        // The longest span one request for events may cover, so that repeating appointments stay quick to list
+        'max-range-days' =&gt; 400,
+    ],
+
+    'widgets' =&gt; [
+        // How many records Widget::feed() lists
+        'feed-items' =&gt; 5,
+        // The most places one booking can take
+        'booking-places' =&gt; 10,
+        // How many upcoming dates of a repeating appointment can be booked
+        'booking-dates' =&gt; 8,
+        // Ask for a captcha on bookings and newsletter sign-ups, outside the local environment
+        'captcha' =&gt; false,
+        // The scripts and styles the first widget on a page brings with it, or false where the layout always loads them
+        'assets' =&gt; 'resources/js/nina-app.js',
+        // Count how often each widget is shown and used, at /admin/widget-usage. Nothing about who is kept
+        'log-usage' =&gt; env('NINA_WIDGET_USAGE', true),
+        // What a site's own widget scripts may report with logUse(), by widget, such as ['newsletter' =&gt; ['open']]
+        'usage-actions' =&gt; [],
+    ],
+
     'feed' =&gt; [
         // How many of the latest records each feed lists
         'items' =&gt; 50,
@@ -261,6 +285,8 @@ return [
         'account' =&gt; env('COMPONENT_ACCOUNT', false),
         'billing' =&gt; env('COMPONENT_BILLING', false),
         'visits' =&gt; env('COMPONENT_VISITS', false),
+        'newsletter' =&gt; env('COMPONENT_NEWSLETTER', false),
+        'poll' =&gt; env('COMPONENT_POLL', false),
     ],
 
     /*
@@ -272,6 +298,8 @@ return [
         'article' =&gt; 'Articles',
         'calendar' =&gt; 'Calendars',
         'category' =&gt; 'Categories',
+        'newsletter' =&gt; 'Newsletter',
+        'poll' =&gt; 'Polls',
         'commerce' =&gt; 'Sales',
         'faq' =&gt; 'FAQs',
         'form' =&gt; 'Forms',

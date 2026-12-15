@@ -5,9 +5,9 @@
         <ul class="navbar-nav ms-auto">
 
             @include('nina::common.nav.link')
-            
+
         </ul>
 
-    </div>
+    </nav>
 
-</li>
+</div>

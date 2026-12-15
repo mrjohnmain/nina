@@ -31,9 +31,8 @@ return new class extends Migration
             $table->integer('views')->default(0);
             $table->boolean('active')->default(false);
             $table->integer('sequence')->default(0);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['identifier'], 'pages_identifier_index');
             $table->index(['published_at', 'active'], 'pages_published_at_active_index');

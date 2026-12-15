@@ -17,9 +17,8 @@ return new class extends Migration
             $table->unsignedInteger('user_id')->nullable();
             $table->unsignedInteger('order_id')->nullable();
             $table->timestamp('ordered_at')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['order_id'], 'baskets_order_id_index');
             $table->index(['user_id'], 'baskets_user_id_index');
@@ -31,9 +30,8 @@ return new class extends Migration
             $table->unsignedInteger('product_option_id')->nullable();
             $table->unsignedInteger('vat_rate_id');
             $table->integer('quantity')->default(1);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['product_id'], 'basket_items_product_id_index');
             $table->index(['product_option_id'], 'basket_items_product_option_id_index');
@@ -53,9 +51,8 @@ return new class extends Migration
             $table->timestamp('shipped_at')->nullable();
             $table->timestamp('charged_at')->nullable();
             $table->timestamp('cancelled_at')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['address_id'], 'orders_address_id_index');
             $table->index(['currency_id'], 'orders_currency_id_index');
@@ -73,9 +70,8 @@ return new class extends Migration
             $table->integer('quantity')->default(1);
             $table->integer('cost')->default(0);
             $table->decimal('exchange_rate', 10, 2)->default(1.00);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['currency_id'], 'order_items_currency_id_index');
             $table->index(['product_id'], 'order_items_product_id_index');
@@ -93,9 +89,8 @@ return new class extends Migration
             $table->decimal('exchange_rate', 10, 2)->default(1.00);
             $table->timestamp('charged_at')->nullable();
             $table->timestamp('refunded_at')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['currency_id'], 'payments_currency_id_index');
             $table->index(['order_id'], 'payments_order_id_index');
@@ -107,9 +102,8 @@ return new class extends Migration
             $table->string('name');
             $table->decimal('value', 10, 2)->default(0.00);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('vouchers', function (Blueprint $table) {
@@ -124,9 +118,8 @@ return new class extends Migration
             $table->integer('max_uses')->default(0);
             $table->integer('uses')->default(0);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('currencies', function (Blueprint $table) {
@@ -135,9 +128,8 @@ return new class extends Migration
             $table->string('symbol');
             $table->decimal('exchange_rate', 10, 2)->default(1.00);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('shops', function (Blueprint $table) {
@@ -149,9 +141,8 @@ return new class extends Migration
             $table->string('reference');
             $table->text('content')->nullable();
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['currency_id'], 'shops_currency_id_index');
             $table->index(['identifier'], 'shops_identifier_index');

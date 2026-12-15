@@ -113,6 +113,30 @@ return [
         'api-key' => env('YOUTUBE_API_KEY'),
     ],
 
+    'calendar' => [
+        // Used by Google calendars without a key of their own, and by Widget::calendar('id@group.calendar.google.com')
+        'google-api-key' => env('GOOGLE_CALENDAR_API_KEY'),
+        // The longest span one request for events may cover, so that repeating appointments stay quick to list
+        'max-range-days' => 400,
+    ],
+
+    'widgets' => [
+        // How many records Widget::feed() lists
+        'feed-items' => 5,
+        // The most places one booking can take
+        'booking-places' => 10,
+        // How many upcoming dates of a repeating appointment can be booked
+        'booking-dates' => 8,
+        // Ask for a captcha on bookings and newsletter sign-ups, outside the local environment
+        'captcha' => false,
+        // The scripts and styles the first widget on a page brings with it, or false where the layout always loads them
+        'assets' => 'resources/js/nina-app.js',
+        // Count how often each widget is shown and used, at /admin/widget-usage. Nothing about who is kept
+        'log-usage' => env('NINA_WIDGET_USAGE', true),
+        // What a site's own widget scripts may report with logUse(), by widget, such as ['newsletter' => ['open']]
+        'usage-actions' => [],
+    ],
+
     'feed' => [
         // How many of the latest records each feed lists
         'items' => 50,
@@ -191,6 +215,8 @@ return [
         'account' => env('COMPONENT_ACCOUNT', false),
         'billing' => env('COMPONENT_BILLING', false),
         'visits' => env('COMPONENT_VISITS', false),
+        'newsletter' => env('COMPONENT_NEWSLETTER', false),
+        'poll' => env('COMPONENT_POLL', false),
     ],
 
     /*
@@ -202,6 +228,8 @@ return [
         'article' => 'Articles',
         'calendar' => 'Calendars',
         'category' => 'Categories',
+        'newsletter' => 'Newsletter',
+        'poll' => 'Polls',
         'commerce' => 'Sales',
         'faq' => 'FAQs',
         'form' => 'Forms',

@@ -334,7 +334,7 @@ window.nina = window.nina || {};
                 var form = $(this);
                 var container = $(this).parents('.widget');
 
-                form.find('input[type=submit]').prop('disabled', true);
+                form.find('[type=submit]').prop('disabled', true);
 
                 if(form.data('image')) {
                     $.ajax({ 
@@ -353,23 +353,23 @@ window.nina = window.nina || {};
                                     form.remove();
                                 }
 
-                                var img = $('<img />').attr('src', 'data:image/png;base64,'+response);
+                                var img = $('<img />').attr('src', 'data:image/png;base64,'+response).attr('alt', form.find('.url').val()).addClass('img-fluid');
 
-                                $('.widget-image-container h3').html(form.find('.url').val());
-                                $('.widget-image-container .widget-image').html(img);
+                                container.find('.widget-image-container h3').text(form.find('.url').val());
+                                container.find('.widget-image-container .widget-image').html(img);
 
-                                $('.widget-image-container').removeClass('d-none');
+                                container.find('.widget-image-container').removeClass('d-none');
                             }
                             else {
                                 window.nina.notification.errorResponse(response);
                             }
 
-                            form.find('input[type=submit]').prop('disabled', false);
+                            form.find('[type=submit]').prop('disabled', false);
                         },
                         error: function(response, text_response, xhr) {
                             window.nina.notification.errorResponse(response, text_response, xhr);
 
-                            form.find('input[type=submit]').prop('disabled', false);
+                            form.find('[type=submit]').prop('disabled', false);
                         }
                     });
                 }
@@ -400,7 +400,8 @@ window.nina = window.nina || {};
                                 }
 
                                 if(form.data('message-inline')) {
-                                    container.append($('<div>').addClass('message').append(response.message));
+                                    // Inside the app's body, for a widget that has one
+                                    (container.find('.nina-app-body').first().length ? container.find('.nina-app-body').first() : container).append($('<div>').addClass('message').text(response.message));
                                 }
                                 else {
                                     window.nina.notification.successNoticePopup(response.message);
@@ -411,12 +412,12 @@ window.nina = window.nina || {};
                                 window.nina.notification.errorResponse(response);
                             }
 
-                            form.find('input[type=submit]').prop('disabled', false);
+                            form.find('[type=submit]').prop('disabled', false);
                         },
                         error: function(response, text_response, xhr) {
                             window.nina.notification.errorResponse(response, text_response, xhr);
 
-                            form.find('input[type=submit]').prop('disabled', false);
+                            form.find('[type=submit]').prop('disabled', false);
                         }
                     });
                 }
@@ -551,11 +552,42 @@ window.nina = window.nina || {};
 
     }
 
-    // Most pages have no calendar, so its large library only loads on those that do
-    window.nina.calendar = () => import('./calendar.js');
+    // Most pages have none of these, so each widget's script only loads on pages that have it
+    const widgetScripts = {
+        '[data-nina-calendar]': () => import('./calendar.js'),
+        '[data-nina-timer]': () => import('./timer.js'),
+        '[data-nina-dice]': () => import('./dice.js'),
+        '[data-nina-checklist]': () => import('./checklist.js'),
+        '[data-nina-notes]': () => import('./notes.js'),
+        '[data-nina-countdown], [data-nina-countdowns]': () => import('./countdown.js'),
+        '[data-nina-hours]': () => import('./hours.js'),
+        '[data-nina-poll]': () => import('./poll.js'),
+    };
+
+    window.nina.calendar = widgetScripts['[data-nina-calendar]'];
+    window.nina.timer = widgetScripts['[data-nina-timer]'];
+
+    /*
+     * Start the widgets inside an element, such as one added to the page after it loaded
+     */
+    window.nina.widgets = function(root = document) {
+        Object.entries(widgetScripts).forEach(([selector, script]) => {
+            if(root.matches?.(selector) || root.querySelector(selector)) {
+                script().then((widget) => widget.mountAll(root));
+            }
+        });
+    };
 
     $(function () {
         window.nina.app.init();
+        window.nina.widgets();
+
+        // Widgets added to the page later, such as in a modal, start by themselves too
+        new MutationObserver((changes) => changes.forEach((change) => change.addedNodes.forEach((node) => {
+            if(node.nodeType === Node.ELEMENT_NODE) {
+                window.nina.widgets(node);
+            }
+        }))).observe(document.body, { childList: true, subtree: true });
     });
 
 })(jQuery);

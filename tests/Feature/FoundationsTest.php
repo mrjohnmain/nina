@@ -273,4 +273,52 @@ class FoundationsTest extends FeatureTestCase
 
         $this->assertSame(0, $remaining);
     }
+
+    /** Tables that only join two others, which need no timestamps */
+    private const PIVOTS = [
+        'article_categories', 'article_media', 'article_publish_dates', 'article_tags', 'basket_item_options', 'faq_media', 'form_media',
+        'form_response_recipients', 'gallery_media', 'order_item_options', 'page_media', 'post_categories', 'post_media',
+        'post_publish_dates', 'post_tags', 'product_categories', 'product_publish_dates', 'product_related', 'product_tags',
+        'registration_token_categories', 'user_categories',
+    ];
+
+    /** Columns named like keys that are not keys to other tables */
+    private const NOT_KEYS = ['calendars.google_calendar_id'];
+
+    private function ninaTables(): array
+    {
+        return array_values(array_diff(array_column(Schema::getTables(config('database.default') === 'mysql' ? DB::getDatabaseName() : null), 'name'), ['migrations', 'sqlite_sequence']));
+    }
+
+    public function test_every_table_but_a_pivot_has_both_timestamps(): void
+    {
+        $missing = [];
+
+        foreach (array_diff($this->ninaTables(), self::PIVOTS) as $table) {
+            foreach (['created_at', 'updated_at'] as $column) {
+                if (! Schema::hasColumn($table, $column)) {
+                    $missing[] = $table.'.'.$column;
+                }
+            }
+        }
+
+        $this->assertSame([], $missing);
+    }
+
+    public function test_every_key_to_another_table_is_indexed(): void
+    {
+        $unindexed = [];
+
+        foreach ($this->ninaTables() as $table) {
+            $indexed = array_merge(...array_column(Schema::getIndexes($table), 'columns'));
+
+            foreach (Schema::getColumnListing($table) as $column) {
+                if (str_ends_with($column, '_id') && ! in_array($column, $indexed, true) && ! in_array($table.'.'.$column, self::NOT_KEYS, true)) {
+                    $unindexed[] = $table.'.'.$column;
+                }
+            }
+        }
+
+        $this->assertSame([], $unindexed);
+    }
 }

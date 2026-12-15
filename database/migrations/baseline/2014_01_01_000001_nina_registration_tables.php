@@ -23,8 +23,7 @@ return new class extends Migration
             $table->timestamp('sent_at')->nullable();
             $table->timestamp('expires_at')->nullable();
             $table->timestamp('used_at')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->unique(['reference'], 'registration_tokens_b8af13ea_unique');
             $table->index(['email', 'used_at'], 'registration_tokens_email_used_at_index');

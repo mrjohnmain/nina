@@ -504,6 +504,8 @@ body.panel {
 .section-note {
     margin: 0 0 1rem;
     clear: both;
+    /* A note can be several lines, such as who has booked */
+    white-space: pre-line;
 }
 
 .repeater {

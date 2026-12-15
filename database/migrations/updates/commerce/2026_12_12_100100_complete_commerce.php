@@ -22,7 +22,7 @@ return new class extends Migration
     private const INDEXES = [
         'baskets' => ['token', 'voucher_id'],
         'basket_items' => ['basket_id'],
-        'order_items' => ['order_id', 'shop_id'],
+        'order_items' => ['order_id', 'shop_id', 'product_combination_id'],
         'orders' => ['reference'],
         'payments' => ['provider_session', 'provider_reference'],
         'currencies' => ['code'],
@@ -130,8 +130,11 @@ return new class extends Migration
             Schema::drop($options);
         }
 
+        // Only those still there, as a later migration may have dropped one it also adds for older sites
         foreach (self::INDEXES as $name => $columns) {
-            Schema::table($name, fn (Blueprint $table) => array_map(fn ($column) => $table->dropIndex($name.'_'.$column.'_index'), $columns));
+            $present = array_filter($columns, fn ($column) => Schema::hasIndex($name, [$column]));
+
+            Schema::table($name, fn (Blueprint $table) => array_map(fn ($column) => $table->dropIndex($name.'_'.$column.'_index'), $present));
         }
 
         foreach (self::COLUMNS as $name => $columns) {

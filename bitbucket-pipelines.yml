@@ -11,6 +11,11 @@ definitions:
 pipelines:
   default:
     - step:
+        name: JavaScript tests
+        image: node:22
+        script:
+          - node --test "tests/js/*.test.mjs"
+    - step:
         name: Tests on SQLite and MySQL
         caches:
           - composer

@@ -87,11 +87,11 @@
 </tr>
 <tr>
 <td><code>password_resets</code></td>
-<td>email, token, created_at</td>
+<td>email, token, created_at, updated_at</td>
 </tr>
 <tr>
 <td><code>failed_jobs</code></td>
-<td>id, connection, queue, payload, exception, failed_at</td>
+<td>id, connection, queue, payload, exception, failed_at, created_at, updated_at</td>
 </tr>
 <tr>
 <td><code>addresses</code></td>
@@ -450,7 +450,11 @@
 </tr>
 <tr>
 <td><code>appointments</code></td>
-<td>id, calendar_id, name, content, start_at, end_at, recur_weekly, recur_monthly, active, created_at, updated_at, deleted_at</td>
+<td>id, calendar_id, name, content, start_at, end_at, recur_weekly, recur_monthly, active, created_at, updated_at, deleted_at, bookable, capacity</td>
+</tr>
+<tr>
+<td><code>appointment_bookings</code></td>
+<td>id, appointment_id, occurs_at, name, email, places, created_at, updated_at</td>
 </tr>
 </tbody>
 </table>
@@ -538,7 +542,7 @@
 <tbody>
 <tr>
 <td><code>usage_events</code></td>
-<td>id, user_id, action, created_at</td>
+<td>id, user_id, action, created_at, updated_at</td>
 </tr>
 </tbody>
 </table>

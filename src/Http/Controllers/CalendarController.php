@@ -2,8 +2,9 @@
 
 namespace MrJohnMain\Nina\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use MrJohnMain\Nina\Models\Calendar;
 
 class CalendarController extends Controller
@@ -28,27 +29,40 @@ class CalendarController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if(is_numeric($id))
-            $calendar = Calendar::find($id);
-        else
-            $calendar = Calendar::findByReference($id);
+        $calendar = Calendar::findVisible($id) ?? abort(404);
 
-        if($calendar) {
+        $name = $calendar->google ? 'calendar.google.show' : 'calendar.show';
+        $view = view()->exists($name) ? view($name) : view('nina::' . $name);
 
-            if(!$calendar->active)
-                abort(403);
+        return $view->with('title', $calendar->name)
+                    ->with('calendar', $calendar);
+    }
 
-            if($calendar->google) {
-                $view = view()->exists('calendar.google.show') ? view('calendar.google.show') : view('nina::calendar.google.show');
-            }
-            else {
-                $view = view()->exists('calendar.show') ? view('calendar.show') : view('nina::calendar.show');
-            }
+    /**
+     * A calendar's events between FullCalendar's start and end parameters
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function events(Request $request, $id)
+    {
+        $calendar = Calendar::findVisible($id);
 
-            return $view->with('title', $calendar->name)
-                        ->with('calendar', $calendar);
+        if(!$calendar || $calendar->google) {
+            abort(404);
         }
 
-        abort(404);
+        $range = $request->validate(['start' => 'required|date', 'end' => 'required|date|after:start']);
+
+        // Stored times are in the application's zone, whatever zone the browser asks in
+        $from = Carbon::parse($range['start'])->setTimezone(config('app.timezone'));
+        $to = Carbon::parse($range['end'])->setTimezone(config('app.timezone'));
+
+        $most = config('nina.calendar.max-range-days', 400);
+
+        if($from->diffInDays($to) > $most) {
+            throw ValidationException::withMessages(['end' => 'Ask for at most ' . $most . ' days at once.']);
+        }
+
+        return response()->json($calendar->eventsBetween($from, $to));
     }
 }

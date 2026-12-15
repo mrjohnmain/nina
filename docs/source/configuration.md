@@ -91,6 +91,15 @@ really changes. All of the defaults are in the [configuration file](reference-co
 | `feed.items` | How many records each feed lists |
 | `head.locale`, `.image`, `.theme-colour` | Values for the social and theme tags |
 | `youtube.api-key` | For `youtube:sync` |
+| `calendar.google-api-key` | For Google calendars without a key of their own, and `Widget::calendar()` given a Google calendar ID |
+| `calendar.max-range-days` | The longest span one request for a calendar's events may cover |
+| `widgets.feed-items` | How many records `Widget::feed()` lists |
+| `widgets.booking-places` | The most places one booking can take |
+| `widgets.booking-dates` | How many times of a repeating appointment can be booked |
+| `widgets.captcha` | Ask for a captcha on bookings and newsletter sign-ups |
+| `widgets.assets` | The Vite entry the first widget on a page brings with it, or `false` |
+| `widgets.log-usage` | Log each time a widget is shown and used, at `/admin/widget-usage`. `NINA_WIDGET_USAGE` |
+| `widgets.usage-actions` | What a site's own widget scripts may report, by widget |
 
 ### Images and files
 
@@ -134,6 +143,7 @@ really changes. All of the defaults are in the [configuration file](reference-co
 | `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET` | Paid plans and selling products |
 | `COMMERCE_CURRENCY` | `nina.commerce.currency` |
 | `YOUTUBE_API_KEY` | `nina.youtube.api-key` |
+| `GOOGLE_CALENDAR_API_KEY` | `nina.calendar.google-api-key` |
 
 ## nina.json
 

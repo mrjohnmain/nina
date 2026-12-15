@@ -43,4 +43,11 @@ class CalendarController extends ResourceController
     protected function viewUrl($calendar) {
         return route('calendar.show', $calendar->id);
     }
+
+    /** Deleting it cancels bookings still to come, and emails the people who made them */
+    protected function deleteWarning($calendar) {
+        $people = \MrJohnMain\Nina\Models\AppointmentBooking::whereIn('appointment_id', $calendar->appointments()->withTrashed()->select('appointments.id'))->where('occurs_at', '>=', now())->count();
+
+        return $people ? trans_choice('nina::booking.delete-warning', $people) : null;
+    }
 }

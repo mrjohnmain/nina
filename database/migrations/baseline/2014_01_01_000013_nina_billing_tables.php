@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedInteger('user_id');
             $table->string('action', 20);
-            $table->timestamp('created_at')->useCurrent();
+            $table->timestamps();
 
             $table->index(['user_id', 'action', 'created_at']);
         });

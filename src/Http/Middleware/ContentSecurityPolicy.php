@@ -51,7 +51,8 @@ class ContentSecurityPolicy
             'font-src' => ["'self'", 'data:', 'https://fonts.gstatic.com'],
             'img-src' => ["'self'", 'data:', 'https:'],
             'frame-src' => ["'self'", 'https:'],
-            'connect-src' => ["'self'", 'https://www.google-analytics.com'],
+            // Google calendars are fetched by the browser from Google's API
+            'connect-src' => ["'self'", 'https://www.google-analytics.com', 'https://www.googleapis.com'],
             'object-src' => ["'none'"],
             'base-uri' => ["'self'"],
             // Browsers also apply this to where a form's answer redirects, which for paying is Stripe

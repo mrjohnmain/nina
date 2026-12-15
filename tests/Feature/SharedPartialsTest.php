@@ -51,4 +51,11 @@ class SharedPartialsTest extends FeatureTestCase
 
         $this->assertSame(1, substr_count($html, 'id="remote-modal-1"'));
     }
+
+    public function test_the_link_list_closes_its_own_tags(): void
+    {
+        $html = view('nina::common.embed.link')->render();
+
+        $this->assertSame([1, 1, 1, 1, 0], [substr_count($html, '<div'), substr_count($html, '</div>'), substr_count($html, '<nav'), substr_count($html, '</nav>'), substr_count($html, '</li>')]);
+    }
 }

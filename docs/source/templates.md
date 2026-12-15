@@ -110,7 +110,7 @@ NINA's views rely on:
 | `nina::common.embed.product.gallery` | A product's photos, the first one large and zooming to full size under the pointer, with thumbnails that take its place when chosen. Takes `$sizes` for the main photo |
 | `nina::common.embed.filters` | A form for narrowing a listing by the fields marked `filter` in nina.json, which the listing remembers. Takes `$type`, and `$category` |
 | `nina::common.embed.filters-note` | On a record's page, what its listings were filtered by, with a link back. Needs `$record` |
-| `nina::common.embed.opening-hours` | The `opening-hours` information as a table, from one line for each row such as `Tuesday to Saturday: 11am to 3pm` |
+| `nina::common.embed.opening-hours` | The `opening-hours` information as a table, from one line for each row such as `Tuesday to Saturday: 11am to 3pm`. Give `reference` for another record. `Widget::openingHours()` adds whether it is open now |
 | `nina::form.modal` | A form for one of the modals, which `/form/{form}` returns to a `modal-toggle` link |
 | `nina::common.nav.*` | Menu entries for each kind of content |
 

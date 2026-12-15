@@ -26,9 +26,8 @@ return new class extends Migration
             $table->integer('views')->default(0);
             $table->boolean('active')->default(false);
             $table->timestamp('published_at')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['identifier'], 'articles_identifier_index');
             $table->index(['name', 'active'], 'articles_name_active_index');
@@ -75,8 +74,7 @@ return new class extends Migration
             $table->increments('id');
             $table->unsignedInteger('article_id');
             $table->unsignedInteger('tag_id')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['article_id'], 'article_tags_article_id_index');
             $table->unique(['article_id', 'tag_id'], 'article_tags_c00cf619_unique');

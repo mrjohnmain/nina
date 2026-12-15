@@ -25,9 +25,8 @@ return new class extends Migration
             $table->boolean('all_categories')->default(false);
             $table->boolean('notifications')->default(false);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->unique(['email'], 'users_email_unique');
         });
@@ -35,7 +34,7 @@ return new class extends Migration
         Schema::create('password_resets', function (Blueprint $table) {
             $table->string('email');
             $table->string('token');
-            $table->timestamp('created_at')->nullable();
+            $table->timestamps();
 
             $table->index(['email'], 'password_resets_email_index');
         });
@@ -47,6 +46,7 @@ return new class extends Migration
             $table->longText('payload');
             $table->longText('exception');
             $table->timestamp('failed_at')->useCurrent();
+            $table->timestamps();
         });
 
         Schema::create('notifications', function (Blueprint $table) {
@@ -56,8 +56,7 @@ return new class extends Migration
             $table->unsignedBigInteger('notifiable_id');
             $table->text('data');
             $table->timestamp('read_at')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['notifiable_type', 'notifiable_id'], 'notifications_notifiable_type_notifiable_id_index');
             $table->primary(['id']);
@@ -76,9 +75,8 @@ return new class extends Migration
             $table->string('telephone_mobile')->nullable();
             $table->boolean('billing')->default(false);
             $table->boolean('delivery')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['user_id'], 'addresses_user_id_index');
         });
@@ -89,8 +87,7 @@ return new class extends Migration
             $table->unsignedBigInteger('parent_id');
             $table->string('key');
             $table->string('value')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->unique(['parent_type', 'parent_id', 'key'], 'parameters_b0c18f16_unique');
             $table->index(['parent_type', 'parent_id'], 'parameters_parent_type_parent_id_index');
@@ -101,8 +98,7 @@ return new class extends Migration
             $table->unsignedInteger('user_id')->nullable();
             $table->string('key');
             $table->boolean('granted')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['user_id'], 'permissions_user_id_index');
             $table->index(['user_id', 'key'], 'permissions_user_id_key_index');
@@ -113,8 +109,7 @@ return new class extends Migration
             $table->string('key');
             $table->string('type')->default('text');
             $table->text('value')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->unique(['key'], 'settings_3c6e0b8a_unique');
             $table->index(['key'], 'settings_key_index');
@@ -126,9 +121,8 @@ return new class extends Migration
             $table->string('reference');
             $table->text('content')->nullable();
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['reference', 'active'], 'information_reference_active_index');
         });
@@ -140,9 +134,8 @@ return new class extends Migration
             $table->string('name');
             $table->text('content')->nullable();
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['reference', 'active'], 'text_reference_active_index');
             $table->index(['reference'], 'text_reference_index');
@@ -162,8 +155,7 @@ return new class extends Migration
             $table->string('browser_version')->nullable();
             $table->string('platform_version')->nullable();
             $table->boolean('success')->default(true);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['user_id'], 'log_access_user_id_index');
         });
@@ -178,8 +170,7 @@ return new class extends Migration
             $table->string('platform_version')->nullable();
             $table->string('browser')->nullable();
             $table->string('browser_version')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['user_id'], 'log_activity_user_id_index');
         });
@@ -189,8 +180,7 @@ return new class extends Migration
             $table->unsignedInteger('user_id')->nullable();
             $table->unsignedInteger('category_id');
             $table->string('ip');
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['category_id'], 'log_categories_category_id_index');
             $table->index(['created_at', 'category_id'], 'log_categories_created_at_category_id_index');
@@ -205,8 +195,7 @@ return new class extends Migration
             $table->string('status_code')->nullable();
             $table->longText('response')->nullable();
             $table->boolean('success')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['user_id'], 'log_commands_user_id_index');
         });
@@ -216,8 +205,7 @@ return new class extends Migration
             $table->unsignedInteger('user_id')->nullable();
             $table->unsignedInteger('url_id');
             $table->string('ip');
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['url_id'], 'log_urls_url_id_index');
             $table->index(['user_id'], 'log_urls_user_id_index');
@@ -229,8 +217,7 @@ return new class extends Migration
             $table->unsignedInteger('parent_id');
             $table->string('parent_type');
             $table->string('ip');
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['created_at'], 'log_views_created_at_index');
             $table->index(['parent_id', 'parent_type'], 'log_views_parent_id_parent_type_index');
@@ -243,8 +230,7 @@ return new class extends Migration
             $table->string('parent_type');
             $table->string('code');
             $table->string('url');
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['code'], 'urls_code_index');
             $table->index(['parent_id', 'parent_type'], 'urls_parent_id_parent_type_index');
@@ -262,9 +248,8 @@ return new class extends Migration
             $table->string('reference')->nullable();
             $table->boolean('media')->default(false);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['imageable_identifier'], 'images_imageable_identifier_index');
             $table->index(['imageable_identifier', 'type'], 'images_imageable_identifier_type_index');
@@ -277,8 +262,7 @@ return new class extends Migration
             $table->unsignedInteger('image_id')->nullable();
             $table->string('url');
             $table->string('path');
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['image_id'], 'image_cache_image_id_index');
             $table->index(['url'], 'image_cache_url_index');
@@ -292,9 +276,8 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->string('filename')->nullable();
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['fileable_type', 'fileable_id'], 'files_fileable_type_fileable_id_index');
         });
@@ -306,9 +289,8 @@ return new class extends Migration
             $table->string('reference');
             $table->text('content')->nullable();
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['identifier'], 'media_identifier_index');
             $table->index(['reference'], 'media_reference_index');
@@ -337,9 +319,8 @@ return new class extends Migration
             $table->boolean('registered')->default(false);
             $table->boolean('active')->default(false);
             $table->integer('sequence')->default(0);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['parent_id'], 'categories_parent_id_index');
             $table->index(['reference'], 'categories_reference_index');
@@ -369,8 +350,7 @@ return new class extends Migration
             $table->integer('registered_live_article_count')->default(0);
             $table->integer('registered_live_product_count')->default(0);
             $table->integer('registered_live_post_count')->default(0);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->unique(['reference'], 'tags_b8af13ea_unique');
             $table->index(['reference'], 'tags_reference_index');
@@ -395,8 +375,7 @@ return new class extends Migration
             $table->integer('registered_live_article_count')->default(0);
             $table->integer('registered_live_product_count')->default(0);
             $table->integer('registered_live_post_count')->default(0);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->unique(['reference'], 'publish_dates_b8af13ea_unique');
             $table->index(['reference'], 'publish_dates_reference_index');

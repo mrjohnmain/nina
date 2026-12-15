@@ -206,7 +206,7 @@ its own API:</p>
 </tr>
 <tr>
 <td>FullCalendar</td>
-<td>On demand</td>
+<td>On demand, on pages with a calendar</td>
 <td><code>window.nina.calendar().then(function() { ... })</code></td>
 </tr>
 </tbody>
@@ -306,7 +306,15 @@ return $this-&gt;sendFailure('That could not be saved', 422);
 </tr>
 <tr>
 <td><code>window.nina.calendar()</code></td>
-<td>Loads FullCalendar</td>
+<td>Loads FullCalendar, with <code>mount(element)</code> and <code>mountAll(root)</code> for NINA's embeds</td>
+</tr>
+<tr>
+<td><code>window.nina.timer()</code></td>
+<td>Loads the timer widget's script</td>
+</tr>
+<tr>
+<td><code>window.nina.widgets(root)</code></td>
+<td>Starts the widgets inside an element, which happens by itself for those added after the page loaded</td>
 </tr>
 </tbody>
 </table>

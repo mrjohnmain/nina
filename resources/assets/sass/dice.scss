@@ -1,0 +1,124 @@
+.nina-dice {
+    // The dice to choose from, then rolling and clearing to their right
+    .nina-dice-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+    .nina-dice-palette { display: flex; flex-wrap: wrap; gap: .35rem; }
+
+    .nina-dice-add {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .15rem;
+        padding: .45rem .4rem .35rem;
+        color: var(--nina-app-ink);
+        background: var(--nina-app-sunken);
+        border: 2px solid transparent;
+        border-radius: var(--nina-app-inner-radius);
+        cursor: pointer;
+        transition: transform .12s, border-color .15s, background-color .15s;
+
+        .nina-die { --nina-die-size: 2.6rem; }
+        &:hover:not(:disabled) { transform: translateY(-2px); background: var(--nina-app-surface); border-color: var(--nina-app-line); }
+        &:active:not(:disabled) { transform: translateY(1px) scale(.96); }
+        &.chosen { background: color-mix(in srgb, var(--nina-app-accent) 7%, var(--nina-app-surface)); border-color: var(--nina-app-accent); }
+        &:disabled { cursor: default; opacity: .55; }
+        &:focus-visible { outline: 2px solid var(--nina-app-accent); outline-offset: 2px; }
+    }
+
+    .nina-dice-add-name { font-size: .75rem; font-weight: 800; }
+
+    .nina-dice-add-count {
+        position: absolute;
+        top: -.45rem;
+        right: -.45rem;
+        display: grid;
+        place-items: center;
+        min-width: 1.45rem;
+        height: 1.45rem;
+        padding: 0 .3rem;
+        color: var(--nina-app-accent-ink);
+        background: var(--nina-app-accent);
+        border: 2px solid var(--nina-app-surface);
+        border-radius: 999px;
+        font-size: .75rem;
+        font-weight: 800;
+
+        &[hidden] { display: none; }
+    }
+
+    .nina-dice-controls { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
+
+    .nina-dice-roll {
+        display: grid;
+        place-items: center;
+        width: 3.6rem;
+        height: 3.6rem;
+        color: var(--nina-app-accent-ink);
+        background: var(--nina-app-accent);
+        border: 0;
+        border-radius: 50%;
+        box-shadow: 0 6px 16px -6px var(--nina-app-accent);
+        font-size: 1.6rem;
+        cursor: pointer;
+        transition: transform .15s, filter .15s;
+
+        &:hover:not(:disabled) { transform: rotate(-12deg) scale(1.06); filter: brightness(1.12); }
+        &:active:not(:disabled) { transform: scale(.94); }
+        &:disabled { cursor: default; opacity: .45; box-shadow: none; }
+        &:focus-visible { outline: 3px solid var(--nina-app-accent); outline-offset: 3px; }
+    }
+
+    // Where the dice land, beside the total
+    .nina-dice-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5.5rem; }
+    .nina-dice-landed { display: flex; flex: 1 1 12rem; flex-wrap: wrap; align-items: center; gap: .6rem; min-height: 3.6rem; }
+    .nina-dice-landed-die { display: inline-flex; gap: .2rem; }
+    .nina-dice-landed-die.pair { padding: .15rem; background: var(--nina-app-sunken); border-radius: .6rem; }
+    .nina-dice-landed .nina-die { --nina-die-size: 3.4rem; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 25%)); }
+
+    .nina-dice-total {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 6.5rem;
+        padding: .6rem 1.1rem;
+        color: var(--nina-app-muted);
+        background: var(--nina-app-sunken);
+        border-radius: 1rem;
+
+        &.has-total { color: var(--nina-app-accent-ink); background: var(--nina-app-accent); box-shadow: 0 10px 24px -12px var(--nina-app-accent); }
+    }
+
+    .nina-dice-total-label { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+    .nina-dice-total-value { font-size: clamp(2.4rem, 8vw, 3.4rem); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+
+    .nina-dice-history-box summary { cursor: pointer; font-weight: 600; }
+    .nina-dice-history { margin: .5rem 0 0; padding-left: 1.25rem; }
+}
+
+// A die is a shaded picture of its shape, drawn by the dice script
+.nina-die {
+    display: inline-block;
+    flex: none;
+    width: var(--nina-die-size, 3rem);
+    height: var(--nina-die-size, 3rem);
+    line-height: 0;
+
+    .nina-die-svg { width: 100%; height: 100%; overflow: visible; }
+}
+
+// Dice in the air, above everything on the page
+.nina-dice-throw {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    overflow: hidden;
+    pointer-events: none;
+    perspective: 700px;
+
+    .nina-die.flying { position: absolute; top: 0; left: 0; transform-style: preserve-3d; will-change: transform; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nina-dice .nina-dice-add, .nina-dice .nina-dice-roll { transition: none; }
+}

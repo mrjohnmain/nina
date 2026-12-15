@@ -46,6 +46,15 @@ abstract class Base extends Notification implements ShouldQueue
     }
 
     /**
+     * Text someone else wrote, for a line of an email, which is read as Markdown, so that it cannot add links
+     * @param string $text Text
+     * @return string
+     */
+    protected function plain($text) {
+        return preg_replace('/([\\\\`*_{}\[\]()<>#+!|~-])/', '\\\\$1', (string) $text);
+    }
+
+    /**
      * Get the array representation of the notification.
      *
      * @param  mixed  $notifiable

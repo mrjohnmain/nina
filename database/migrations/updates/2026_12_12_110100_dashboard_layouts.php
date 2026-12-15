@@ -15,8 +15,7 @@ return new class extends Migration
             $table->increments('id');
             $table->unsignedInteger('user_id')->unique();
             $table->text('widgets');
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
         });
     }
 

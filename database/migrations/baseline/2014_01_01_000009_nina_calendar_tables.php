@@ -23,9 +23,8 @@ return new class extends Migration
             $table->string('google_calendar_id')->nullable();
             $table->boolean('google_show_title')->default(false);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['name', 'active'], 'calendars_name_active_index');
             $table->index(['reference'], 'calendars_reference_index');
@@ -42,9 +41,8 @@ return new class extends Migration
             $table->boolean('recur_weekly')->default(false);
             $table->boolean('recur_monthly')->default(false);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['calendar_id'], 'appointments_calendar_id_index');
         });

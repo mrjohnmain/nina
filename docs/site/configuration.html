@@ -328,6 +328,42 @@ really changes. All of the defaults are in the <a href="reference-config.html">c
 <td><code>youtube.api-key</code></td>
 <td>For <code>youtube:sync</code></td>
 </tr>
+<tr>
+<td><code>calendar.google-api-key</code></td>
+<td>For Google calendars without a key of their own, and <code>Widget::calendar()</code> given a Google calendar ID</td>
+</tr>
+<tr>
+<td><code>calendar.max-range-days</code></td>
+<td>The longest span one request for a calendar's events may cover</td>
+</tr>
+<tr>
+<td><code>widgets.feed-items</code></td>
+<td>How many records <code>Widget::feed()</code> lists</td>
+</tr>
+<tr>
+<td><code>widgets.booking-places</code></td>
+<td>The most places one booking can take</td>
+</tr>
+<tr>
+<td><code>widgets.booking-dates</code></td>
+<td>How many times of a repeating appointment can be booked</td>
+</tr>
+<tr>
+<td><code>widgets.captcha</code></td>
+<td>Ask for a captcha on bookings and newsletter sign-ups</td>
+</tr>
+<tr>
+<td><code>widgets.assets</code></td>
+<td>The Vite entry the first widget on a page brings with it, or <code>false</code></td>
+</tr>
+<tr>
+<td><code>widgets.log-usage</code></td>
+<td>Log each time a widget is shown and used, at <code>/admin/widget-usage</code>. <code>NINA_WIDGET_USAGE</code></td>
+</tr>
+<tr>
+<td><code>widgets.usage-actions</code></td>
+<td>What a site's own widget scripts may report, by widget</td>
+</tr>
 </tbody>
 </table>
 <h3 id="images-and-files">Images and files<a class="anchor" href="#images-and-files" aria-label="Link to this section">#</a></h3>
@@ -489,6 +525,10 @@ really changes. All of the defaults are in the <a href="reference-config.html">c
 <tr>
 <td><code>YOUTUBE_API_KEY</code></td>
 <td><code>nina.youtube.api-key</code></td>
+</tr>
+<tr>
+<td><code>GOOGLE_CALENDAR_API_KEY</code></td>
+<td><code>nina.calendar.google-api-key</code></td>
 </tr>
 </tbody>
 </table>

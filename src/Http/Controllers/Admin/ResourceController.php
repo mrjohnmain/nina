@@ -219,6 +219,7 @@ abstract class ResourceController extends \MrJohnMain\Nina\Http\Controllers\Cont
                 'cells' => collect($columns)->mapWithKeys(fn($column) => [$column['key'] => $this->cell($record, $column)]),
                 'url' => $this->rowUrl($record),
                 'delete' => $this->deleteUrl($record),
+                'deleteWarning' => $this->deleteUrl($record) ? $this->deleteWarning($record) : null,
                 'actions' => $this->rowActions($record),
             ]),
         ]);
@@ -304,6 +305,7 @@ abstract class ResourceController extends \MrJohnMain\Nina\Http\Controllers\Cont
             'updated' => $record->exists ? $record->updated_at?->toIso8601String() : null,
             'actions' => $record->exists ? $this->actions($record) : [],
             'tabs' => $record->exists ? $this->tabs($record) : [],
+            'deleteWarning' => $record->exists ? $this->deleteWarning($record) : null,
             'back' => $this->parent ? [$this->plural(), $this->to('index')] : ($this->back() ?? [$this->plural(), $this->to('index')]),
             'urls' => [
                 'index' => $this->to('index'),
@@ -312,6 +314,11 @@ abstract class ResourceController extends \MrJohnMain\Nina\Http\Controllers\Cont
                 'view' => $record->exists ? $this->viewUrl($record) : null,
             ],
         ]);
+    }
+
+    /** What else deleting a record does, said before it is deleted */
+    protected function deleteWarning($record) {
+        return null;
     }
 
     /** Anything else to send with a form */

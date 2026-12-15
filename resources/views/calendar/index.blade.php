@@ -8,40 +8,20 @@
 
 @section('content')
 
-    <script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" type="text/javascript">
+    <div class="container">
 
-        document.addEventListener('DOMContentLoaded', function() { window.nina.calendar().then(function() {
+        @foreach($calendars as $calendar)
 
-            @foreach($calendars as $calendar)
+            <section class="mb-5">
 
-                var calendarElement{{ $calendar->id }} = document.getElementById('calendar-{{ $calendar->id }}');
-                var calendar{{ $calendar->id }} = new Calendar(calendarElement{{ $calendar->id }}, {
-                    plugins: [ classicThemePlugin, dayGridPlugin, timeGridPlugin, listPlugin ],
-                    initialView: 'timeGridWeek',
-                    events: [
-                        @foreach($calendar->activeAppointments as $appointment)
-                            {
-                                title: @json($appointment->name),
-                                start: @json($appointment->start_at),
-                                @if ($appointment->end_at)
-                                    end: @json($appointment->end_at),
-                                @endif
-                            },
-                        @endforeach
-                    ]
-                });
+                <h2><a href="{{ route('calendar.show', $calendar->reference ?: $calendar->id) }}">{{ $calendar->name }}</a></h2>
 
-                calendar{{ $calendar->id }}.render();
+                @include('nina::common.embed.calendar')
 
-            @endforeach
-        }); });
+            </section>
 
-    </script>
+        @endforeach
 
-    @foreach($calendars as $calendar)
-
-        <div id="calendar-{{ $calendar->id }}"></div>
-
-    @endforeach
+    </div>
 
 @endsection

@@ -21,9 +21,8 @@ return new class extends Migration
             $table->text('content')->nullable();
             $table->boolean('captcha')->default(false);
             $table->boolean('active')->default(false);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['identifier'], 'forms_identifier_index');
             $table->index(['reference'], 'forms_reference_index');
@@ -43,9 +42,8 @@ return new class extends Migration
             $table->boolean('email')->default(false);
             $table->boolean('active')->default(false);
             $table->integer('sequence')->default(0);
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['form_id'], 'form_fields_form_id_index');
             $table->index(['reference'], 'form_fields_reference_index');
@@ -68,8 +66,7 @@ return new class extends Migration
             $table->increments('id');
             $table->unsignedInteger('form_id')->nullable();
             $table->string('pattern');
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
+            $table->timestamps();
 
             $table->index(['form_id'], 'form_blacklists_form_id_index');
         });
@@ -83,9 +80,8 @@ return new class extends Migration
             $table->timestamp('released_at')->nullable();
             $table->timestamp('sent_at')->nullable();
             $table->timestamp('resent_at')->nullable();
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['form_id'], 'responses_form_id_index');
             $table->index(['id', 'form_id', 'blacklist'], 'responses_id_form_id_blacklist_index');
@@ -97,9 +93,8 @@ return new class extends Migration
             $table->unsignedInteger('form_field_id');
             $table->unsignedInteger('form_response_id');
             $table->text('value');
-            $table->timestamp('created_at')->nullable();
-            $table->timestamp('updated_at')->nullable();
-            $table->timestamp('deleted_at')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
 
             $table->index(['form_field_id'], 'response_values_form_field_id_index');
             $table->index(['form_response_id'], 'response_values_response_id_index');
