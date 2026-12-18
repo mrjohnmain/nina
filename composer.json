@@ -20,7 +20,7 @@
         "inertiajs/inertia-laravel": "^3.0",
         "intervention/image": "^3.10",
         "jenssegers/agent": "^2.6",
-        "laravel/cashier": "^15.0",
+        "laravel/cashier": "^16.0",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
         "laravel/ui": "^4.2",
