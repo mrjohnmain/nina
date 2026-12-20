@@ -6,7 +6,7 @@ A site's settings come from, with the strongest first:
 
 1. The site's `config/*.php`
 2. For `nina.php` alone, NINA's defaults, merged in at every level
-3. For a config file the site does not have, `config/site-defaults.php` in NINA, then Laravel's own
+3. NINA's `config/site-defaults.php` fills individual settings that the site's config files do not define, then Laravel's own defaults
 
 So `config/nina.php` holds only what a site changes, and gains new settings automatically:
 
@@ -17,7 +17,8 @@ return [
 ```
 
 Never publish NINA's whole config file, as the site would then stop looking simple and hide what it
-really changes. All of the defaults are in the [configuration file](reference-config.html).
+really changes. NINA fills missing individual settings even when a site has its own Laravel config file;
+settings explicitly defined by the site always win. All of the defaults are in the [configuration file](reference-config.html).
 
 ## The settings
 
@@ -135,7 +136,7 @@ really changes. All of the defaults are in the [configuration file](reference-co
 | `COMPONENT_*` | One for each component |
 | `DB_*`, `MAIL_*`, `CACHE_STORE`, `SESSION_DRIVER` | Laravel's own. `CACHE_DRIVER` and `MAIL_DRIVER` still work |
 | `QUEUE_CONNECTION` | The default queue |
-| `QUEUE_CONNECTION_CACHE`, `QUEUE_CONNECTION_NOTIFICATION` | Connections for recaching and for notifications |
+| `QUEUE_CONNECTION_CACHE`, `QUEUE_CONNECTION_NOTIFICATION`, `QUEUE_CONNECTION_RENDER` | Connections for recaching, notifications and rendering |
 | `NINA_CSP` | `nina.security.csp` |
 | `NINA_TASK_CONNECTION` | `nina.tasks.connection` |
 | `NINA_UPGRADE_RUNNER`, `NINA_GIT_SSH_KEY`, `COMPOSER_BINARY` | How releases install |
@@ -158,3 +159,45 @@ Two more kinds of setting are edited in the admin area, by people, rather than i
 | --- | --- | --- |
 | `Setting::get('facebook')` | Settings | Technical values, such as `google-analytics`, `facebook`, `twitter`, `instagram`, `linkedin` and `tiktok` |
 | `Information::get('site-name')` | Information | Facts about the site, such as `site-name` and `site-description` |
+
+For queues, `QUEUE_CONNECTION_CACHE`, `QUEUE_CONNECTION_NOTIFICATION` and `QUEUE_CONNECTION_RENDER`
+name Laravel queue **connections**. They do not name SQS queues. Define those connections in the site's
+`config/queue.php`; each connection's `queue` option can then read a separate environment variable such as
+`SQS_QUEUE_CACHE`, `SQS_QUEUE_NOTIFICATION` or `SQS_QUEUE_RENDER`.
+
+For example, the site can define three SQS connections in `config/queue.php` (alongside its other
+connections), sharing AWS credentials but targeting different queues:
+
+```php
+'sqs-cache' => [
+    'driver' => 'sqs',
+    'key' => env('AWS_ACCESS_KEY_ID'),
+    'secret' => env('AWS_SECRET_ACCESS_KEY'),
+    'prefix' => env('SQS_PREFIX'),
+    'queue' => env('SQS_QUEUE_CACHE'),
+    'suffix' => env('SQS_SUFFIX'),
+    'region' => env('AWS_DEFAULT_REGION'),
+],
+'sqs-notification' => [
+    'driver' => 'sqs',
+    'key' => env('AWS_ACCESS_KEY_ID'),
+    'secret' => env('AWS_SECRET_ACCESS_KEY'),
+    'prefix' => env('SQS_PREFIX'),
+    'queue' => env('SQS_QUEUE_NOTIFICATION'),
+    'suffix' => env('SQS_SUFFIX'),
+    'region' => env('AWS_DEFAULT_REGION'),
+],
+'sqs-render' => [
+    'driver' => 'sqs',
+    'key' => env('AWS_ACCESS_KEY_ID'),
+    'secret' => env('AWS_SECRET_ACCESS_KEY'),
+    'prefix' => env('SQS_PREFIX'),
+    'queue' => env('SQS_QUEUE_RENDER'),
+    'suffix' => env('SQS_SUFFIX'),
+    'region' => env('AWS_DEFAULT_REGION'),
+],
+```
+
+Then set `QUEUE_CONNECTION_CACHE=sqs-cache`, `QUEUE_CONNECTION_NOTIFICATION=sqs-notification` and
+`QUEUE_CONNECTION_RENDER=sqs-render` in that site's environment. The render connection is only a
+configuration hook; site-specific render jobs must select it when they are dispatched.

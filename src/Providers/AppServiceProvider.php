@@ -140,10 +140,16 @@ class AppServiceProvider extends ServiceProvider
         // Deep, so that a site's published file gains every default it does not mention
         config(['nina' => array_replace_recursive(require __DIR__ . '/../../config/nina.php', config('nina', []))]);
 
-        foreach(require __DIR__ . '/../../config/site-defaults.php' as $file => $values) {
-            if(!is_file(config_path($file . '.php'))) {
-                foreach($values as $key => $value) {
-                    config([$file . '.' . $key => $value]);
+        // A site's config file may override individual defaults, but it should not
+        // prevent NINA from supplying settings that the file does not define.
+        // This is especially important for queue.cache and queue.notification:
+        // Laravel applications normally have their own config/queue.php.
+        foreach (require __DIR__.'/../../config/site-defaults.php' as $file => $values) {
+            foreach ($values as $key => $value) {
+                $configKey = $file.'.'.$key;
+
+                if (! $this->app['config']->has($configKey)) {
+                    $this->app['config']->set($configKey, $value);
                 }
             }
         }

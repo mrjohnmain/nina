@@ -2,10 +2,10 @@
 
 /*
 |--------------------------------------------------------------------------
-| Defaults for a site with no config file of its own
+| Defaults for settings a site has not defined
 |--------------------------------------------------------------------------
-| Laravel supplies everything else. Each of these is only used if the site has
-| no file of that name, so a site's own file always wins outright.
+| Laravel supplies everything else. Each setting is added only when the site's
+| configuration does not already define it.
 */
 return [
     'auth' => [
@@ -28,6 +28,7 @@ return [
         'default' => env('QUEUE_CONNECTION', 'sync'),
         'cache' => env('QUEUE_CONNECTION_CACHE', 'sync'),
         'notification' => env('QUEUE_CONNECTION_NOTIFICATION', 'sync'),
+        'render' => env('QUEUE_CONNECTION_RENDER', 'sync'),
         'connections.background' => ['driver' => 'database', 'table' => 'jobs', 'queue' => 'background', 'retry_after' => 360],
     ],
     'session' => [

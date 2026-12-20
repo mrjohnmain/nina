@@ -72,7 +72,7 @@
 <ol>
 <li>The site's <code>config/*.php</code></li>
 <li>For <code>nina.php</code> alone, NINA's defaults, merged in at every level</li>
-<li>For a config file the site does not have, <code>config/site-defaults.php</code> in NINA, then Laravel's own</li>
+<li>NINA's <code>config/site-defaults.php</code> fills individual settings that the site's config files do not define, then Laravel's own defaults</li>
 </ol>
 <p>So <code>config/nina.php</code> holds only what a site changes, and gains new settings automatically:</p>
 <pre><code class="language-php">return [
@@ -80,7 +80,8 @@
 ];
 </code></pre>
 <p>Never publish NINA's whole config file, as the site would then stop looking simple and hide what it
-really changes. All of the defaults are in the <a href="reference-config.html">configuration file</a>.</p>
+really changes. NINA fills missing individual settings even when a site has its own Laravel config file;
+settings explicitly defined by the site always win. All of the defaults are in the <a href="reference-config.html">configuration file</a>.</p>
 <h2 id="the-settings">The settings<a class="anchor" href="#the-settings" aria-label="Link to this section">#</a></h2>
 <h3 id="general">General<a class="anchor" href="#general" aria-label="Link to this section">#</a></h3>
 <table>
@@ -495,8 +496,8 @@ really changes. All of the defaults are in the <a href="reference-config.html">c
 <td>The default queue</td>
 </tr>
 <tr>
-<td><code>QUEUE_CONNECTION_CACHE</code>, <code>QUEUE_CONNECTION_NOTIFICATION</code></td>
-<td>Connections for recaching and for notifications</td>
+<td><code>QUEUE_CONNECTION_CACHE</code>, <code>QUEUE_CONNECTION_NOTIFICATION</code>, <code>QUEUE_CONNECTION_RENDER</code></td>
+<td>Connections for recaching, notifications and rendering</td>
 </tr>
 <tr>
 <td><code>NINA_CSP</code></td>
@@ -532,6 +533,14 @@ really changes. All of the defaults are in the <a href="reference-config.html">c
 </tr>
 </tbody>
 </table>
+<p>These variables name Laravel queue <strong>connections</strong>, not SQS queue names. Define the
+connections in the site's <code>config/queue.php</code>, and let each connection's <code>queue</code>
+option read its own <code>SQS_QUEUE_CACHE</code>, <code>SQS_QUEUE_NOTIFICATION</code> or
+<code>SQS_QUEUE_RENDER</code> variable. For example, define <code>sqs-cache</code>,
+<code>sqs-notification</code> and <code>sqs-render</code> connections using Laravel's SQS driver,
+then set the three <code>QUEUE_CONNECTION_*</code> variables to those connection names. The render
+setting is a configuration hook; site-specific render jobs must select it when dispatched.</p>
+
 <h2 id="nina-json">nina.json<a class="anchor" href="#nina-json" aria-label="Link to this section">#</a></h2>
 <p>Adds fields, permissions, pages and charts to the admin area. It has <a href="nina-json.html">a page of its own</a>.</p>
 <h2 id="settings-stored-in-the-database">Settings stored in the database<a class="anchor" href="#settings-stored-in-the-database" aria-label="Link to this section">#</a></h2>

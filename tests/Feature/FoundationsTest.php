@@ -30,6 +30,41 @@ class FoundationsTest extends FeatureTestCase
         $this->assertSame(4000, config('nina.image.max-dimension'));
     }
 
+    public function test_nina_queue_defaults_are_added_when_the_site_has_a_queue_config(): void
+    {
+        config(['queue' => [
+            'default' => 'database',
+            'connections' => [
+                'database' => ['driver' => 'database', 'table' => 'site_jobs'],
+                'background' => ['driver' => 'background'],
+            ],
+        ]]);
+
+        (new \MrJohnMain\Nina\Providers\AppServiceProvider($this->app))->register();
+
+        $this->assertSame('database', config('queue.default'));
+        $this->assertSame('site_jobs', config('queue.connections.database.table'));
+        $this->assertSame('background', config('queue.connections.background.driver'));
+        $this->assertSame(env('QUEUE_CONNECTION_CACHE', 'sync'), config('queue.cache'));
+        $this->assertSame(env('QUEUE_CONNECTION_NOTIFICATION', 'sync'), config('queue.notification'));
+        $this->assertSame(env('QUEUE_CONNECTION_RENDER', 'sync'), config('queue.render'));
+    }
+
+    public function test_a_site_can_override_nina_queue_defaults(): void
+    {
+        config([
+            'queue.cache' => 'site-cache',
+            'queue.notification' => 'site-notifications',
+            'queue.render' => 'site-render',
+        ]);
+
+        (new \MrJohnMain\Nina\Providers\AppServiceProvider($this->app))->register();
+
+        $this->assertSame('site-cache', config('queue.cache'));
+        $this->assertSame('site-notifications', config('queue.notification'));
+        $this->assertSame('site-render', config('queue.render'));
+    }
+
     public function test_a_published_config_keeps_its_own_values(): void
     {
         config(['nina' => ['image' => ['max-dimension' => 123]]]);
