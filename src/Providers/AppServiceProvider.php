@@ -160,6 +160,19 @@ class AppServiceProvider extends ServiceProvider
             }
         }
 
+        // Laravel's newer application skeletons default to App\Models\User.
+        // Some existing NINA sites keep their host model at App\User instead.
+        // Replace only the stale framework placeholder, never an intentional
+        // custom model configured by the site.
+        $configuredUserModel = config('auth.providers.users.model');
+        if (
+            $configuredUserModel === \App\Models\User::class
+            && ! class_exists($configuredUserModel)
+            && class_exists(\App\User::class)
+        ) {
+            config(['auth.providers.users.model' => \App\User::class]);
+        }
+
 
         /*
          * Create aliases for the dependency.
