@@ -161,43 +161,39 @@ Two more kinds of setting are edited in the admin area, by people, rather than i
 | `Information::get('site-name')` | Information | Facts about the site, such as `site-name` and `site-description` |
 
 For queues, `QUEUE_CONNECTION_CACHE`, `QUEUE_CONNECTION_NOTIFICATION` and `QUEUE_CONNECTION_RENDER`
-name Laravel queue **connections**. They do not name SQS queues. Define those connections in the site's
-`config/queue.php`; each connection's `queue` option can then read a separate environment variable such as
-`SQS_QUEUE_CACHE`, `SQS_QUEUE_NOTIFICATION` or `SQS_QUEUE_RENDER`.
+name Laravel queue **connections**. They do not name SQS queues. NINA supplies a shared
+`config/queue.php` with `sqs-cache`, `sqs-notification` and `sqs-render` connections. It reads the
+actual SQS queue names from `SQS_QUEUE_CACHE`, `SQS_QUEUE_NOTIFICATION` and `SQS_QUEUE_RENDER`.
 
-For example, the site can define three SQS connections in `config/queue.php` (alongside its other
-connections), sharing AWS credentials but targeting different queues:
+The file is published to the site's `config/queue.php` when a new site is created and when
+`nina-upgrade` runs. Existing files are not overwritten automatically, so site-specific changes
+are safe. To deliberately republish NINA's current version over the site's copy, run:
 
-```php
-'sqs-cache' => [
-    'driver' => 'sqs',
-    'key' => env('AWS_ACCESS_KEY_ID'),
-    'secret' => env('AWS_SECRET_ACCESS_KEY'),
-    'prefix' => env('SQS_PREFIX'),
-    'queue' => env('SQS_QUEUE_CACHE'),
-    'suffix' => env('SQS_SUFFIX'),
-    'region' => env('AWS_DEFAULT_REGION'),
-],
-'sqs-notification' => [
-    'driver' => 'sqs',
-    'key' => env('AWS_ACCESS_KEY_ID'),
-    'secret' => env('AWS_SECRET_ACCESS_KEY'),
-    'prefix' => env('SQS_PREFIX'),
-    'queue' => env('SQS_QUEUE_NOTIFICATION'),
-    'suffix' => env('SQS_SUFFIX'),
-    'region' => env('AWS_DEFAULT_REGION'),
-],
-'sqs-render' => [
-    'driver' => 'sqs',
-    'key' => env('AWS_ACCESS_KEY_ID'),
-    'secret' => env('AWS_SECRET_ACCESS_KEY'),
-    'prefix' => env('SQS_PREFIX'),
-    'queue' => env('SQS_QUEUE_RENDER'),
-    'suffix' => env('SQS_SUFFIX'),
-    'region' => env('AWS_DEFAULT_REGION'),
-],
+```sh
+php artisan vendor:publish --tag=nina-queue --force
 ```
 
-Then set `QUEUE_CONNECTION_CACHE=sqs-cache`, `QUEUE_CONNECTION_NOTIFICATION=sqs-notification` and
-`QUEUE_CONNECTION_RENDER=sqs-render` in that site's environment. The render connection is only a
-configuration hook; site-specific render jobs must select it when they are dispatched.
+You can also combine this with a full site update: `php ../nina/bin/nina-upgrade --apply
+--republish-queue`. Without that explicit option, `nina-upgrade` publishes the file only when the
+site does not already have one.
+
+Set the connection selectors and queue names in each site's `.env`, for example:
+
+```env
+QUEUE_CONNECTION=sync
+QUEUE_CONNECTION_CACHE=sqs-cache
+QUEUE_CONNECTION_NOTIFICATION=sqs-notification
+QUEUE_CONNECTION_RENDER=sqs-render
+
+AWS_DEFAULT_REGION=eu-west-2
+SQS_QUEUE_CACHE=cache
+SQS_QUEUE_NOTIFICATION=notification
+SQS_QUEUE_RENDER=render
+```
+
+The AWS access key and secret are optional when the server uses an IAM role. If credentials are
+needed, Laravel reads `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`; `SQS_PREFIX` and
+`SQS_SUFFIX` are also available for the SQS URL. Set a connection selector to `sync` on a site
+that does not use that queue. The render connection is only a configuration hook; render jobs
+must explicitly select it when they are dispatched.
+

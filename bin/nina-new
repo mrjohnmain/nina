@@ -196,6 +196,7 @@ if (isset($options['nina-path'])) {
 // Without scripts, as the shared composer.json's hooks migrate, and that comes next
 run(['composer', 'update', '--no-scripts', '--no-interaction'], $root, $composerEnv);
 run(['php', 'artisan', 'package:discover'], $root);
+run(['php', 'artisan', 'vendor:publish', '--tag=nina-queue'], $root);
 echo "Done.\n";
 
 step('Building the database');

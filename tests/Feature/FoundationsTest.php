@@ -30,6 +30,46 @@ class FoundationsTest extends FeatureTestCase
         $this->assertSame(4000, config('nina.image.max-dimension'));
     }
 
+    public function test_the_queue_config_has_its_own_publish_tag(): void
+    {
+        $paths = \Illuminate\Support\ServiceProvider::pathsToPublish(\MrJohnMain\Nina\Providers\AppServiceProvider::class, 'nina-queue');
+
+        $this->assertSame(config_path('queue.php'), $paths[realpath(__DIR__.'/../../config/queue.php')]);
+    }
+
+    public function test_the_published_queue_config_maps_each_sqs_connection_to_its_environment_queue(): void
+    {
+        $previous = [];
+
+        foreach ([
+            'SQS_QUEUE_CACHE' => 'cache-jobs',
+            'SQS_QUEUE_NOTIFICATION' => 'notification-jobs',
+            'SQS_QUEUE_RENDER' => 'render-jobs',
+            'AWS_DEFAULT_REGION' => 'eu-west-2',
+        ] as $key => $value) {
+            $previous[$key] = $_ENV[$key] ?? null;
+            $_ENV[$key] = $value;
+        }
+
+        try {
+            $queue = require __DIR__.'/../../config/queue.php';
+
+            $this->assertSame('cache-jobs', $queue['connections']['sqs-cache']['queue']);
+            $this->assertSame('notification-jobs', $queue['connections']['sqs-notification']['queue']);
+            $this->assertSame('render-jobs', $queue['connections']['sqs-render']['queue']);
+            $this->assertSame('eu-west-2', $queue['connections']['sqs-render']['region']);
+            $this->assertSame('background', $queue['connections']['background']['queue']);
+        } finally {
+            foreach ($previous as $key => $value) {
+                if ($value === null) {
+                    unset($_ENV[$key]);
+                } else {
+                    $_ENV[$key] = $value;
+                }
+            }
+        }
+    }
+
     public function test_nina_queue_defaults_are_added_when_the_site_has_a_queue_config(): void
     {
         config(['queue' => [

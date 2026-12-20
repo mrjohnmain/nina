@@ -43,6 +43,12 @@ class AppServiceProvider extends ServiceProvider
         $this->publishes([
             $base_dir . '/config/nina.php' => config_path('nina.php'),
         ], 'config');
+
+        // Keep the site's queue definitions local, while allowing them to be
+        // refreshed deliberately from NINA when its shared defaults change.
+        $this->publishes([
+            $base_dir . '/config/queue.php' => config_path('queue.php'),
+        ], 'nina-queue');
  
         $this->publishes([
             $base_dir . '/resources/lang' => lang_path('vendor/nina'),

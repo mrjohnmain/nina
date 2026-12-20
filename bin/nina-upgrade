@@ -11,6 +11,7 @@
  *   --path=DIR        The site, if it is not the current directory
  *   --code-only       Only change the site's files: no Composer, database or build
  *   --no-db-backup    Carry on without a database backup, if one is not possible
+ *   --republish-queue Replace config/queue.php with NINA's current published version
  *
  * Files are only deleted when they match a known stock copy. Everything else is kept and
  * listed. See UPGRADING.md.
@@ -117,7 +118,7 @@ const WELL_KNOWN_PASSWORD = '/Hash::make\(\s*[\'"]qwerty[\'"]/';
 
 const BUILD_ERROR_LENGTH = 1500;
 
-$options = getopt('', ['apply', 'path:', 'code-only', 'no-db-backup']);
+$options = getopt('', ['apply', 'path:', 'code-only', 'no-db-backup', 'republish-queue']);
 $root = rtrim($options['path'] ?? getcwd(), '/');
 $apply = isset($options['apply']);
 $codeOnly = isset($options['code-only']);
@@ -385,7 +386,7 @@ function setUpNinaConfig(): void
 
 function updateComposer(): void
 {
-    global $root;
+    global $root, $options;
 
     heading('Installing NINA');
 
@@ -397,6 +398,20 @@ function updateComposer(): void
 
     if ($status !== 0) {
         stopWith('Composer could not install this version of NINA.', $output);
+    }
+
+    // Publish if the site does not yet have queue.php. Laravel deliberately
+    // leaves an existing file alone; refreshing it is an explicit operation.
+    $publishArguments = ['vendor:publish', '--tag=nina-queue'];
+
+    if (isset($options['republish-queue'])) {
+        $publishArguments[] = '--force';
+    }
+
+    [$status, $output] = artisan(...$publishArguments);
+
+    if ($status !== 0) {
+        stopWith('NINA queue configuration could not be published.', $output);
     }
 
     echo "Done.\n";

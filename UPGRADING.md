@@ -167,3 +167,11 @@ mysql your_database < storage/app/nina-upgrade/<time>.sql
 Files added by the upgrade stay until removed, and `git status` shows them.
 
 To stop on an interrupted upgrade from the admin page, run `php artisan nina:upgrade --recover`.
+
+
+## Refreshing NINA's queue configuration
+
+`nina-upgrade --apply` publishes `config/queue.php` if the site does not have one. It does not
+overwrite an existing file. To deliberately replace the site's copy with the current NINA version,
+run `nina-upgrade --apply --republish-queue`, or run `php artisan vendor:publish --tag=nina-queue --force`
+from the site root. Review any site-specific queue changes before republishing.
