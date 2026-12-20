@@ -32,7 +32,9 @@ class BackgroundTask
     {
         $task = new self((string) Str::uuid(), ['type' => $type, 'user_id' => $user_id, 'options' => $options, 'status' => self::PENDING]);
 
-        File::ensureDirectoryExists($task->directory(), 0770);
+        File::ensureDirectoryExists($task->directory(), 02770);
+        chmod($task->directory(), 02770);
+
         $task->save();
 
         return $task;
@@ -95,6 +97,7 @@ class BackgroundTask
     {
         $temporary = $this->directory() . '/state.' . Str::random(8);
         file_put_contents($temporary, json_encode($this->state, JSON_THROW_ON_ERROR));
+        chmod($temporary, 0660);
         rename($temporary, $this->directory() . '/state.json');
     }
 }
