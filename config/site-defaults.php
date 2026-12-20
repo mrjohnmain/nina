@@ -26,10 +26,23 @@ return [
     ],
     'queue' => [
         'default' => env('QUEUE_CONNECTION', 'sync'),
+
         'cache' => env('QUEUE_CONNECTION_CACHE', 'sync'),
         'notification' => env('QUEUE_CONNECTION_NOTIFICATION', 'sync'),
         'render' => env('QUEUE_CONNECTION_RENDER', 'sync'),
-        'connections.background' => ['driver' => 'database', 'table' => 'jobs', 'queue' => 'background', 'retry_after' => 360],
+
+        'queues' => [
+            'cache' => env('SQS_QUEUE_CACHE', 'cache'),
+            'notification' => env('SQS_QUEUE_NOTIFICATION', 'notifications'),
+            'render' => env('SQS_QUEUE_RENDER', 'render'),
+        ],
+
+        'connections.background' => [
+            'driver' => 'database',
+            'table' => 'jobs',
+            'queue' => 'background',
+            'retry_after' => 360,
+        ],
     ],
     'session' => [
         'driver' => env('SESSION_DRIVER', 'file'),

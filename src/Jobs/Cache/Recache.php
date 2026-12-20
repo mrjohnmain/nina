@@ -22,7 +22,8 @@ class Recache implements ShouldQueue, ShouldBeUniqueUntilProcessing
 
     public function __construct(public Model $model)
     {
-        $this->connection = config('queue.cache');
+        $this->onConnection(config('queue.cache'));
+        $this->onQueue(config('queue.queues.cache'));
     }
 
     public function uniqueId(): string
