@@ -10,7 +10,7 @@
 return [
     'auth' => [
         'providers.users.model' => class_exists(\App\User::class) ? \App\User::class : \MrJohnMain\Nina\Models\User::class,
-        'passwords.users.table' => 'password_resets',
+        'passwords.users.table' => 'password_reset_tokens',
     ],
     'cache' => [
         'default' => env('CACHE_STORE', env('CACHE_DRIVER', 'file')),

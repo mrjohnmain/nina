@@ -306,11 +306,11 @@ class FoundationsTest extends FeatureTestCase
         $user = $this->user(['email' => 'gone@example.invalid']);
         LogAccess::logFailure($user->email, 'restore', 'Bad password');
         DB::table('log_activity')->insert(['user_id' => $user->id, 'path' => 'x', 'ip' => '127.0.0.1']);
-        DB::table('password_resets')->insert(['email' => $user->email, 'token' => 't']);
+        DB::table('password_reset_tokens')->insert(['email' => $user->email, 'token' => 't']);
 
         Erasure::forUser($user);
 
-        $this->assertSame(0, DB::table('log_access')->where('email', $user->email)->count() + DB::table('log_activity')->where('user_id', $user->id)->count() + DB::table('password_resets')->where('email', $user->email)->count());
+        $this->assertSame(0, DB::table('log_access')->where('email', $user->email)->count() + DB::table('log_activity')->where('user_id', $user->id)->count() + DB::table('password_reset_tokens')->where('email', $user->email)->count());
     }
 
     public function test_erasure_removes_replies_to_their_tickets(): void

@@ -32,7 +32,7 @@ class Erasure {
         'log_views' => ['user_id'],
         'log_visits' => ['user_id'],
         'newsletter_subscribers' => ['email'],
-        'password_resets' => ['email'],
+        'password_reset_tokens' => ['email'],
         'permissions' => ['user_id'],
         'registration_tokens' => ['email'],
         'usage_events' => ['user_id'],

@@ -202,7 +202,8 @@ window.nina = window.nina || {};
                     window.nina.notification.dirty = false;
                 }
 
-                window.nina.admin.showTab($(this).find('.tab-auto a:first').get(0));
+                // The admin module is only loaded on admin pages
+                window.nina.admin?.showTab($(this).find('.tab-auto a:first').get(0));
 
                 var dialog = $(this).find('.modal-dialog');
 

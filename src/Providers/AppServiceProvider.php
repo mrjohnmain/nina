@@ -173,6 +173,10 @@ class AppServiceProvider extends ServiceProvider
             config(['auth.providers.users.model' => \App\User::class]);
         }
 
+        // Older sites' config/auth.php still names the table NINA has since renamed
+        if (config('auth.passwords.users.table') === 'password_resets') {
+            config(['auth.passwords.users.table' => 'password_reset_tokens']);
+        }
 
         /*
          * Create aliases for the dependency.
