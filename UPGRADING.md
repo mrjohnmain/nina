@@ -96,6 +96,7 @@ does much of this in a real browser, if you have Playwright.
 | Calendar pages draw calendars from `data-nina-calendar` with `calendar.js`, rather than inline scripts, and `common/embed/calendar/google` and `simple` are gone | Replace `calendar/show` in the site |
 | Appointment pages are open to everyone while the appointment and its calendar are active, and an inactive calendar is not found rather than forbidden, except to its owner and administrators | Replace `calendar/appointment/show` in the site |
 | `Widget::form()` draws nothing for an inactive form | Make the form active |
+| Unhandled exceptions are emailed to `ADMIN_EMAIL`, except on local sites. Nothing is sent until it is set | Set `NINA_ERROR_EMAILS=false` |
 | The `password_resets` table is now `password_reset_tokens`, as Laravel expects, and `php artisan migrate` renames it. A `config/auth.php` still naming the old table is read as the new one | Point any code of your own that queries the table at its new name |
 
 ## A site with a customised bootstrap/app.php

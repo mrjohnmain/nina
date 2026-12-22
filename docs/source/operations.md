@@ -96,6 +96,20 @@ NINA_CLI_USER=_www NINA_SHARED_GROUP=staff vendor/bin/nina nina:version-cache
 
 In your own shell, `umask 0002` keeps new files writable by the group.
 
+## Error emails
+
+Set `ADMIN_EMAIL`, and unhandled exceptions are emailed there, from web requests, commands and queued
+jobs alike. Anything Laravel does not report, such as a missing page or a failed validation, is left out.
+It is off where `APP_ENV` is `local` or `testing`; `NINA_ERROR_EMAILS` turns it on or off anywhere.
+
+The same error is sent once a day, however often it happens, and the next email says how many times it
+did. No more than 20 are sent in an hour. Change these with `nina.errors.repeat-minutes` and
+`max-per-hour`. The counts are kept in the `file` cache, so each server counts for itself.
+
+The email has the message, where it was thrown, the route and the signed-in user's ID. It leaves out
+function arguments and the values bound to queries, but an exception's own message can still hold
+personal data.
+
 ## Logs
 
 Requests are logged only with the `log` component on, for routes with the `log` middleware. View them

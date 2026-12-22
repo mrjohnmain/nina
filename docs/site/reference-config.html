@@ -234,6 +234,19 @@ return [
         'tables' =&gt; [],
     ],
 
+    'errors' =&gt; [
+        // Who is emailed about unhandled exceptions. Nobody, if empty
+        'to' =&gt; env('ADMIN_EMAIL'),
+        // Off by default on a local site and in tests
+        'email' =&gt; env('NINA_ERROR_EMAILS', ! in_array(env('APP_ENV', 'production'), ['local', 'testing'])),
+        // How long before the same error is emailed again
+        'repeat-minutes' =&gt; 1440,
+        // The most emails in an hour, however many different errors there are
+        'max-per-hour' =&gt; 20,
+        // Not the database, which may be what has failed
+        'cache' =&gt; 'file',
+    ],
+
     'visits' =&gt; [
         // How many days to keep them, when nina:prune-logs runs. The default is enough for the dashboard to
         // compare a year with the one before. Null keeps them for ever. Say which in the site's privacy policy

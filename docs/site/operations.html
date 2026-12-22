@@ -202,6 +202,16 @@ the directories Composer, Laravel and the compiler use.</p>
 </tbody>
 </table>
 <p>In your own shell, <code>umask 0002</code> keeps new files writable by the group.</p>
+<h2 id="error-emails">Error emails<a class="anchor" href="#error-emails" aria-label="Link to this section">#</a></h2>
+<p>Set <code>ADMIN_EMAIL</code>, and unhandled exceptions are emailed there, from web requests, commands and queued
+jobs alike. Anything Laravel does not report, such as a missing page or a failed validation, is left out.
+It is off where <code>APP_ENV</code> is <code>local</code> or <code>testing</code>; <code>NINA_ERROR_EMAILS</code> turns it on or off anywhere.</p>
+<p>The same error is sent once a day, however often it happens, and the next email says how many times it
+did. No more than 20 are sent in an hour. Change these with <code>nina.errors.repeat-minutes</code> and
+<code>max-per-hour</code>. The counts are kept in the <code>file</code> cache, so each server counts for itself.</p>
+<p>The email has the message, where it was thrown, the route and the signed-in user's ID. It leaves out
+function arguments and the values bound to queries, but an exception's own message can still hold
+personal data.</p>
 <h2 id="logs">Logs<a class="anchor" href="#logs" aria-label="Link to this section">#</a></h2>
 <p>Requests are logged only with the <code>log</code> component on, for routes with the <code>log</code> middleware. View them
 at <code>/admin/log/access</code>. Application errors go to Laravel's log, as usual.</p>
@@ -214,7 +224,7 @@ NINA_TEST_MYSQL_DATABASE=nina_test NINA_TEST_MYSQL_USERNAME=root vendor/bin/phpu
 
     <nav class="pager" aria-label="Previous and next page"><a class="previous" href="security.html"><span>Previous</span>Security</a><a class="next" href="upgrading.html"><span>Next</span>Upgrading a site</a></nav>
   </main>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#deploying">Deploying</a></li><li class="level-2"><a href="#the-crontab">The crontab</a></li><li class="level-2"><a href="#health-checks">Health checks</a></li><li class="level-2"><a href="#installing-new-releases">Installing new releases</a></li><li class="level-3"><a href="#who-runs-it">Who runs it</a></li><li class="level-2"><a href="#two-accounts">Two accounts</a></li><li class="level-2"><a href="#logs">Logs</a></li><li class="level-2"><a href="#testing-nina">Testing NINA</a></li></ul></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="level-2"><a href="#deploying">Deploying</a></li><li class="level-2"><a href="#the-crontab">The crontab</a></li><li class="level-2"><a href="#health-checks">Health checks</a></li><li class="level-2"><a href="#installing-new-releases">Installing new releases</a></li><li class="level-3"><a href="#who-runs-it">Who runs it</a></li><li class="level-2"><a href="#two-accounts">Two accounts</a></li><li class="level-2"><a href="#error-emails">Error emails</a></li><li class="level-2"><a href="#logs">Logs</a></li><li class="level-2"><a href="#testing-nina">Testing NINA</a></li></ul></nav>
 </div>
 <script src="search-index.js"></script>
 <script src="docs.js"></script>

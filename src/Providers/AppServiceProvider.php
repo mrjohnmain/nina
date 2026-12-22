@@ -24,6 +24,12 @@ class AppServiceProvider extends ServiceProvider
 
         Paginator::useBootstrapFive();
 
+        $this->callAfterResolving(\Illuminate\Contracts\Debug\ExceptionHandler::class, function($handler) {
+            if(method_exists($handler, 'reportable')) {
+                $handler->reportable(fn(\Throwable $exception) => \MrJohnMain\Nina\Library\ErrorEmail::send($exception));
+            }
+        });
+
         // Otherwise Inertia keeps a copy of what every admin page was given, in storage, on a local site
         if(config('inertia.devtools.enabled') === null) {
             config(['inertia.devtools.enabled' => false]);

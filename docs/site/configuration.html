@@ -464,6 +464,31 @@ settings explicitly defined by the site always win. All of the defaults are in t
 <td>From <code>NINA_GIT_SSH_KEY</code></td>
 <td><code>/etc/ssh/nina_bitbucket</code></td>
 </tr>
+<tr>
+<td><code>errors.to</code></td>
+<td>Who is <a href="operations.html#error-emails">emailed about errors</a>, from <code>ADMIN_EMAIL</code></td>
+<td>Nobody</td>
+</tr>
+<tr>
+<td><code>errors.email</code></td>
+<td>Whether to email them, from <code>NINA_ERROR_EMAILS</code></td>
+<td>On, except locally and in tests</td>
+</tr>
+<tr>
+<td><code>errors.repeat-minutes</code></td>
+<td>How long before the same error is emailed again</td>
+<td><code>1440</code></td>
+</tr>
+<tr>
+<td><code>errors.max-per-hour</code></td>
+<td>The most error emails in an hour</td>
+<td><code>20</code></td>
+</tr>
+<tr>
+<td><code>errors.cache</code></td>
+<td>The cache store that counts them</td>
+<td><code>file</code></td>
+</tr>
 </tbody>
 </table>
 <h2 id="environment-variables">Environment variables<a class="anchor" href="#environment-variables" aria-label="Link to this section">#</a></h2>
@@ -482,6 +507,14 @@ settings explicitly defined by the site always win. All of the defaults are in t
 <tr>
 <td><code>APP_SHORT_NAME</code></td>
 <td><code>nina.short-name</code></td>
+</tr>
+<tr>
+<td><code>ADMIN_EMAIL</code></td>
+<td><code>nina.errors.to</code>, who is <a href="operations.html#error-emails">emailed about errors</a></td>
+</tr>
+<tr>
+<td><code>NINA_ERROR_EMAILS</code></td>
+<td><code>nina.errors.email</code></td>
 </tr>
 <tr>
 <td><code>COMPONENT_*</code></td>

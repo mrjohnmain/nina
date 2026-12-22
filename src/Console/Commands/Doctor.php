@@ -95,6 +95,12 @@ class Doctor extends Command
         in_array(config('mail.default'), ['log', 'array'])
             ? $this->warning('Mail is only being logged, so nobody gets password resets.', 'Set MAIL_MAILER.')
             : $this->pass('Mail goes through '.config('mail.default'));
+
+        if (config('nina.errors.email')) {
+            config('nina.errors.to')
+                ? $this->pass('Errors are emailed to '.config('nina.errors.to'))
+                : $this->warning('Nobody is emailed about errors.', 'Set ADMIN_EMAIL.');
+        }
     }
 
     private function checkFiles(): void

@@ -34,21 +34,22 @@ class FoundationsTest extends FeatureTestCase
     {
         $paths = \Illuminate\Support\ServiceProvider::pathsToPublish(\MrJohnMain\Nina\Providers\AppServiceProvider::class, 'nina-queue');
 
-        $this->assertSame(config_path('queue.php'), $paths[realpath(__DIR__.'/../../config/queue.php')]);
+        // Published paths are as the provider wrote them, with their ../ still in
+        $this->assertSame([realpath(__DIR__.'/../../config/queue.php') => config_path('queue.php')], array_combine(array_map('realpath', array_keys($paths)), $paths));
     }
 
     public function test_the_published_queue_config_maps_each_sqs_connection_to_its_environment_queue(): void
     {
-        $previous = [];
+        [$env, $server] = [$_ENV, $_SERVER];
 
+        // $_SERVER is read first, and a shell may already set the region there
         foreach ([
             'SQS_QUEUE_CACHE' => 'cache-jobs',
             'SQS_QUEUE_NOTIFICATION' => 'notification-jobs',
             'SQS_QUEUE_RENDER' => 'render-jobs',
             'AWS_DEFAULT_REGION' => 'eu-west-2',
         ] as $key => $value) {
-            $previous[$key] = $_ENV[$key] ?? null;
-            $_ENV[$key] = $value;
+            $_ENV[$key] = $_SERVER[$key] = $value;
         }
 
         try {
@@ -60,13 +61,7 @@ class FoundationsTest extends FeatureTestCase
             $this->assertSame('eu-west-2', $queue['connections']['sqs-render']['region']);
             $this->assertSame('background', $queue['connections']['background']['queue']);
         } finally {
-            foreach ($previous as $key => $value) {
-                if ($value === null) {
-                    unset($_ENV[$key]);
-                } else {
-                    $_ENV[$key] = $value;
-                }
-            }
+            [$_ENV, $_SERVER] = [$env, $server];
         }
     }
 

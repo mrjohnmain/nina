@@ -126,6 +126,11 @@ settings explicitly defined by the site always win. All of the defaults are in t
 | `upgrade.runner` | `detached` or `scheduled`, from `NINA_UPGRADE_RUNNER` | `detached` |
 | `upgrade.composer-binary` | From `COMPOSER_BINARY` | `composer` |
 | `upgrade.ssh-key` | From `NINA_GIT_SSH_KEY` | `/etc/ssh/nina_bitbucket` |
+| `errors.to` | Who is [emailed about errors](operations.html#error-emails), from `ADMIN_EMAIL` | Nobody |
+| `errors.email` | Whether to email them, from `NINA_ERROR_EMAILS` | On, except locally and in tests |
+| `errors.repeat-minutes` | How long before the same error is emailed again | `1440` |
+| `errors.max-per-hour` | The most error emails in an hour | `20` |
+| `errors.cache` | The cache store that counts them | `file` |
 
 ## Environment variables
 
@@ -133,6 +138,8 @@ settings explicitly defined by the site always win. All of the defaults are in t
 | --- | --- |
 | `APP_NAME`, `APP_ENV`, `APP_KEY`, `APP_DEBUG`, `APP_URL` | Laravel's own. Requests are checked against `APP_URL` |
 | `APP_SHORT_NAME` | `nina.short-name` |
+| `ADMIN_EMAIL` | `nina.errors.to`, who is [emailed about errors](operations.html#error-emails) |
+| `NINA_ERROR_EMAILS` | `nina.errors.email` |
 | `COMPONENT_*` | One for each component |
 | `DB_*`, `MAIL_*`, `CACHE_STORE`, `SESSION_DRIVER` | Laravel's own. `CACHE_DRIVER` and `MAIL_DRIVER` still work |
 | `QUEUE_CONNECTION` | The default queue |
