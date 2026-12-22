@@ -353,7 +353,7 @@ class FoundationsTest extends FeatureTestCase
     ];
 
     /** Columns named like keys that are not keys to other tables */
-    private const NOT_KEYS = ['calendars.google_calendar_id'];
+    private const NOT_KEYS = ['subscription_items.meter_id', 'calendars.google_calendar_id'];
 
     private function ninaTables(): array
     {

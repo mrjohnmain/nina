@@ -45,15 +45,15 @@ class QrController extends Controller
         }
 
         if($request->eye) {
-            $data->setEye($request->eye);
+            $qr->setEye($request->eye);
         }
 
         if($request->gradient) {
-            $data->setGradient();
+            $qr->setGradient();
         }
 
         if($request->url) {
-            $data->setUrl($request->url);
+            $qr->setUrl($request->url);
         }
 
         return $qr->generate();
