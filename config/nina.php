@@ -173,8 +173,9 @@ return [
         'repeat-minutes' => 1440,
         // The most emails in an hour, however many different errors there are
         'max-per-hour' => 20,
-        // Not the database, which may be what has failed
-        'cache' => 'file',
+        // A store to count them in. If null, each account has its own file cache, as one cannot write
+        // another's files, and the database may be what has failed
+        'cache' => null,
     ],
 
     'visits' => [

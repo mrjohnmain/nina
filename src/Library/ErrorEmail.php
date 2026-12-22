@@ -2,6 +2,7 @@
 
 namespace MrJohnMain\Nina\Library;
 
+use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -35,7 +36,7 @@ class ErrorEmail
         self::$sending = true;
 
         try {
-            $cache = Cache::store($settings['cache']);
+            $cache = self::cache($settings['cache']);
             $key = 'nina:error:'.sha1(self::identity($exception));
             $window = $settings['repeat-minutes'] * 60;
 
@@ -65,6 +66,18 @@ class ErrorEmail
         } finally {
             self::$sending = false;
         }
+    }
+
+    private static function cache(?string $store): Repository
+    {
+        if ($store) {
+            return Cache::store($store);
+        }
+
+        // Such as a web server, and a queue worker run from a shell
+        $account = function_exists('posix_geteuid') ? posix_geteuid() : 0;
+
+        return Cache::build(['driver' => 'file', 'path' => storage_path('framework/cache/nina-errors-'.$account)]);
     }
 
     /**

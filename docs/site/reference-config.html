@@ -243,8 +243,9 @@ return [
         'repeat-minutes' =&gt; 1440,
         // The most emails in an hour, however many different errors there are
         'max-per-hour' =&gt; 20,
-        // Not the database, which may be what has failed
-        'cache' =&gt; 'file',
+        // A store to count them in. If null, each account has its own file cache, as one cannot write
+        // another's files, and the database may be what has failed
+        'cache' =&gt; null,
     ],
 
     'visits' =&gt; [

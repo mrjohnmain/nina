@@ -130,7 +130,7 @@ settings explicitly defined by the site always win. All of the defaults are in t
 | `errors.email` | Whether to email them, from `NINA_ERROR_EMAILS` | On, except locally and in tests |
 | `errors.repeat-minutes` | How long before the same error is emailed again | `1440` |
 | `errors.max-per-hour` | The most error emails in an hour | `20` |
-| `errors.cache` | The cache store that counts them | `file` |
+| `errors.cache` | The cache store that counts them | Files of each account's own |
 
 ## Environment variables
 

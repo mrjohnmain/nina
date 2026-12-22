@@ -19,6 +19,11 @@ package.json
 publish
 release
 
+# Not required to be versioned in the package
+.phpunit.cache
+composer.lock
+public/
+
 # Compiled Java class files
 *.class
 

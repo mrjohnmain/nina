@@ -208,7 +208,8 @@ jobs alike. Anything Laravel does not report, such as a missing page or a failed
 It is off where <code>APP_ENV</code> is <code>local</code> or <code>testing</code>; <code>NINA_ERROR_EMAILS</code> turns it on or off anywhere.</p>
 <p>The same error is sent once a day, however often it happens, and the next email says how many times it
 did. No more than 20 are sent in an hour. Change these with <code>nina.errors.repeat-minutes</code> and
-<code>max-per-hour</code>. The counts are kept in the <code>file</code> cache, so each server counts for itself.</p>
+<code>max-per-hour</code>. The counts are kept in files under <code>storage/framework/cache</code>, apart for each account that PHP runs as,
+so each server and account counts for itself. <code>nina.errors.cache</code> names a cache store to use instead.</p>
 <p>The email has the message, where it was thrown, the route and the signed-in user's ID. It leaves out
 function arguments and the values bound to queries, but an exception's own message can still hold
 personal data.</p>

@@ -82,6 +82,18 @@ class ErrorEmailTest extends FeatureTestCase
         $this->assertCount(0, $this->sent());
     }
 
+    public function test_repeats_are_held_back_without_a_named_cache(): void
+    {
+        config(['nina.errors.cache' => null]);
+        \Illuminate\Support\Facades\File::deleteDirectory(storage_path('framework/cache/nina-errors-'.posix_geteuid()));
+        \Illuminate\Support\Facades\File::ensureDirectoryExists(storage_path('framework/cache'));
+
+        $this->fail_with('Design 1 failed');
+        $this->fail_with('Design 2 failed');
+
+        $this->assertCount(1, $this->sent());
+    }
+
     public function test_the_doctor_says_when_nobody_would_be_told(): void
     {
         config(['nina.errors.to' => null]);

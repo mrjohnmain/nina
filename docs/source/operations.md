@@ -104,7 +104,8 @@ It is off where `APP_ENV` is `local` or `testing`; `NINA_ERROR_EMAILS` turns it 
 
 The same error is sent once a day, however often it happens, and the next email says how many times it
 did. No more than 20 are sent in an hour. Change these with `nina.errors.repeat-minutes` and
-`max-per-hour`. The counts are kept in the `file` cache, so each server counts for itself.
+`max-per-hour`. The counts are kept in files under `storage/framework/cache`, apart for each account that PHP runs as,
+so each server and account counts for itself. `nina.errors.cache` names a cache store to use instead.
 
 The email has the message, where it was thrown, the route and the signed-in user's ID. It leaves out
 function arguments and the values bound to queries, but an exception's own message can still hold
